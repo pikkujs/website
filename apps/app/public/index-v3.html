@@ -1,0 +1,790 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pikku: full-stack TypeScript framework</title>
+<meta name="description" content="Pikku is an open-source TypeScript framework: typed clients for web, mobile and desktop apps, and a backend with users, a database, queues, workflows, AI agents and MCP.">
+<link rel="icon" href="/favicon.ico">
+<style>
+/* Tokens. Values mirror packages/brand/src/tokens.css. Light is the default; dark follows the OS unless data-theme="light", or is forced by data-theme="dark". */
+:root {
+  --paper: #f4ecdd;
+  --paper2: #ebdfc8;
+  --card: #fbf6ec;
+  --ink: #2b2219;
+  --soft: #5f5143;
+  --faint: #6f6555;
+  --clay: #c2410c;
+  --claydeep: #9a3412;
+  --cloudwash: #f1d9c4;
+  --line: color-mix(in srgb, var(--ink) 16%, var(--paper));
+  --line-strong: color-mix(in srgb, var(--ink) 30%, var(--paper));
+  --nav-bg: color-mix(in srgb, var(--paper) 90%, transparent);
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .27 0 0 0 0 .18 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --font-display: 'Fraunces', 'Fraunces Fallback', Georgia, 'Times New Roman', serif;
+  --font-body: 'Work Sans', 'Work Sans Fallback', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-hand: 'Caveat', 'Segoe Print', 'Bradley Hand', cursive;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --wrap: 72rem;
+  --gutter: 24px;
+  --section: 96px;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #15110d;
+    --paper2: #2a221b;
+    --card: #1e1813;
+    --ink: #ece3d0;
+    --soft: #b3a690;
+    --faint: #b3a690;
+    --clay: #e0a06a;
+    --claydeep: #e0a06a;
+    --cloudwash: #452212;
+    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .93 0 0 0 0 .89 0 0 0 0 .82 0 0 0 .045 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #15110d;
+  --paper2: #2a221b;
+  --card: #1e1813;
+  --ink: #ece3d0;
+  --soft: #b3a690;
+  --faint: #b3a690;
+  --clay: #e0a06a;
+  --claydeep: #e0a06a;
+  --cloudwash: #452212;
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .93 0 0 0 0 .89 0 0 0 0 .82 0 0 0 .045 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  color-scheme: dark;
+}
+@font-face { font-family: 'Fraunces Fallback'; src: local('Georgia'); size-adjust: 104%; ascent-override: 92%; descent-override: 24%; }
+@font-face { font-family: 'Work Sans Fallback'; src: local('Arial'); size-adjust: 106%; ascent-override: 93%; descent-override: 24%; }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 80px; }
+body {
+  margin: 0;
+  background-color: var(--paper);
+  background-image: var(--grain);
+  color: var(--ink);
+  font: 400 16.5px/1.65 var(--font-body);
+  overflow-x: hidden;
+}
+h1, h2, h3, p, ul, ol, figure, dl, dd { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+a { color: inherit; }
+:focus-visible { outline: 2px dashed var(--claydeep); outline-offset: 4px; border-radius: 4px; }
+.skip { position: absolute; left: 16px; top: -60px; background: var(--card); padding: 8px 12px; border: 1px solid var(--line-strong); z-index: 99; }
+.skip:focus { top: 12px; }
+.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gutter); }
+.display { font-family: var(--font-display); font-variation-settings: 'SOFT' 100, 'opsz' 120; font-weight: 600; letter-spacing: -0.012em; }
+.eyebrow { font: 600 .74rem/1.2 var(--font-body); letter-spacing: .16em; text-transform: uppercase; color: var(--claydeep); }
+.mono { font-family: var(--font-mono); }
+.lede { font-size: 1.15rem; line-height: 1.6; color: var(--soft); max-width: 42rem; }
+.note { font-family: var(--font-hand); font-size: 1.2rem; line-height: 1.2; color: var(--soft); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* header */
+.top { position: sticky; top: 0; z-index: 20; background: var(--nav-bg); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.top-in { max-width: 80rem; margin: 0 auto; height: 64px; padding: 0 var(--gutter); display: flex; align-items: center; gap: 20px; }
+.brand { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font: 700 1.35rem/1 var(--font-display); font-variation-settings: 'SOFT' 100, 'opsz' 72; color: var(--ink); }
+.brand svg { color: var(--clay); }
+.top nav { margin-left: auto; }
+.top nav ul { display: flex; align-items: center; gap: 2px; }
+.top nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; text-decoration: none; font: 500 .94rem var(--font-body); color: var(--ink); border-radius: 8px; }
+.top nav a:hover { color: var(--claydeep); }
+.top nav a.gh { border: 1px solid var(--line-strong); margin-left: 8px; gap: 8px; }
+.top nav a.gh:hover { background: var(--paper2); color: var(--ink); }
+
+/* buttons */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 44px; padding: .8rem 1.3rem; border-radius: 10px; font: 600 1rem/1 var(--font-body); text-decoration: none; transition: transform .15s ease, box-shadow .15s ease, background .15s ease; }
+.btn-ink { background: var(--ink); color: var(--paper); box-shadow: 2px 3px 0 var(--clay); }
+.btn-ink:hover { transform: translate(-1px, -1px); box-shadow: 3px 4px 0 var(--clay); }
+.btn-ink:active { transform: translate(1px, 2px); box-shadow: 1px 1px 0 var(--clay); }
+.btn-line { color: var(--ink); border: 1px solid var(--line-strong); }
+.btn-line:hover { background: var(--paper2); }
+.link { color: var(--claydeep); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.link:hover { text-decoration-thickness: 2px; }
+
+/* sections */
+section { padding: var(--section) 0; border-top: 1px solid var(--line); }
+section.alt { background: color-mix(in srgb, var(--paper2) 55%, transparent); }
+.head { max-width: 46rem; }
+.head h2 { font-size: clamp(2rem, 1.4rem + 2.2vw, 2.9rem); line-height: 1.12; margin-top: 10px; }
+.head .lede { margin-top: 16px; }
+h3.sub { font: 600 1.35rem/1.25 var(--font-display); font-variation-settings: 'SOFT' 100, 'opsz' 72; }
+
+/* hero */
+.hero { border-top: 0; padding: 56px 0 72px; }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 56px; align-items: center; }
+.hero h1 { font-size: clamp(2.5rem, 1.6rem + 3.4vw, 4.1rem); line-height: 1.03; margin-top: 16px; }
+.hero h1 em { font-style: normal; color: var(--clay); }
+.hero .lede { margin-top: 22px; font-size: 1.2rem; max-width: 34rem; }
+.hero .cta { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 12px; }
+.hero .fine { margin-top: 22px; font-size: .88rem; color: var(--faint); max-width: 34rem; }
+
+/* layered stack diagram (hero) */
+.stack { position: relative; }
+.layer { border: 1px solid var(--line-strong); border-radius: 12px; background: var(--card); padding: 16px 18px 18px; }
+.layer-h { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.layer-h .tag { font: 600 .68rem/1 var(--font-body); letter-spacing: .16em; text-transform: uppercase; color: var(--faint); }
+.layer-h .what { font: 600 1.05rem/1.2 var(--font-display); font-variation-settings: 'SOFT' 100, 'opsz' 72; }
+.cells { display: grid; gap: 6px; }
+.cells.c4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.cells.c5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.cell { display: grid; align-content: center; min-height: 40px; border: 1px solid var(--line); border-radius: 7px; padding: 7px 6px; font: 500 .8rem/1.25 var(--font-body); text-align: center; background: var(--paper); }
+.cell small { display: block; font: 400 .68rem/1.2 var(--font-mono); color: var(--faint); margin-top: 2px; }
+.layer.core { border-color: var(--clay); border-width: 1.5px; background: var(--card); display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: center; padding: 14px 18px; }
+.layer.core svg.pk { color: var(--clay); width: 58px; height: 58px; }
+.layer.core .what { display: block; font: 600 1.2rem/1.2 var(--font-display); font-variation-settings: 'SOFT' 100, 'opsz' 72; }
+.layer.core p { font-size: .86rem; color: var(--soft); line-height: 1.45; margin-top: 3px; }
+.wire { position: relative; height: 40px; }
+.wire svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.wire .lbl { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font: 400 .72rem/1 var(--font-mono); color: var(--soft); white-space: nowrap; }
+.dash { stroke: var(--line-strong); stroke-width: 1.5; stroke-dasharray: 3 5; fill: none; }
+.dash.clay { stroke: var(--clay); }
+
+/* mechanism diagram */
+.mech { margin-top: 48px; display: grid; grid-template-columns: minmax(0, 1.15fr) 40px minmax(0, 1fr) 40px minmax(0, .9fr); align-items: stretch; }
+.col-h { font: 600 .68rem/1 var(--font-body); letter-spacing: .16em; text-transform: uppercase; color: var(--faint); margin-bottom: 12px; }
+.entry-groups { display: grid; gap: 14px; }
+.entry-group p { font: 400 .74rem/1 var(--font-mono); color: var(--faint); margin-bottom: 6px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font: 500 .82rem/1 var(--font-body); padding: 8px 10px; border: 1px solid var(--line-strong); border-radius: 7px; background: var(--card); white-space: nowrap; }
+.bus { position: relative; }
+.bus svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.runner { align-self: center; border: 1.5px solid var(--clay); border-radius: 12px; background: var(--card); padding: 18px 20px 20px; }
+.runner .what { display: flex; align-items: center; gap: 10px; font: 600 1.15rem/1.2 var(--font-display); font-variation-settings: 'SOFT' 100, 'opsz' 72; }
+.runner .what svg { width: 34px; height: 34px; color: var(--clay); flex: none; }
+.runner ol { margin-top: 14px; counter-reset: s; display: grid; gap: 0; }
+.runner li { counter-increment: s; display: grid; grid-template-columns: 26px 1fr; gap: 8px; padding: 9px 0; border-top: 1px solid var(--line); font-size: .9rem; line-height: 1.4; }
+.runner li::before { content: counter(s); font: 500 .74rem/1.6 var(--font-mono); color: var(--claydeep); }
+.runner li.fn { font-weight: 600; }
+.svc { display: grid; gap: 6px; align-content: center; }
+.svc li { border: 1px solid var(--line-strong); border-radius: 7px; background: var(--card); padding: 8px 12px; font: 500 .86rem/1.25 var(--font-body); display: flex; justify-content: space-between; gap: 8px; }
+.svc li span { font: 400 .7rem/1.6 var(--font-mono); color: var(--faint); }
+.mech-notes { margin-top: 36px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+.mech-notes div { border-top: 1px solid var(--line-strong); padding-top: 14px; }
+.mech-notes h3 { font: 600 .95rem/1.3 var(--font-body); }
+.mech-notes p { font-size: .92rem; color: var(--soft); margin-top: 6px; line-height: 1.55; }
+
+/* swap table */
+.swap { margin-top: 72px; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 48px; align-items: start; }
+.swap h3 + p { margin-top: 8px; color: var(--soft); font-size: .98rem; }
+table.ledger { width: 100%; border-collapse: collapse; margin-top: 20px; font-size: .88rem; line-height: 1.45; }
+.ledger th { text-align: left; font: 600 .68rem/1.2 var(--font-body); letter-spacing: .14em; text-transform: uppercase; color: var(--faint); padding: 0 12px 10px 0; border-bottom: 1px solid var(--line-strong); }
+.ledger td { vertical-align: top; padding: 12px 12px 12px 0; border-bottom: 1px solid var(--line); }
+.ledger td:first-child { font-weight: 600; white-space: nowrap; }
+.ledger td:nth-child(2) { color: var(--soft); }
+.ledger td:last-child { color: var(--soft); padding-right: 0; }
+.dbcard { border: 1px solid var(--line-strong); border-radius: 12px; background: var(--card); padding: 22px 22px 24px; }
+.dbcard h3 { font: 600 1.2rem/1.25 var(--font-display); font-variation-settings: 'SOFT' 100, 'opsz' 72; }
+.dbcard > p { font-size: .92rem; color: var(--soft); margin-top: 8px; line-height: 1.55; }
+.engines { display: flex; gap: 6px; margin-top: 14px; flex-wrap: wrap; }
+.engines span { font: 500 .78rem/1 var(--font-mono); padding: 6px 9px; border: 1px solid var(--line-strong); border-radius: 6px; }
+.dbcard h4 { margin: 18px 0 6px; font: 600 .68rem/1.2 var(--font-body); letter-spacing: .14em; text-transform: uppercase; color: var(--faint); }
+.dbcard ul li { font-size: .88rem; line-height: 1.5; color: var(--soft); padding: 5px 0 5px 16px; position: relative; }
+.dbcard ul li::before { content: ''; position: absolute; left: 0; top: .9em; width: 8px; border-top: 1px solid var(--line-strong); }
+
+/* inventory */
+.legend { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 10px 24px; font-size: .86rem; color: var(--soft); align-items: center; }
+.legend span { display: inline-flex; align-items: center; gap: 8px; }
+.pill { display: inline-block; font: 500 .66rem/1 var(--font-mono); letter-spacing: .02em; padding: 4px 6px; border-radius: 999px; border: 1px solid var(--line-strong); color: var(--soft); white-space: nowrap; }
+.pill.add { border-style: dashed; }
+.inv { margin-top: 36px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 44px 40px; }
+.inv h3 { font: 600 .72rem/1.2 var(--font-body); letter-spacing: .16em; text-transform: uppercase; color: var(--claydeep); padding-bottom: 10px; border-bottom: 1px solid var(--line-strong); }
+.inv li { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.inv .n { font: 600 .9rem/1.35 var(--font-body); }
+.inv .n a { text-decoration: none; border-bottom: 1px solid var(--line-strong); }
+.inv .n a:hover { color: var(--claydeep); border-bottom-color: var(--claydeep); }
+.inv .d { grid-column: 1 / -1; font-size: .8rem; line-height: 1.45; color: var(--soft); }
+.inv .pill { align-self: start; margin-top: 2px; }
+.foot-note { margin-top: 32px; font-size: .84rem; color: var(--faint); max-width: 56rem; line-height: 1.6; }
+
+/* frontend */
+.fe { margin-top: 48px; display: grid; grid-template-columns: minmax(0, .9fr) 84px minmax(0, 1.1fr) 84px minmax(0, 1fr); align-items: center; }
+.fe-box { border: 1px solid var(--line-strong); border-radius: 12px; background: var(--card); padding: 16px 18px; }
+.fe-box.core { border: 1.5px solid var(--clay); display: flex; gap: 12px; align-items: center; }
+.fe-box.core svg { width: 44px; height: 44px; color: var(--clay); flex: none; }
+.fe-box.core b { display: block; font: 600 1.1rem/1.2 var(--font-display); font-variation-settings: 'SOFT' 100, 'opsz' 72; }
+.fe-box.core span { display: block; font-size: .84rem; line-height: 1.4; color: var(--soft); margin-top: 2px; }
+.fe-box .col-h { margin-bottom: 10px; }
+.fe-box ul { display: grid; gap: 0; }
+.fe-box li { font: 400 .8rem/1.3 var(--font-mono); padding: 7px 0; border-top: 1px solid var(--line); color: var(--ink); }
+.fe-box li:first-child { border-top: 0; }
+.apps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.app { border: 1px solid var(--line-strong); border-radius: 10px; background: var(--card); padding: 12px; display: grid; gap: 6px; justify-items: center; align-content: center; text-align: center; font: 500 .84rem/1.2 var(--font-body); }
+.app svg { width: 40px; height: 32px; stroke: var(--ink); fill: none; stroke-width: 1.4; stroke-linejoin: round; stroke-linecap: round; }
+.app small { font: 400 .68rem/1 var(--font-mono); color: var(--faint); }
+.arrow { position: relative; height: 24px; }
+.arrow svg { width: 100%; height: 24px; overflow: visible; padding: 0 8px; }
+.arrow .lbl { position: absolute; left: 50%; top: -14px; transform: translateX(-50%); font: 400 .66rem/1 var(--font-mono); color: var(--faint); white-space: nowrap; }
+.inv.fe-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+/* check */
+.check { margin-top: 44px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; }
+.check > div { border-top: 1.5px solid var(--ink); padding-top: 16px; }
+.check h3 { font: 600 1.15rem/1.25 var(--font-display); font-variation-settings: 'SOFT' 100, 'opsz' 72; }
+.check ul { margin-top: 10px; }
+.check li { font-size: .9rem; line-height: 1.5; color: var(--soft); padding: 7px 0; border-bottom: 1px solid var(--line); }
+.check li:last-child { border-bottom: 0; }
+.check li b { color: var(--ink); font-weight: 600; }
+.check code, .fine code, .dbcard code, .mech-notes code { font: 400 .86em var(--font-mono); background: color-mix(in srgb, var(--paper2) 70%, transparent); padding: 1px 4px; border-radius: 4px; color: var(--ink); }
+
+/* close */
+.close { text-align: left; }
+.close-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 56px; align-items: start; }
+.close h2 { font-size: clamp(2rem, 1.4rem + 2.2vw, 2.9rem); line-height: 1.1; margin-top: 10px; }
+.close .cta { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; }
+.docs-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; }
+.docs-links a { position: relative; display: block; padding: 14px 28px 14px 0; border-bottom: 1px solid var(--line); text-decoration: none; }
+.docs-links a b { display: block; font: 600 .98rem/1.3 var(--font-body); }
+.docs-links a span { display: block; margin-top: 2px; font-size: .84rem; color: var(--soft); line-height: 1.4; }
+.docs-links a i { position: absolute; right: 2px; top: 50%; transform: translateY(-50%); font-style: normal; color: var(--claydeep); }
+.docs-links a:hover b { color: var(--claydeep); }
+
+/* footer */
+.foot { border-top: 1px solid var(--line); background: var(--paper2); }
+.foot-in { max-width: var(--wrap); margin: 0 auto; padding: 48px var(--gutter) 24px; display: grid; grid-template-columns: 1.4fr repeat(3, 1fr); gap: 32px; }
+.foot-brand p { margin-top: 12px; font-size: .9rem; color: var(--soft); max-width: 28ch; }
+.foot-brand svg { color: var(--clay); }
+.foot h2 { font: 600 .68rem/1.2 var(--font-body); letter-spacing: .16em; text-transform: uppercase; color: var(--claydeep); margin-bottom: 12px; }
+.foot li a { display: inline-block; padding: 4px 0; font-size: .92rem; text-decoration: none; color: var(--ink); }
+.foot li a:hover { color: var(--claydeep); text-decoration: underline; text-underline-offset: 3px; }
+.foot-copy { max-width: var(--wrap); margin: 0 auto; padding: 16px var(--gutter) 28px; border-top: 1px solid var(--line-strong); font-size: .8rem; color: var(--soft); }
+
+/* motion: slow dash march on connectors only */
+@media (prefers-reduced-motion: no-preference) {
+  .march { animation: march 2.8s linear infinite; }
+  @keyframes march { to { stroke-dashoffset: -16; } }
+}
+
+/* responsive */
+.mech .bus svg.v, .fe .arrow svg.v { display: none; }
+@media (max-width: 1100px) {
+  .inv, .inv.fe-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .check { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 960px) {
+  :root { --section: 72px; }
+  .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+  .mech { grid-template-columns: 1fr; gap: 0; }
+  .mech .bus { height: 40px; }
+  .mech .bus svg.h { display: none; }
+  .mech .bus svg.v { display: block; }
+  .mech-notes { grid-template-columns: 1fr; gap: 20px; }
+  .swap { grid-template-columns: 1fr; }
+  .fe { grid-template-columns: 1fr; }
+  .fe .arrow { height: 44px; }
+  .fe .arrow svg.h { display: none; }
+  .fe .arrow svg.v { display: block; height: 44px; }
+  .fe .arrow .lbl { top: 50%; left: calc(50% + 14px); transform: translateY(-50%); }
+  .close-grid { grid-template-columns: 1fr; gap: 36px; }
+  .foot-in { grid-template-columns: 1fr 1fr; }
+  .foot-brand { grid-column: 1 / -1; }
+}
+@media (max-width: 640px) {
+  :root { --gutter: 16px; --section: 56px; }
+  .top nav .opt { display: none; }
+  .hero { padding: 36px 0 52px; }
+  .hero .lede { font-size: 1.08rem; }
+  .cells.c4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cells.c5 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .inv, .inv.fe-list, .check, .docs-links { grid-template-columns: 1fr; }
+  .ledger thead { display: none; }
+  .ledger, .ledger tbody, .ledger tr, .ledger td { display: block; width: 100%; }
+  .ledger tr { padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .ledger td { border: 0; padding: 2px 0; white-space: normal !important; }
+  .ledger td:nth-child(2)::before { content: 'Implementations: '; color: var(--faint); }
+  .ledger td:nth-child(3)::before { content: 'Differs: '; color: var(--faint); }
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><symbol id="pk" viewBox="30 40 240 240">
+<g transform="translate(0,300) scale(0.1,-0.1)" fill="currentColor" fill-rule="evenodd">
+<path d="M1161 2505 c-181 -41 -356 -131 -456 -234 -21 -23 -44 -41 -50 -41 -26 0 -118 -53 -159 -90 -117 -108 -136 -299 -42 -430 23 -33 34 -60 38 -96 10 -108 90 -220 203 -285 73 -42 80 -35 10 11 -124 83 -191 175 -202 282 -4 33 -16 66 -39 100 -44 65 -57 117 -52 203 5 79 29 134 84 194 31 35 125 91 152 91 6 0 40 25 74 56 173 155 390 241 587 232 79 -3 105 -9 147 -30 61 -32 113 -87 143 -153 49 -109 34 -99 151 -106 119 -7 223 -35 321 -84 60 -30 207 -145 257 -200 129 -141 218 -328 247 -521 40 -267 -8 -482 -158 -702 -55 -80 -170 -193 -253 -248 -89 -59 -222 -104 -371 -125 -80 -11 -98 -10 -192 9 -275 55 -438 216 -458 452 -4 47 -1 83 11 124 18 62 15 89 -5 40 -18 -45 -23 -179 -9 -243 17 -79 65 -163 128 -226 66 -67 132 -105 242 -140 196 -64 473 -23 654 95 206 135 356 346 418 592 18 72 20 102 15 238 -6 183 -25 270 -91 407 -81 167 -168 276 -300 374 -152 114 -273 159 -445 168 l-114 6 -12 42 c-30 101 -116 198 -203 228 -67 23 -194 28 -271 10z" />
+<path d="M1140 2451 c-93 0 -166 -52 -243 -97 -66 -39 -162 -110 -190 -142 -10 -11 -44 -30 -76 -42 -65 -24 -132 -83 -163 -144 -32 -62 -35 -157 -8 -228 12 -32 34 -70 49 -86 22 -21 28 -37 28 -68 0 -22 8 -65 18 -95 23 -71 115 -161 211 -209 38 -19 70 -35 72 -35 1 -1 -5 -16 -13 -33 -10 -19 -26 -33 -44 -37 -29 -6 -80 -53 -100 -92 -14 -27 -14 -68 -1 -94 10 -18 24 -19 290 -19 l279 0 -24 -36 c-73 -107 -63 -281 22 -412 47 -70 98 -112 191 -157 107 -52 193 -68 322 -62 166 8 312 61 440 160 199 153 331 394 355 652 7 80 -8 240 -31 330 -23 85 -119 276 -176 349 -58 72 -150 153 -195 173 -18 7 -33 17 -33 22 0 15 -98 66 -185 97 -71 26 -93 29 -202 29 l-122 0 -11 48 c-21 99 -75 174 -154 214 -68 35 -196 41 -306 14z m230 -42 c32 -7 65 -23 86 -42 38 -32 84 -113 84 -146 0 -13 18 -31 50 -52 28 -18 50 -36 50 -41 0 -14 -27 -9 -41 9 -26 30 -101 56 -164 57 -235 0 -360 -304 -199 -483 57 -64 127 -95 214 -95 69 0 105 13 171 65 22 17 39 41 42 59 7 33 23 40 31 13 7 -25 0 -58 -12 -56 -5 1 -12 -16 -15 -37 -19 -146 -186 -291 -367 -320 -87 -13 -316 -13 -382 1 -68 15 -171 67 -226 114 -43 38 -84 106 -96 160 l-7 30 51 -3 c51 -4 72 5 90 38 8 16 4 17 -36 12 -63 -7 -116 19 -154 76 -93 140 -20 334 129 344 28 2 45 -1 48 -9 3 -8 -4 -13 -19 -13 -12 -1 -43 -11 -68 -23 -108 -53 -118 -237 -17 -309 45 -32 124 -36 159 -9 72 57 61 284 -18 388 -28 37 -29 43 -8 43 9 0 41 23 72 51 85 77 255 156 384 178 76 12 110 12 168 0z m154 -283 c48 -20 107 -75 127 -121 26 -57 25 -154 -2 -207 -73 -143 -245 -171 -360 -58 -35 33 -51 59 -63 99 -20 67 -20 75 -1 137 38 126 182 199 299 150z m327 -15 c41 -11 106 -32 144 -48 83 -34 86 -46 26 -126 -37 -48 -151 -239 -151 -251 0 -4 13 -6 30 -6 25 0 33 7 51 43 31 61 161 248 176 254 18 7 125 -88 179 -158 24 -31 44 -60 44 -63 0 -3 -33 -24 -72 -48 -104 -61 -239 -161 -265 -197 -22 -29 -24 -30 -58 -16 -72 31 -197 5 -247 -51 -30 -35 -58 -108 -58 -156 0 -27 -4 -48 -10 -48 -16 0 -81 -62 -90 -86 -7 -17 -14 -20 -35 -17 -21 5 -24 9 -18 27 11 28 10 146 -1 168 -6 14 -2 20 17 27 68 26 153 133 187 236 19 58 24 96 27 219 3 159 -4 192 -57 266 -12 17 -18 34 -15 40 10 16 116 11 196 -9z m-1150 -61 c10 0 39 -53 39 -74 0 -8 -12 -28 -26 -45 -19 -23 -34 -31 -59 -31 -59 0 -96 76 -61 123 15 20 63 38 84 31 8 -2 18 -4 23 -4z m-72 -181 c20 -7 31 -18 31 -31 0 -10 5 -29 11 -40 6 -12 7 -24 2 -29 -12 -12 -93 67 -93 91 0 23 5 24 49 9z m149 -11 c27 -27 -2 -78 -44 -78 -22 0 -44 25 -44 49 0 33 63 54 88 29z m1645 -236 c14 -31 37 -99 51 -150 26 -99 25 -102 -24 -100 -53 3 -350 -58 -367 -75 -9 -10 8 -47 21 -47 8 0 33 7 57 16 55 19 172 40 268 48 l74 6 -6 -108 c-7 -123 -47 -299 -65 -290 -212 109 -320 145 -401 132 -38 -6 -39 -5 -46 27 -4 19 -11 39 -15 44 -4 6 -12 30 -17 55 -7 39 -12 45 -33 45 -24 0 -25 -2 -22 -66 l3 -67 -123 -4 c-97 -3 -130 -1 -155 12 -18 8 -33 19 -33 23 0 5 13 22 29 38 36 35 77 38 115 8 35 -27 42 -19 25 28 -11 27 -22 39 -38 41 -22 4 -23 7 -18 58 7 70 37 117 91 143 53 26 81 26 151 0 38 -14 65 -33 87 -60 29 -36 63 -57 74 -46 9 9 -23 72 -49 98 l-26 26 37 35 c56 54 191 146 281 194 32 17 42 8 74 -64z m-974 -354 c0 -29 -3 -70 -7 -92 -6 -34 -11 -40 -52 -53 -25 -8 -50 -20 -57 -25 -11 -9 -323 -20 -323 -12 0 16 31 72 48 88 21 18 74 19 114 2 16 -7 17 -4 12 23 -10 49 22 77 96 85 32 4 78 13 102 20 68 22 68 22 67 -36z m-272 24 c18 -12 -28 -65 -58 -67 -13 -1 -34 -4 -45 -8 -19 -7 -21 -4 -21 32 l0 40 46 4 c25 2 51 4 56 5 6 1 15 -2 22 -6z m-175 -16 c16 -1 28 -4 28 -8 0 -5 0 -14 0 -21 0 -8 -15 -34 -34 -58 -18 -24 -38 -57 -42 -72 l-9 -28 -113 -5 c-77 -3 -112 0 -112 7 0 39 69 99 115 99 21 0 75 -28 75 -39 0 -5 7 -11 14 -14 11 -4 13 -1 9 11 -9 23 -35 66 -46 73 -5 4 -6 21 -2 38 7 32 8 32 48 25 23 -4 54 -8 69 -8z m951 -194 c23 -53 22 -56 -13 -31 -22 17 -27 26 -19 35 6 7 8 18 4 24 -3 5 -2 10 2 10 5 0 17 -17 26 -38z m-367 -25 c72 -37 124 -124 124 -206 0 -45 -29 -109 -64 -141 -24 -22 -37 -25 -98 -25 -69 0 -71 1 -104 39 -44 51 -53 99 -28 145 37 70 103 79 146 20 15 -20 17 -30 9 -52 -13 -32 -45 -36 -61 -7 -14 27 -30 16 -30 -20 0 -23 7 -33 30 -45 38 -20 61 -13 95 26 40 48 35 92 -19 145 -37 37 -50 44 -83 44 -78 0 -153 -77 -153 -157 0 -47 18 -100 43 -125 14 -14 11 -20 -33 -66 l-49 -51 -38 76 c-64 130 -57 233 23 338 27 35 63 60 114 76 37 12 141 4 176 -14z m348 -64 c-16 -89 -38 -136 -84 -174 -25 -21 -62 -45 -83 -54 l-38 -16 17 26 c26 40 22 131 -9 199 l-26 56 115 0 115 0 -7 -37z m221 -8 c68 -17 186 -73 228 -107 l27 -23 -38 -63 c-38 -64 -157 -202 -173 -202 -5 0 -9 6 -9 13 0 20 -158 194 -199 219 -20 12 -37 22 -39 24 -6 4 43 139 53 146 17 12 87 9 150 -7z m-154 -244 c41 -38 93 -95 115 -128 l41 -60 -51 -29 c-47 -27 -181 -84 -197 -84 -4 0 -10 19 -14 43 -9 62 -34 135 -64 191 -25 47 -25 49 -7 60 11 6 36 26 55 43 20 18 39 33 42 33 3 0 39 -31 80 -69z m-213 -96 c28 -59 65 -194 57 -213 -3 -10 -32 -12 -117 -10 -106 3 -113 4 -111 23 1 11 4 57 6 103 l5 82 49 35 c64 45 82 42 111 -20z m-305 -10 c20 -8 50 -15 67 -15 l31 0 -6 -82 c-9 -116 -5 -112 -72 -83 -65 29 -154 86 -150 97 4 12 81 97 88 98 4 0 23 -7 42 -15z" />
+<path d="M1205 2355 c-157 -31 -283 -89 -375 -175 -25 -22 -36 -37 -25 -31 11 5 31 20 45 33 13 13 32 28 42 33 9 6 43 25 74 44 100 58 201 83 341 85 75 1 116 4 106 10 -27 15 -135 16 -208 1z" />
+<path d="M956 2147 c-12 -9 -17 -23 -14 -42 3 -28 6 -30 51 -33 55 -4 77 9 77 44 0 39 -76 59 -114 31z m73 -43 c-10 -13 -44 -11 -59 3 -10 9 22 20 46 15 20 -3 22 -7 13 -18z" />
+<path d="M944 1976 c-10 -43 1 -56 49 -56 50 0 70 16 65 52 -3 20 -9 23 -55 26 -49 3 -53 1 -59 -22z m70 -2 c26 -10 18 -24 -14 -24 -30 0 -41 14 -17 23 6 3 13 6 14 6 1 1 8 -2 17 -5z" />
+<path d="M958 1839 c-21 -12 -24 -49 -6 -67 17 -17 74 -15 92 4 22 21 20 40 -6 58 -26 18 -55 20 -80 5z m60 -37 c2 -7 -7 -12 -22 -12 -27 0 -35 15 -13 23 17 7 30 3 35 -11z" />
+<path d="M687 1603 c-12 -11 -8 -43 6 -44 44 -3 703 3 706 7 2 2 -4 13 -14 24 -17 19 -30 20 -355 20 -185 0 -340 -3 -343 -7z" />
+<path d="M1355 2085 c-57 -22 -84 -52 -101 -114 -19 -65 -11 -105 36 -170 42 -57 84 -81 143 -81 151 0 238 152 160 278 -50 81 -153 119 -238 87z m75 -45 c26 -26 26 -80 -1 -114 -45 -58 -139 -19 -139 57 0 67 92 105 140 57z" />
+<path d="M1700 2069 c0 -5 4 -9 9 -9 5 0 19 -21 32 -47 17 -37 24 -74 30 -163 l7 -115 -3 120 c-3 131 -23 210 -57 218 -10 3 -18 1 -18 -4z" />
+<path d="M1790 2058 c25 -6 83 -23 130 -38 46 -16 86 -27 88 -25 14 14 -191 76 -243 74 -11 -1 0 -6 25 -11z" />
+<path d="M2167 1868 c31 -29 71 -69 89 -88 19 -19 34 -30 34 -24 0 13 -155 164 -169 164 -5 0 16 -24 46 -52z" />
+<path d="M2070 1830 c-25 -25 -25 -35 0 -60 25 -25 42 -25 63 -2 29 32 20 59 -26 75 -11 4 -25 -1 -37 -13z m59 -14 c13 -16 6 -42 -14 -50 -21 -8 -57 26 -50 47 8 20 48 23 64 3z" />
+<path d="M1754 1625 c-7 -33 -10 -62 -9 -64 7 -6 26 81 23 102 -2 12 -8 -5 -14 -38z" />
+<path d="M2340 1637 c0 -7 4 -17 9 -22 12 -13 58 -132 66 -172 7 -33 25 -55 25 -30 0 36 -81 237 -95 237 -3 0 -5 -6 -5 -13z" />
+<path d="M1823 1395 c-41 -18 -73 -69 -72 -115 1 -19 3 -27 6 -17 2 9 9 14 15 11 6 -4 8 -2 4 4 -7 11 11 59 29 77 5 6 24 16 40 23 32 13 72 4 140 -32 38 -20 56 -20 30 0 -31 25 -118 64 -140 64 -11 -1 -35 -7 -52 -15z" />
+<path d="M2446 1230 c4 -36 8 -67 10 -69 9 -10 3 106 -6 119 -8 10 -9 -5 -4 -50z" />
+<path d="M1662 1138 c-19 -19 -14 -30 7 -18 11 5 35 10 53 10 25 0 29 3 18 10 -21 13 -64 12 -78 -2z" />
+<path d="M1378 1214 c-4 -3 -39 -12 -80 -20 l-73 -14 62 5 c57 4 149 32 112 34 -9 1 -18 -2 -21 -5z" />
+<path d="M1094 1140 c-32 -13 -43 -35 -13 -24 13 5 41 9 61 8 21 0 35 3 30 7 -13 13 -57 18 -78 9z" />
+<path d="M808 1148 c-16 -5 -28 -14 -28 -19 0 -5 12 -4 27 2 14 5 40 7 57 3 21 -4 28 -3 21 4 -17 16 -49 21 -77 10z" />
+<path d="M1405 1011 c-60 -28 -84 -53 -105 -115 -21 -57 -25 -146 -10 -181 6 -14 9 5 9 58 1 82 19 143 46 154 13 4 14 8 4 14 -8 4 -11 10 -9 12 3 2 27 18 54 35 37 24 52 29 62 21 15 -12 44 -5 44 11 0 16 -51 11 -95 -9z" />
+<path d="M1510 1025 c0 -2 20 -13 44 -23 88 -39 128 -137 88 -214 -11 -21 -16 -38 -10 -38 13 0 38 64 38 100 0 36 -23 96 -48 123 -27 30 -112 70 -112 52z" />
+<path d="M1459 870 l-24 -20 33 16 c18 9 42 14 53 11 10 -3 17 -1 13 4 -9 16 -51 10 -75 -11z" />
+<path d="M1795 960 c3 -14 8 -44 12 -67 3 -24 9 -43 14 -43 12 0 36 39 53 87 l14 41 -49 4 c-49 3 -50 2 -44 -22z" />
+<path d="M2022 908 c-25 -64 -24 -85 3 -45 20 32 35 82 26 95 -3 5 -17 -17 -29 -50z" />
+<path d="M2307 806 c-47 -55 -63 -83 -29 -53 20 18 86 107 80 107 -3 0 -25 -24 -51 -54z" />
+<path d="M1897 721 c-48 -37 -48 -52 2 -31 25 10 61 55 50 63 -2 2 -25 -12 -52 -32z" />
+<path d="M1701 628 c-28 -6 -40 -13 -33 -20 12 -12 78 0 93 18 14 17 6 17 -60 2z" />
+<path d="M714 1251 c-18 -11 -44 -36 -60 -56 -36 -47 -40 -130 -9 -166 39 -43 73 -50 268 -48 100 1 193 6 207 10 14 4 -54 8 -155 8 -99 0 -199 0 -222 1 -61 0 -103 38 -103 92 0 67 33 119 106 165 11 6 15 12 9 12 -5 1 -24 -8 -41 -18z" />
+</g>
+</symbol></defs></svg>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="/" aria-label="Pikku home">
+      <svg width="40" height="40" aria-hidden="true" focusable="false"><use href="#pk"/></svg>
+      pikku
+    </a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="/docs">Docs</a></li>
+        <li class="opt"><a href="/blog">Blog</a></li>
+        <li class="opt"><a href="/api">API</a></li>
+        <li class="opt"><a href="/addons">Addons</a></li>
+        <li><a class="gh" href="https://github.com/pikkujs/pikku">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- 1. Hero -->
+<section class="hero" aria-labelledby="h-hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">Open-source TypeScript framework</p>
+      <h1 id="h-hero" class="display">Full-stack TypeScript, with <em>the backend included</em>.</h1>
+      <p class="lede">Typed clients for your web, mobile and desktop apps. Underneath, one set of typed functions with users, a database, queues, cron, workflows, AI agents and MCP.</p>
+      <div class="cta">
+        <a class="btn btn-ink" href="/docs">Read the docs</a>
+        <a class="btn btn-line" href="https://github.com/pikkujs/pikku">View on GitHub</a>
+      </div>
+      <p class="fine"><code class="mono">@pikku/core</code> and the runtimes are MIT licensed. The CLI is <span style="white-space:nowrap">AGPL-3.0-only</span>.</p>
+    </div>
+
+    <figure class="stack" aria-labelledby="stack-cap">
+      <figcaption id="stack-cap" class="sr">Three layers. On top, your apps: web, iOS, Android and desktop, plus AI assistants and the command line. They reach Pikku through generated typed clients. In the middle, Pikku runs your typed functions and checks input and permissions on every call. Underneath, the backend services those functions use.</figcaption>
+      <div class="layer">
+        <div class="layer-h"><span class="what">Your apps</span><span class="tag">on top</span></div>
+        <div class="cells c5">
+          <div class="cell">Web</div>
+          <div class="cell">iOS</div>
+          <div class="cell">Android</div>
+          <div class="cell">Desktop<small>Tauri</small></div>
+          <div class="cell">AI tools<small>MCP</small></div>
+        </div>
+      </div>
+      <div class="wire" aria-hidden="true"><svg viewBox="0 0 100 38" preserveAspectRatio="none"><path class="dash march" d="M12 0 V38 M28 0 V38 M72 0 V38 M88 0 V38" vector-effect="non-scaling-stroke"/></svg><span class="lbl">typed clients</span></div>
+      <div class="layer core">
+        <svg class="pk" aria-hidden="true" focusable="false"><use href="#pk"/></svg>
+        <div>
+          <span class="what">Your typed functions</span>
+          <p>Reached over HTTP, WebSocket, queues, cron, MCP, agents and the CLI. Input and permissions are checked on every call.</p>
+        </div>
+      </div>
+      <div class="wire" aria-hidden="true"><svg viewBox="0 0 100 38" preserveAspectRatio="none"><path class="dash clay march" d="M12 0 V38 M28 0 V38 M72 0 V38 M88 0 V38" vector-effect="non-scaling-stroke"/></svg><span class="lbl">services, passed in</span></div>
+      <div class="layer">
+        <div class="layer-h"><span class="what">The backend</span><span class="tag">underneath</span></div>
+        <div class="cells c4">
+          <div class="cell">Database</div>
+          <div class="cell">Users &amp; roles</div>
+          <div class="cell">Queues</div>
+          <div class="cell">Cron</div>
+          <div class="cell">Workflows</div>
+          <div class="cell">AI agents</div>
+          <div class="cell">Files</div>
+          <div class="cell">Email</div>
+          <div class="cell">Secrets</div>
+          <div class="cell">Audit</div>
+          <div class="cell">Analytics</div>
+          <div class="cell">Feature flags</div>
+        </div>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<!-- 2. Backend: mechanism -->
+<section class="alt" aria-labelledby="h-backend">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">The backend</p>
+      <h2 id="h-backend" class="display">Every entry point runs the same typed function, with the same checks.</h2>
+      <p class="lede">A Pikku function takes typed input and the services it uses, and returns data. It doesn't need a request object, a queue message or a socket. HTTP, queues, cron, MCP and the rest all call it through one runner.</p>
+    </div>
+
+    <figure class="mech" aria-labelledby="mech-cap">
+      <figcaption id="mech-cap" class="sr">Twelve entry points on the left feed one runner in the middle, which resolves the session, validates input, checks permissions and then runs your function. On the right, the services your function receives as an argument.</figcaption>
+      <div>
+        <p class="col-h">Entry points</p>
+        <div class="entry-groups">
+          <div class="entry-group"><p>from apps</p><div class="chips"><span class="chip">HTTP + OpenAPI</span><span class="chip">WebSocket</span><span class="chip">Server-sent events</span><span class="chip">RPC</span></div></div>
+          <div class="entry-group"><p>from the backend</p><div class="chips"><span class="chip">Queue</span><span class="chip">Cron</span><span class="chip">Workflows</span><span class="chip">Triggers</span></div></div>
+          <div class="entry-group"><p>from AI and tools</p><div class="chips"><span class="chip">AI agents</span><span class="chip">MCP</span><span class="chip">CLI</span><span class="chip">Slack gateway</span></div></div>
+        </div>
+      </div>
+      <div class="bus" aria-hidden="true">
+        <svg class="h" viewBox="0 0 40 100" preserveAspectRatio="none"><path class="dash clay march" d="M0 22 C 24 22, 16 50, 40 50 M0 50 H40 M0 78 C 24 78, 16 50, 40 50" vector-effect="non-scaling-stroke"/></svg>
+        <svg class="v" viewBox="0 0 100 40" preserveAspectRatio="none"><path class="dash clay march" d="M50 0 V40" vector-effect="non-scaling-stroke"/></svg>
+      </div>
+      <div class="runner">
+        <div class="what"><svg aria-hidden="true" focusable="false"><use href="#pk"/></svg>One runner</div>
+        <ol>
+          <li>Session resolved: cookie, JWT or API key</li>
+          <li>Input validated against the function's types</li>
+          <li>Permission guards checked</li>
+          <li class="fn">Your function runs</li>
+        </ol>
+      </div>
+      <div class="bus" aria-hidden="true">
+        <svg class="h" viewBox="0 0 40 100" preserveAspectRatio="none"><path class="dash march" d="M0 50 C 24 50, 16 14, 40 14 M0 50 H40 M0 50 C 24 50, 16 86, 40 86" vector-effect="non-scaling-stroke"/></svg>
+        <svg class="v" viewBox="0 0 100 40" preserveAspectRatio="none"><path class="dash march" d="M50 0 V40" vector-effect="non-scaling-stroke"/></svg>
+      </div>
+      <div>
+        <p class="col-h">Services, passed in</p>
+        <ul class="svc">
+          <li>Database <span>declared tables</span></li>
+          <li>Queue <span>swappable</span></li>
+          <li>Scheduler <span>swappable</span></li>
+          <li>Email <span>swappable</span></li>
+          <li>File storage <span>swappable</span></li>
+          <li>Your clients <span>e.g. Stripe</span></li>
+        </ul>
+      </div>
+    </figure>
+
+    <div class="mech-notes">
+      <div>
+        <h3>Signed in by default</h3>
+        <p>Functions require a user unless declared otherwise. Queue jobs, cron tasks, local CLI runs and MCP over stdio have no user, so functions wired to them are declared sessionless. A cron function takes no input.</p>
+      </div>
+      <div>
+        <h3>No secrets inside functions</h3>
+        <p>Asking for the secrets service inside a function throws. Secrets are read where services are built, so a function gets the Stripe client, never the Stripe key.</p>
+      </div>
+      <div>
+        <h3>Tied to a transport only when you ask</h3>
+        <p>A function can ask for something specific to HTTP or the queue when it needs it, and is then tied to that entry point. Otherwise it stays plain.</p>
+      </div>
+    </div>
+
+    <div class="swap">
+      <div>
+        <h3 class="sub">Swap a service without touching function code</h3>
+        <p>Services are interfaces, chosen in the file that builds them. Changing the implementation changes that file and your config. The code inside your functions stays the same. What can differ is how the new backend behaves:</p>
+        <table class="ledger">
+          <thead><tr><th scope="col">Service</th><th scope="col">Implementations</th><th scope="col">What differs</th></tr></thead>
+          <tbody>
+            <tr><td>Queue</td><td>In-memory, BullMQ, pg-boss, NATS, SQS, Cloudflare, Azure</td><td>Reading a job's result: BullMQ and pg-boss return it, SQS, Cloudflare and Azure throw, NATS and in-memory return nothing. SQS, Cloudflare and Azure apply only a delay, in whole seconds.</td></tr>
+            <tr><td>Scheduler</td><td>In-memory, BullMQ, pg-boss, NATS</td><td>Cloudflare, Lambda and Azure have no scheduler service, so one-off delayed calls need a server runtime.</td></tr>
+            <tr><td>Email</td><td>One send interface; logged instead of sent in dev</td><td>Only Mailgun sends attachments through it so far. Resend and SMTP refuse templates.</td></tr>
+            <tr><td>File storage</td><td>Local disk, S3, Backblaze B2</td><td>Uploads go to storage through signed URLs. Streaming uploads into a function are not fully supported.</td></tr>
+            <tr><td>Secrets</td><td>AWS, or SQL, Redis or MongoDB stores</td><td>Read where services are built, never inside a function.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <aside class="dbcard" aria-labelledby="h-db">
+        <h3 id="h-db">The database: declare tables once</h3>
+        <p>Tables declared in <code>db/tables.ts</code> generate migrations and types for each engine, with one migrations folder per engine. Change the engine in config and Pikku writes that engine's migrations from the same declaration.</p>
+        <div class="engines"><span>SQLite</span><span>Postgres</span><span>MySQL</span></div>
+        <h4>What does not carry over</h4>
+        <ul>
+          <li>Your rows. Pikku doesn't copy data between engines.</li>
+          <li>SQL you wrote for one engine, and queries using a feature another engine lacks, such as RETURNING on MySQL.</li>
+          <li>CHECK constraints: Postgres and MySQL enforce them, SQLite doesn't.</li>
+          <li>Cloudflare Workers need a SQLite-family database (D1, libSQL or Turso). Standalone builds take SQLite or Postgres.</li>
+          <li>MySQL needs a running server, even in dev. SQLite and an embedded Postgres run locally.</li>
+        </ul>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- 2b. Backend: inventory -->
+<section aria-labelledby="h-inv">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">What ships with Pikku</p>
+      <h2 id="h-inv" class="display">Users, data, background work, AI and operations, in one framework.</h2>
+      <p class="lede">Each name links to its docs page. Names without a link don't have a docs page yet.</p>
+    </div>
+    <div class="legend">
+      <span><span class="pill">built in</span> part of <code class="mono">@pikku/core</code> or the CLI. A line may name production backends you install alongside.</span>
+      <span><span class="pill add">add-on</span> a separate package or addon you install.</span>
+    </div>
+
+    <div class="inv">
+      <div>
+        <h3>Data</h3>
+        <ul>
+          <li><span class="n">Declared tables</span><span class="pill">built in</span><span class="d">One TypeScript declaration generates migrations and types for SQLite, Postgres or MySQL</span></li>
+          <li><span class="n"><a href="/docs/storage/kysely">SQL databases</a></span><span class="pill add">add-on</span><span class="d">Kysely on SQLite (Node, Bun, libSQL, Turso, D1), Postgres or MySQL</span></li>
+          <li><span class="n"><a href="/docs/storage">State stores</a></span><span class="pill add">add-on</span><span class="d">Workflow state, sessions and secrets in SQL, Redis or MongoDB; audit in SQL</span></li>
+          <li><span class="n"><a href="/docs/api/content-service">File storage</a></span><span class="pill">built in</span><span class="d">Signed upload and download URLs, on local disk, S3 or Backblaze B2</span></li>
+          <li><span class="n"><a href="/docs/core-features/variables">Variables</a></span><span class="pill">built in</span><span class="d">Typed configuration values your app reads at runtime</span></li>
+          <li><span class="n"><a href="/docs/core-features/knowledge">Knowledge notes</a></span><span class="pill add">add-on</span><span class="d">Markdown notes that describe the app in its users' words</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Users and access</h3>
+        <ul>
+          <li><span class="n"><a href="/docs/core-features/user-sessions">Sessions</a></span><span class="pill">built in</span><span class="d">Cookie, JWT or API-key auth, resolved before your function runs</span></li>
+          <li><span class="n"><a href="/docs/middleware/better-auth">Better Auth</a></span><span class="pill add">add-on</span><span class="d">Sign-in through Better Auth, with sessions and scopes</span></li>
+          <li><span class="n"><a href="/docs/core-features/permission-guards">Roles and permissions</a></span><span class="pill">built in</span><span class="d">Roles, scopes and permission guards checked before the function body</span></li>
+          <li><span class="n"><a href="/docs/core-features/secrets">Secrets</a></span><span class="pill">built in</span><span class="d">Typed secrets, read where services are built, never inside functions</span></li>
+          <li><span class="n"><a href="/docs/wiring/credentials">Credentials and OAuth2</a></span><span class="pill">built in</span><span class="d">Per-user and platform credentials, with OAuth2 tokens managed for you</span></li>
+          <li><span class="n">Rate limits</span><span class="pill">built in</span><span class="d">Per-caller limits on HTTP routes and MCP calls</span></li>
+          <li><span class="n"><a href="/docs/addon/shipped-addons">Admin</a></span><span class="pill add">add-on</span><span class="d">User directory, roles, scopes, credentials and audit trail, as ordinary RPCs</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Background work</h3>
+        <ul>
+          <li><span class="n"><a href="/docs/wiring/queue">Queues</a></span><span class="pill">built in</span><span class="d">In-memory, BullMQ, pg-boss, NATS, SQS, Cloudflare or Azure</span></li>
+          <li><span class="n"><a href="/docs/wiring/queue/client">Queue service</a></span><span class="pill">built in</span><span class="d">Add jobs and check their status from any function</span></li>
+          <li><span class="n"><a href="/docs/wiring/scheduled-tasks">Cron</a></span><span class="pill">built in</span><span class="d">Scheduled functions that take no input</span></li>
+          <li><span class="n"><a href="/docs/api/scheduler-service">Delayed calls</a></span><span class="pill">built in</span><span class="d">One-off function calls at a later time, on server runtimes</span></li>
+          <li><span class="n"><a href="/docs/wiring/workflows">Workflows</a></span><span class="pill">built in</span><span class="d">Durable steps that resume from cached results, given a persistent store</span></li>
+          <li><span class="n"><a href="/docs/wiring/workflows/graph-workflows">Graph workflows</a></span><span class="pill">built in</span><span class="d">Node-based workflow definitions, importable from n8n exports</span></li>
+          <li><span class="n"><a href="/docs/wiring/triggers">Triggers</a></span><span class="pill">built in</span><span class="d">Subscriptions to external events that call your functions</span></li>
+          <li><span class="n"><a href="/docs/api/webhook-service">Outgoing webhooks</a></span><span class="pill">built in</span><span class="d">Signed webhooks, delivered through a queue</span></li>
+          <li><span class="n"><a href="/docs/api/event-hub">Event hub</a></span><span class="pill">built in</span><span class="d">Publish and subscribe for real-time messages</span></li>
+          <li><span class="n"><a href="/docs/api/email-service">Email</a></span><span class="pill">built in</span><span class="d">One interface for text, HTML or templated email; logged, not sent, in dev</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>AI and messaging</h3>
+        <ul>
+          <li><span class="n"><a href="/docs/wiring/ai-agents">AI agents</a></span><span class="pill">built in</span><span class="d">Agents that use your functions as tools, with memory and streaming</span></li>
+          <li><span class="n"><a href="/docs/wiring/mcp">MCP</a></span><span class="pill">built in</span><span class="d">Your functions as MCP tools, plus resources and prompts</span></li>
+          <li><span class="n">Voice</span><span class="pill add">add-on</span><span class="d">Browser microphone, silence detection and playback for agent conversations</span></li>
+          <li><span class="n"><a href="/docs/api/browser-service">Browser automation</a></span><span class="pill add">add-on</span><span class="d">Warm, reusable browser sessions through puppeteer, on server runtimes</span></li>
+          <li><span class="n"><a href="/docs/wiring/gateway/slack">Slack</a></span><span class="pill add">add-on</span><span class="d">Slack events, OAuth and slash commands, wired to your functions</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Operate</h3>
+        <ul>
+          <li><span class="n"><a href="/docs/api/logger">Logging</a></span><span class="pill">built in</span><span class="d">Structured logger in every function and service; console or Pino</span></li>
+          <li><span class="n">Telemetry</span><span class="pill">built in</span><span class="d">OTLP traces, logs and process metrics from <code class="mono">pikku serve</code> and standalone builds</span></li>
+          <li><span class="n"><a href="/docs/api/audit-service">Audit</a></span><span class="pill">built in</span><span class="d">Per-function audit events, with identity filled in for you</span></li>
+          <li><span class="n"><a href="/docs/core-features/analytics">Analytics</a></span><span class="pill">built in</span><span class="d">Typed product events, sent to the sinks you add</span></li>
+          <li><span class="n"><a href="/docs/core-features/feature-flags">Feature flags</a></span><span class="pill">built in</span><span class="d">Flags resolved per caller, gating functions and readable from the frontend</span></li>
+          <li><span class="n"><a href="/docs/core-features/errors">Errors</a></span><span class="pill">built in</span><span class="d">Typed errors mapped to HTTP status codes</span></li>
+          <li><span class="n"><a href="/docs/core-features/versioning">Versioning</a></span><span class="pill">built in</span><span class="d">Function versions, with breaking contract changes detected</span></li>
+          <li><span class="n"><a href="/docs/core-features/testing">Tests and scenarios</a></span><span class="pill">built in</span><span class="d">Unit tests that call functions directly; scenarios that double as end-to-end tests</span></li>
+          <li><span class="n"><a href="/docs/core-features/virtual-users">Virtual users</a></span><span class="pill">built in</span><span class="d">AI personas that use your running app and report what went wrong</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Ship and extend</h3>
+        <ul>
+          <li><span class="n"><a href="/docs/runtimes">Server runtimes</a></span><span class="pill add">add-on</span><span class="d">Express, Fastify, Bun, Node HTTP, uWebSockets, Next.js or TanStack Start</span></li>
+          <li><span class="n"><a href="/docs/deploy">Deploy</a></span><span class="pill add">add-on</span><span class="d">Cloudflare Workers, AWS Lambda (beta), Azure Functions (beta), planned before applied</span></li>
+          <li><span class="n"><a href="/docs/deploy">Standalone build</a></span><span class="pill add">add-on</span><span class="d">One Node bundle or compiled Bun binary that runs its own migrations</span></li>
+          <li><span class="n"><a href="/docs/addon">Addons</a></span><span class="pill add">add-on</span><span class="d">The first-party admin and graph addons</span></li>
+          <li><span class="n"><a href="/docs/addon/creating">Addons from OpenAPI</a></span><span class="pill">built in</span><span class="d">Generate an addon's functions from an OpenAPI spec</span></li>
+          <li><span class="n">Remote addons</span><span class="pill">built in</span><span class="d">Call another Pikku app's remote functions as an addon</span></li>
+          <li><span class="n"><a href="/docs/custom-runtimes">Custom runtimes</a></span><span class="pill">built in</span><span class="d">Bring your own HTTP, queue, scheduler or MCP host; WebSocket hosts are a work in progress</span></li>
+        </ul>
+      </div>
+    </div>
+    <p class="foot-note">Not included: a caching service. Maturity labels from the docs: AWS Lambda and Azure Functions are beta, custom WebSocket hosts are a work in progress, and native app builds are unsigned.</p>
+  </div>
+</section>
+
+<!-- 3. Frontend -->
+<section class="alt" aria-labelledby="h-fe">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">The frontend</p>
+      <h2 id="h-fe" class="display">Your apps call the same functions through generated, typed clients.</h2>
+      <p class="lede">Clients are generated from your functions and routes, so a web, mobile or desktop app calls the backend with the types the function declares. Native apps are the same web frontend, packaged with Tauri.</p>
+    </div>
+
+    <figure class="fe" aria-labelledby="fe-cap">
+      <figcaption id="fe-cap" class="sr">Your typed functions on the left. Pikku generates typed clients from them: fetch, RPC, WebSocket, React hooks and an OpenAPI spec. Those clients are used by web, iOS, Android and desktop apps on the right.</figcaption>
+      <div class="fe-box core">
+        <svg aria-hidden="true" focusable="false"><use href="#pk"/></svg>
+        <div><b>Your typed functions</b><span>and their HTTP routes and channels</span></div>
+      </div>
+      <div class="arrow" aria-hidden="true">
+        <span class="lbl">generates</span>
+        <svg class="h" viewBox="0 0 56 24" preserveAspectRatio="none"><path class="dash clay march" d="M0 12 H52" vector-effect="non-scaling-stroke"/><path d="M47 7 L53 12 L47 17" fill="none" stroke="var(--clay)" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg>
+        <svg class="v" viewBox="0 0 24 44" preserveAspectRatio="xMidYMid meet"><path class="dash clay march" d="M12 0 V40" vector-effect="non-scaling-stroke"/><path d="M7 35 L12 41 L17 35" fill="none" stroke="var(--clay)" stroke-width="1.5"/></svg>
+      </div>
+      <div class="fe-box">
+        <p class="col-h">Typed clients</p>
+        <ul>
+          <li>fetch client · HTTP routes</li>
+          <li>RPC client · functions by name</li>
+          <li>WebSocket client · channels</li>
+          <li>React provider and hooks</li>
+          <li>React Query hooks</li>
+          <li>OpenAPI spec</li>
+        </ul>
+      </div>
+      <div class="arrow" aria-hidden="true">
+        <span class="lbl">used by</span>
+        <svg class="h" viewBox="0 0 56 24" preserveAspectRatio="none"><path class="dash march" d="M0 12 H52" vector-effect="non-scaling-stroke"/><path d="M47 7 L53 12 L47 17" fill="none" stroke="var(--line-strong)" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg>
+        <svg class="v" viewBox="0 0 24 44" preserveAspectRatio="xMidYMid meet"><path class="dash march" d="M12 0 V40" vector-effect="non-scaling-stroke"/><path d="M7 35 L12 41 L17 35" fill="none" stroke="var(--line-strong)" stroke-width="1.5"/></svg>
+      </div>
+      <div class="apps">
+        <div class="app"><svg viewBox="0 0 40 32" aria-hidden="true"><rect x="3" y="4" width="34" height="24" rx="3"/><path d="M3 10 H37"/><circle cx="7" cy="7" r=".6"/><circle cx="10" cy="7" r=".6"/></svg>Web</div>
+        <div class="app"><svg viewBox="0 0 40 32" aria-hidden="true"><rect x="13" y="2" width="14" height="28" rx="3"/><path d="M18 5 H22"/></svg>iOS<small>Tauri</small></div>
+        <div class="app"><svg viewBox="0 0 40 32" aria-hidden="true"><rect x="13" y="2" width="14" height="28" rx="3"/><path d="M18 26.5 H22"/></svg>Android<small>Tauri</small></div>
+        <div class="app"><svg viewBox="0 0 40 32" aria-hidden="true"><rect x="4" y="3" width="32" height="20" rx="2"/><path d="M15 29 H25 M20 23 V29"/></svg>Desktop<small>Tauri</small></div>
+      </div>
+    </figure>
+
+    <div class="inv fe-list" style="margin-top:56px">
+      <div>
+        <h3>Calling the backend</h3>
+        <ul>
+          <li><span class="n"><a href="/docs/wiring/http/fetch-client">Fetch client</a></span><span class="pill add">add-on</span><span class="d">Typed client generated from your HTTP routes</span></li>
+          <li><span class="n"><a href="/docs/wiring/rpcs/external">RPC client</a></span><span class="pill">built in</span><span class="d">Call exposed functions by name, typed end to end</span></li>
+          <li><span class="n"><a href="/docs/wiring/channels/websocket-client">WebSocket client</a></span><span class="pill add">add-on</span><span class="d">Typed client for your channels</span></li>
+          <li><span class="n"><a href="/docs/wiring/http/server-sent-events">Server-sent events</a></span><span class="pill">built in</span><span class="d">Stream updates from a function to the browser</span></li>
+          <li><span class="n"><a href="/docs/wiring/http/openapi">OpenAPI</a></span><span class="pill">built in</span><span class="d">A spec generated from your HTTP routes</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>React and UI</h3>
+        <ul>
+          <li><span class="n"><a href="/docs/frontend/react">React</a></span><span class="pill add">add-on</span><span class="d">Provider and hooks for RPC, realtime, agents, workflows, flags and analytics</span></li>
+          <li><span class="n"><a href="/docs/wiring/rpcs/react-query">React Query hooks</a></span><span class="pill">built in</span><span class="d">Generated typed queries, mutations and infinite queries</span></li>
+          <li><span class="n"><a href="/docs/wiring/ai-agents">Agent chat UI</a></span><span class="pill add">add-on</span><span class="d">assistant-ui bindings for your agents, with approvals</span></li>
+          <li><span class="n">Workflow graph</span><span class="pill add">add-on</span><span class="d">Render a workflow as an interactive graph</span></li>
+          <li><span class="n"><a href="/docs/frontend/i18n">i18n</a></span><span class="pill add">add-on</span><span class="d">Translated strings, locale selection and RTL, through Paraglide</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Apps and tools</h3>
+        <ul>
+          <li><span class="n"><a href="/docs/deploy/native-apps">Desktop and mobile</a></span><span class="pill">built in</span><span class="d">Package a frontend for desktop, Android or iOS with Tauri; builds are unsigned</span></li>
+          <li><span class="n"><a href="/docs/wiring/cli/remote-cli">Remote CLI</a></span><span class="pill">built in</span><span class="d">Run your CLI commands against a running app, over WebSocket</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Check before you commit -->
+<section aria-labelledby="h-check">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Before you adopt it</p>
+      <h2 id="h-check" class="display">Check before you commit.</h2>
+      <p class="lede">The limits, the lock-in and who maintains it, stated plainly.</p>
+    </div>
+    <div class="check">
+      <div>
+        <h3>Known limits</h3>
+        <ul>
+          <li>Node.js 24+ or Bun.</li>
+          <li>AWS Lambda and Azure Functions are beta.</li>
+          <li>Serverless deploys don't export runtime telemetry yet, and deploys don't remove old units.</li>
+          <li>In dev, jobs, schedules and workflows live in memory, so durability isn't exercised until you configure persistent services.</li>
+          <li>Audit events are stored only once you wire an audit store.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>What you take on</h3>
+        <ul>
+          <li>Your functions depend on <code>@pikku/core</code>'s function shape and service types.</li>
+          <li>Your build has a Pikku step: the CLI generates wiring and types from your code.</li>
+          <li>A unit test mocks the services and calls the function directly, with no server.</li>
+          <li><code>@pikku/core</code>, the runtimes, services and clients are MIT. The CLI and inspectors are AGPL-3.0-only; the wording that leaves generated code yours to license is a draft awaiting legal review.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Versions</h3>
+        <ul>
+          <li><b>Pin exact versions.</b> Releases are patch-numbered and any of them can break.</li>
+          <li>Breaking changes are marked in the <a class="link" href="https://github.com/pikkujs/pikku/blob/main/packages/core/CHANGELOG.md">changelog</a>.</li>
+          <li><code>pikku deploy plan</code> previews every unit and resource before anything is deployed.</li>
+          <li>Build mistakes fail with a numbered error code, and most codes have their own <a class="link" href="/docs/pikku-cli/errors">docs page</a>.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Who builds it</h3>
+        <ul>
+          <li>Built mainly by one maintainer, Yasser Fadl, since 2021.</li>
+          <li>Issues are open. Code pull requests are paused until a contributor licence agreement is in place.</li>
+          <li>The core and runtimes are MIT, so you can fork what your app runs on.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Close -->
+<section class="alt close" aria-labelledby="h-close">
+  <div class="wrap close-grid">
+    <div>
+      <p class="eyebrow">Next step</p>
+      <h2 id="h-close" class="display">Start with how a function is written and wired.</h2>
+      <div class="cta">
+        <a class="btn btn-ink" href="/docs">Read the docs</a>
+        <a class="btn btn-line" href="https://github.com/pikkujs/pikku">View on GitHub</a>
+      </div>
+    </div>
+    <nav aria-label="Docs to start with" class="docs-links">
+      <a href="/docs/core-features/functions"><b>Functions</b><span>Typed input, services in, data out</span><i aria-hidden="true">→</i></a>
+      <a href="/docs/wiring/http"><b>Wiring</b><span>HTTP, WebSocket, queues, cron, MCP and the rest</span><i aria-hidden="true">→</i></a>
+      <a href="/docs/core-features/services"><b>Services</b><span>The interfaces you swap behind your functions</span><i aria-hidden="true">→</i></a>
+      <a href="/docs/frontend/react"><b>Frontend</b><span>The React provider and hooks</span><i aria-hidden="true">→</i></a>
+      <a href="/docs/deploy"><b>Deploy</b><span>Servers, standalone builds and serverless targets</span><i aria-hidden="true">→</i></a>
+      <a href="/docs/philosophy/limitations"><b>Limitations</b><span>What Pikku doesn't cover yet</span><i aria-hidden="true">→</i></a>
+    </nav>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div class="foot-brand">
+      <svg width="48" height="48" aria-hidden="true" focusable="false"><use href="#pk"/></svg>
+      <p>Open-source, full-stack TypeScript framework.</p>
+    </div>
+    <nav aria-label="Learn">
+      <h2>Learn</h2>
+      <ul>
+        <li><a href="/docs">Documentation</a></li>
+        <li><a href="/docs/core-features/functions">Functions</a></li>
+        <li><a href="/docs/wiring/http">Wiring</a></li>
+        <li><a href="/docs/pikku-cli">CLI reference</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Explore">
+      <h2>Explore</h2>
+      <ul>
+        <li><a href="/blog">Blog</a></li>
+        <li><a href="/api">API</a></li>
+        <li><a href="/addons">Addons</a></li>
+        <li><a href="/openapis">OpenAPIs</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Source">
+      <h2>Source</h2>
+      <ul>
+        <li><a href="https://github.com/pikkujs/pikku">GitHub</a></li>
+        <li><a href="https://github.com/pikkujs/pikku/blob/main/packages/core/CHANGELOG.md">Changelog</a></li>
+      </ul>
+    </nav>
+  </div>
+  <p class="foot-copy">@pikku/core and the runtimes are MIT; the CLI is AGPL-3.0-only · Copyright © 2020–2026 Yasser Fadl &amp; Pikku Contributors.</p>
+</footer>
+</body>
+</html>

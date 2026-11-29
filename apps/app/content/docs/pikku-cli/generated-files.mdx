@@ -188,7 +188,7 @@ Instead of fragile relative paths like `../../.pikku/function/pikku-function-typ
 │   ├── pikku-flags.gen.ts             # FeatureFlagName union + declared flags
 │   ├── pikku-flags-manifest.gen.ts    # Runtime flag manifest
 │   ├── pikku-flags-meta.gen.json
-│   ├── pikku-personas.gen.ts          # Typed definePersonas + PersonaId union
+│   ├── pikku-personas.gen.ts          # Typed defineVirtualUsers + PersonaId union
 │   ├── pikku-personas-meta.gen.json
 │   └── index.ts                        # #pikku/scopes
 │
@@ -288,7 +288,7 @@ Every concern directory carries an `index.ts` that `#pikku/<door>` resolves to. 
 
 Import `pikkuFunc` from `#pikku/function` and `wireHTTP` from `#pikku/http`.
 
-The doors are `function`, `middleware`, `setup`, `error`, `http`, `channel`, `gateway`, `trigger`, `scheduler`, `queue`, `workflow`, `scenarios`, `mcp`, `agent`, `cli`, `addon`, `secrets`, `credentials`, `scopes`, `analytics`, `variables`, and `auth`. There is no single re-export hub and no bare `#pikku` — see [Import Patterns](/docs/advanced/import-patterns) for the full alias setup, and the [SDK explorer](/api) for what each door exports.
+The doors are `function`, `middleware`, `setup`, `error`, `http`, `channel`, `gateway`, `trigger`, `scheduler`, `queue`, `workflow`, `scenarios`, `mcp`, `agent`, `cli`, `addon`, `secrets`, `scopes`, `analytics`, `variables`, and `auth`. There is no single re-export hub and no bare `#pikku` — see [Import Patterns](/docs/advanced/import-patterns) for the full alias setup, and the [SDK explorer](/api) for what each door exports.
 
 ### `pikku-services.gen.ts`
 
