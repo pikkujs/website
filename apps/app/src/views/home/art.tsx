@@ -45,7 +45,7 @@ export const FunctionArt = () => {
   )
 }
 
-/** Web, mobile, desktop and the terminal. */
+/** Web, desktop and mobile. */
 export const AppsArt = () => (
   <Art>
     <path className="ink ink-fill" d={box(14, 14, 116, 74)} />
@@ -54,9 +54,19 @@ export const AppsArt = () => (
     <path className="ink ink-thin" d="M28 46 H96 M28 58 H112 M28 70 H80" />
     <path className="ink ink-fill" d={box(150, 12, 44, 80)} />
     <path className="ink" d="M166 82 L178 83" />
-    <path className="ink ink-fill" d={box(106, 104, 124, 30)} />
-    <path className="ink ink-pig" d="M116 112 L124 119 L116 126 M132 126 H150" />
-    <path className="ink ink-thin" d="M206 24 L226 24 M206 40 L222 40" />
+  </Art>
+)
+
+/** A terminal window with a command typed into it. */
+export const CliArt = () => (
+  <Art>
+    <path className="ink ink-fill" d={box(40, 18, 160, 106)} />
+    <path className="ink" d="M40 38 H200" />
+    {[52, 62, 72].map((x) => <circle key={x} className="fill-pig" cx={x} cy="28" r="2.6" />)}
+    <path className="ink ink-pig" d="M54 54 L64 61 L54 68" />
+    <text className="mono" x="76" y="66">shop items</text>
+    <path className="ink ink-thin" d="M54 86 H148 M54 100 H174" />
+    <path className="ink ink-pig" d="M54 114 H68" />
   </Art>
 )
 

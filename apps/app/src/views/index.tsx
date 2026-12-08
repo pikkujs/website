@@ -52,17 +52,17 @@ const GROUPS: Group[] = [
     also: [
       { name: 'MCP', to: '/wires/mcp' },
       { name: 'RPC', to: '/wires/rpc' },
-      { name: 'CLI', to: '/wires/cli' },
       { name: 'Chat gateways', to: '/wires/gateway' },
       { name: 'Server-sent events', to: '/docs/wiring/http/server-sent-events' },
       { name: 'OpenAPI spec', to: '/docs/wiring/http/openapi' },
     ],
   },
   {
-    id: 'apps', title: 'Build the apps on top', pig: 'var(--color-rose)', layout: 'stack',
-    text: 'Web, desktop and mobile apps, calling the backend with its own types.',
+    id: 'apps', title: 'Build the apps on top', pig: 'var(--color-rose)', layout: 'two',
+    text: 'Web, desktop, mobile and command-line apps, all on the same backend.',
     features: [
       { title: 'Web, desktop and mobile', text: 'A Vite and React app with a generated client, wrapped for desktop and phones with Tauri.', to: '/core/apps', art: Art.AppsArt },
+      { title: 'CLI', text: 'A command-line program made from your functions, run on your machine or against your server.', to: '/wires/cli', art: Art.CliArt },
     ],
     also: [
       { name: 'React hooks', to: '/docs/frontend/react' },
@@ -72,7 +72,7 @@ const GROUPS: Group[] = [
     ],
   },
   {
-    id: 'safe', title: 'Keep it safe', pig: 'var(--color-moss)', layout: 'stack',
+    id: 'safe', title: 'Keep it safe', pig: 'var(--color-moss)', layout: 'two',
     text: 'Who is calling, what they may do, and proof that it still works.',
     features: [
       { title: 'Auth, permissions and middleware', text: 'Checks that run before your code, wherever the call came from.', to: '/core/security', art: Art.SecurityArt },
@@ -417,10 +417,8 @@ export default function Home() {
               <div className="sh-groups">
                 <FeatureGroup g={GROUPS[0]} />
                 <FeatureGroup g={GROUPS[1]} />
-                <div className="sh-pair">
-                  <FeatureGroup g={GROUPS[2]} />
-                  <FeatureGroup g={GROUPS[3]} />
-                </div>
+                <FeatureGroup g={GROUPS[2]} />
+                <FeatureGroup g={GROUPS[3]} />
                 <FeatureGroup g={GROUPS[4]} />
                 <Link to="/features" className="sh-tile sh-tile-more">
                   <h4 className="display">
