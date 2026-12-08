@@ -230,36 +230,3 @@ export const WorkflowArt = () => (
   </Art>
 )
 
-/** A marked-up page: two lines ticked, one struck through in clay. */
-export const SafetyArt = () => (
-  <Art>
-    <path className="ink ink-fill" d={box(40, 8, 124, 124)} />
-    <path className="ink ink-thin" d="M58 34 L132 35 M58 64 L124 65 M58 94 L140 95" />
-    <path className="ink ink-pig" d="M150 26 L156 32 L168 18 M150 56 L156 62 L168 48" />
-    <path className="ink ink-clay" d="M52 95 C 90 90, 120 98, 146 93 M150 86 L166 102 M166 86 L150 102" />
-    <Hand x={204} y={128} size={18}>stops here</Hand>
-  </Art>
-)
-
-/** An envelope coming off a template sheet. */
-export const EmailArt = () => (
-  <Art>
-    <path className="ink ink-fill" d={box(18, 14, 92, 112)} />
-    <path className="ink ink-thin" d="M30 34 L96 35 M30 50 L88 51 M30 66 L92 67" />
-    <text className="mono" x="34" y="98">{'{{name}}'}</text>
-    <path className="ink ink-fill" d={box(130, 40, 92, 62)} />
-    <path className="ink ink-pig" d="M130 41 L176 76 L222 40" />
-    <path className="ink ink-dash" d="M112 70 C 118 70, 122 72, 128 72" />
-  </Art>
-)
-
-/** A tree with one branch cut away. */
-export const TreeArt = () => (
-  <Art>
-    <path className="ink" d="M120 132 L121 70 M121 92 C 100 80, 86 70, 70 52 M121 84 C 140 74, 156 62, 168 44 M121 70 C 118 52, 122 36, 120 20" />
-    {[[70, 46], [120, 16], [168, 38]].map(([x, y]) => <circle key={x} className="ink ink-fill ink-pig" cx={x} cy={y} r="14" />)}
-    <path className="ink ink-dash" d="M121 108 C 150 104, 176 100, 200 86" />
-    <circle className="ink ink-dash" cx="208" cy="80" r="12" />
-    <path className="ink ink-clay" d="M150 96 L162 112 M162 96 L150 112" />
-  </Art>
-)

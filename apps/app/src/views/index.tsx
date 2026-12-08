@@ -4,13 +4,10 @@ import { Pk } from '@pikku/theme-brand';
 import Link from '@/components/site/Link';
 import Layout from '@/components/site/Layout';
 import { Close, Hero, SectionHead } from '@/components/Story/Hero';
-import { Flow, HowItWorks } from '@/components/Story/Figure';
-import { CodeFlipProvider, ScrollStory } from '@/components/Story/ScrollStory';
-import { Limits, type Limit } from '@/components/Story/Limits';
-import { Beats } from '@/components/Story/Beats';
+import { Sheet, type DeckItem } from '@/components/Story/Deck';
+import { CodeFlipProvider } from '@/components/Story/ScrollStory';
+import '@/components/Story/deck.css';
 import * as Art from './home/art';
-import { LOGOS } from './home/logos';
-import { ANATOMY, ONE_CALL } from './home/story';
 import './home/home.css';
 
 const GITHUB = 'https://github.com/pikkujs/pikku';
@@ -145,307 +142,223 @@ function FeatureGroup({ g }: { g: Group }) {
 
 /* ── the hero ───────────────────────────────────────────────────────────── */
 
-const ORBIT = ['HTTP', 'MCP', 'queues', 'agents', 'cron', 'CLI', 'workflows', 'WebSocket'];
-
-/** The chameleon in its circle, with the ways in written round the rim. */
-function LogoArt() {
-  const c = 280;
+/** One project, drawn as a sheet: the app on top, the server underneath, and the chameleon on the seam between them. */
+function ProjectArt() {
   return (
-    <svg className="sh-art" viewBox="0 0 560 560" role="img" aria-labelledby="logoT">
-      <title id="logoT">The Pikku chameleon in a circle, with HTTP, MCP, queues, agents, cron, CLI, workflows and WebSocket written around it.</title>
-      <circle className="wash" cx={c} cy={c} r="178" />
-      <circle className="ink" cx={c} cy={c} r="190" />
-      <circle className="ink ink-thin ink-dash" cx={c} cy={c} r="214" />
-      <Pk x={c - 140} y={c - 140} width={280} height={280} color="var(--color-clay)" />
-      {ORBIT.map((word, i) => {
-        const a = (i / ORBIT.length) * Math.PI * 2 - Math.PI / 2 + 0.2;
-        // rounded so the server and the browser print the same numbers
-        const at = (r: number, f: (n: number) => number) => Math.round(c + f(a) * r);
-        const x = at(252, Math.cos), y = at(248, Math.sin);
-        const dx = at(214, Math.cos), dy = at(214, Math.sin);
-        return (
-          <g key={word} className="orbit-word" style={{ '--i': i } as React.CSSProperties}>
-            <circle cx={dx} cy={dy} r="5" fill="var(--color-clay)" />
-            <text className="hand" x={x} y={y + 7} textAnchor="middle">{word}</text>
-          </g>
-        );
-      })}
+    <svg className="sh-art hm-project" viewBox="0 0 560 540" role="img" aria-labelledby="projectT">
+      <title id="projectT">
+        A sheet labelled your-project. Its top half is the frontend: a browser window, a laptop and a phone. Its bottom half is the backend: a database, a clock, a letter and a robot. The Pikku chameleon sits on the line between the halves, with arrows both ways marked typed calls.
+      </title>
+      <ellipse className="wash" cx="282" cy="276" rx="262" ry="232" />
+      {/* the sheet */}
+      <path className="ink ink-fill" d="M44 52 L516 46 L520 500 L40 506 Z" />
+      <text className="hand" x="60" y="40">your-project/</text>
+
+      {/* frontend half */}
+      <text className="hand hand-pig hm-half" x="66" y="92">frontend</text>
+      <g>
+        <path className="ink ink-fill" d="M70 112 L268 109 L270 232 L72 234 Z" />
+        <path className="ink ink-thin" d="M71 132 L269 130" />
+        <circle className="ink ink-thin" cx="84" cy="121" r="3.5" /><circle className="ink ink-thin" cx="97" cy="121" r="3.5" />
+        <path className="ink ink-thin" d="M90 156 L200 155 M90 176 L240 175 M90 196 L176 195" />
+        <path className="ink ink-clay" d="M196 206 L250 205 L251 222 L197 223 Z" />
+      </g>
+      <g>
+        <path className="ink ink-fill" d="M300 126 L432 124 L434 204 L302 206 Z" />
+        <path className="ink" d="M286 214 L450 212 L440 226 L296 228 Z" />
+        <path className="ink ink-thin" d="M320 150 L400 149 M320 170 L380 169" />
+      </g>
+      <g>
+        <path className="ink ink-fill" d="M458 110 L500 109 L502 214 L460 216 Z" />
+        <path className="ink ink-thin" d="M474 202 L486 202 M466 124 L494 123" />
+      </g>
+
+      {/* the seam, and Pikku on it */}
+      <path className="ink ink-dash" d="M44 276 L230 274 M334 274 L518 272" />
+      <path className="ink ink-clay" d="M200 252 L200 298 M192 262 L200 250 L208 262 M192 288 L200 300 L208 288" />
+      <path className="ink ink-clay" d="M364 252 L364 298 M356 262 L364 250 L372 262 M356 288 L364 300 L372 288" />
+      <Pk x={240} y={232} width={86} height={86} color="var(--color-clay)" />
+      <text className="hand hand-pig" x="430" y="266" textAnchor="middle">typed calls</text>
+
+      {/* backend half */}
+      <text className="hand hand-pig hm-half" x="66" y="330">backend</text>
+      <g>
+        <ellipse className="ink ink-fill" cx="112" cy="366" rx="38" ry="12" />
+        <path className="ink ink-fill" d="M74 366 L74 438 C 84 452, 140 452, 150 438 L150 366" />
+        <path className="ink ink-thin" d="M74 390 C 90 402, 134 402, 150 390 M74 414 C 90 426, 134 426, 150 414" />
+        <text className="hand" x="112" y="478" textAnchor="middle">database</text>
+      </g>
+      <g>
+        <circle className="ink ink-fill" cx="228" cy="402" r="40" />
+        <path className="ink" d="M228 376 L228 404 L246 414" />
+        <text className="hand" x="228" y="478" textAnchor="middle">jobs</text>
+      </g>
+      <g>
+        <path className="ink ink-fill" d="M298 370 L392 368 L394 432 L300 434 Z" />
+        <path className="ink ink-clay" d="M299 371 L346 404 L393 369" />
+        <text className="hand" x="346" y="478" textAnchor="middle">email</text>
+      </g>
+      <g>
+        <path className="ink ink-fill" d="M424 380 L488 378 L490 436 L426 438 Z" />
+        <path className="ink" d="M456 378 L456 358 M450 356 L462 356" />
+        <circle className="ink ink-thin" cx="444" cy="402" r="6" /><circle className="ink ink-thin" cx="470" cy="402" r="6" />
+        <path className="ink ink-thin" d="M442 422 L472 421" />
+        <text className="hand" x="458" y="478" textAnchor="middle">agents</text>
+      </g>
     </svg>
-  );
+  )
 }
 
-/* ── three layers: where the pieces come together ───────────────────────── */
+/* ── the two halves ─────────────────────────────────────────────────────── */
 
-const LAYERS = [
-  {
-    title: 'Apps',
-    chips: ['Web', 'iOS and Android', 'Desktop', 'CLI', 'MCP'],
-    text: 'A web app, the same web app wrapped for iOS and Android with Tauri, a desktop app that can carry the backend inside it, a CLI and an MCP server. They all call the same functions.',
-  },
-  {
-    title: 'Your functions',
-    chips: ['auth', 'validation', 'permissions'],
-    text: 'Logic lives in one place. Sign-in, validation, scopes and permissions are declared on the function and run wherever it is called from, so you never write them twice.',
-  },
-  {
-    title: 'Whatever is underneath',
-    chips: ['Database', 'Queue', 'Scheduler', 'Email', 'Secrets', 'AI'],
-    text: 'The database, queue, scheduler, email, secrets and AI are interfaces. Swap one for another, or leave the default. Your functions call the same interface either way, though each backend has its own limits.',
-  },
-];
+type Gets = { title: string; text: string; to: string }
 
-function ThreeLayers() {
+/** What the backend half gives you. Checked against @pikku/core 0.12.166, @pikku/cli 0.12.221 and the shop template. */
+const BACKEND: Gets[] = [
+  { title: 'An API', text: 'Each function can answer an HTTP route, and the OpenAPI spec is written for you.', to: '/wires/http' },
+  { title: 'A database', text: 'SQLite or Postgres, typed queries, and migrations that pikku db generate writes from your changes.', to: '/docs/storage' },
+  { title: 'Sign-in and permissions', text: 'Sessions through Better Auth, and who-may-do-what declared on each function, checked on every call.', to: '/core/security' },
+  { title: 'Background work', text: 'Queues, schedules, and workflows whose finished steps are not repeated after a crash.', to: '/wires/queue' },
+  { title: 'Email and files', text: 'Email templates with a version per language, and file storage.', to: '/core/email' },
+  { title: 'AI agents', text: 'Agents that use your functions as tools, and an MCP server for AI clients.', to: '/wires/agent' },
+]
+
+/** What the frontend half gives you, from @pikku/react, the generated SDK and the starter template. */
+const FRONTEND: Gets[] = [
+  { title: 'A React app to start from', text: 'pikku app new adds a Vite and React app to the project, from the starter template.', to: '/core/apps' },
+  { title: 'A client it writes for you', text: 'Typed from your functions. Rename a field on the server and the app stops compiling until it is fixed.', to: '/wires/rpc' },
+  { title: 'Hooks for every call', text: 'usePikkuQuery and usePikkuMutation load and change data by function name, through React Query.', to: '/docs/frontend/react' },
+  { title: 'Sign-in from the app', text: 'The Better Auth client, already pointed at your API.', to: '/docs/middleware/better-auth' },
+  { title: 'Translations', text: 'Every string the user sees comes from a message file, and TypeScript catches a missing one.', to: '/docs/frontend/i18n' },
+  { title: 'A chat for your agents', text: 'A ready-made chat component that talks to the agents on your backend.', to: '/docs/frontend/ui-packages' },
+]
+
+function GetList({ items, label }: { items: Gets[]; label: string }) {
   return (
-    <section id="three-layers" className="sh-band" aria-labelledby="h-layers">
+    <div className="hm-gets">
+      <p className="note hm-gets-note" aria-hidden="true">{label}</p>
+      <ul className="hm-get-list">
+        {items.map((g) => (
+          <li key={g.title}>
+            <svg className="hm-tick" viewBox="0 0 28 28" aria-hidden="true">
+              <path className="ink ink-clay" d="M5 15 L11 21 L23 6" />
+            </svg>
+            <div>
+              <Link to={g.to} className="hm-get-title">{g.title}</Link>
+              <p>{g.text}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+
+const sheet = (snippet: DeckItem['snippet'], focus?: DeckItem['focus']): DeckItem => ({ name: String(snippet), title: String(snippet), text: '', snippet, focus })
+
+function Backend() {
+  return (
+    <section id="backend" className="sh-band hm-half-band" aria-labelledby="h-backend" style={{ '--pig': 'var(--color-slate)' } as React.CSSProperties}>
       <div className="sh-wrap">
         <SectionHead
-          id="h-layers"
-          title="Apps on top. Backend underneath. Pikku in the middle."
-          lede="None of them know about each other, only about your functions. So either side can change without rewriting the other, and the whole thing is ordinary TypeScript you can open, read and change."
-          note="three layers"
+          id="h-backend"
+          title="The backend: write functions, get a server."
+          lede="Your server logic is plain TypeScript functions. Pikku runs them as your API and hands them what a real product needs, so the database, sign-in and background jobs are there from the first day."
+          note="the bottom half of the sheet"
         />
-        <div className="hm-layers">
-          <ol className="hm-stack" aria-label="The three layers">
-            {LAYERS.map((l, i) => (
-              <li key={l.title} className={`hm-layer${i === 1 ? ' is-mid' : ''}`}>
-                {i === 1 && <Pk size={40} color="var(--color-clay)" />}
-                <ul>{l.chips.map((c) => <li key={c}>{c}</li>)}</ul>
-              </li>
-            ))}
-          </ol>
-          <ol className="hm-points">
-            {LAYERS.map((l, i) => (
-              <li key={l.title}>
-                <span className="hm-num display" aria-hidden="true">{i + 1}</span>
-                <div>
-                  <h3 className="display">{l.title}</h3>
-                  <p>{l.text}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
+        <div className="hm-split">
+          <GetList items={BACKEND} label="what you get" />
+          <figure className="hm-write">
+            <figcaption className="note">what you write</figcaption>
+            <div className="hm-code" style={{ '--cols': 60 } as React.CSSProperties}>
+              <Sheet item={sheet('cancelOrder', ['description:', 'input:', 'scopes:', 'owner:', 'func: async'])} active tight />
+            </div>
+            <p className="hm-write-text">A function from the online shop template: what it does, what it takes, who may call it, then the work itself.</p>
+          </figure>
         </div>
       </div>
     </section>
-  );
+  )
 }
 
-/* ── the ending ─────────────────────────────────────────────────────────── */
+type Place = { title: string; text: string; to: string }
 
-const BUILT_ON: { name: string; logo?: keyof typeof LOGOS | (keyof typeof LOGOS)[]; url: string; does: string }[] = [
-  { name: 'TanStack', logo: 'tanstack', url: 'https://tanstack.com', does: 'routing and data loading in the app' },
-  { name: 'React', logo: 'react', url: 'https://react.dev', does: 'the web app and its hooks' },
-  { name: 'Better Auth', logo: 'betterauth', url: 'https://better-auth.com', does: 'sign-in and sessions' },
-  { name: 'Vercel AI SDK', logo: 'vercel', url: 'https://ai-sdk.dev', does: 'the model calls behind agents' },
-  { name: 'Tauri', logo: 'tauri', url: 'https://tauri.app', does: 'desktop and mobile shells' },
-  { name: 'Kysely', logo: 'kysely', url: 'https://kysely.dev', does: 'typed SQL' },
-  { name: 'Bun', logo: 'bun', url: 'https://bun.com', does: 'the runtime and the single binary' },
-  { name: 'MCP', logo: 'mcp', url: 'https://modelcontextprotocol.io', does: 'functions as tools for AI clients' },
-  { name: 'SQLite', logo: 'sqlite', url: 'https://sqlite.org', does: 'a database in a file' },
-  { name: 'Postgres', logo: 'postgres', url: 'https://www.postgresql.org', does: 'a database on a server' },
-  { name: 'Vite', url: 'https://vite.dev', does: 'the frontend build and dev server' },
-  { name: 'Zod', url: 'https://zod.dev', does: 'schemas, or any Standard Schema library' },
-];
+/** Where the finished project can go (the Apps and deploy pages). */
+const SHIP: Place[] = [
+  { title: 'The web', text: 'served by your API, from the same address', to: '/core/apps' },
+  { title: 'Desktop', text: 'macOS, Windows and Linux, with Tauri', to: '/docs/deploy/native-apps' },
+  { title: 'Phones', text: 'Android and iOS, from the same app', to: '/docs/deploy/native-apps' },
+  { title: 'One binary', text: 'the API and the app in a single file', to: '/deploy/standalone' },
+  { title: 'The cloud', text: 'the API on Cloudflare, AWS or Azure', to: '/docs/deploy' },
+]
 
-function Logo({ id }: { id: keyof typeof LOGOS }) {
-  const [box, d, extra] = LOGOS[id];
+function Frontend() {
   return (
-    <svg viewBox={box} aria-hidden="true" className="hm-logo">
-      {extra && <path d={extra} />}
-      <path d={d} />
-    </svg>
-  );
-}
+    <section id="frontend" className="sh-band sh-alt hm-half-band" aria-labelledby="h-frontend" style={{ '--pig': 'var(--color-rose)' } as React.CSSProperties}>
+      <div className="sh-wrap">
+        <SectionHead
+          id="h-frontend"
+          title="The frontend: a React app that already knows your backend."
+          lede="Your app lives in the same project. Pikku writes the code that connects it to the server, so every call is typed end to end, and one command runs both while you work."
+          note="the top half"
+        />
+        <div className="hm-split is-flipped">
+          <figure className="hm-write">
+            <figcaption className="note">what you write</figcaption>
+            <div className="hm-code" style={{ '--cols': 60 } as React.CSSProperties}>
+              <Sheet item={sheet('ft-rpc-react')} active />
+            </div>
+            <p className="hm-write-text">The shop’s order page, loading an order and cancelling it. Both calls are checked against the server’s functions.</p>
+            <Sheet item={sheet('cmd-dev')} active />
+            <p className="hm-write-text">Runs the API and every app together, with hot reload.</p>
+          </figure>
+          <GetList items={FRONTEND} label="what you get" />
+        </div>
 
-const LIMITS: Limit[] = [
-  { text: 'Desktop and mobile builds are unsigned and do not update themselves. Windows builds are not tested in CI, and iOS only on the simulator.', to: '/docs/deploy/native-apps' },
-  { text: 'The single binary is built with Bun, and serves one static or single-page app. There is no server-side rendering.', to: '/docs/deploy' },
-  { text: 'Cloudflare, AWS and Azure deploys carry the API only. Host the app as static files, or point a native app at the API.', to: '/docs/deploy' },
-  { text: 'Pikku runs your frontend’s own build; it never builds the app for you.' },
-  { text: 'OTLP telemetry is exported from pikku serve and the single binary, not yet from serverless deploys.' },
-];
+        <div className="hm-ship">
+          <h3 className="display hm-ship-h">Then ship both, together.</h3>
+          <ul className="hm-ship-list">
+            {SHIP.map((p) => (
+              <li key={p.title}>
+                <Link to={p.to} className="hm-place">
+                  <strong className="display">{p.title}</strong>
+                  <span>{p.text}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+  )
+}
 
 export default function Home() {
   return (
     <Layout
-      title="Pikku: the full-stack TypeScript platform"
-      description="Pikku is the full-stack TypeScript platform for the agentic era: one typed function, checked the same way, called from your web, desktop and mobile apps, HTTP, queues, agents and workflows, shipped as one binary or to the cloud."
+      title="Pikku: full-stack TypeScript, backend and frontend in one project"
+      description="Pikku is a full-stack TypeScript environment: server functions and a React app in one project, joined by a generated typed client, with a database, sign-in, jobs, email and AI agents included, shipped to the web, desktop, phones, one binary or the cloud."
     >
       <CodeFlipProvider>
-        <div className="sh">
+        <div className="sh hm">
           <Hero
-            title="Pikku"
-            tagline="The full-stack TypeScript platform for the agentic era."
-            art={<LogoArt />}
-            note="it all starts with one function"
+            title={<>Backend and frontend, <em className="hm-em">in one TypeScript project.</em></>}
+            tagline="Pikku is a full-stack TypeScript environment. Write your server functions and your React app side by side, call one from the other with full types, and ship them together."
+            art={<ProjectArt />}
+            note="hi, I’m Pikku"
           >
             <Link to="/getting-started" className="btn-ink">Get started</Link>
-            <a href="#one-function" className="btn-line">Follow one function</a>
+            <a href="#backend" className="btn-line">See what you get</a>
           </Hero>
 
-          <ScrollStory mascot
-            id="one-function"
-            variant="list"
-            title="It starts with one function."
-            lede="Here is cancelOrder, from the online shop Pikku ships as a template. It declares what it needs and who may call it, then does its job. Scroll through what each line is for."
-            note="the rest of this page follows it"
-            items={ANATOMY}
-          />
-
-          <ScrollStory mascot
-            id="one-call"
-            alt
-            title="Every call gets the same checks."
-            lede="Someone presses Cancel. Before cancelOrder’s own code runs, the call is checked in this order, whichever way it came in."
-            note="a 401 or a 403 never reaches your code"
-            items={ONE_CALL}
-          />
-
-          <Beats
-            beats={[{
-              id: 'safety-net',
-              title: 'Some mistakes never get as far as a call.',
-              text: 'Wire cancelOrder to an open route and the build stops, because it needs a signed-in user. Name a scope nobody declared and it won’t type-check. A table change that would drop data waits for your yes.',
-              art: Art.SafetyArt,
-              to: '/core/safety-net',
-              cta: 'What the compiler catches',
-            }]}
-          />
-
-          <HowItWorks
-            id="ways-in"
-            title="Then everything can call it."
-            lede="In the shop, the same cancelOrder is called by the web app, sits behind an HTTP route, is a tool for the operations agent and a node in drawn workflows. None of that changed the function."
-            note="more on the Functions page"
-          >
-            <Flow mascot
-              title="The ways into cancelOrder"
-              stages={[
-                { title: 'Called from', chips: ['web app', 'POST /orders/:orderId/cancel', 'ops agent', 'workflow node', 'other functions'] },
-                { title: 'cancelOrder', main: true, via: 'same checks' },
-                { title: 'Hands off', lines: ['queue: audit-event', 'picked up by a worker'], mono: false, via: 'then' },
-              ]}
-            />
-            <p className="hm-more"><Link to="/core/function">See every way in on the Functions page <ArrowRight size={16} aria-hidden="true" /></Link></p>
-          </HowItWorks>
-
-          <Beats
-            beats={[
-              {
-                id: 'realtime',
-                title: 'When something changes, the page can hear it.',
-                text: 'A function publishes to a topic, and a subscribe function decides which topic each caller may follow. Browsers listen over server-sent events or a WebSocket channel.',
-                art: Art.SocketArt,
-                to: '/wires/websocket',
-                cta: 'Realtime and WebSockets',
-              },
-              {
-                id: 'email',
-                title: 'And people can hear it by email.',
-                text: 'Templates are plain HTML with strings per locale and a theme, compiled into a typed renderer. While you develop, nothing is sent: each email is logged.',
-                art: Art.EmailArt,
-                to: '/core/email',
-                cta: 'Email',
-              },
-            ]}
-          />
-
-          <HowItWorks
-            id="apps"
-            title="Your apps call it with its own types."
-            lede="pikku all writes a typed client from your exposed functions. The web app’s cancel button calls cancelOrder through it, so rename orderId and the app stops compiling until it is fixed. The same app is wrapped for desktop and phones with Tauri."
-            note="no API layer to keep in step"
-          >
-            <Flow mascot
-              title="From function to app"
-              stages={[
-                { title: 'expose: true', lines: ['cancelOrder'], mono: true },
-                { title: 'pikku all', lines: ['.pikku/sdk/…/exposed'], mono: true, via: 'generates' },
-                { title: 'Web app', lines: ['usePikkuMutation(', "  'cancelOrder')"], mono: true, via: 'imports' },
-                { title: 'Desktop and mobile', chips: ['macOS', 'Windows', 'Linux', 'Android', 'iOS'], via: 'Tauri' },
-              ]}
-            />
-            <p className="hm-more"><Link to="/core/apps">How the apps fit together <ArrowRight size={16} aria-hidden="true" /></Link></p>
-          </HowItWorks>
-
-          <Beats
-            beats={[{
-              id: 'versioning',
-              title: 'One day its contract has to change.',
-              text: 'Keep the old version running beside the new one. getItem@v1 still answers while the plain name moves to the newest, and pikku versions check fails CI if a published contract changes.',
-              art: Art.VersionArt,
-              to: '/core/versioning',
-              cta: 'Versioning',
-            }]}
-          />
-
-          <ThreeLayers />
-
-          <HowItWorks
-            id="ship"
-            title="Then ship it all together."
-            lede="One command compiles the API, your built web app and SQLite support into a single Bun binary, with your migrations in a folder beside it. Copy the output to a machine and run it. Or put the API on Cloudflare, AWS or Azure and host the app as static files."
-            note="one file, or the cloud"
-          >
-            <Flow mascot
-              title="Shipping it"
-              stages={[
-                { title: 'Your project', chips: ['functions', 'built web app', 'migrations'] },
-                { title: 'pikku deploy apply', lines: ['--provider standalone'], mono: true, via: 'run' },
-                { title: 'One binary', main: true, via: 'gives you' },
-                { title: 'Or the cloud', chips: ['Cloudflare', 'AWS', 'Azure'], lines: ['API only'], via: 'or' },
-              ]}
-            />
-            <p className="hm-more"><Link to="/deploy/standalone">The single binary <ArrowRight size={16} aria-hidden="true" /></Link></p>
-          </HowItWorks>
-
-          <Beats
-            beats={[{
-              id: 'targeted-deploys',
-              title: 'And each target gets only what it needs.',
-              text: 'Pikku reads which services each function uses, and tells your service factory, so a unit holding only cancelOrder can skip building the payment client. Functions are grouped into workers or Lambdas by the services they share, by tag or route, or one each.',
-              art: Art.TreeArt,
-              to: '/core/treeshaking',
-              cta: 'Tree-shaking and targeted deploys',
-            }]}
-          />
-
-          <section id="built-on" className="sh-band" aria-labelledby="h-built">
-            <div className="sh-wrap">
-              <SectionHead
-                id="h-built"
-                title="It stands on good open source."
-                lede="Pikku doesn’t reinvent these. It builds on them, and you can use each of them directly too."
-                note="thank you, all of you"
-              />
-              <ul className="hm-built">
-                {BUILT_ON.map((b) => (
-                  <li key={b.name}>
-                    <a href={b.url} target="_blank" rel="noopener noreferrer">
-                      <span className="hm-mark" aria-hidden="true">
-                        {b.logo ? <Logo id={b.logo as keyof typeof LOGOS} /> : <span className="hm-initial display">{b.name[0]}</span>}
-                      </span>
-                      <span className="hm-built-words">
-                        <strong>{b.name}</strong>
-                        <span>{b.does}</span>
-                      </span>
-                    </a>
-                  </li>
-                ))}
-              </ul>
-              <p className="hm-also hm-also-plain">
-                <span>And more:</span> Express, Fastify, Next.js, Redis, MongoDB, NATS, BullMQ, pg-boss and Playwright.
-              </p>
-
-              <Limits items={LIMITS} more={{ to: '/docs/philosophy/limitations', label: 'Every known limit' }} />
-            </div>
-          </section>
+          <Backend />
+          <Frontend />
 
           <section id="explore" className="sh-band sh-alt" aria-labelledby="h-lot">
             <div className="sh-wrap">
               <SectionHead
                 id="h-lot"
-                title="That was one function. Here is the rest."
+                title="That was the outline. Here is the detail."
                 lede="Every feature has its own page, told the same way."
                 note="pick a thread"
               />
