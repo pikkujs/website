@@ -8,6 +8,7 @@ import { Sheet, type DeckItem } from '@/components/Story/Deck';
 import { CodeFlipProvider } from '@/components/Story/ScrollStory';
 import '@/components/Story/deck.css';
 import * as Art from './home/art';
+import { LOGOS } from './home/logos';
 import './home/home.css';
 
 const GITHUB = 'https://github.com/pikkujs/pikku';
@@ -333,6 +334,57 @@ function Frontend() {
   )
 }
 
+const BUILT_ON: { name: string; logo: keyof typeof LOGOS; url: string; does: string }[] = [
+  { name: 'TypeScript', logo: 'typescript', url: 'https://www.typescriptlang.org', does: 'one language, front to back' },
+  { name: 'React', logo: 'react', url: 'https://react.dev', does: 'the web app and its hooks' },
+  { name: 'TanStack', logo: 'tanstack', url: 'https://tanstack.com', does: 'routing and data loading in the app' },
+  { name: 'Vite', logo: 'vite', url: 'https://vite.dev', does: 'the frontend build and dev server' },
+  { name: 'Tauri', logo: 'tauri', url: 'https://tauri.app', does: 'desktop and mobile shells' },
+  { name: 'Kysely', logo: 'kysely', url: 'https://kysely.dev', does: 'typed SQL' },
+  { name: 'Better Auth', logo: 'betterauth', url: 'https://better-auth.com', does: 'sign-in and sessions' },
+  { name: 'Zod', logo: 'zod', url: 'https://zod.dev', does: 'schemas, or any Standard Schema library' },
+  { name: 'Bun', logo: 'bun', url: 'https://bun.com', does: 'the runtime and the single binary' },
+  { name: 'SQLite', logo: 'sqlite', url: 'https://sqlite.org', does: 'a database in a file' },
+  { name: 'Postgres', logo: 'postgres', url: 'https://www.postgresql.org', does: 'a database on a server' },
+  { name: 'Vercel AI SDK', logo: 'vercel', url: 'https://ai-sdk.dev', does: 'the model calls behind agents' },
+];
+
+function BuiltOn() {
+  return (
+    <section id="built-on" className="sh-band" aria-labelledby="h-built">
+      <div className="sh-wrap">
+        <SectionHead
+          id="h-built"
+          title="Built on the technology we love."
+          lede="Pikku doesn’t reinvent these. It builds on them, and you can use each of them directly too."
+          note="thank you, all of you"
+        />
+        <ul className="hm-built">
+          {BUILT_ON.map((b) => {
+            const [box, d, extra] = LOGOS[b.logo];
+            return (
+              <li key={b.name}>
+                <a href={b.url} target="_blank" rel="noopener noreferrer">
+                  <span className="hm-mark" aria-hidden="true">
+                    <svg viewBox={box} className="hm-logo">
+                      {extra && <path d={extra} />}
+                      <path d={d} />
+                    </svg>
+                  </span>
+                  <span className="hm-built-words">
+                    <strong>{b.name}</strong>
+                    <span>{b.does}</span>
+                  </span>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
 export default function Home() {
   return (
     <Layout
@@ -380,6 +432,8 @@ export default function Home() {
               </div>
             </div>
           </section>
+
+          <BuiltOn />
 
           <Close mascot title="Write one function. Call it from everything.">
             <Link to="/getting-started" className="btn-ink">Get started</Link>

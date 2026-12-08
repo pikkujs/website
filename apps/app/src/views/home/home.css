@@ -48,3 +48,17 @@
 .sh .hm-place span { font-size: .875rem; line-height: 1.4; color: var(--color-soft); }
 .sh .hm-place:hover { transform: translate(-1px, -2px); box-shadow: 3px 4px 0 var(--color-clay); }
 @media (prefers-reduced-motion: reduce) { .sh .hm-place { transition: none; } }
+
+/* built on */
+.sh .hm-built { margin-top: 40px; display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); }
+.sh .hm-built a { display: flex; align-items: center; gap: 14px; height: 100%; min-height: 64px; padding: 10px 14px; color: var(--color-ink); text-decoration: none; background: var(--color-card); border: 2px solid var(--color-ink); border-radius: var(--radius-hand-b); transition: transform .15s, box-shadow .15s; }
+.sh .hm-built li:nth-child(even) a { border-radius: var(--radius-hand-a); }
+.sh .hm-built a:hover { transform: translate(-1px, -2px); box-shadow: 3px 4px 0 var(--color-clay); }
+.sh .hm-mark { display: grid; place-items: center; flex: none; width: 44px; height: 44px; color: var(--color-ink); background: var(--color-cloudwash); border-radius: var(--radius-organic); }
+.sh .hm-logo { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.1px; stroke-linejoin: round; stroke-linecap: round; }
+.sh .hm-logo path { vector-effect: non-scaling-stroke; stroke-width: 1.4px; }
+.sh .hm-built-words { display: grid; gap: 1px; min-width: 0; }
+.sh .hm-built-words strong { font-size: 15.5px; font-weight: 600; }
+.sh .hm-built-words span { font-size: 13.5px; line-height: 1.35; color: var(--color-soft); }
+
+@media (prefers-reduced-motion: reduce) { .sh .hm-built a { transition: none; } }
