@@ -2,10 +2,11 @@ import React from 'react'
 import Link from '@/components/site/Link'
 import Layout from '@/components/site/Layout'
 import { Close, Hero } from '@/components/Story/Hero'
-import { Flow, HowItWorks } from '@/components/Story/Figure'
+import { HowItWorks } from '@/components/Story/Figure'
 import { Timeline } from '@/components/Story/Timeline'
 import { CodeFlipProvider } from '@/components/Story/ScrollStory'
-import { FLOW, SETTING_GROUPS, STORY } from './services-page/content'
+import { SETTING_GROUPS, STORY } from './services-page/content'
+import { ServicesFigure } from './services-page/Figure'
 import './services-page/services.css'
 
 /** A pegboard of tools you hung yourself; the two cancelOrder asked for have been taken down for it. */
@@ -61,9 +62,8 @@ export default function ServicesPage() {
           <HowItWorks
             title="You build them, functions ask for them."
             lede="A service is anything your code uses: a database client, a logger, an email sender, a class of your own. Two factories you write build them, and each function takes the ones it names, nothing more."
-            note="just plain TypeScript"
           >
-            <Flow mascot={false} title="From the factories to the function and back" stages={FLOW} />
+            <ServicesFigure />
           </HowItWorks>
 
           <Timeline
@@ -87,8 +87,6 @@ export default function ServicesPage() {
           <Close
             mascot={false}
             title="Pikku already knows some services by name. Here they are."
-            back={{ to: '/core/apps', label: 'Apps' }}
-            next={{ to: '/core/built-in-services', label: 'Built-in services' }}
           >
             <Link to="/docs/core-features/services" className="btn-line">Services in the docs</Link>
           </Close>

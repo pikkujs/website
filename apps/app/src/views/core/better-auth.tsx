@@ -2,10 +2,11 @@ import React from 'react'
 import Link from '@/components/site/Link'
 import Layout from '@/components/site/Layout'
 import { Close, Hero } from '@/components/Story/Hero'
-import { Flow, HowItWorks } from '@/components/Story/Figure'
+import { HowItWorks } from '@/components/Story/Figure'
 import { CodeFlipProvider } from '@/components/Story/ScrollStory'
 import { Timeline } from '@/components/Story/Timeline'
-import { FLOW, SETTING_GROUPS, STORY } from './better-auth-page/content'
+import { SETTING_GROUPS, STORY } from './better-auth-page/content'
+import { AuthFigure } from './better-auth-page/Figure'
 
 /** A person hands over a card at a window and gets a stamped pass back. */
 function PassArt() {
@@ -56,9 +57,8 @@ export default function BetterAuthPage() {
           <HowItWorks
             title="One export, and the wiring is written for you."
             lede="Better Auth handles passwords, social sign-in and sessions. You describe your instance once; Pikku mounts its routes and turns a signed-in request into the session your functions and permissions read."
-            note="your users, your database"
           >
-            <Flow mascot={false} title="From the auth config to a function that knows the caller" stages={FLOW} />
+            <AuthFigure />
           </HowItWorks>
 
           <Timeline
@@ -82,8 +82,6 @@ export default function BetterAuthPage() {
           <Close
             mascot={false}
             title="Now you know who is calling. Next, what may they do?"
-            back={{ to: '/core/function', label: 'Functions' }}
-            next={{ to: '/core/security', label: 'Permissions' }}
           >
             <Link to="/docs/core-features/user-sessions" className="btn-line">Sessions in the docs</Link>
           </Close>

@@ -18,7 +18,7 @@ export type FlowStage = {
 }
 
 /** A left-to-right chain of stages that turns into a top-to-bottom one on a phone. */
-export function Flow({ stages, title, note, mascot = true }: { stages: FlowStage[]; title: string; note?: string; mascot?: boolean }) {
+export function Flow({ stages, title, note, mascot = false }: { stages: FlowStage[]; title: string; note?: string; mascot?: boolean }) {
   return (
     <figure className="sh-figure">
       <ol className="sh-flow" aria-label={title}>
@@ -42,39 +42,6 @@ export function Flow({ stages, title, note, mascot = true }: { stages: FlowStage
           </li>
         ))}
       </ol>
-      {note && <figcaption className="note">{note}</figcaption>}
-    </figure>
-  )
-}
-
-export type Ring = { title: string; text: string; tag?: string }
-
-/** Rings inside rings, outermost first, with the function at the centre. */
-export function Nest({ rings, centre, title, note, mascot = true }: { rings: Ring[]; centre: string; title: string; note?: string; mascot?: boolean }) {
-  const draw = (i: number): React.ReactNode => {
-    if (i === rings.length) {
-      return (
-        <div className="sh-nest-core">
-          {mascot && <Pk size={44} color="var(--color-clay)" />}
-          <strong className="display">{centre}</strong>
-        </div>
-      )
-    }
-    const r = rings[i]
-    return (
-      <div className={`sh-nest-ring${i % 2 ? ' is-odd' : ''}`}>
-        <div className="sh-nest-label">
-          <strong>{r.title}</strong>
-          {r.tag && <span className="sh-nest-tag">{r.tag}</span>}
-          <span>{r.text}</span>
-        </div>
-        {draw(i + 1)}
-      </div>
-    )
-  }
-  return (
-    <figure className="sh-figure" aria-label={title}>
-      {draw(0)}
       {note && <figcaption className="note">{note}</figcaption>}
     </figure>
   )

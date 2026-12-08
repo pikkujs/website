@@ -1,5 +1,4 @@
 import React from 'react'
-import { Pk } from '@pikku/theme-brand'
 import Link from '@/components/site/Link'
 import Layout from '@/components/site/Layout'
 import { Close, Hero } from '@/components/Story/Hero'
@@ -9,11 +8,11 @@ import { Limits } from '@/components/Story/Limits'
 import { LIMITS, LISTEN, PROPERTIES, PUSHED, STORY } from './trigger-page/content'
 import './trigger-page/trigger.css'
 
-/** A bell on a long pull-cord: the warehouse outside the wall tugs it, and the chameleon answers. */
+/** A bell on a long pull-cord: the warehouse outside the wall tugs it. */
 function BellArt() {
   return (
     <svg className="sh-art" viewBox="0 0 480 400" role="img" aria-labelledby="bellT">
-      <title id="bellT">A shop bell hangs inside a dashed wall. Its cord runs out through the wall to a warehouse crate marked stock 3, which tugs it. The cord carries a tag reading low-stock, and the Pikku chameleon sits under the bell, ready to answer.</title>
+      <title id="bellT">A shop bell hangs inside a dashed wall. Its cord runs out through the wall to a warehouse crate marked stock 3, which tugs it. The cord carries a tag reading low-stock.</title>
       <ellipse className="wash" cx="250" cy="200" rx="210" ry="150" />
       {/* the wall of your app */}
       <path className="ink ink-dash" d="M190 30 C 192 140, 188 260, 191 370" />
@@ -36,7 +35,6 @@ function BellArt() {
       <circle className="ink ink-fill" cx="355" cy="190" r="9" />
       <path className="ink ink-thin" d="M414 120 C 426 128, 430 142, 426 156 M430 104 C 448 120, 452 148, 442 170" />
       <path className="ink ink-thin" d="M294 120 C 284 128, 280 142, 284 156" />
-      <Pk x={306} y={228} width={104} height={104} color="var(--color-clay)" />
       <path className="ink ink-thin" d="M220 360 C 300 354, 380 362, 460 356" />
     </svg>
   )
@@ -94,7 +92,6 @@ export default function TriggerPage() {
             </div>
           </section>
           <Close title="Events come in. Next, so do people talking.">
-            <Link to="/wires/gateway" className="btn-ink">Next: chat gateways</Link>
             <Link to="/docs/wiring/triggers" className="btn-line">Triggers in the docs</Link>
           </Close>
         </div>

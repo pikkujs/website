@@ -2,10 +2,11 @@ import React from 'react'
 import Link from '@/components/site/Link'
 import Layout from '@/components/site/Layout'
 import { Close, Hero } from '@/components/Story/Hero'
-import { Flow, HowItWorks } from '@/components/Story/Figure'
+import { HowItWorks } from '@/components/Story/Figure'
 import { Timeline } from '@/components/Story/Timeline'
 import { CodeFlipProvider } from '@/components/Story/ScrollStory'
 import { PROPERTY_GROUPS, STORY } from './apps-page/content'
+import { Journey } from './apps-page/Journey'
 
 /** A slightly wonky box, as if drawn freehand. */
 const box = (x: number, y: number, w: number, h: number) =>
@@ -58,19 +59,8 @@ export default function AppsPage() {
           <HowItWorks
             title="It starts with a function your app can call."
             lede="Take the shop's cancelOrder. It is exposed, so pikku all puts it in a typed client, and the order page's Cancel button calls it by name. No URL typed by hand. The built app can then go to a browser, into a native shell or inside one binary."
-            note="the app is built once"
           >
-            <Flow
-              mascot={false}
-              title="How a function reaches an app"
-              stages={[
-                { title: 'cancelOrder', lines: ['a function with expose: true'] },
-                { title: 'Typed SDK', via: 'pikku all', chips: ['RPC client', 'fetch client', 'React Query hooks'] },
-                { title: 'The web app', via: 'import', lines: ['Vite and React; the order page’s Cancel button calls it'] },
-                { title: 'Ships three ways', main: true, chips: ['browser, same origin', 'Tauri: desktop and mobile', 'one standalone binary'] },
-              ]}
-              note="Cloudflare · AWS · Azure: API only"
-            />
+            <Journey />
           </HowItWorks>
           <Timeline
             id="what-it-does"
@@ -91,8 +81,6 @@ export default function AppsPage() {
           <Close
             mascot={false}
             title="Underneath the apps sit your services."
-            back={{ to: '/wires/workflow', label: 'Workflows' }}
-            next={{ to: '/core/services', label: 'Services' }}
           >
             <Link to="/docs/frontend/react" className="btn-line">The React docs</Link>
           </Close>

@@ -157,8 +157,6 @@ export default function FunctionPage() {
           <Close
             mascot={false}
             title="Who gets in is the next page."
-            back={{ to: '/', label: 'Overview' }}
-            next={{ to: '/core/better-auth', label: 'Better Auth' }}
           >
             <Link to="/docs/core-features/functions" className="btn-line">Functions in the docs</Link>
           </Close>

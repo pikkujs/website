@@ -1,5 +1,4 @@
 import React from 'react'
-import { Pk } from '@pikku/theme-brand'
 import Link from '@/components/site/Link'
 import Layout from '@/components/site/Layout'
 import { Close, Hero } from '@/components/Story/Hero'
@@ -18,7 +17,7 @@ function LaneArt() {
   ]
   return (
     <svg className="sh-art" viewBox="0 0 480 400" role="img" aria-labelledby="laneT">
-      <title id="laneT">Three job tickets wait in a lane marked send-order-confirmation. The front one slides into a box marked fn, a tick says done, and an arrow loops from the box back to the lane, marked try again. The Pikku chameleon drops the jobs in.</title>
+      <title id="laneT">Three job tickets wait in a lane marked send-order-confirmation. The front one slides into a box marked fn, a tick says done, and an arrow loops from the box back to the lane, marked try again.</title>
       <ellipse className="wash" cx="240" cy="220" rx="215" ry="135" />
       <path className="ink ink-thin" d="M26 230 C 120 226, 220 233, 318 228 M26 292 C 120 288, 220 295, 318 290" />
       <text className="mono" x="30" y="318" style={{ fontSize: 13 }}>send-order-confirmation</text>
@@ -36,7 +35,6 @@ function LaneArt() {
       <text className="hand hand-pig" x="320" y="112" textAnchor="middle">try again</text>
       <path className="ink ink-clay" d="M384 352 L398 366 L428 334" />
       <text className="hand" x="440" y="362">done</text>
-      <Pk x={38} y={104} width={104} height={104} color="var(--color-clay)" />
     </svg>
   )
 }
@@ -70,7 +68,6 @@ function Ticket() {
           </div>
           <div className="sh-ticket-arrow" aria-hidden="true"><span className="note">taken</span></div>
           <div className="sh-ticket-end is-fn">
-            <Pk size={40} color="var(--color-clay)" />
             <p className="sh-ticket-cap">Runs it</p>
             <strong className="display">sendOrderConfirmation</strong>
             <span>checked and run like any call</span>
@@ -129,7 +126,6 @@ export default function QueuePage() {
             </div>
           </section>
           <Close title="Work on demand, done. Next, work on a clock.">
-            <Link to="/wires/cron" className="btn-ink">Next: scheduled tasks</Link>
             <Link to="/docs/wiring/queue" className="btn-line">Queues in the docs</Link>
           </Close>
         </div>

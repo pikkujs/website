@@ -1,5 +1,4 @@
 import React from 'react'
-import { Pk } from '@pikku/theme-brand'
 import Link from '@/components/site/Link'
 import Layout from '@/components/site/Layout'
 import { Close, Hero } from '@/components/Story/Hero'
@@ -9,11 +8,11 @@ import { Limits } from '@/components/Story/Limits'
 import { LIMITS, PROPERTIES, STORY } from './http-page/content'
 import './http.css'
 
-/** A letter addressed to a route, posted into a function, with the chameleon as the postie. */
+/** A letter addressed to a route, posted into a function. */
 function LetterArt() {
   return (
     <svg className="sh-art" viewBox="0 0 480 400" role="img" aria-labelledby="letterT">
-      <title id="letterT">An envelope addressed POST /orders/:id/cancel travels into a box marked fn, and a reply marked 200 comes back out. The Pikku chameleon carries it.</title>
+      <title id="letterT">An envelope addressed POST /orders/:id/cancel travels into a box marked fn, and a reply marked 200 comes back out.</title>
       <ellipse className="wash" cx="240" cy="190" rx="210" ry="140" />
       <g transform="rotate(-6 150 150)">
         <path className="ink ink-fill" d="M40 92 L262 88 L266 214 L44 218 Z" />
@@ -27,7 +26,6 @@ function LetterArt() {
       <path className="ink ink-clay" d="M396 242 C 394 270, 360 290, 300 296 M312 286 L298 296 L312 306" />
       <path className="ink ink-fill" d="M160 270 L292 268 L294 326 L162 328 Z" />
       <text className="mono" x="227" y="304" textAnchor="middle" style={{ fontSize: 18 }}>200 OK</text>
-      <Pk x={40} y={252} width={104} height={104} color="var(--color-clay)" />
     </svg>
   )
 }
@@ -91,8 +89,7 @@ export default function HttpPage() {
               <Limits id="h-limits" level="h2" items={LIMITS} />
             </div>
           </section>
-          <Close title="People can reach it now. Next, so can an agent." back={{ to: '/core/addons', label: 'Addons' }}>
-            <Link to="/wires/agent" className="btn-ink">Next: AI agents</Link>
+          <Close title="People can reach it now. Next, keep the line open.">
             <Link to="/docs/wiring/http" className="btn-line">HTTP in the docs</Link>
           </Close>
         </div>

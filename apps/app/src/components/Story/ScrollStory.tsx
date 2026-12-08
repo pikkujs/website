@@ -120,7 +120,7 @@ function useFocused(refs: React.RefObject<(HTMLElement | null)[]>) {
  * A scroll story. The boxes on the right are the subject; the panel on the left explains whichever box is in focus.
  * `chain` draws the boxes as one path a call travels down; `list` draws them as grouped rows.
  */
-export function ScrollStory({ id, note, title, lede, items, variant = 'chain', alt }: {
+export function ScrollStory({ id, note, title, lede, items, variant = 'chain', alt, mascot = false }: {
   id: string
   note?: string
   title: React.ReactNode
@@ -128,6 +128,7 @@ export function ScrollStory({ id, note, title, lede, items, variant = 'chain', a
   items: StoryItem[]
   variant?: 'chain' | 'list'
   alt?: boolean
+  mascot?: boolean
 }) {
   const refs = React.useRef<(HTMLElement | null)[]>([])
   const active = useFocused(refs)
@@ -177,7 +178,7 @@ export function ScrollStory({ id, note, title, lede, items, variant = 'chain', a
                     aria-current={i === active ? 'step' : undefined}
                     onClick={() => show(i)}
                   >
-                    {item.main && <Pk size={34} color="var(--color-clay)" />}
+                    {mascot && item.main && <Pk size={34} color="var(--color-clay)" />}
                     {variant === 'list' ? (
                       <span className="sh-node-text">
                         <code>{item.name}</code>

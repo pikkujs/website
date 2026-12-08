@@ -351,7 +351,7 @@ function useCurrent(track: React.RefObject<HTMLElement | null>, steps: React.Ref
  * per short distance (useCurrent). Phones get the steps as slides in the flow under a slim sticky bar.
  * `parts` turns a step into a small group shown together (the properties).
  */
-export function ScrollDeck({ id, note, title, lede, items, variant = 'chain', alt, label, mascot = true }: {
+export function ScrollDeck({ id, note, title, lede, items, variant = 'chain', alt, label, mascot = false }: {
   id: string
   /** A few words naming the section, kept in the sticky bar once its heading has scrolled away. */
   label?: string

@@ -1,5 +1,4 @@
 import React from 'react'
-import { Pk } from '@pikku/theme-brand'
 import Link from '@/components/site/Link'
 import Layout from '@/components/site/Layout'
 import { Close, Hero } from '@/components/Story/Hero'
@@ -9,7 +8,7 @@ import { Limits } from '@/components/Story/Limits'
 import { FLOW, LIMITS, PROPERTIES, STORY } from './cli-page/content'
 import './cli-page/cli.css'
 
-/** A terminal sheet with a typed command and a printed table, the chameleon peeking over its edge. */
+/** A terminal sheet with a typed command and a printed table. */
 function TerminalArt() {
   const rows = [
     { y: 214, id: 'item-001', name: 'USB-C Hub', stock: '42' },
@@ -17,7 +16,7 @@ function TerminalArt() {
   ]
   return (
     <svg className="sh-art" viewBox="0 0 480 400" role="img" aria-labelledby="termT">
-      <title id="termT">A terminal window. The command shop items --category-id electronics has been typed at the prompt, and a small table of items with their stock is printed underneath. The Pikku chameleon peeks over the top edge of the window.</title>
+      <title id="termT">A terminal window. The command shop items --category-id electronics has been typed at the prompt, and a small table of items with their stock is printed underneath.</title>
       <ellipse className="wash" cx="240" cy="210" rx="215" ry="150" />
       <path className="ink ink-fill" d="M40 96 L438 90 L442 330 L44 336 Z" />
       <path className="ink" d="M41 128 C 160 125, 300 127, 439 122" />
@@ -40,7 +39,6 @@ function TerminalArt() {
         <tspan className="tm-prompt">$</tspan>
       </text>
       <path className="ink ink-clay ink-fill" d="M80 278 L92 277 L93 294 L81 295 Z" />
-      <Pk x={330} y={6} width={100} height={100} color="var(--color-clay)" />
       <text className="hand" x="306" y="370" textAnchor="middle">typed input, printed output</text>
     </svg>
   )
@@ -102,7 +100,6 @@ export default function CliPage() {
             </div>
           </section>
           <Close title="You can call it from a terminal. Next, from your own code.">
-            <Link to="/wires/rpc" className="btn-ink">Next: RPC</Link>
             <Link to="/docs/wiring/cli" className="btn-line">The CLI in the docs</Link>
           </Close>
         </div>

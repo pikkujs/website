@@ -6,6 +6,7 @@ import '../styles.css'
 import { SvgDefs, GOOGLE_FONTS_HREF } from '@pikku/theme-brand'
 import { Navbar } from '@/components/site/Navbar'
 import { Footer } from '@/components/site/Footer'
+import { PageBar } from '@/components/site/PageBar'
 import { NotFound } from '@/components/site/NotFound'
 import { pageHead } from '@/lib/seo'
 import { listenForClicks, trackPageView } from '@/lib/site-analytics'
@@ -66,7 +67,11 @@ function Root() {
         <a href="#main" className="skip-link">Skip to content</a>
         <TanstackProvider>
           <Navbar />
-          <main id="main" tabIndex={-1}><Outlet /></main>
+          {/* the wrapper keeps the page bar above the footer once the page ends */}
+          <div>
+            <main id="main" tabIndex={-1}><Outlet /></main>
+            <PageBar />
+          </div>
           {!noFooter && <Footer />}
           <Analytics />
         </TanstackProvider>

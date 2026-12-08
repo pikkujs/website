@@ -2,10 +2,11 @@ import React from 'react'
 import Link from '@/components/site/Link'
 import Layout from '@/components/site/Layout'
 import { Close, Hero } from '@/components/Story/Hero'
-import { Flow, HowItWorks } from '@/components/Story/Figure'
+import { HowItWorks } from '@/components/Story/Figure'
 import { CodeFlipProvider } from '@/components/Story/ScrollStory'
 import { Timeline } from '@/components/Story/Timeline'
-import { FLOW, SETTING_GROUPS, STORY } from './virtual-users-page/content'
+import { SETTING_GROUPS, STORY } from './virtual-users-page/content'
+import { VirtualUsersFigure } from './virtual-users-page/Figure'
 
 /** A person wandering a map of endpoints, not in a straight line, and flagging one of them. */
 function WanderArt() {
@@ -52,9 +53,8 @@ export default function VirtualUsersPage() {
           <HowItWorks
             title="Nobody writes the steps."
             lede="A virtual user signs in to a running app and works your API in character, choosing what to do as it goes. Nothing asserts an expected result. It is for finding what no test thought to ask."
-            note="not a test runner"
           >
-            <Flow mascot={false} title="From a declared person to findings" stages={FLOW} />
+            <VirtualUsersFigure />
           </HowItWorks>
           <Timeline
             id="what-it-does"
@@ -75,8 +75,6 @@ export default function VirtualUsersPage() {
           <Close
             mascot={false}
             title="Tested and explored. Next, change a contract without breaking callers."
-            back={{ to: '/core/testing', label: 'Testing' }}
-            next={{ to: '/core/versioning', label: 'Versioning' }}
           >
             <Link to="/docs/core-features/virtual-users" className="btn-line">Virtual users in the docs</Link>
           </Close>

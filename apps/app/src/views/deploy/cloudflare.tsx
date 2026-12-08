@@ -1,4 +1,3 @@
-import { Pk } from '@pikku/theme-brand'
 import Link from '@/components/site/Link'
 import Layout from '@/components/site/Layout'
 import { Close, Hero } from '@/components/Story/Hero'
@@ -15,7 +14,7 @@ const box = (x: number, y: number, w: number, h: number) =>
 function CloudflareHeroArt() {
   return (
     <svg className="sh-art" viewBox="0 0 480 400" role="img" aria-labelledby="cloudflareT">
-      <title id="cloudflareT">A large cloud holding four small Worker boxes joined by dashed threads. A queue feeds one Worker, a clock triggers another, and the Pikku chameleon sits on the Worker in the middle.</title>
+      <title id="cloudflareT">A large cloud holding four small Worker boxes joined by dashed threads. A queue feeds one Worker, a clock triggers another.</title>
       <ellipse className="wash" cx="240" cy="230" rx="214" ry="130" />
       {/* the cloud */}
       <path className="ink" d="M78 312 C 30 310, 22 250, 70 236 C 52 180, 116 150, 150 176 C 166 108, 270 96, 296 160 C 330 120, 410 140, 400 204 C 456 210, 462 300, 404 312 Z" />
@@ -41,7 +40,6 @@ function CloudflareHeroArt() {
       <path className="ink ink-clay ink-dash" d="M92 336 C 104 320, 116 306, 124 292" />
       <text className="hand" x="74" y="392" textAnchor="middle">cron</text>
       <text className="hand" x="248" y="72" textAnchor="middle">one Worker per unit</text>
-      <Pk x={200} y={210} width={38} height={38} color="var(--color-clay)" />
     </svg>
   )
 }

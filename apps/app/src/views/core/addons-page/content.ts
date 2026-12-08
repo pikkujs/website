@@ -1,5 +1,4 @@
 import type { DeckItem } from '@/components/Story/Deck'
-import type { FlowStage } from '@/components/Story/Figure'
 
 /* Checked against pikku origin/main: packages/core/src/wirings/addon/{wire-addon,wire-remote-addon,addon-runner}.ts,
    packages/core/src/services/{scoped-secret-service,scoped-content-service,scoped-credential-service}.ts,
@@ -11,17 +10,10 @@ import type { FlowStage } from '@/components/Story/Figure'
 const CONSUMING = { to: '/docs/addon/consuming', label: 'Read more about using addons' }
 const CREATING = { to: '/docs/addon/creating', label: 'Read more about making one' }
 
-export const FLOW: FlowStage[] = [
-  { title: 'pikku addons add', lines: ['stripe'], mono: true },
-  { title: 'wireAddon', lines: ["name: 'stripe'"], mono: true, via: 'writes' },
-  { title: 'Its functions, namespaced', lines: ['stripe:paymentIntentCreate'], mono: true, via: 'gives you' },
-  { title: 'chargeCard', main: true, via: 'called by' },
-]
-
 /** Stripe joining the shop, from finding the addon to the shop reacting to its events. */
 export const STORY: DeckItem[] = [
   { name: 'Find one', title: 'Look before you write a client', text: 'pikku addons search looks through the addon registry by vendor or by what you want to do, and says whether your project already has one. With --openapi it also searches APIs that publish an OpenAPI spec.', snippet: 'cmd-addons-search', more: { to: '/addons', label: 'Browse the addons' } },
-  { name: 'Add it', title: 'One command adds it', text: 'pikku addons add sendgrid installs @pikku/addon-sendgrid, writes a wiring that needs a session and exposes nothing, and prints what you have to fill in. Point it at an OpenAPI spec instead and it generates an addon into packages/, wires it and builds it.', snippet: 'cmd-addons-add', more: { to: '/openapis', label: 'Browse the OpenAPI catalogue' } },
+  { name: 'Add it', title: 'One command adds it', text: 'The shop already has Stripe, so here it adds a second one: pikku addons add sendgrid installs @pikku/addon-sendgrid, writes a wiring that needs a session and exposes nothing, and prints what you have to fill in. Point it at an OpenAPI spec instead and it generates an addon into packages/, wires it and builds it.', snippet: 'cmd-addons-add', more: { to: '/openapis', label: 'Browse the OpenAPI catalogue' } },
   { name: 'Wire it', title: 'Its name becomes its namespace', text: 'wireAddon gives the instance a name. Every function the addon exports is then reachable as stripe:<function>. One package can be wired twice under two names, each with its own settings.', snippet: 'ea-addon-namespace', focus: ["name: 'stripe'"], more: CONSUMING },
   { name: 'Gate it', title: 'You decide who may use it', text: 'The shop requires the payments:charge scope for anything in the Stripe addon. Scopes on the wiring are required on top of each function’s own. A wiring can only tighten what the addon declared.', snippet: 'shopStripeWiring', focus: ['scopes:'], more: { to: '/docs/core-features/permission-guards', label: 'Read more about scopes and roles' } },
   { name: 'Call it', title: 'Checkout calls Stripe like any function', text: 'chargeCard asks for stripe:paymentIntentCreate through rpc.invoke. The addon’s own function types are merged into your typed client, so the input and the result are checked like your own.', snippet: 'shopSecretUsage', focus: [["rpc.invoke('stripe:paymentIntentCreate'", '});']], main: true },

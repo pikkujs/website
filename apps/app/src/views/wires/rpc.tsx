@@ -1,5 +1,4 @@
 import React from 'react'
-import { Pk } from '@pikku/theme-brand'
 import Link from '@/components/site/Link'
 import Layout from '@/components/site/Layout'
 import { Close, Hero } from '@/components/Story/Hero'
@@ -21,11 +20,11 @@ function Can({ flip }: { flip: boolean }) {
   )
 }
 
-/** Two tin cans on a string: one function calling another by name, with the chameleon listening in. */
+/** Two tin cans on a string: one function calling another by name. */
 function CansArt() {
   return (
     <svg className="sh-art" viewBox="0 0 480 400" role="img" aria-labelledby="cansT">
-      <title id="cansT">Two tin cans joined by a string, like a children’s telephone. The left can is labelled sweepLowStock and the right onLowStock, and the string is labelled rpc.invoke. The Pikku chameleon sits on the string.</title>
+      <title id="cansT">Two tin cans joined by a string, like a children’s telephone. The left can is labelled sweepLowStock and the right onLowStock, and the string is labelled rpc.invoke.</title>
       <ellipse className="wash" cx="240" cy="200" rx="215" ry="140" />
       <Can flip={false} />
       <Can flip />
@@ -34,7 +33,6 @@ function CansArt() {
       <text className="mono" x="96" y="306" textAnchor="middle" style={{ fontSize: 12.5 }}>sweepLowStock</text>
       <text className="mono" x="386" y="306" textAnchor="middle" style={{ fontSize: 12.5 }}>onLowStock</text>
       <text className="hand" x="240" y="128" textAnchor="middle">“item-001 is low”</text>
-      <Pk x={198} y={152} width={84} height={84} color="var(--color-clay)" />
       <path className="ink ink-thin" d="M30 350 C 160 344, 320 354, 450 346" />
     </svg>
   )
@@ -77,7 +75,6 @@ function Lanes() {
                 <li key={s.label} className={s.main ? 'is-main' : undefined}>
                   {i > 0 && <span className="sh-lane-arrow"><span className="note">{l.via[i - 1]}</span></span>}
                   <span className="sh-lane-box">
-                    {s.main && <Pk size={28} color="var(--color-clay)" />}
                     {s.mono ? <code>{s.label}</code> : <span>{s.label}</span>}
                   </span>
                 </li>
@@ -134,7 +131,6 @@ export default function RPCPage() {
             </div>
           </section>
           <Close title="The functions can call each other. Now put an app on top.">
-            <Link to="/core/apps" className="btn-ink">Next: web, desktop and mobile apps</Link>
             <Link to="/docs/wiring/rpcs" className="btn-line">RPC in the docs</Link>
           </Close>
         </div>

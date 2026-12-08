@@ -283,7 +283,7 @@ export default function Home() {
             <a href="#one-function" className="btn-line">Follow one function</a>
           </Hero>
 
-          <ScrollStory
+          <ScrollStory mascot
             id="one-function"
             variant="list"
             title="It starts with one function."
@@ -292,7 +292,7 @@ export default function Home() {
             items={ANATOMY}
           />
 
-          <ScrollStory
+          <ScrollStory mascot
             id="one-call"
             alt
             title="Every call gets the same checks."
@@ -318,7 +318,7 @@ export default function Home() {
             lede="In the shop, the same cancelOrder is called by the web app, sits behind an HTTP route, is a tool for the operations agent and a node in drawn workflows. None of that changed the function."
             note="more on the Functions page"
           >
-            <Flow
+            <Flow mascot
               title="The ways into cancelOrder"
               stages={[
                 { title: 'Called from', chips: ['web app', 'POST /orders/:orderId/cancel', 'ops agent', 'workflow node', 'other functions'] },
@@ -356,7 +356,7 @@ export default function Home() {
             lede="pikku all writes a typed client from your exposed functions. The web app’s cancel button calls cancelOrder through it, so rename orderId and the app stops compiling until it is fixed. The same app is wrapped for desktop and phones with Tauri."
             note="no API layer to keep in step"
           >
-            <Flow
+            <Flow mascot
               title="From function to app"
               stages={[
                 { title: 'expose: true', lines: ['cancelOrder'], mono: true },
@@ -387,7 +387,7 @@ export default function Home() {
             lede="One command compiles the API, your built web app and SQLite support into a single Bun binary, with your migrations in a folder beside it. Copy the output to a machine and run it. Or put the API on Cloudflare, AWS or Azure and host the app as static files."
             note="one file, or the cloud"
           >
-            <Flow
+            <Flow mascot
               title="Shipping it"
               stages={[
                 { title: 'Your project', chips: ['functions', 'built web app', 'migrations'] },
@@ -468,7 +468,7 @@ export default function Home() {
             </div>
           </section>
 
-          <Close title="Write one function. Call it from everything.">
+          <Close mascot title="Write one function. Call it from everything.">
             <Link to="/getting-started" className="btn-ink">Get started</Link>
             <a href={GITHUB} className="btn-line">View on GitHub</a>
           </Close>

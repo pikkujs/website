@@ -1,5 +1,4 @@
 import React from 'react'
-import { Pk } from '@pikku/theme-brand'
 import Link from '@/components/site/Link'
 import Layout from '@/components/site/Layout'
 import { Close, Hero } from '@/components/Story/Hero'
@@ -9,7 +8,7 @@ import { Limits } from '@/components/Story/Limits'
 import { LIMITS, PROPERTIES, RUN } from './agent-page/content'
 import './agent-page/agent.css'
 
-/** A message arrives, the chameleon thinks, and reaches for a shelf of tools. */
+/** A message arrives, the agent thinks, and reaches for a shelf of tools. */
 function AgentArt() {
   const tools = [
     { y: 92, label: 'listItems' },
@@ -18,11 +17,10 @@ function AgentArt() {
   ]
   return (
     <svg className="sh-art" viewBox="0 0 480 400" role="img" aria-labelledby="agentT">
-      <title id="agentT">A speech bubble asking a question, the Pikku chameleon in the middle, and a shelf of tools labelled listItems, getOrder and agent, with arrows going back and forth between the chameleon and the shelf.</title>
+      <title id="agentT">A speech bubble asking a question, an agent drawn as a box in the middle, and a shelf of tools labelled listItems, getOrder and agent, with arrows going back and forth between the agent and the shelf.</title>
       <ellipse className="wash" cx="230" cy="200" rx="200" ry="150" />
       <path className="ink ink-fill" d="M20 40 L176 36 L178 104 L76 108 L52 132 L56 108 L22 108 Z" />
       <text className="hand" x="98" y="80" textAnchor="middle">where is my order?</text>
-      <Pk x={110} y={150} width={140} height={140} color="var(--color-clay)" />
       <path className="ink ink-fill" d="M316 66 L460 64 L462 300 L318 302 Z" />
       {tools.map((t) => (
         <g key={t.label}>
@@ -30,6 +28,12 @@ function AgentArt() {
           <text className="mono" x="390" y={t.y + 29} textAnchor="middle">{t.label}</text>
         </g>
       ))}
+      {/* the agent */}
+      <path className="ink ink-fill ink-clay" d="M120 168 L256 164 L258 288 L122 292 Z" />
+      <path className="ink ink-clay" d="M188 166 L189 142 M180 140 C 180 130, 198 130, 198 140 C 198 150, 180 150, 180 140" />
+      <path className="ink" d="M156 206 C 156 196, 170 196, 170 206 C 170 216, 156 216, 156 206 M208 205 C 208 195, 222 195, 222 205 C 222 215, 208 215, 208 205" />
+      <text className="hand" x="189" y="260" textAnchor="middle">agent</text>
+      <path className="ink ink-thin" d="M98 118 C 118 130, 132 144, 140 162 M130 154 L141 163 L142 149" />
       <path className="ink ink-clay" d="M262 196 C 284 184, 296 176, 312 170 M302 162 L314 170 L302 178" />
       <path className="ink ink-clay" d="M312 236 C 296 244, 282 248, 262 252 M272 244 L260 252 L272 260" />
       <text className="hand" x="288" y="226" textAnchor="middle">step</text>
@@ -102,7 +106,6 @@ export default function AgentPage() {
             </div>
           </section>
           <Close title="For jobs longer than one run, give it a workflow.">
-            <Link to="/wires/workflow" className="btn-ink">Workflows</Link>
             <Link to="/docs/wiring/ai-agents" className="btn-line">Agents in the docs</Link>
           </Close>
         </div>

@@ -2,10 +2,11 @@ import React from 'react'
 import Link from '@/components/site/Link'
 import Layout from '@/components/site/Layout'
 import { Close, Hero } from '@/components/Story/Hero'
-import { Flow, HowItWorks } from '@/components/Story/Figure'
+import { HowItWorks } from '@/components/Story/Figure'
 import { CodeFlipProvider } from '@/components/Story/ScrollStory'
 import { Timeline } from '@/components/Story/Timeline'
-import { FLOW, SECURITY_GROUPS, SETTING_GROUPS, STORY } from './addons-page/content'
+import { SECURITY_GROUPS, SETTING_GROUPS, STORY } from './addons-page/content'
+import { AddonsFigure } from './addons-page/Figure'
 
 /** A crate marked stripe being lowered into a slot in the app, its functions already wearing the namespace. */
 function CrateArt() {
@@ -57,9 +58,8 @@ export default function AddonsPage() {
           <HowItWorks
             title="An addon is a package of functions."
             lede="It ships functions, the services they need and the secrets they read. Wire it under a name and its functions join yours as name:function, typed, behind the scopes you set. Their secret store answers only for what they declared; your variables are not limited this way."
-            note="no client to write"
           >
-            <Flow mascot={false} title="From adding an addon to calling it" stages={FLOW} />
+            <AddonsFigure />
           </HowItWorks>
 
           <Timeline
@@ -92,8 +92,6 @@ export default function AddonsPage() {
           <Close
             mascot={false}
             title="Over two hundred are ready to wire. Next, give your functions an address."
-            back={{ to: '/core/secrets', label: 'Secrets and variables' }}
-            next={{ to: '/wires/http', label: 'HTTP' }}
           >
             <Link to="/addons" className="btn-ink">Browse the addons</Link>
             <Link to="/docs/addon/creating" className="btn-line">Make your own</Link>

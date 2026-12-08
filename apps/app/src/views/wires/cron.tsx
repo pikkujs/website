@@ -1,5 +1,4 @@
 import React from 'react'
-import { Pk } from '@pikku/theme-brand'
 import Link from '@/components/site/Link'
 import Layout from '@/components/site/Layout'
 import { Close, Hero } from '@/components/Story/Hero'
@@ -24,7 +23,7 @@ function ClockArt() {
   }).join(' ')
   return (
     <svg className="sh-art" viewBox="0 0 480 400" role="img" aria-labelledby="clockT">
-      <title id="clockT">A wall clock with its hands at six o’clock. Beside it a calendar card reads 0 6 * * *, every morning, and an arrow runs from it into a box marked fn. The Pikku chameleon sits under the clock.</title>
+      <title id="clockT">A wall clock with its hands at six o’clock. Beside it a calendar card reads 0 6 * * *, every morning, and an arrow runs from it into a box marked fn.</title>
       <ellipse className="wash" cx="240" cy="200" rx="215" ry="150" />
       <circle className="ink ink-fill" cx={cx} cy={cy} r="124" />
       <circle className="ink ink-thin" cx={cx} cy={cy} r="116" />
@@ -42,7 +41,6 @@ function ClockArt() {
       <path className="ink ink-clay" d="M398 190 C 402 214, 404 230, 404 248 M394 236 L404 250 L414 236" />
       <path className="ink ink-fill" d="M350 258 L456 255 L458 340 L352 343 Z" />
       <text className="fn" x="404" y="309" textAnchor="middle">fn</text>
-      <Pk x={44} y={300} width={92} height={92} color="var(--color-clay)" />
     </svg>
   )
 }
@@ -78,7 +76,6 @@ function Fields() {
           </ol>
           <div className="sh-cron-arrow" aria-hidden="true"><span className="note">every match</span></div>
           <div className="sh-cron-fn">
-            <Pk size={40} color="var(--color-clay)" />
             <strong className="display">dailySalesReport</strong>
             <span>runs at 06:00, by the server’s clock</span>
           </div>
@@ -131,7 +128,6 @@ export default function CronPage() {
             </div>
           </section>
           <Close title="It runs on time now. Next, when the world says so.">
-            <Link to="/wires/trigger" className="btn-ink">Next: triggers</Link>
             <Link to="/docs/wiring/scheduled-tasks" className="btn-line">Scheduled tasks in the docs</Link>
           </Close>
         </div>

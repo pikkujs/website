@@ -1,4 +1,3 @@
-import { Pk } from '@pikku/theme-brand'
 import Link from '@/components/site/Link'
 import Layout from '@/components/site/Layout'
 import { Close, Hero } from '@/components/Story/Hero'
@@ -15,7 +14,7 @@ const box = (x: number, y: number, w: number, h: number) =>
 function AzureHeroArt() {
   return (
     <svg className="sh-art" viewBox="0 0 480 400" role="img" aria-labelledby="azureT">
-      <title id="azureT">A Function App drawn as a large box with three lines of code inside it, app.http, app.storageQueue and app.timer. An arrow, a queue and a clock outside the box each point to their line. The Pikku chameleon sits on top of the box.</title>
+      <title id="azureT">A Function App drawn as a large box with three lines of code inside it, app.http, app.storageQueue and app.timer. An arrow, a queue and a clock outside the box each point to their line.</title>
       <ellipse className="wash" cx="250" cy="236" rx="214" ry="134" />
       {/* the function app */}
       <path className="ink ink-fill ink-clay" d={box(150, 96, 296, 252)} />
@@ -37,7 +36,6 @@ function AzureHeroArt() {
       <path className="ink" d="M80 278 L81 292 L92 298" />
       <path className="ink ink-clay ink-dash" d="M104 291 L148 290" />
       <text className="hand" x="80" y="338" textAnchor="middle">a schedule</text>
-      <Pk x={360} y={40} width={64} height={64} color="var(--color-clay)" />
     </svg>
   )
 }

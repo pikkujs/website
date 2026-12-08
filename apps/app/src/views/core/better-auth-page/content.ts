@@ -1,18 +1,10 @@
 import type { DeckItem } from '@/components/Story/Deck'
-import type { FlowStage } from '@/components/Story/Figure'
 
 /* Checked against the published @pikku/better-auth 0.12.67 (define-auth, auth-handler, auth-session,
    auth-session-stateless, stateless-cookie-default, resolve-session), @pikku/core 0.12.166 and @pikku/cli 0.12.221
    (functions/wirings/auth/serialize-auth-gen, commands/dev: the dev secret). */
 
 const DOCS = { to: '/docs/middleware/better-auth', label: 'Read more about Better Auth' }
-
-export const FLOW: FlowStage[] = [
-  { title: 'pikkuBetterAuth', lines: ['one exported const'], mono: true },
-  { title: 'The CLI writes', lines: ['/api/auth routes, session middleware, the secret'], via: 'read by' },
-  { title: 'A signed-in request', lines: ['its cookie becomes a session'], via: 'serves' },
-  { title: 'Your function', main: true, via: 'gives' },
-]
 
 /** Setting Better Auth up in the shop, from installing it to a function that knows who is calling. */
 export const STORY: DeckItem[] = [

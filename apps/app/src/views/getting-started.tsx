@@ -64,6 +64,16 @@ function StepCreate() {
           <span className={styles.dim}>✔ template downloaded · dependencies installed</span>,
           <span className={styles.dim}>→ cd my-app</span>,
         ]} />
+        <p className={styles.stepBody}>
+          Commands on this site are written as <code>pikku …</code>. On an Apple Silicon Mac,
+          install it once with Homebrew:
+        </p>
+        <Cmd lines={[<><span className={styles.prompt}>$</span> brew install pikkujs/pikku/pikku</>]} />
+        <p className={styles.stepBody}>
+          Anywhere else, use the copy in your project and put <code>bunx</code> in front, as
+          in <code>bunx pikku dev</code>. A project that doesn’t have it yet adds it first:
+        </p>
+        <Cmd lines={[<><span className={styles.prompt}>$</span> bun add -d @pikku/cli</>]} />
       </Wrap>
     </Section>
   );
@@ -156,21 +166,21 @@ function StepShip() {
           <div className={styles.shipCard}>
             <h3>Standalone</h3>
             <p>One self-contained server you run on infrastructure you control.</p>
-            <code>bunx pikku deploy apply -p standalone</code>
+            <code>pikku deploy apply -p standalone</code>
           </div>
           <div className={styles.shipCard}>
             <h3>Your cloud</h3>
             <p>Deploy to Cloudflare or AWS. Your account, your bill, no lock-in.</p>
-            <code>bunx pikku deploy apply -p cloudflare</code>
+            <code>pikku deploy apply -p cloudflare</code>
           </div>
           <div className={styles.shipCard}>
             <h3>Pikku Studio</h3>
             <p>Managed hosting with observability and an assistant that knows your system.</p>
-            <code>bunx pikku cloud deploy apply</code>
+            <code>pikku cloud deploy apply</code>
           </div>
         </div>
         <p className={styles.shipNote}>
-          Run <code>bunx pikku deploy plan</code> first to see exactly what will be created.
+          Run <code>pikku deploy plan</code> first to see exactly what will be created.
         </p>
       </Wrap>
     </Section>
@@ -222,7 +232,7 @@ export default function GettingStartedPage() {
   return (
     <Layout
       title="Getting Started"
-      description="From an empty folder to a running platform — create a project, run bunx pikku dev, and get a complete backend with database, auth, email and workflows."
+      description="From an empty folder to a running platform — create a project, run pikku dev, and get a complete backend with database, auth, email and workflows."
     >
       <PaperPage>
         <Hero />

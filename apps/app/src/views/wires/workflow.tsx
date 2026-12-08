@@ -1,5 +1,4 @@
 import React from 'react'
-import { Pk } from '@pikku/theme-brand'
 import Link from '@/components/site/Link'
 import Layout from '@/components/site/Layout'
 import { Close, Hero } from '@/components/Story/Hero'
@@ -19,7 +18,7 @@ function LedgerArt() {
   ]
   return (
     <svg className="sh-art" viewBox="0 0 480 400" role="img" aria-labelledby="ledgerT">
-      <title id="ledgerT">A run log with four steps, basket, order and payment ticked and finalise still open. A lightning bolt strikes beside it and an arrow loops back to the top, labelled replay. The Pikku chameleon sits at the bottom.</title>
+      <title id="ledgerT">A run log with four steps, basket, order and payment ticked and finalise still open. A lightning bolt strikes beside it and an arrow loops back to the top, labelled replay.</title>
       <ellipse className="wash" cx="230" cy="190" rx="190" ry="150" />
       <path className="ink ink-fill" d="M90 40 L330 36 L334 316 L92 320 Z" />
       <path className="ink" d="M90 66 C 170 63, 250 66, 331 62" />
@@ -35,7 +34,6 @@ function LedgerArt() {
       <path className="ink ink-fill ink-clay" d="M380 120 L356 186 L376 186 L360 246 L404 168 L382 168 L400 120 Z" />
       <path className="ink ink-clay" d="M372 266 C 420 240, 440 120, 400 70 C 380 46, 356 40, 340 44 M352 34 L338 44 L352 54" />
       <text className="hand" x="436" y="300" textAnchor="middle">replay</text>
-      <Pk x={2} y={300} width={84} height={84} color="var(--color-clay)" />
       <path className="ink ink-thin" d="M140 360 C 240 354, 360 364, 460 356" />
     </svg>
   )
@@ -144,8 +142,7 @@ export default function WorkflowPage() {
               <Limits items={LIMITS} more={{ to: '/docs/wiring/workflows/configuration', label: 'Storage and queues in the docs' }} />
             </div>
           </section>
-          <Close title="Then put an app in front of it.">
-            <Link to="/core/apps" className="btn-ink">Web, desktop and mobile apps</Link>
+          <Close title="Next, run things from a terminal.">
             <Link to="/docs/wiring/workflows" className="btn-line">Workflows in the docs</Link>
           </Close>
         </div>

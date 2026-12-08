@@ -148,8 +148,6 @@ export default function VersioningPage() {
           <Close
             mascot={false}
             title="Contracts hold. Next, ship only what each deploy needs."
-            back={{ to: '/core/virtual-users', label: 'Virtual users' }}
-            next={{ to: '/core/treeshaking', label: 'Tree-shaking' }}
           >
             <Link to="/docs/core-features/versioning" className="btn-line">Versioning in the docs</Link>
           </Close>

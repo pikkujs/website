@@ -1,18 +1,10 @@
 import type { DeckItem } from '@/components/Story/Deck'
-import type { FlowStage } from '@/components/Story/Figure'
 
 /* Checked against the published @pikku/cli 0.12.221 and @pikku/core 0.12.166: the `virtual-user` commands,
    run-virtual-user, the dispositions, the catalogue, executeVirtualUserRun and the schedule store. The shop's
    commands were run locally with a stand-in for the LLM. */
 
 const DOCS = { to: '/docs/core-features/virtual-users', label: 'Read more about virtual users' }
-
-export const FLOW: FlowStage[] = [
-  { title: 'A declared person', lines: ['roles, temperament, goals'] },
-  { title: 'Signs in', lines: ['a real session on your app'], via: 'then' },
-  { title: 'Works your API', main: true, lines: ['an LLM picks each action'], via: 'as them' },
-  { title: 'Findings', lines: ['what came back that should not have'], via: 'reports' },
-]
 
 /** One run from the command line, in the order it happens. */
 export const STORY: DeckItem[] = [

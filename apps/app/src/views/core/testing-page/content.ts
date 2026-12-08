@@ -1,5 +1,4 @@
 import type { DeckItem } from '@/components/Story/Deck'
-import type { FlowStage } from '@/components/Story/Figure'
 
 /* Checked against the published @pikku/cli 0.12.221, @pikku/test 0.12.1, @pikku/core 0.12.166 and
    @pikku/playwright 0.12.91: the `scenario run` options, scenario-surface (which binding runs), the scenario
@@ -7,14 +6,6 @@ import type { FlowStage } from '@/components/Story/Figure'
 
 const DOCS = { to: '/docs/core-features/scenarios', label: 'Read more about scenarios' }
 const RUNNING = { to: '/docs/core-features/scenarios#running-scenarios', label: 'Every flag, in the docs' }
-
-export const FLOW: FlowStage[] = [
-  { title: 'Feature', lines: ['a named group of scenarios'] },
-  { title: 'Scenario', main: true, lines: ['one story, told by signed-in people'], via: 'holds' },
-  { title: 'Steps', lines: ['an RPC, or a named given, when or then'], via: 'made of' },
-  { title: 'Surface', chips: ['default', 'browser', 'cli'], via: 'run on' },
-  { title: 'Report', lines: ['pass or fail, and an exit code'], via: 'gives' },
-]
 
 /** A scenario, from writing it to reading its result, in the order it happens. */
 export const STORY: DeckItem[] = [

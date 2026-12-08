@@ -227,7 +227,7 @@ export default function Detail({ spec }: { spec: Spec }): React.ReactNode {
      way anyone would type it — one clipped line reads as a broken page. */
   const snippet = gen
     ? `${gen.command.replace(/ --/g, ' \\\n  --')}\n\n# then, in your app\nwireAddon({ name: '${ns}' })`
-    : `# download the spec, then let the generator read it\nbunx pikku new addon <name> \\\n  --openapi ./spec.json`;
+    : `# download the spec, then let the generator read it\npikku new addon <name> \\\n  --openapi ./spec.json`;
 
   return (
     <Layout
@@ -297,7 +297,7 @@ export default function Detail({ spec }: { spec: Spec }): React.ReactNode {
                 <span className={addons.stepN}>Step 1</span>
                 <h2 className={addons.stepTitle}>Generate</h2>
                 <code className={addons.stepCode}>
-                  {gen?.command ?? 'bunx pikku new addon <name> --openapi ./spec.json'}
+                  {gen?.command ?? 'pikku new addon <name> --openapi ./spec.json'}
                 </code>
                 <p className={addons.stepBody}>
                   {spec.specUrl ? (

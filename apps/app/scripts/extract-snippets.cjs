@@ -200,6 +200,12 @@ const files   = findTsFiles(SUBMODULE_SRC)
 // Scenarios live beside src/, in packages/functions/test.
 const SCENARIO_DIR = path.join(TEMPLATE_ROOT, 'packages/functions/test')
 if (fs.existsSync(SCENARIO_DIR)) findTsFiles(SCENARIO_DIR, files)
+// The React emails package; its compiled messages and build output are generated.
+const EMAILS_DIR = path.join(TEMPLATE_ROOT, 'packages/emails/src')
+if (fs.existsSync(EMAILS_DIR)) {
+  findTsFiles(EMAILS_DIR, files)
+  for (let i = files.length - 1; i >= 0; i--) if (files[i].includes(`${path.sep}paraglide${path.sep}`)) files.splice(i, 1)
+}
 // Frontend snippets: every app's src/ plus its vite.config.ts.
 const APPS_DIR = path.join(TEMPLATE_ROOT, 'apps')
 if (fs.existsSync(APPS_DIR)) {
@@ -277,7 +283,7 @@ function printInterface(full, typeName) {
   return { error: `${typeName} is not closed` }
 }
 
-for (const [name, { file, keys, as, name: typeName, members }] of Object.entries(CONFIG_SNIPPETS)) {
+for (const [name, { file, keys, as, name: typeName, members, lang }] of Object.entries(CONFIG_SNIPPETS)) {
   if (origins[name]) {
     problems.push(`Duplicate snippet "${name}" in config-snippets.json (already from ${origins[name]})`)
     continue
@@ -292,7 +298,7 @@ for (const [name, { file, keys, as, name: typeName, members }] of Object.entries
     all[name] = fs.readFileSync(full, 'utf8').trimEnd()
     origins[name] = file
     // plain text: Prism's markup tokens use class names the site already styles (`tag`)
-    sources[name] = { path: file, lang: 'text' }
+    sources[name] = { path: file, lang: lang ?? 'text' }
     continue
   }
   if (as === 'interface') {
@@ -324,9 +330,9 @@ for (const [name, { file, keys, as, name: typeName, members }] of Object.entries
       else into = into[part] ??= {}
     }
   }
-  // a script calls the local `pikku`; typed by hand it needs bunx
+  // `pikku` is shown bare; /getting-started says how to get the command, with or without Homebrew
   all[name] = as === 'terminal'
-    ? values.map((v) => String(v).replace(/^pikku\b/, 'bunx pikku')).join('\n')
+    ? values.join('\n')
     : JSON.stringify(picked, null, 2)
   origins[name] = file
   sources[name] = { path: file, trimmed: true, lang: as === 'terminal' ? 'shell' : 'json' }

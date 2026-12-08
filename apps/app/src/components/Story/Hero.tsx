@@ -1,7 +1,5 @@
 import React from 'react'
 import { Pk } from '@pikku/theme-brand'
-import { ArrowLeft, ArrowRight } from 'lucide-react'
-import Link from '@/components/site/Link'
 import './story.css'
 
 /** The one hero shape for the homepage and every feature page: words on the left, a drawing on the right. */
@@ -48,18 +46,15 @@ export function SectionHead({ id, title, lede, note, children }: {
   )
 }
 
-type Page = { to: string; label: string }
 
 /**
  * The page's last word. Given `back` and `next`, it reads as a page in a run: where you came from on the left, where
  * the story goes on the right, and anything else (`children`) under the sentence.
  */
-export function Close({ title, children, mascot = true, back, next }: {
+export function Close({ title, children, mascot = false }: {
   title: React.ReactNode
   children: React.ReactNode
   mascot?: boolean
-  back?: Page
-  next?: Page
 }) {
   return (
     <section className="sh-close" aria-labelledby="h-close">
@@ -67,22 +62,6 @@ export function Close({ title, children, mascot = true, back, next }: {
         {mascot && <Pk size={72} color="var(--color-clay)" />}
         <h2 id="h-close" className="display sh-close-h">{title}</h2>
         <div className="sh-actions">{children}</div>
-        {(back || next) && (
-          <nav className="sh-pager" aria-label="Previous and next page">
-            {back && (
-              <Link to={back.to} className="sh-page sh-page-back">
-                <span className="note">back</span>
-                <strong className="display"><ArrowLeft size={22} aria-hidden="true" />{back.label}</strong>
-              </Link>
-            )}
-            {next && (
-              <Link to={next.to} className="sh-page sh-page-next">
-                <span className="note">next</span>
-                <strong className="display">{next.label}<ArrowRight size={22} aria-hidden="true" /></strong>
-              </Link>
-            )}
-          </nav>
-        )}
       </div>
     </section>
   )

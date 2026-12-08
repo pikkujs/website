@@ -1,5 +1,4 @@
 import React from 'react'
-import { Pk } from '@pikku/theme-brand'
 import Link from '@/components/site/Link'
 import Layout from '@/components/site/Layout'
 import { Close, Hero } from '@/components/Story/Hero'
@@ -13,7 +12,7 @@ import './gateway-page/gateway.css'
 function BubblesArt() {
   return (
     <svg className="sh-art" viewBox="0 0 480 400" role="img" aria-labelledby="bubT">
-      <title id="bubT">Three speech bubbles, labelled slack, web chat and your own adapter, each say something different. Their tails all point into one box marked fn. A reply bubble saying on its way comes back out of the box, and the Pikku chameleon sits beside it.</title>
+      <title id="bubT">Three speech bubbles, labelled slack, web chat and your own adapter, each say something different. Their tails all point into one box marked fn. A reply bubble saying on its way comes back out of the box.</title>
       <ellipse className="wash" cx="240" cy="200" rx="215" ry="155" />
       <path className="ink ink-fill" d="M18 46 L188 42 L190 96 L92 98 L74 118 L76 98 L20 100 Z" />
       <text className="hand" x="104" y="77" textAnchor="middle" style={{ fontSize: 19 }}>where is my order?</text>
@@ -32,7 +31,6 @@ function BubblesArt() {
       <path className="ink ink-fill ink-clay" d="M300 286 L452 282 L454 334 L404 336 L392 356 L388 336 L302 338 Z" />
       <text className="hand" x="378" y="317" textAnchor="middle">on its way!</text>
       <path className="ink ink-clay" d="M346 254 C 350 266, 360 272, 372 278 M358 280 L373 279 L366 266" />
-      <Pk x={384} y={58} width={88} height={88} color="var(--color-clay)" />
     </svg>
   )
 }
@@ -104,8 +102,7 @@ export default function GatewayPage() {
               <Limits id="h-limits" level="h2" items={LIMITS} />
             </div>
           </section>
-          <Close title="People can talk to it now. Next, so can an agent.">
-            <Link to="/wires/agent" className="btn-ink">Next: AI agents</Link>
+          <Close title="People can talk to it now. Next, so can their agents.">
             <Link to="/docs/wiring/gateway" className="btn-line">Gateways in the docs</Link>
           </Close>
         </div>

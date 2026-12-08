@@ -162,9 +162,7 @@ export default function TreeShakingPage() {
 
           <Close
             mascot={false}
-            title="Each unit builds only its services. Here is how you write them."
-            back={{ to: '/core/versioning', label: 'Versioning' }}
-            next={{ to: '/core/services', label: 'Services' }}
+            title="Each unit builds only its services. Next, where those units run."
           >
             <Link to="/docs/deploy" className="btn-line">Deploying in the docs</Link>
           </Close>

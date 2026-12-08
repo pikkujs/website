@@ -1,5 +1,4 @@
 import React from 'react'
-import { Pk } from '@pikku/theme-brand'
 import Link from '@/components/site/Link'
 import Layout from '@/components/site/Layout'
 import { Close, Hero } from '@/components/Story/Hero'
@@ -9,7 +8,7 @@ import { Limits } from '@/components/Story/Limits'
 import { LIMITS, PROPERTIES, STORY } from './mcp-page/content'
 import './mcp-page/mcp.css'
 
-/** A menu card of tools, resources and prompts, plugged in at /mcp, with the chameleon holding it out. */
+/** A menu card of tools, resources and prompts, plugged in at /mcp. */
 function MenuArt() {
   const sections = [
     { y: 112, head: 'tools', items: ['getItemForAI', 'update_stock'] },
@@ -18,7 +17,7 @@ function MenuArt() {
   ]
   return (
     <svg className="sh-art" viewBox="0 0 480 400" role="img" aria-labelledby="menuT">
-      <title id="menuT">A menu card headed /mcp lists tools, resources and prompts from the online shop. A plug on a cable leads into it from the left, and the Pikku chameleon holds the card out.</title>
+      <title id="menuT">A menu card headed /mcp lists tools, resources and prompts from the online shop. A plug on a cable leads into it from the left.</title>
       <ellipse className="wash" cx="270" cy="200" rx="200" ry="160" />
       <g transform="rotate(3 290 200)">
         <path className="ink ink-fill" d="M180 38 L432 42 L428 352 L184 348 Z" />
@@ -41,7 +40,6 @@ function MenuArt() {
       <path className="ink ink-fill" d="M130 192 L160 190 L162 224 L132 226 Z" />
       <path className="ink" d="M161 198 L180 197 M161 216 L181 215" />
       <text className="hand" x="70" y="290" textAnchor="middle">an AI client</text>
-      <Pk x={70} y={60} width={92} height={92} color="var(--color-clay)" />
     </svg>
   )
 }
@@ -70,7 +68,6 @@ function Menu() {
         <span className="note">whichever it picks, the same function runs, with the same checks</span>
       </div>
       <div className="sh-menu-core">
-        <Pk size={40} color="var(--color-clay)" />
         <strong className="display">your functions</strong>
       </div>
       <div className="sh-hosts">
@@ -127,7 +124,6 @@ export default function MCPPage() {
             </div>
           </section>
           <Close title="Other people’s agents can use it now. So can yours.">
-            <Link to="/wires/agent" className="btn-ink">Next: AI agents</Link>
             <Link to="/docs/wiring/mcp" className="btn-line">MCP in the docs</Link>
           </Close>
         </div>

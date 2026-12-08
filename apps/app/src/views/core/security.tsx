@@ -2,11 +2,11 @@ import React from 'react'
 import Link from '@/components/site/Link'
 import Layout from '@/components/site/Layout'
 import { Close, Hero } from '@/components/Story/Hero'
-import { HowItWorks, Nest } from '@/components/Story/Figure'
+import { HowItWorks } from '@/components/Story/Figure'
 import { CodeFlipProvider } from '@/components/Story/ScrollStory'
 import { Timeline } from '@/components/Story/Timeline'
 import { PIPELINE, PROPERTY_GROUPS } from './security-page/content'
-import './security.css'
+import { Gates } from './security-page/Gates'
 
 /** Calls from several ways in queue at one gate. */
 function GateArt() {
@@ -39,16 +39,6 @@ function GateArt() {
   )
 }
 
-const RINGS = [
-  { title: 'Rate limit', tag: 'HTTP and MCP · 429', text: 'Counted before anything else runs.' },
-  { title: 'Middleware', tag: 'global → route → wiring → function', text: 'Sign-in middleware turns a token, key or cookie into a session here.' },
-  { title: 'Session', tag: '401', text: 'Who is calling. A function that needs one and has none stops here.' },
-  { title: 'Read-only and scopes', tag: '403', text: 'What the session holds: every listed scope, and writes only if it may write.' },
-  { title: 'Feature flag', tag: '503', text: 'Whether the feature is on at all. Availability, not permission.' },
-  { title: 'Validation', text: 'The input is checked against its schema, so the next ring only sees good input.' },
-  { title: 'Permissions', tag: '403', text: 'This caller, on this data. They see the session and the validated input, but not secrets.' },
-]
-
 export default function SecurityPage() {
   return (
     <Layout>
@@ -64,17 +54,14 @@ export default function SecurityPage() {
             <Link to="/docs/core-features/permission-guards" className="btn-line">Read the docs</Link>
           </Hero>
           <HowItWorks
-            title="A call to cancelOrder meets these rings first."
-            lede={<>These checks need to know who is calling, so set that up first: <Link to="/core/better-auth">Better Auth</Link>, which the shop uses, or your own session middleware. Without one, nobody has a session and every function that needs one answers 401. In the shop, cancelOrder asks for the orders:cancel scope and an owner check, isOrderOwner. Rate limits are for HTTP and MCP, but the inner rings live in the function runner, so a queue job or an agent’s tool call gets the same session, scope and permission checks as a web request.</>}
-            note="each ring has its own refusal"
+            title="A call to cancelOrder meets these checks first."
+            lede={<>These checks need to know who is calling, so set that up first: <Link to="/core/better-auth">Better Auth</Link>, which the shop uses, or your own session middleware. Without one, nobody has a session and every function that needs one answers 401. In the shop, cancelOrder asks for the orders:cancel scope and an owner check, isOrderOwner. Rate limits are for HTTP and MCP, but the later checks live in the function runner, so a queue job or an agent’s tool call gets the same session, scope and permission checks as a web request.</>}
           >
-            <div className="sh-sec-nest">
-              <Nest mascot={false} title="The checks around a function, outermost first" rings={RINGS} centre="cancelOrder" />
-            </div>
+            <Gates />
           </HowItWorks>
           <Timeline
             id="what-it-does"
-            title="Then it goes in, one ring at a time."
+            title="Then it goes in, one check at a time."
             lede="Follow a call in, step by step, in the order the runner does it, mostly with the shop’s cancelOrder. Checks you have not set up are skipped."
             note="follow the call down"
             items={PIPELINE}
@@ -83,7 +70,7 @@ export default function SecurityPage() {
             id="properties"
             alt
             grouped
-            title="Each ring is a line of settings."
+            title="Each check is a line of settings."
             lede={<>On the function, on the wiring, across the app, and the helpers for signing in and writing checks. <Link to="/core/scopes">Scopes and roles</Link> have a page of their own, and so does <Link to="/core/addons#security">gating an addon</Link>.</>}
             note="most are one line"
             items={PROPERTY_GROUPS}
@@ -91,8 +78,6 @@ export default function SecurityPage() {
           <Close
             mascot={false}
             title="The checks are in place. Next, who holds orders:cancel?"
-            back={{ to: '/core/better-auth', label: 'Better Auth' }}
-            next={{ to: '/core/scopes', label: 'Scopes and roles' }}
           >
             <Link to="/docs/core-features/user-sessions" className="btn-line">Sessions in the docs</Link>
           </Close>

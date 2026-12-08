@@ -2,10 +2,11 @@ import React from 'react'
 import Link from '@/components/site/Link'
 import Layout from '@/components/site/Layout'
 import { Close, Hero } from '@/components/Story/Hero'
-import { Flow, HowItWorks } from '@/components/Story/Figure'
+import { HowItWorks } from '@/components/Story/Figure'
 import { CodeFlipProvider } from '@/components/Story/ScrollStory'
 import { Timeline } from '@/components/Story/Timeline'
-import { FLOW, SETTING_GROUPS, STORY } from './scopes-page/content'
+import { SETTING_GROUPS, STORY } from './scopes-page/content'
+import { ScopesFigure } from './scopes-page/Figure'
 
 /** A ring of keys, each tagged with a scope, hung from a hook marked with a role. */
 function KeysArt() {
@@ -56,9 +57,8 @@ export default function ScopesPage() {
           <HowItWorks
             title="A scope travels from your code to a session."
             lede={<>Scopes say what a caller may do at all; <Link to="/core/security">permissions</Link> say whether they may do it to this row. Grants are stored against Better Auth’s users, so <Link to="/core/better-auth">set that up first</Link>.</>}
-            note="all of them typed"
           >
-            <Flow mascot={false} title="From declaring a scope to checking it" stages={FLOW} />
+            <ScopesFigure />
           </HowItWorks>
 
           <Timeline
@@ -82,8 +82,6 @@ export default function ScopesPage() {
           <Close
             mascot={false}
             title="People are sorted. Next, the keys your server holds."
-            back={{ to: '/core/security', label: 'Permissions' }}
-            next={{ to: '/core/secrets', label: 'Secrets and variables' }}
           >
             <Link to="/docs/core-features/permission-guards" className="btn-line">Permissions in the docs</Link>
           </Close>

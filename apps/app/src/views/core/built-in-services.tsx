@@ -67,11 +67,10 @@ export default function BuiltInServicesPage() {
 
           <Close
             mascot={false}
-            title="Need something these don’t cover? There may be an addon for it."
-            back={{ to: '/core/services', label: 'Services' }}
-            next={{ to: '/addons', label: 'Addon catalogue' }}
+            title="You have the services. Next, what the build checks for you."
           >
             <Link to="/docs/api" className="btn-line">Service interfaces in the docs</Link>
+            <Link to="/addons" className="btn-line">Addon catalogue</Link>
           </Close>
         </div>
       </CodeFlipProvider>

@@ -2,10 +2,11 @@ import React from 'react'
 import Link from '@/components/site/Link'
 import Layout from '@/components/site/Layout'
 import { Close, Hero } from '@/components/Story/Hero'
-import { Flow, HowItWorks } from '@/components/Story/Figure'
+import { HowItWorks } from '@/components/Story/Figure'
 import { CodeFlipProvider } from '@/components/Story/ScrollStory'
 import { Timeline } from '@/components/Story/Timeline'
-import { FLOW, SETTING_GROUPS, STORY } from './testing-page/content'
+import { SETTING_GROUPS, STORY } from './testing-page/content'
+import { TestingFigure } from './testing-page/Figure'
 
 /** One script on a sheet, and the same lines read out to a browser window and to a terminal. */
 function ScriptArt() {
@@ -59,9 +60,8 @@ export default function TestingPage() {
           <HowItWorks
             title="Features, scenarios and steps."
             lede="A scenario is a story about your app, such as a shopper filling a basket. Its steps run as signed-in virtual users against a running server, so sign-in, permissions and validation are all part of the test. A feature groups scenarios."
-            note="no mocked app"
           >
-            <Flow mascot={false} title="From a feature to its report" stages={FLOW} />
+            <TestingFigure />
           </HowItWorks>
           <Timeline
             id="what-it-does"
@@ -82,8 +82,6 @@ export default function TestingPage() {
           <Close
             mascot={false}
             title="A scenario follows your script. Virtual users make up their own."
-            back={{ to: '/core/safety-net', label: 'Safety net' }}
-            next={{ to: '/core/virtual-users', label: 'Virtual users' }}
           >
             <Link to="/docs/core-features/scenarios" className="btn-line">Scenarios in the docs</Link>
           </Close>

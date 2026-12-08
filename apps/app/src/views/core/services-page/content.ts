@@ -1,5 +1,4 @@
 import type { DeckItem } from '@/components/Story/Deck'
-import type { FlowStage } from '@/components/Story/Figure'
 
 /* Checked against the published @pikku/core 0.12.166, @pikku/cli 0.12.221 and @pikku/inspector 0.12.126: the
    generated pikkuServices and pikkuWireServices wrappers (shadowing warning, partial return type),
@@ -7,13 +6,6 @@ import type { FlowStage } from '@/components/Story/Figure'
    the inspector's wire-service set (names on Services that SingletonServices lacks) and the generated services map. */
 
 const DOCS = { to: '/docs/core-features/services', label: 'Read more about services' }
-
-export const FLOW: FlowStage[] = [
-  { title: 'Shared services', lines: ['built once, when the app starts'] },
-  { title: 'Per-call services', lines: ['built for one call, only if it needs one'], via: 'then' },
-  { title: 'cancelOrder', main: true, via: 'by name' },
-  { title: 'Closed', lines: ['per-call services with a close() are closed when the call ends'], via: 'after' },
-]
 
 /** How cancelOrder gets its database and its queue, in the order it happens. */
 export const STORY: DeckItem[] = [

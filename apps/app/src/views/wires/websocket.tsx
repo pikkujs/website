@@ -1,5 +1,4 @@
 import React from 'react'
-import { Pk } from '@pikku/theme-brand'
 import Link from '@/components/site/Link'
 import Layout from '@/components/site/Layout'
 import { Close, Hero } from '@/components/Story/Hero'
@@ -13,7 +12,7 @@ import './websocket-page/websocket.css'
 function NoticeArt() {
   return (
     <svg className="sh-art" viewBox="0 0 480 400" role="img" aria-labelledby="noticeT">
-      <title id="noticeT">A box marked fn pins a note labelled order:o_1 to a board. Two open browser windows hear it, one over SSE and one over a WebSocket, and both now read shipped. The Pikku chameleon watches from below.</title>
+      <title id="noticeT">A box marked fn pins a note labelled order:o_1 to a board. Two open browser windows hear it, one over SSE and one over a WebSocket, and both now read shipped.</title>
       <ellipse className="wash" cx="240" cy="200" rx="215" ry="150" />
       {/* the publisher */}
       <path className="ink ink-fill" d="M34 64 L142 60 L145 146 L36 150 Z" />
@@ -41,7 +40,6 @@ function NoticeArt() {
       <path className="ink ink-clay ink-dash" d="M320 228 C 332 250, 338 270, 348 292" />
       <text className="mono" x="300" y="128" style={{ fontSize: 12 }}>SSE</text>
       <text className="mono" x="298" y="292" style={{ fontSize: 12 }}>ws</text>
-      <Pk x={60} y={262} width={110} height={110} color="var(--color-clay)" />
       <path className="ink ink-thin" d="M40 378 C 160 372, 300 382, 460 374" />
     </svg>
   )
@@ -69,7 +67,6 @@ function Hub() {
       <span className="rt-arrow rt-a2" aria-hidden="true"><span className="note">publish</span></span>
       <span className="rt-arrow rt-amob" aria-hidden="true"><span className="note">both meet at the topic</span></span>
       <div className="rt-card rt-centre">
-        <Pk size={44} color="var(--color-clay)" />
         <strong className="display">event hub</strong>
         <code>order:o_1</code>
         <span>everyone following it</span>
@@ -137,7 +134,6 @@ export default function WebSocketPage() {
             </div>
           </section>
           <Close title="The page hears it. People can hear it too, by email.">
-            <Link to="/core/email" className="btn-ink">Next: email</Link>
             <Link to="/docs/wiring/channels" className="btn-line">Channels in the docs</Link>
           </Close>
         </div>

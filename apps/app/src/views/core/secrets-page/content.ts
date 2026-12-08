@@ -1,5 +1,4 @@
 import type { DeckItem } from '@/components/Story/Deck'
-import type { FlowStage } from '@/components/Story/Figure'
 
 /* Checked against pikku origin/main: packages/core/src/wirings/{secret,variable,credential}/*.types.ts,
    packages/core/src/services/{secret-service,local-secrets,typed-secret-service,typed-variables-service,local-variables,
@@ -10,13 +9,6 @@ import type { FlowStage } from '@/components/Story/Figure'
 const SECRETS = { to: '/docs/core-features/secrets', label: 'Read more about secrets' }
 const VARIABLES = { to: '/docs/core-features/variables', label: 'Read more about variables' }
 const CREDENTIALS = { to: '/docs/wiring/credentials', label: 'Read more about credentials' }
-
-export const FLOW: FlowStage[] = [
-  { title: 'defineSecret', lines: ['STRIPE_SECRET_KEY'], mono: true },
-  { title: 'The secret store', lines: ['your env while you build, a vault in production'], via: 'lives in' },
-  { title: 'Your factory', lines: ['reveals it once, to build the client'], via: 'read by' },
-  { title: 'Your function', main: true, via: 'gives' },
-]
 
 /** The shop's Stripe key, from the declaration to the client that uses it. */
 export const STORY: DeckItem[] = [

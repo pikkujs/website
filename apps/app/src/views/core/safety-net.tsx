@@ -2,10 +2,11 @@ import React from 'react'
 import Link from '@/components/site/Link'
 import Layout from '@/components/site/Layout'
 import { Close, Hero } from '@/components/Story/Hero'
-import { Flow, HowItWorks } from '@/components/Story/Figure'
+import { HowItWorks } from '@/components/Story/Figure'
 import { CodeFlipProvider } from '@/components/Story/ScrollStory'
 import { Timeline } from '@/components/Story/Timeline'
 import { CATCH_GROUPS, COMMAND_GROUPS, TABLES } from './safety-net-page/content'
+import { SafetyNetFigure } from './safety-net-page/Figure'
 
 /** A function walking a tightrope over a net, the net knotted from the build's checks. */
 function NetArt() {
@@ -55,19 +56,8 @@ export default function SafetyNetPage() {
           <HowItWorks
             title="Everything is checked before it runs."
             lede="Pikku reads every function and wiring when it builds. Critical findings stop the build. Errors and warnings are reported, and you choose whether they fail it. The type-check and CI add their own checks on top."
-            note="three layers of no"
           >
-            <Flow
-              mascot={false}
-              title="From writing code to running it"
-              stages={[
-                { title: 'You write', lines: ['a function', 'its route and scopes'] },
-                { title: 'pikku all', chips: ['critical: stops', 'error', 'warning'], via: 'inspects' },
-                { title: 'Type-check', lines: ['undeclared scopes', 'wrong input types'], via: 'tsc' },
-                { title: 'CI', chips: ['pikku validate', 'versions check', '--fail-on-warn'], via: 'then' },
-                { title: 'Nothing ran yet', main: true, via: 'all before' },
-              ]}
-            />
+            <SafetyNetFigure />
           </HowItWorks>
 
           <Timeline
@@ -100,8 +90,6 @@ export default function SafetyNetPage() {
           <Close
             mascot={false}
             title="With the net in place, test how it behaves when it runs."
-            back={{ to: '/core/security', label: 'Permissions' }}
-            next={{ to: '/core/testing', label: 'Testing' }}
           >
             <Link to="/docs/pikku-cli/errors" className="btn-line">Every error code</Link>
           </Close>

@@ -1,4 +1,3 @@
-import { Pk } from '@pikku/theme-brand'
 import Link from '@/components/site/Link'
 import Layout from '@/components/site/Layout'
 import { Close, Hero } from '@/components/Story/Hero'
@@ -11,11 +10,11 @@ import { LIMITS, SETTINGS, STORY } from './standalone-page/content'
 const box = (x: number, y: number, w: number, h: number) =>
   `M${x} ${y + 1} L${x + w} ${y} L${x + w - 1} ${y + h} L${x + 1} ${y + h - 1} Z`
 
-/** One file, cut open to show what is packed inside, carried over to a small machine where the chameleon waits. */
+/** One file, cut open to show what is packed inside, carried over to a small machine. */
 function StandaloneHeroArt() {
   return (
     <svg className="sh-art" viewBox="0 0 480 400" role="img" aria-labelledby="standaloneT">
-      <title id="standaloneT">One file opened up to show the API, the web app, the cron and queue workers and the SQLite database packed inside it, with a dashed arrow carrying it to a small machine that the Pikku chameleon sits on.</title>
+      <title id="standaloneT">One file opened up to show the API, the web app, the cron and queue workers and the SQLite database packed inside it, with a dashed arrow carrying it to a small machine.</title>
       <ellipse className="wash" cx="230" cy="312" rx="210" ry="70" />
       {/* the file, with a folded corner */}
       <path className="ink ink-fill ink-clay" d="M34 40 L196 38 L236 78 L234 352 L36 351 Z" />
@@ -39,7 +38,6 @@ function StandaloneHeroArt() {
       <path className="ink ink-thin" d="M318 274 L432 273 M318 292 L432 293 M318 310 L392 309" />
       <path className="ink" d="M420 326 L424 327 M406 326 L410 327" />
       <text className="hand" x="375" y="378" textAnchor="middle">any machine</text>
-      <Pk x={336} y={186} width={66} height={66} color="var(--color-clay)" />
     </svg>
   )
 }

@@ -1,5 +1,4 @@
 import type { DeckItem } from '@/components/Story/Deck'
-import type { FlowStage } from '@/components/Story/Figure'
 
 /* Checked against the published @pikku/core 0.12.166 (scopes.js, function/function-runner.js, services/scope-service.d.ts,
    wirings/scope), @pikku/better-auth 0.12.67 (auth-session-scopes), @pikku/kysely 0.13.48 (schema/scope.schema:
@@ -8,13 +7,6 @@ import type { FlowStage } from '@/components/Story/Figure'
 
 const SCOPES = { to: '/docs/core-features/permission-guards', label: 'Read more about scopes and permissions' }
 const SERVICE = { to: '/docs/api/scope-service', label: 'The ScopeService interface' }
-
-export const FLOW: FlowStage[] = [
-  { title: 'defineScope', lines: ['orders:cancel'], mono: true },
-  { title: 'defineSystemRole', lines: ['support'], mono: true, via: 'in a' },
-  { title: 'session.scopes', lines: ['what this user was granted'], via: 'gives' },
-  { title: 'cancelOrder', main: true, via: 'opens' },
-]
 
 /** orders:cancel, from the declaration to the function that demands it. */
 export const STORY: DeckItem[] = [

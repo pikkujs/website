@@ -1,4 +1,3 @@
-import { Pk } from '@pikku/theme-brand'
 import Link from '@/components/site/Link'
 import Layout from '@/components/site/Layout'
 import { Close, Hero } from '@/components/Story/Hero'
@@ -15,7 +14,7 @@ const box = (x: number, y: number, w: number, h: number) =>
 function ServerlessHeroArt() {
   return (
     <svg className="sh-art" viewBox="0 0 480 400" role="img" aria-labelledby="serverlessT">
-      <title id="serverlessT">A sheet of paper labelled serverless.yml with dashed threads running from its lines to three Lambda boxes: one behind an HTTP route, one fed by a queue and one triggered by a clock. The Pikku chameleon holds the sheet.</title>
+      <title id="serverlessT">A sheet of paper labelled serverless.yml with dashed threads running from its lines to three Lambda boxes: one behind an HTTP route, one fed by a queue and one triggered by a clock.</title>
       <ellipse className="wash" cx="250" cy="220" rx="210" ry="150" />
       {/* the sheet */}
       <path className="ink ink-fill ink-clay" d="M40 56 L196 52 L200 346 L44 350 Z" />
@@ -39,7 +38,6 @@ function ServerlessHeroArt() {
       <circle className="ink ink-fill" cx="442" cy="302" r="17" />
       <path className="ink" d="M442 291 L443 302 L451 307" />
       <text className="hand" x="122" y="384" textAnchor="middle">written for you</text>
-      <Pk x={150} y={300} width={60} height={60} color="var(--color-clay)" />
     </svg>
   )
 }

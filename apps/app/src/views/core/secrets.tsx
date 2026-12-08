@@ -2,10 +2,11 @@ import React from 'react'
 import Link from '@/components/site/Link'
 import Layout from '@/components/site/Layout'
 import { Close, Hero } from '@/components/Story/Hero'
-import { Flow, HowItWorks } from '@/components/Story/Figure'
+import { HowItWorks } from '@/components/Story/Figure'
 import { CodeFlipProvider } from '@/components/Story/ScrollStory'
 import { Timeline } from '@/components/Story/Timeline'
-import { FLOW, SETTING_GROUPS, STORY } from './secrets-page/content'
+import { SETTING_GROUPS, STORY } from './secrets-page/content'
+import { SecretsFigure } from './secrets-page/Figure'
 import './secrets-page/secrets.css'
 
 /** A safe with a tag naming the secret, and a log slip beside it that only ever prints [secret]. */
@@ -60,9 +61,8 @@ export default function SecretsPage() {
           <HowItWorks
             title="A secret goes in one door and out as a client."
             lede="You declare a secret in code, keep its value in a secret store, and read it in the factory that builds the client using it. Functions get the client. Settings that are not secret, such as a URL or a threshold, are variables, and functions read those directly."
-            note="the key stays out of it"
           >
-            <Flow mascot={false} title="From a declared secret to a function" stages={FLOW} />
+            <SecretsFigure />
           </HowItWorks>
 
           <Timeline
@@ -86,8 +86,6 @@ export default function SecretsPage() {
           <Close
             mascot={false}
             title="An addon declares the secrets its secret store will answer for."
-            back={{ to: '/core/scopes', label: 'Scopes and roles' }}
-            next={{ to: '/core/addons', label: 'Addons' }}
           >
             <Link to="/docs/core-features/variables" className="btn-line">Variables in the docs</Link>
           </Close>
