@@ -147,7 +147,7 @@ export default function VersioningPage() {
 
           <Close
             mascot={false}
-            title="Contracts hold. Next, ship only what each deploy needs."
+            title="Contracts hold. Next, the webhooks your shop takes in and sends out."
           >
             <Link to="/docs/core-features/versioning" className="btn-line">Versioning in the docs</Link>
           </Close>

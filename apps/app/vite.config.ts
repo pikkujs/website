@@ -32,7 +32,7 @@ const contentPages = () => {
   return out
 }
 
-/** Every addon and OpenAPI detail page, so the prerender writes them (the browse tables are client-filled, the crawler cannot find them). */
+/** Every addon and OpenAPI detail page, so the prerender writes them (the connectors are client-filled, the crawler cannot find them). */
 const catalogPages = () => {
   const out: { path: string }[] = []
   const readJson = (f: string) => JSON.parse(fs.readFileSync(path.resolve(import.meta.dirname, f), 'utf8'))
@@ -56,6 +56,18 @@ const genData = (): Plugin => {
   }
 }
 
+/** The dev server does not serve public/<dir>/index.html for <dir>, as the static host does: do it for the /openapis redirect. */
+const devRedirects = (): Plugin => ({
+  name: 'dev-redirects',
+  apply: 'serve',
+  configureServer(server) {
+    server.middlewares.use((req, _res, next) => {
+      req.url = req.url?.replace(/^\/openapis\/?(?=\?|$)/, '/openapis/index.html')
+      next()
+    })
+  },
+})
+
 /** These are only imported inside client effects; keep their chunks (mermaid alone is ~6 MB) out of the SSR bundle. */
 const CLIENT_ONLY = ['mermaid', 'react-apexcharts', 'apexcharts', 'asciinema-player', '@stackblitz/sdk']
 const clientOnly = (): Plugin => ({
@@ -76,12 +88,14 @@ export default defineConfig({
   define: isBuild ? { 'import.meta.env.VITE_CATALOGUE_SOURCE': JSON.stringify('registry') } : {},
   plugins: [
     genData(),
+    devRedirects(),
     clientOnly(),
     fumadocsMdx(await import('./source.config') as any),
     tailwindcss(),
     tanstackStart({
       pages: [{ path: '/search-index.json' }, ...contentPages(), ...(isBuild ? [] : catalogPages())],
-      prerender: { enabled: true, crawlLinks: true, autoSubfolderIndex: true, concurrency: 8, failOnError: false },
+      // the search page links the spec of a ready addon; spec pages stay on demand in a build, like the rest of them
+      prerender: { enabled: true, crawlLinks: true, autoSubfolderIndex: true, concurrency: 8, failOnError: false, ...(isBuild ? { filter: (page: { path: string }) => !page.path.startsWith('/openapis/') } : {}) },
     }),
     viteReact(),
     // order matters: both must run AFTER the prerender post-build

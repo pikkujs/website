@@ -267,3 +267,88 @@ export const PrivateArt = () => (
     <Hand x={120} y={22} size={19}>email · pii</Hand>
   </Art>
 )
+
+/** Your app and a server far off, joined by one line carrying a token. */
+export const RemoteArt = () => (
+  <Art>
+    <path className="ink ink-fill" d={box(14, 30, 72, 70)} />
+    <path className="ink ink-thin" d="M26 50 H74 M26 66 H66 M26 82 H58" />
+    <path className="ink ink-fill" d={box(160, 18, 66, 40)} />
+    <path className="ink ink-fill" d={box(160, 64, 66, 40)} />
+    <path className="ink ink-pig" d="M172 38 H176 M172 84 H176" />
+    <path className="ink ink-dash" d="M88 64 C 112 40, 132 86, 158 60" />
+    <path className="ink ink-fill ink-pig" d={box(108, 52, 26, 18)} />
+    <Hand x={50} y={126} size={19}>your app</Hand>
+    <Hand x={193} y={128} size={19}>its server</Hand>
+  </Art>
+)
+
+/** The safety net: a few calls falling, caught before they reach the ground. */
+export const NetArt = () => (
+  <Art>
+    <path className="ink ink-fill" d={box(30, 12, 56, 24)} />
+    <path className="ink ink-fill ink-pig" d={box(150, 22, 64, 24)} />
+    <path className="ink ink-thin" d="M58 40 V58 M182 50 V64" />
+    <path className="ink" d="M14 70 C 70 104, 170 104, 226 70" />
+    <path className="ink ink-thin" d="M40 84 L64 70 M64 92 L96 72 M96 98 L130 74 M130 98 L162 74 M162 92 L192 72 M192 84 L214 72 M40 84 L66 98 M64 72 L100 98 M96 74 L132 98 M130 74 L166 96 M162 74 L196 90" />
+    <Hand x={120} y={132} size={19}>caught at build time</Hand>
+  </Art>
+)
+
+/** A scenario written as steps, each ticked as it runs. */
+export const TestsArt = () => (
+  <Art>
+    <path className="ink ink-fill" d={box(40, 10, 160, 112)} />
+    {[30, 56, 82].map((y, i) => (
+      <g key={y}>
+        <path className={`ink${i < 3 ? ' ink-pig' : ''}`} d={`M54 ${y + 2} L60 ${y + 8} L70 ${y - 4}`} />
+        <path className="ink ink-thin" d={`M82 ${y + 2} H${172 - i * 18}`} />
+      </g>
+    ))}
+    <Hand x={120} y={116} size={18}>given · when · then</Hand>
+  </Art>
+)
+
+/** An answer with a grade written beside it. */
+export const ScoresArt = () => (
+  <Art>
+    <path className="ink ink-fill" d="M16 22 C 60 14, 130 16, 156 24 C 166 46, 166 74, 154 90 C 120 96, 80 96, 56 94 L 34 116 L 40 92 C 24 88, 16 84, 14 78 C 8 60, 8 40, 16 22 Z" />
+    <path className="ink ink-thin" d="M34 46 H138 M34 64 H120" />
+    <ellipse className="ink ink-pig" cx="196" cy="62" rx="30" ry="22" />
+    <Hand x={196} y={70} size={22} pig>0.9</Hand>
+    <Hand x={196} y={124} size={18}>graded later</Hand>
+  </Art>
+)
+
+/** A signed letter arriving on the left, a queue in the middle, and one leaving on the right. */
+export const WebhooksArt = () => (
+  <Art>
+    <path className="ink ink-fill" d={box(10, 40, 50, 34)} />
+    <path className="ink" d="M11 41 L35 60 L59 40" />
+    <path className="ink ink-pig" d="M64 58 C 74 56, 80 60, 90 58 M82 51 L91 58 L83 65" />
+    {[0, 1, 2].map((i) => (
+      <path key={i} className={`ink ink-fill${i === 2 ? ' ink-pig' : ''}`} d={box(98 + i * 15, 44, 11, 28)} />
+    ))}
+    <path className="ink ink-pig" d="M146 58 C 156 56, 162 60, 172 58 M164 51 L173 58 L165 65" />
+    <g transform="rotate(-8 204 56)">
+      <path className="ink ink-fill" d={box(178, 40, 50, 34)} />
+      <path className="ink" d="M179 41 L203 60 L227 40" />
+    </g>
+    <Hand x={35} y={110}>in</Hand>
+    <Hand x={120} y={110}>queued</Hand>
+    <Hand x={204} y={110} pig>signed</Hand>
+  </Art>
+)
+
+/** A React component on the left, the finished email on the right. */
+export const EmailArt = () => (
+  <Art>
+    <path className="ink ink-fill" d={box(18, 18, 84, 92)} />
+    <Hand x={60} y={44}>{'<Email />'}</Hand>
+    <path className="ink ink-thin" d="M32 64 H88 M32 78 H76 M32 92 H82" />
+    <path className="ink ink-pig" d="M110 64 C 124 61, 134 67, 148 64 M139 56 L149 64 L140 72" />
+    <path className="ink ink-fill" d={box(158, 36, 66, 46)} />
+    <path className="ink ink-pig" d="M159 37 L191 62 L223 36" />
+    <Hand x={191} y={110}>sent</Hand>
+  </Art>
+)

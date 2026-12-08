@@ -1,6 +1,7 @@
 {
   "cmd-addons-search": { "as": "terminal", "file": "package.json", "keys": ["scripts.addons:search"] },
   "cmd-addons-add": { "as": "terminal", "file": "package.json", "keys": ["scripts.addons:add"] },
+  "cmd-addons-openapi": { "as": "terminal", "file": "package.json", "keys": ["scripts.addons:openapi"] },
   "cmd-addon-new": { "as": "terminal", "file": "package.json", "keys": ["scripts.addon:new"] },
   "cmd-auth-install": { "as": "terminal", "file": "package.json", "keys": ["scripts.auth:install"] },
   "cmd-auth-tables": { "as": "terminal", "file": "package.json", "keys": ["scripts.db:generate", "scripts.db:migrate"] },
@@ -157,5 +158,11 @@
   "api-trigger-service": { "as": "interface", "file": "node_modules/@pikku/core/dist/services/trigger-service.d.ts", "name": "TriggerService" },
   "api-incoming-webhooks": { "as": "interface", "file": "node_modules/@pikku/core/dist/services/incoming-webhook-service.d.ts", "name": "IncomingWebhookService", "members": ["accept", "recordAttempt", "listReceipts", "getReceipt"] },
   "api-trigger-sources": { "as": "interface", "file": "node_modules/@pikku/core/dist/services/trigger-source-store.d.ts", "name": "TriggerSourceStore" },
-  "api-lease": { "as": "interface", "file": "node_modules/@pikku/core/dist/services/lease-service.d.ts", "name": "LeaseService" }
+  "api-lease": { "as": "interface", "file": "node_modules/@pikku/core/dist/services/lease-service.d.ts", "name": "LeaseService" },
+  "cmd-webhooks-dev": { "as": "terminal", "file": "package.json", "keys": ["scripts.webhooks:dev"] },
+  "api-send-webhook": { "as": "interface", "file": "node_modules/@pikku/core/dist/services/webhook-service.d.ts", "name": "SendWebhookInput" },
+  "api-webhook-config": { "as": "interface", "file": "node_modules/@pikku/core/dist/services/webhook-service.d.ts", "name": "WebhookServiceConfig" },
+  "api-audit-log": { "as": "interface", "file": "node_modules/@pikku/core/dist/services/audit-service.d.ts", "name": "AuditLog" },
+  "api-audit-event": { "as": "interface", "file": "node_modules/@pikku/core/dist/services/audit-service.d.ts", "name": "AuditEvent" },
+  "api-kysely-audit": { "as": "interface", "file": "node_modules/@pikku/kysely/dist/src/kysely-audit-service.d.ts", "name": "KyselyAuditService", "members": ["init", "audit", "write", "query", "facets"] }
 }

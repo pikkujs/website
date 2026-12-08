@@ -77,7 +77,7 @@ export default function EmailPage() {
           />
           <Close
             mascot={false}
-            title="Emails go out after the work. Queues are how the work waits."
+            title="Email is one service you plug in. Next, the others Pikku knows by name."
           >
             <Link to="/docs/frontend/i18n" className="btn-line">Translations in the docs</Link>
           </Close>

@@ -3,16 +3,19 @@ import Link from '@/components/site/Link';
 import useBaseUrl from '@/components/site/useBaseUrl';
 import styles from './wall.module.css';
 
-/** One thing on the wall — an addon, or an OpenAPI specification. */
+/** One thing on the wall: an addon (already built) or a connector (an OpenAPI spec). */
 export interface WallItem {
   id: string;
+  kind: 'addon' | 'connector';
   title: string;
-  /** The line under the name: a package name, or a provider. */
+  /** The line under the name: a package name, or a spec name. */
   subtitle?: string;
-  /** Sits in the tile's top corner — a function or operation count. */
-  count?: number;
+  /** A function or operation count. */
+  meta?: string;
+  /** The other way to get the same service: a ready addon's spec, or a spec's ready addon. */
+  also?: { label: string; title: string; href: string }[];
   logo?: string;
-  href?: string;
+  href: string;
   /** Absolute, already-hosted logo URLs skip useBaseUrl. */
   externalLogo?: boolean;
 }
@@ -54,6 +57,11 @@ export function Mark({
           width={size}
           height={size}
           onError={() => setBroken(true)}
+          onLoad={(e) => {
+            // apis.guru also answers 200 with that "no logo" drawing under a real-looking URL; its size gives it away
+            const { naturalWidth, naturalHeight } = e.currentTarget;
+            if (logo.includes('api.apis.guru') && naturalWidth === 250 && naturalHeight === 150) setBroken(true);
+          }}
         />
       ) : (
         <span className={styles.initials}>{initials(title)}</span>
@@ -63,25 +71,30 @@ export function Mark({
 }
 
 export function Tile({ item }: { item: WallItem }): React.ReactNode {
-  const body = (
-    <>
-      <Mark title={item.title} logo={item.logo} external={item.externalLogo} />
-      {typeof item.count === 'number' && (
-        <span className={styles.tileCount}>{item.count}</span>
-      )}
-      <span className={styles.tileText}>
-        <span className={styles.tileName}>{item.title}</span>
-        {item.subtitle && <span className={styles.tileSub}>{item.subtitle}</span>}
-      </span>
-    </>
-  );
-
-  // The name is clamped to two lines in the tile, so carry the full one.
-  if (!item.href) return <div className={styles.tile} title={item.title}>{body}</div>;
   return (
-    <Link className={styles.tile} to={item.href} title={item.title}>
-      {body}
-    </Link>
+    <div className={styles.tile} data-kind={item.kind}>
+      {/* The name is clamped to two lines in the tile, so carry the full one. */}
+      <Link className={styles.tileMain} to={item.href} title={item.title}>
+        <span className={styles.tileTop}>
+          <Mark title={item.title} logo={item.logo} external={item.externalLogo} />
+          <span className={styles.kind}>{item.kind === 'addon' ? 'Addon' : 'Connector'}</span>
+        </span>
+        <span className={styles.tileText}>
+          <span className={styles.tileName}>{item.title}</span>
+          {item.subtitle && <span className={styles.tileSub}>{item.subtitle}</span>}
+          {item.meta && <span className={styles.tileMeta}>{item.meta}</span>}
+        </span>
+      </Link>
+      {item.also && (
+        <span className={styles.also}>
+          {item.also.map((link) => (
+            <Link key={link.href} to={link.href} title={link.title} aria-label={`${link.label}: ${link.title}`}>
+              {link.label}
+            </Link>
+          ))}
+        </span>
+      )}
+    </div>
   );
 }
 
@@ -97,50 +110,11 @@ export function Tiles({ items }: { items: WallItem[] }): React.ReactNode {
   );
 }
 
-/** A filter row: one chip per group, plus an "All" that clears the filter. */
-export function Chips({
-  groups,
-  active,
-  total,
-  onChange,
-}: {
-  groups: { key: string; label: string; count: number }[];
-  active: string | null;
-  total: number;
-  onChange: (key: string | null) => void;
-}): React.ReactNode {
-  return (
-    <div className={styles.chips}>
-      <button
-        type="button"
-        className={styles.chip}
-        aria-pressed={active === null}
-        onClick={() => onChange(null)}
-      >
-        All
-        <span className={styles.chipCount}>{total}</span>
-      </button>
-      {groups.map((group) => (
-        <button
-          key={group.key}
-          type="button"
-          className={styles.chip}
-          aria-pressed={active === group.key}
-          onClick={() => onChange(active === group.key ? null : group.key)}
-        >
-          {group.label}
-          <span className={styles.chipCount}>{group.count}</span>
-        </button>
-      ))}
-    </div>
-  );
-}
-
 export function Band({ band }: { band: WallBand }): React.ReactNode {
   return (
     <section className={styles.band}>
       <div className={styles.bandHead}>
-        <h2 className={styles.bandName}>{band.label}</h2>
+        <h3 className={styles.bandName}>{band.label}</h3>
         <span className={styles.bandRule} />
         <span className={styles.bandCount}>{band.items.length}</span>
       </div>

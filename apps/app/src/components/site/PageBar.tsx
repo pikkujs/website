@@ -3,36 +3,52 @@ import { ArrowLeft, ArrowRight } from 'lucide-react'
 import './page-bar.css'
 
 /* Back and next on every feature page, stuck to the bottom of the screen. This list is the one
-   place the reading order lives. */
+   place the reading order lives; it follows the feature groups and their order in nav-data.ts. */
 
 const ORDER: [path: string, label: string][] = [
+  // Write it once
   ['/core/function', 'Functions'],
+  ['/core/services', 'Services'],
+  ['/core/versioning', 'Versioning'],
+  // Platform
+  ['/core/webhooks', 'Webhooks'],
+  ['/core/email', 'Email'],
+  ['/core/built-in-services', 'Built-in services'],
+  ['/core/treeshaking', 'Tree-shaking'],
+  // Addons
+  ['/extend', 'Addons'],
+  ['/extend/connectors', 'Connectors'],
+  ['/extend/reuse', 'Your own addons'],
+  ['/extend/security', 'Addon security'],
+  ['/extend/remote', 'Remote addons'],
+  // Database
   ['/core/database', 'Database'],
-  ['/core/better-auth', 'Better Auth'],
-  ['/core/security', 'Permissions'],
-  ['/core/scopes', 'Scopes and roles'],
-  ['/core/secrets', 'Secrets and variables'],
-  ['/core/addons', 'Addons'],
+  // Build the apps on top
+  ['/clients/apps', 'Apps'],
+  ['/clients/cli', 'CLI'],
+  // Call it from anywhere
   ['/wires/http', 'HTTP'],
   ['/wires/websocket', 'WebSockets'],
-  ['/core/email', 'Email'],
+  ['/wires/rpc', 'RPC'],
+  ['/wires/mcp', 'MCP'],
+  ['/wires/gateway', 'Chat gateways'],
   ['/wires/queue', 'Queues'],
   ['/wires/cron', 'Scheduled tasks'],
   ['/wires/trigger', 'Triggers'],
-  ['/wires/gateway', 'Chat gateways'],
-  ['/wires/mcp', 'MCP'],
   ['/wires/agent', 'AI agents'],
   ['/wires/workflow', 'Workflows'],
-  ['/wires/rpc', 'RPC'],
-  ['/clients/apps', 'Apps'],
-  ['/clients/cli', 'CLI'],
-  ['/core/services', 'Services'],
-  ['/core/built-in-services', 'Built-in services'],
+  // Keep it safe
+  ['/core/better-auth', 'Better Auth'],
+  ['/core/security', 'Permissions'],
+  ['/core/scopes', 'Scopes and roles'],
+  ['/core/audit', 'Audit'],
+  ['/core/secrets', 'Secrets and variables'],
   ['/core/safety-net', 'Safety net'],
+  // Test it
   ['/core/testing', 'Testing'],
   ['/core/virtual-users', 'Virtual users'],
-  ['/core/versioning', 'Versioning'],
-  ['/core/treeshaking', 'Tree-shaking'],
+  ['/core/scorers', 'Scorers and judges'],
+  // Ship it and watch it
   ['/deploy/standalone', 'Standalone'],
   ['/deploy/cloudflare', 'Cloudflare'],
   ['/deploy/serverless', 'AWS Lambda'],

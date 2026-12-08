@@ -1,67 +1,134 @@
-import { AppWindow, Lock, LogIn, UserCog, Code2, Mail, ShieldCheck, Wrench, Shield, GitBranch, Scissors, Package, Key, Puzzle, Gauge, Cloud, Server, Globe, Box, Scale, FlaskConical, Users, Database } from 'lucide-react'
-import type { LucideIcon } from 'lucide-react'
-import { wireTypes, wireCategories, type WireCategory } from '@/data/wireTypes'
+import { AppWindow, Blocks, Box, Cloud, Code2, Database, FlaskConical, Gauge, GitBranch, Globe, Key, LayoutGrid, Lock, LogIn, Mail, Package, Plug, Puzzle, Scale, Scissors, ScrollText, Server, Shield, ShieldCheck, UserCog, Users, Webhook, Wrench } from 'lucide-react'
+import type { FC } from 'react'
+import { BotIcon, CLIIcon, CronIcon, GatewayIcon, HttpIcon, MCPIcon, QueueIcon, RPCIcon, TriggerIcon, WebSocketIcon, WorkflowIcon } from '@/components/WiringIcons'
 
-export type MenuEntry = { id: string; label: string; description: string; url: string; icon: LucideIcon | React.FC<{ className?: string; size?: number }> }
+/* The one place the features are grouped. The mega menu, the mobile sheet, /features and the homepage's group
+   headings all read from here. The reading order of the pages themselves lives in PageBar.tsx and follows it. */
 
-export const coreEntries: MenuEntry[] = [
-  { id: 'function', label: 'Functions', description: 'One function, many ways in', url: '/core/function', icon: Code2 },
-  { id: 'database', label: 'Database', description: 'Tables, migrations, typed queries', url: '/core/database', icon: Database },
-  { id: 'services', label: 'Services', description: 'Service lookup with tree-shaking', url: '/core/services', icon: Wrench },
-  { id: 'safety-net', label: 'Safety net', description: 'What the build catches before anything runs', url: '/core/safety-net', icon: ShieldCheck },
-  { id: 'email', label: 'Email', description: 'Typed templates, your own provider', url: '/core/email', icon: Mail },
-  { id: 'versioning', label: 'Versioning', description: 'Contract hashing & CI enforcement', url: '/core/versioning', icon: GitBranch },
-]
-/** What people run: the apps and the command line. CLI keeps its wire's name and icon. */
-export const clientEntries: MenuEntry[] = [
-  { id: 'apps', label: 'Apps', description: 'Web, desktop and mobile, typed end to end', url: '/clients/apps', icon: AppWindow },
-  ...(wireTypes.filter((w) => w.url.startsWith('/clients/')) as MenuEntry[]),
-]
-export const securityEntries: MenuEntry[] = [
-  { id: 'better-auth', label: 'Better Auth', description: 'Sign-in and sessions, set up first', url: '/core/better-auth', icon: LogIn },
-  { id: 'permissions', label: 'Permissions', description: 'The checks before your code', url: '/core/security', icon: Shield },
-  { id: 'scopes', label: 'Scopes and roles', description: 'What a caller may do', url: '/core/scopes', icon: UserCog },
-  { id: 'secrets', label: 'Secrets', description: 'Typed keys and variables', url: '/core/secrets', icon: Key },
-  { id: 'addon-security', label: 'Addon security', description: 'Who may call one, what it reads', url: '/core/addons#security', icon: Lock },
-]
-export const testingEntries: MenuEntry[] = [
-  { id: 'testing', label: 'Tests', description: 'Features, scenarios and steps', url: '/core/testing', icon: FlaskConical },
-  { id: 'virtual-users', label: 'Virtual users', description: 'An LLM uses your app, in character', url: '/core/virtual-users', icon: Users },
-]
-export const deploymentEntries: MenuEntry[] = [
-  { id: 'deploy-cloudflare', label: 'Cloudflare Workers', description: 'One-command deploy to the edge', url: '/deploy/cloudflare', icon: Cloud },
-  { id: 'deploy-serverless', label: 'AWS Serverless', description: 'Lambda + SQS + EventBridge (beta)', url: '/deploy/serverless', icon: Server },
-  { id: 'deploy-azure', label: 'Azure Functions', description: 'HTTP, queue and timer triggers (beta)', url: '/deploy/azure', icon: Globe },
-  { id: 'deploy-standalone', label: 'Standalone', description: 'One binary, frontend included, self-hosted', url: '/deploy/standalone', icon: Box },
-]
-export const platformEntries: MenuEntry[] = [
-  { id: 'treeshaking', label: 'Tree-Shaking', description: 'Filter & deploy only what you need', url: '/core/treeshaking', icon: Scissors },
-  { id: 'built-in-services', label: 'Built-in Services', description: 'Every interface & provider', url: '/core/built-in-services', icon: Package },
-  { id: 'addons', label: 'Addons', description: 'Extend with npm packages', url: '/core/addons', icon: Puzzle },
-  { id: 'benchmarks', label: 'Benchmarks', description: 'Real-world performance numbers', url: '/benchmarks', icon: Gauge },
-]
-/** Pages that sit in a wire category's column without being a wire. */
-export const categoryExtras: Partial<Record<WireCategory, MenuEntry[]>> = {
-  'AI & Orchestration': [
-    { id: 'scorers', label: 'Scorers & Judges', description: 'Grade agent runs in tests and in production', url: '/wires/agent#scoring', icon: Scale },
-  ],
+export type FeatureIcon = FC<{ className?: string; size?: number }>
+export type MenuEntry = { id: string; label: string; description: string; url: string; icon: FeatureIcon; badge?: string }
+export type GroupId = 'write' | 'platform' | 'addons' | 'data' | 'apps' | 'call' | 'safe' | 'test' | 'ship'
+export type FeatureGroupData = {
+  id: GroupId
+  title: string
+  /** A shorter title, where several sit in one row (the group links on /features). */
+  short?: string
+  /** The sentence under the title, on the homepage and /features. */
+  text: string
+  /** The group's pigment, as a token. */
+  pig: string
+  entries: MenuEntry[]
+  /** Where a long group breaks into a second sub-column in the menu. */
+  split?: number
 }
-export const menuColumns: { label: string; entries: MenuEntry[] }[] = [
-  { label: 'Core', entries: coreEntries },
-  { label: 'Clients', entries: clientEntries },
-  { label: 'Security', entries: securityEntries },
-  { label: 'Testing', entries: testingEntries },
-  ...wireCategories.map((cat) => ({ label: cat as string, entries: [...(wireTypes.filter((w) => w.category === cat && !w.url.startsWith('/clients/')) as MenuEntry[]), ...(categoryExtras[cat] ?? [])] })),
-  { label: 'Deployment', entries: deploymentEntries },
-  { label: 'Platform', entries: platformEntries },
+
+const entry = (id: string, label: string, url: string, icon: FeatureIcon, description: string, badge?: string): MenuEntry => ({ id, label, url, icon, description, badge })
+
+/** In the menu's reading order. */
+export const featureGroups: FeatureGroupData[] = [
+  {
+    id: 'write', title: 'Write it once', pig: 'var(--color-clay)',
+    text: 'The function is the unit. Everything else is handed to it or built on it.',
+    entries: [
+      entry('function', 'Functions', '/core/function', Code2, 'Write the logic once, with its input, output and checks, and call it from everything.'),
+      entry('services', 'Services', '/core/services', Wrench, 'You build your database, mailer and clients, and each function names the ones it uses.'),
+      entry('versioning', 'Versioning', '/core/versioning', GitBranch, 'Change what a function takes or returns without breaking callers who rely on the old shape.'),
+    ],
+  },
+  {
+    id: 'platform', title: 'Platform', pig: 'var(--hue-indigo)',
+    text: 'What Pikku runs for you: webhooks in and out, email, the services it hands in, and builds that carry only what is used.',
+    entries: [
+      entry('webhooks', 'Webhooks', '/core/webhooks', Webhook, 'Take signed webhooks from Stripe and others through a queue, and send your own, signed and retried.'),
+      entry('email', 'Email', '/core/email', Mail, 'Typed email templates with a version per language, sent from any function through your own provider.'),
+      entry('built-in-services', 'Built-in Services', '/core/built-in-services', Package, 'The services Pikku looks up by name, and the implementations that ship for each.'),
+      entry('treeshaking', 'Tree-Shaking', '/core/treeshaking', Scissors, 'Each deploy carries only the functions it serves and builds only the services they use.'),
+    ],
+  },
+  {
+    id: 'addons', title: 'Addons', pig: 'var(--hue-plum)',
+    text: 'Packages of functions, wired in under a name. Someone else’s, your own, or running elsewhere.',
+    entries: [
+      entry('addon', 'Overview', '/extend', Puzzle, 'A package of functions, with the services and secrets they need, wired into your app under a name you choose.'),
+      entry('addon-connectors', 'Connectors', '/extend/connectors', Plug, 'Ready-made integrations such as Stripe, or one generated from an OpenAPI spec.'),
+      entry('addon-reuse', 'Your own', '/extend/reuse', Blocks, 'Package part of your app as an addon, and wire it into this app or the next.'),
+      entry('addon-security', 'Security', '/extend/security', Lock, 'Who may call an addon and which of your secrets it reads. It is not a sandbox.'),
+      entry('addon-remote', 'Remote', '/extend/remote', Server, 'Call an addon running on its own server, with a token you name and a contract it publishes.'),
+      entry('addon-widgets', 'Widgets', '/extend#widgets', LayoutGrid, 'Addons that bring their own widgets into Pikku Studio.', 'Soon'),
+    ],
+  },
+  {
+    id: 'data', title: 'Database', pig: 'var(--color-ochre)',
+    text: 'Declare your tables. The SQL, the types and the privacy marks follow from them.',
+    entries: [
+      entry('database', 'Database', '/core/database', Database, 'Declare your tables, and Pikku writes the migrations, types your queries and tracks personal data.'),
+    ],
+  },
+  {
+    id: 'apps', title: 'Build the apps on top', short: 'The apps', pig: 'var(--color-rose)',
+    text: 'Web, desktop, mobile and command-line apps, all on the same backend.',
+    entries: [
+      entry('apps', 'Apps', '/clients/apps', AppWindow, 'A React app with a generated, typed client, packaged for desktop and phones with Tauri.'),
+      entry('cli', 'CLI', '/clients/cli', CLIIcon, 'A command-line program made from your functions, run on your machine or against your server.'),
+    ],
+  },
+  {
+    id: 'call', title: 'Call it from anywhere', short: 'Call it', pig: 'var(--color-slate)', split: 5,
+    text: 'The same function answers each of these, with the same checks.',
+    entries: [
+      entry('http', 'HTTP', '/wires/http', HttpIcon, 'Give a function a method and a route, and path, query and body become one typed input.'),
+      entry('websocket', 'WebSocket', '/wires/websocket', WebSocketIcon, 'Push changes to every open page over a connection that stays open.'),
+      entry('rpc', 'RPC', '/wires/rpc', RPCIcon, 'Call a function by name, from another function or from your app through a typed client.'),
+      entry('mcp', 'MCP', '/wires/mcp', MCPIcon, 'Offer your functions to AI clients as tools, resources and prompts.'),
+      entry('gateway', 'Gateway', '/wires/gateway', GatewayIcon, 'Answer people in Slack, a web chat or another messaging platform with one function.', 'New'),
+      entry('queue', 'Queue', '/wires/queue', QueueIcon, 'Hand slow work to a worker that runs it later, with retries and progress.'),
+      entry('cron', 'Cron', '/wires/cron', CronIcon, 'Give a function a time of day with a cron line, and it runs on schedule.'),
+      entry('trigger', 'Triggers', '/wires/trigger', TriggerIcon, 'Run a function when something outside your app happens.'),
+      entry('agent', 'AI Agents', '/wires/agent', BotIcon, 'Agents that use your functions as tools, with the same checks on every call.', 'Alpha'),
+      entry('workflow', 'Workflows', '/wires/workflow', WorkflowIcon, 'Multi-step runs that store each finished step, so a crash does not redo it.'),
+    ],
+  },
+  {
+    id: 'safe', title: 'Keep it safe', pig: 'var(--color-moss)',
+    text: 'Who is calling, what they may do, and a build that refuses what is left open.',
+    entries: [
+      entry('better-auth', 'Better Auth', '/core/better-auth', LogIn, 'Set sign-in up once, and every function knows who is calling.'),
+      entry('permissions', 'Permissions', '/core/security', Shield, 'Checks that run before your code, wherever the call came from.'),
+      entry('scopes', 'Scopes and roles', '/core/scopes', UserCog, 'Name what can be done, group it into roles, and let functions ask for it.'),
+      entry('audit', 'Audit', '/core/audit', ScrollText, 'Mark a function audit: true, and the events it writes are kept with who called it and how.'),
+      entry('secrets', 'Secrets', '/core/secrets', Key, 'Declare the keys and variables your app needs, with secret values kept wrapped and out of your functions.'),
+      entry('safety-net', 'Safety net', '/core/safety-net', ShieldCheck, 'The build catches open routes, undeclared scopes and changed contracts before anything runs.'),
+    ],
+  },
+  {
+    id: 'test', title: 'Test it', pig: 'var(--hue-teal)',
+    text: 'Scripted checks, made-up people and graded agent answers, all run against the real app.',
+    entries: [
+      entry('testing', 'Tests', '/core/testing', FlaskConical, 'Write what a person does once, and run it over the API or in a real browser.'),
+      entry('virtual-users', 'Virtual users', '/core/virtual-users', Users, 'Give a made-up person a goal, and an LLM uses your app as them and reports what broke.'),
+      entry('scorers', 'Scorers & Judges', '/core/scorers', Scale, 'Grade your agents’ answers with code or a model, on live runs and in tests.'),
+    ],
+  },
+  {
+    id: 'ship', title: 'Ship it and watch it', short: 'Ship it', pig: 'var(--color-ochre)',
+    text: 'Run it where you like, then see what it is doing.',
+    entries: [
+      entry('deploy-standalone', 'Standalone', '/deploy/standalone', Box, 'Your API and web app compiled into one file that you copy to a machine and run.'),
+      entry('deploy-cloudflare', 'Cloudflare Workers', '/deploy/cloudflare', Cloud, 'Your API deployed as Workers, with their queues, cron triggers and databases created for you.'),
+      entry('deploy-serverless', 'AWS Serverless', '/deploy/serverless', Server, 'A serverless.yml and a bundle per Lambda, shipped with the Serverless Framework (beta).'),
+      entry('deploy-azure', 'Azure Functions', '/deploy/azure', Globe, 'Azure Functions code with HTTP, queue and timer triggers, ready to publish (beta).'),
+      entry('benchmarks', 'Benchmarks', '/benchmarks', Gauge, 'Express, Fastify, uWS and in-process fetch, measured side by side.'),
+    ],
+  },
 ]
+
+export const featureGroup = (id: GroupId) => featureGroups.find((g) => g.id === id)!
 
 export const primaryLinks = [
   { to: '/docs', label: 'Docs' },
   { to: '/blog', label: 'Blog' },
   { to: '/api', label: 'API' },
   { to: '/addons', label: 'Addons' },
-  { to: '/openapis', label: 'OpenAPIs' },
 ]
 
 export const footerColumns = [
@@ -72,5 +139,5 @@ export const footerColumns = [
     { label: 'Getting Started', to: '/getting-started' }, { label: 'Documentation', to: '/docs' }, { label: 'Wiring (HTTP, WS, Queues…)', to: '/docs/wiring/http' },
     { label: 'Runtimes', to: '/docs/runtimes/fastify-plugin' }, { label: 'CLI Reference', to: '/docs/pikku-cli' } ] },
   { title: 'Community', items: [
-    { label: 'GitHub', to: 'https://github.com/pikkujs/pikku' }, { label: 'Blog', to: '/blog' }, { label: 'Addon catalogue', to: '/addons' } ] },
+    { label: 'GitHub', to: 'https://github.com/pikkujs/pikku' }, { label: 'Blog', to: '/blog' }, { label: 'Addons', to: '/addons' } ] },
 ]

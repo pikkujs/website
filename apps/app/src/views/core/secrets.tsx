@@ -85,7 +85,7 @@ export default function SecretsPage() {
 
           <Close
             mascot={false}
-            title="An addon declares the secrets its secret store will answer for."
+            title="The keys are wrapped. Next, what the build catches before anything runs."
           >
             <Link to="/docs/core-features/variables" className="btn-line">Variables in the docs</Link>
           </Close>

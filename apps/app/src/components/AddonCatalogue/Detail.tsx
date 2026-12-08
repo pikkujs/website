@@ -4,7 +4,7 @@ import Link from '@/components/site/Link';
 import CodeBlock from '@/components/site/CodeBlock';
 import { PaperPage, Section, Wrap, H1, Lead, CodeCard } from '@/components/PaperLayout';
 import { Mark, wall } from '@/components/Catalogue/Wall';
-import type { AddonEntry } from './Browse';
+import type { AddonDetail } from '@/lib/catalogue';
 import styles from './catalogue.module.css';
 
 type AddonFunction = {
@@ -25,7 +25,9 @@ type AddonSecret = {
   optional?: boolean;
 };
 
-type Addon = AddonEntry & {
+type Addon = Pick<AddonDetail, 'slug' | 'name' | 'title' | 'category' | 'categoryLabel'> & {
+  description?: string;
+  logo?: string;
   version?: string;
   functions?: AddonFunction[];
   secrets?: AddonSecret[];
@@ -115,7 +117,7 @@ export default function Detail({ addon }: { addon: Addon }): React.ReactNode {
         <Section>
           <Wrap wide>
             <Link className={styles.back} to="/addons">
-              ← Addon catalogue
+              ← All addons
             </Link>
 
             <div className={styles.hero}>

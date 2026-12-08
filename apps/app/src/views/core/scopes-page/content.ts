@@ -24,7 +24,7 @@ const FRESH = 'how fresh'
 const CLEAN = 'cleaning up'
 
 const SETTINGS: DeckItem[] = [
-  { group: ASK, name: 'scopes', title: 'On a function', text: 'All listed scopes are required. A sessionless function cannot have them. A wired addon can demand them for everything it brings.', snippet: 'scopedFunction', focus: ['scopes:'], more: { to: '/core/addons#security', label: 'Gating an addon' } },
+  { group: ASK, name: 'scopes', title: 'On a function', text: 'All listed scopes are required. A sessionless function cannot have them. A wired addon can demand them for everything it brings.', snippet: 'scopedFunction', focus: ['scopes:'], more: { to: '/extend/security', label: 'Gating an addon' } },
   { group: ASK, name: 'parents and *', title: 'A parent covers its children', text: 'The admin role names catalogue and orders, which covers everything beneath each. orders:* does the same, and * alone covers every scope.', snippet: 'defineRoles', focus: [['admin: {', 'scopes:']] },
   { group: ASK, name: 'hasScopes', title: 'Check one yourself', text: 'The same rules as a function’s scopes, answering true or false instead of refusing.', snippet: 'pa-has-scopes', focus: ['hasScopes('] },
   { group: GRANT, name: 'addScopeToUser', title: 'One scope, no role', text: 'For the single exception. It adds to whatever the user’s roles already give.', snippet: 'sec-grant-scope', focus: ['addScopeToUser('], more: SERVICE },

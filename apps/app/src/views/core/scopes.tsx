@@ -81,7 +81,7 @@ export default function ScopesPage() {
 
           <Close
             mascot={false}
-            title="People are sorted. Next, the keys your server holds."
+            title="People are sorted. Next, a record of what they did."
           >
             <Link to="/docs/core-features/permission-guards" className="btn-line">Permissions in the docs</Link>
           </Close>

@@ -156,7 +156,7 @@ export default function FunctionPage() {
           />
           <Close
             mascot={false}
-            title="Who gets in is the next page."
+            title="Next, the services your function is handed."
           >
             <Link to="/docs/core-features/functions" className="btn-line">Functions in the docs</Link>
           </Close>

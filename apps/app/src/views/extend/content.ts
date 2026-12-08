@@ -1,0 +1,114 @@
+import type { DeckItem } from '@/components/Story/Deck'
+import { inGroups } from '@/components/Story/Timeline'
+
+/* Checked against pikku origin/main and the published @pikku/core 0.12.166 / @pikku/cli 0.12.221:
+   packages/core/src/wirings/addon/{wire-addon,wire-remote-addon,addon-runner,addon-reach,remote-addon-auth}.ts,
+   packages/core/src/services/scoped-{secret,credential,content,cache}-service.ts,
+   packages/core/knowledge/decisions/security/*addon*.md, packages/cli/src/cli.wiring.ts (addons search/add, new addon),
+   packages/cli/src/deploy/analyzer/analyzer.js (globalSecrets reasons in the deploy manifest).
+   What an in-process addon can reach: addon-runner.ts hands it the host's singleton services, narrowing only secrets,
+   credentials, content, cache and webhooks. Variables (and getAll) are not narrowed, the database and the rest are
+   passed as they are, and nothing isolates its code from process.env, the filesystem, the network or
+   @pikku/core/state. Do not describe it as a sandbox. The shop's own wiring is packages/functions/src/wirings/shop.payments.ts;
+   the other examples are packages/functions/src/lib/examples/{addons,pages-a,runtimes,errors-a,security}.example.ts. */
+
+const CONSUMING = { to: '/docs/addon/consuming', label: 'Read more about using addons' }
+const CREATING = { to: '/docs/addon/creating', label: 'Read more about making one' }
+
+/* ── the overview: what an addon is for ─────────────────────────────────── */
+
+export const USES: DeckItem[] = [
+  { name: 'Connect', anchor: 'connectors', title: 'Connect a service without writing its client', text: 'Stripe, SendGrid and over two hundred others are published as addons. One wiring and the shop calls stripe:paymentIntentCreate like its own function, typed, behind the scope it chose.', snippet: 'shopStripeWiring', more: { to: '/extend/connectors', label: 'Connectors' } },
+  { name: 'Reuse', anchor: 'reuse', title: 'Split off part of your own app', text: 'Invoicing can live in a package of its own, with its functions, services and the secrets it needs, and be wired into this shop and the next one under whatever name each picks.', snippet: 'rt-wire-addon-local', more: { to: '/extend/reuse', label: 'Your own addons' } },
+  { name: 'Limit', anchor: 'security', title: 'Decide who may call it and what it reads', text: 'The wiring sets the session and scopes every call needs, which functions your apps may reach, and which of your secrets the addon gets. It does not sandbox the addon’s code.', snippet: 'pa-addon-auth-scopes', more: { to: '/extend/security', label: 'Addon security' } },
+  { name: 'Remote', anchor: 'remote', title: 'Call one that runs somewhere else', text: 'An addon can run as its own deployment. You keep a typed contract and send each call to its server with a token you name; its code never runs in your process.', snippet: 'pa-addon-remote', focus: ['wireRemoteAddon({', 'serverUrl:', 'auth:'], more: { to: '/extend/remote', label: 'Remote addons' } },
+]
+
+/* ── connectors: Stripe joining the shop ────────────────────────────────── */
+
+export const CONNECT_STORY: DeckItem[] = [
+  { name: 'Find one', title: 'Look before you write a client', text: 'pikku addons search looks through the addon registry by vendor or by what you want to do, and says whether your project already has one. With --openapi it also searches APIs that publish an OpenAPI spec.', snippet: 'cmd-addons-search', more: { to: '/addons', label: 'Search addons and connectors' } },
+  { name: 'Add it', title: 'One command adds it', text: 'The shop already has Stripe, so here it adds a second one: pikku addons add sendgrid installs @pikku/addon-sendgrid, writes a wiring that needs a session and exposes nothing, and prints the secrets you have to fill in.', snippet: 'cmd-addons-add' },
+  { name: 'Wire it', title: 'Its name becomes its namespace', text: 'wireAddon gives the instance a name. Every function the addon exports is then reachable as stripe:<function>.', snippet: 'ea-addon-namespace', focus: ["name: 'stripe'"], more: CONSUMING },
+  { name: 'Gate it', title: 'You decide who may use it', text: 'The shop requires the payments:charge scope for anything in the Stripe addon, on top of each function’s own checks.', snippet: 'shopStripeWiring', focus: ['scopes:'], more: { to: '/extend/security', label: 'Read more about addon security' } },
+  { name: 'Call it', title: 'Checkout calls Stripe like any function', text: 'chargeCard asks for stripe:paymentIntentCreate through rpc.invoke. The addon’s function types are merged into your typed client, so the input and the result are checked like your own.', snippet: 'shopSecretUsage', focus: [["rpc.invoke('stripe:paymentIntentCreate'", '});']], main: true },
+  { name: 'Hear from it', title: 'Its events reach your functions', text: 'The addon checks Stripe’s webhook signature and publishes each event. The shop subscribes to stripe:payment_intent.succeeded and the rest with ordinary triggers, and maps each one to an order.', snippet: 'shopStripeTriggers', focus: ['stripe:payment_intent.succeeded'], more: { to: '/wires/trigger', label: 'Read more about triggers' } },
+]
+
+const KEYS = 'keys'
+const SPEC = 'spec'
+const OFFER = 'offer'
+
+export const CONNECT_SETTINGS = inGroups([
+  { group: KEYS, name: 'defineSecret', title: 'It says which keys it needs', text: 'The secrets an addon declares are the ones it can read without a grant, and the ones pikku addons add tells you to fill in.', snippet: 'pa-secret-hosts', focus: ['defineSecret({', 'secretId:'], more: { to: '/core/secrets', label: 'Read more about secrets' } },
+  { group: KEYS, name: 'secretOverrides', title: 'Use your names for its keys', text: 'Maps the secret the addon reads to one your app declares. credentialOverrides does the same for credentials.', snippet: 'pa-addon-overrides', focus: ['secretOverrides:'], more: { to: '/docs/addon/secrets', label: 'Read more about secret overrides' } },
+  { group: KEYS, name: 'credentialOverrides', title: 'One account each, or one for everyone', text: 'The object form decides where a credential is read from: wire is each signed-in user’s own account, singleton is one for the whole deployment. The addon declares a default and the wiring decides.', snippet: 'ad-credential-mode', focus: ['credentialOverrides:'] },
+  { group: KEYS, name: 'two instances', title: 'Two accounts, two names', text: 'Wire the same package twice under two names and point each at its own key. stripeUk:refundCreate and stripeUs:refundCreate are then separate.', snippet: 'ad-two-instances' },
+  { group: SPEC, name: 'pikku addons add <spec>', title: 'No addon yet? Generate one', text: 'Give pikku addons add an OpenAPI spec, as a path, a URL or the name of a connector on the addons page, and it generates an addon into packages/, wires it and builds it. --auth says whether each user connects their own account (user), one key serves everyone (shared), or the API is public (none).', snippet: 'cmd-addons-openapi', more: { to: '/addons', label: 'Search addons and connectors' } },
+  { group: OFFER, name: 'mcp · mcpEndpoint', title: 'Offer it to AI clients', text: 'true offers what the addon declared as tools; a list names the functions to offer. mcpEndpoint gives them a server of their own instead of your shared one.', snippet: 'pa-addon-mcp', focus: ['mcp:', 'mcpEndpoint:'], more: { to: '/wires/mcp', label: 'Read more about MCP' } },
+  { group: OFFER, name: 'expose', title: 'Let your apps call it directly', text: 'Nothing in an addon is reachable from your apps until the wiring says so: true opens what the addon marked expose: true, a list narrows that.', snippet: 'rt-addon-expose', focus: ['expose:'] },
+], [[KEYS, 'Keys and accounts'], [SPEC, 'From an OpenAPI spec'], [OFFER, 'Where else it shows up']])
+
+/* ── reuse: invoicing split out of the shop ─────────────────────────────── */
+
+export const REUSE_STORY: DeckItem[] = [
+  { name: 'Scaffold', title: 'Start a package', text: 'pikku new addon writes and builds a new addon package in packages/. Its services factory is handed your app’s services, with typed secrets and variables, and returns the addon’s own. --secret declares a secret for it.', snippet: 'cmd-addon-new', more: CREATING },
+  { name: 'Write functions', title: 'Its functions are ordinary functions', text: 'invoiceForOrder is a pikkuFunc like any other. Its author marks what an app may do with it: expose means it may go on a route, mcp means it may be offered as a tool. Neither happens until the app’s wiring says so.', snippet: 'ad-author-function', focus: ['expose:', 'mcp:'], main: true },
+  { name: 'Name its needs', title: 'Say which secrets it reads', text: 'A secret the addon declares is one it may read wherever it is wired, and one pikku addons add asks the installer to fill in. Anything else it has to be granted.', snippet: 'pa-secret-hosts', focus: ['defineSecret({', 'secretId:'], more: CREATING },
+  { name: 'Wire it in', title: 'The shop wires it like any addon', text: 'From the shop’s side it is just another package. Its functions arrive as invoicing:invoiceForOrder, typed, under the scopes this wiring sets.', snippet: 'rt-wire-addon-local', more: CONSUMING },
+  { name: 'Wire it twice', title: 'One package, as many instances as you need', text: 'Each wiring is its own instance, with its own name, keys and settings, and its own folder in your file store.', snippet: 'ad-two-instances' },
+  { name: 'Use another', title: 'It calls other addons by the names it chose', text: 'Invoicing calls stripe:<function>, a name it chose when it was written. uses maps that name to an addon this app wired. A call to a name the app did not map is refused.', snippet: 'ad-uses', focus: ['uses:'] },
+]
+
+const NAME = 'name'
+const FILES = 'files'
+
+export const REUSE_SETTINGS = inGroups([
+  { group: NAME, name: 'name · package', title: 'Which addon, under what name', text: 'The namespace its functions are called by, and the package it ships in, spelled as published.', snippet: 'ea-addon-package-name', focus: ['wireAddon('] },
+  { group: NAME, name: 'tags', title: 'Tag everything in it', text: 'Added to every function in the addon, so your tag middleware and permissions apply to them, and so a build can leave the addon out.', snippet: 'pa-addon-tags', focus: ['tags:'] },
+  { group: FILES, name: 'contentBucket · contentGrants', title: 'Where its files go', text: 'Its own folder in your file store, named after the instance by default, and any other paths it may read or write.', snippet: 'pa-addon-content', focus: ['contentBucket:', 'contentGrants:'] },
+], [[NAME, 'Naming it'], [FILES, 'Its files']])
+
+/* ── security: what the wiring decides, and what it does not ────────────── */
+
+export const SECURITY_STORY: DeckItem[] = [
+  { name: 'Session and scopes', title: 'Every call needs what you set', text: 'auth requires a session for every function in the addon, and scopes are required on top of each function’s own. They apply however the function is reached: by name, on a route, from a queue or as a tool. A wiring can only tighten; auth: false does not open a function that needs a session.', snippet: 'pa-addon-auth-scopes', focus: ['auth: true', 'scopes:'] },
+  { name: 'Reachable from outside', title: 'Nothing is public until you say so', text: 'Installing an addon adds no public route. expose opens only functions the addon marked expose: true. A list narrows that, and a function the addon did not mark stays closed even if the list names it.', snippet: 'rt-addon-expose', focus: ['expose:'] },
+  { name: 'Secrets', title: 'Its secret store answers for what it declared', text: 'Wired with nothing extra, as the shop wires Stripe, an addon’s secret store answers for the secrets it declared and refuses the rest. Credentials are narrowed the same way, and its files stay in its own folder.', snippet: 'shopStripeWiring', focus: ['package:'], main: true },
+  { name: 'Other addons', title: 'It reaches only the addons you mapped', text: 'An addon’s call to another addon goes through the uses map on its wiring. A name you did not map, including another addon’s real name, is refused.', snippet: 'ad-uses', focus: ['uses:'] },
+  { name: 'Variables', title: 'Your variables are not narrowed', text: 'An addon can read any of your variables, including any secret you keep in an environment variable. variableOverrides only points a name it reads at a different one of yours.', snippet: 'sec-addon-variables', focus: ['variableOverrides:'] },
+  { name: 'Code you don’t trust', title: 'Run it on a server of its own', text: 'An addon wired with wireAddon runs in your process, with your process’s access: your database and other services as they are, environment variables, files and the network. Nothing stops its code reaching past what the wiring handed it. For code you would not run in your own app, use a remote addon: its code runs on its own server and gets only the calls you send it.', snippet: 'ea-addon-local-vs-remote', focus: ['wireRemoteAddon({'], more: { to: '/extend/remote', label: 'Remote addons' } },
+]
+
+const GRANT = 'grant'
+const LOG = 'log'
+
+export const SECURITY_SETTINGS = inGroups([
+  { group: GRANT, name: 'secretGrants · credentialGrants', title: 'Let it read a little more', text: 'Extra secrets or credentials this instance may read, named as the addon reads them.', snippet: 'pa-addon-grants', focus: ['secretGrants:', 'credentialGrants:'] },
+  { group: GRANT, name: 'secretOverrides', title: 'An override is a grant', text: 'The key of an override is a name the addon may read, so mapping STRIPE_SECRET_KEY lets it read that name, pointed at the secret you chose.', snippet: 'pa-addon-overrides', focus: ['secretOverrides:'] },
+  { group: GRANT, name: 'contentBucket · contentGrants', title: 'Its folder, and what else it may touch', text: 'Everything it stores lands in its own folder of your file store. contentGrants adds paths, read or write.', snippet: 'pa-addon-content', focus: ['contentBucket:', 'contentGrants:'] },
+  { group: LOG, name: 'globalSecrets · globalCredentials', title: 'Hand over the whole store, with a reason', text: 'For an admin addon that sets any secret. The value is the reason, and the build’s deploy analysis lists each addon given the whole store, with it.', snippet: 'pa-addon-globals', focus: ['globalSecrets:', 'globalCredentials:'] },
+], [[GRANT, 'Lending it more'], [LOG, 'Giving it everything']])
+
+/* ── remote: the CRM on its own server ──────────────────────────────────── */
+
+export const REMOTE_STORY: DeckItem[] = [
+  { name: 'Publish a contract', title: 'The addon says what it answers remotely', text: 'On the CRM’s own server, functions marked remote: true make up its remote contract, the typed client a caller gets. A call with the contract header reaches only those, even with a valid token.', snippet: 'ad-remote-contract', focus: ['expose: true', 'remote: true'], main: true },
+  { name: 'Wire it', title: 'The shop names it and pins a version', text: 'wireRemoteAddon takes a name like wireAddon does, so the shop calls crm:contactGet as it would a local addon, and Pikku sends the call to serverUrl. A version range in package makes pikku all download the addon’s contract and record it in pikku-addons.lock, rather than installing the addon.', snippet: 'pa-addon-remote', focus: ['wireRemoteAddon({', 'package:', 'serverUrl:'], more: CONSUMING },
+  { name: 'Authenticate', title: 'With a token you name', text: 'Each call carries a bearer token from the secret you named. If auth is set and the value is empty, the call is refused here rather than sent without a token. The token is never logged. Requests are not signed: the token over HTTPS is the whole credential.', snippet: 'pa-addon-remote', focus: ['auth:'] },
+  { name: 'Per user', title: 'Or with each user’s own account', text: 'credentialId sends the signed-in user’s own credential for the CRM instead of one shared key.', snippet: 'ad-remote-per-user', focus: ['credentialId'] },
+  { name: 'Limits', title: 'A deadline, and errors you can trust', text: 'A call is aborted after timeoutMs, 30 seconds by default. A failed call is rebuilt as one of your own errors and never passes the other server’s response body to your caller. expose decides what your own /rpc forwards to it.', snippet: 'ad-remote-limits', focus: ['expose:', 'timeoutMs:'] },
+]
+
+const WHERE = 'where'
+const AUTH = 'auth'
+const REACH = 'reach'
+
+export const REMOTE_SETTINGS = inGroups([
+  { group: WHERE, name: 'package', title: 'Pinned or installed', text: 'A range such as @acme/addon-crm@^1.0.0 is downloaded and locked. A bare name must be installed as a devDependency, because the code runs elsewhere.', snippet: 'ea-addon-local-vs-remote', focus: ['devDependencies', "package: '@acme/addon-crm'"] },
+  { group: WHERE, name: 'serverUrl', title: 'Where it runs', text: 'The addon’s own deployment. A function instead of a string when it differs per environment.', snippet: 'pa-addon-remote', focus: ['serverUrl:'] },
+  { group: AUTH, name: 'auth: { secretId }', title: 'One key for the whole app', text: 'Read from the secret you declared, and sent as the bearer token.', snippet: 'ea-remote-addon-secret', focus: ['secretId'] },
+  { group: AUTH, name: 'auth: { credentialId }', title: 'Each user’s own', text: 'Read for the signed-in user. Without a user to read it for, the call fails rather than falling back to a shared key.', snippet: 'ea-remote-addon-credential', focus: ['credentialId'] },
+  { group: REACH, name: 'expose', title: 'What your /rpc forwards', text: 'true forwards every contract function, a list only those named, and unset forwards none. Your own server-side calls are not affected.', snippet: 'ad-remote-limits', focus: ['expose:'] },
+  { group: REACH, name: 'timeoutMs', title: 'How long a call may take', text: 'Milliseconds before the call is aborted and reported as a timeout.', snippet: 'ad-remote-limits', focus: ['timeoutMs:'] },
+], [[WHERE, 'Where it is'], [AUTH, 'How calls authenticate'], [REACH, 'Limits']])

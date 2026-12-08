@@ -74,7 +74,7 @@ export default function VirtualUsersPage() {
           />
           <Close
             mascot={false}
-            title="Tested and explored. Next, change a contract without breaking callers."
+            title="Tested and explored. Next, grade what your agents answer."
           >
             <Link to="/docs/core-features/virtual-users" className="btn-line">Virtual users in the docs</Link>
           </Close>

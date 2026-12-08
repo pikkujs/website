@@ -1,5 +1,5 @@
 {
-  "base": "https://github.com/pikkujs/template-online-shop/blob/fca3d20b67c4c24882afb5e1e342f9808fd06cb4/",
+  "base": "https://github.com/pikkujs/template-online-shop/blob/f48f8c5c46d4aabda73fae10824e27867b0373e7/",
   "sources": {
     "shopSingletonServicesType": {
       "path": "packages/functions/src/application-types.d.ts#L30-L54"
@@ -84,6 +84,9 @@
     },
     "lowStockTrigger": {
       "path": "packages/functions/src/functions/on-low-stock.function.ts#L11-L29"
+    },
+    "stripeApply": {
+      "path": "packages/functions/src/functions/orders/apply-stripe-event.function.ts#L36-L56"
     },
     "cancelOrder": {
       "path": "packages/functions/src/functions/orders/cancel-order.function.ts#L8-L71"
@@ -187,6 +190,27 @@
     },
     "extendPikkuError": {
       "path": "packages/functions/src/lib/error.example.ts#L124-L124"
+    },
+    "ad-two-instances": {
+      "path": "packages/functions/src/lib/examples/addons.example.ts#L10-L20"
+    },
+    "ad-credential-mode": {
+      "path": "packages/functions/src/lib/examples/addons.example.ts#L26-L31"
+    },
+    "ad-uses": {
+      "path": "packages/functions/src/lib/examples/addons.example.ts#L37-L44"
+    },
+    "ad-author-function": {
+      "path": "packages/functions/src/lib/examples/addons.example.ts#L49-L64"
+    },
+    "ad-remote-contract": {
+      "path": "packages/functions/src/lib/examples/addons.example.ts#L68-L82"
+    },
+    "ad-remote-limits": {
+      "path": "packages/functions/src/lib/examples/addons.example.ts#L87-L94"
+    },
+    "ad-remote-per-user": {
+      "path": "packages/functions/src/lib/examples/addons.example.ts#L100-L106"
     },
     "co-func-basic": {
       "path": "packages/functions/src/lib/examples/core.example.ts#L49-L63"
@@ -949,6 +973,27 @@
     "em-queue": {
       "path": "packages/functions/src/lib/examples/pages-b.example.ts#L276-L293"
     },
+    "wh-send": {
+      "path": "packages/functions/src/lib/examples/platform.example.ts#L16-L27"
+    },
+    "wh-send-options": {
+      "path": "packages/functions/src/lib/examples/platform.example.ts#L32-L40"
+    },
+    "wh-config": {
+      "path": "packages/functions/src/lib/examples/platform.example.ts#L52-L64"
+    },
+    "wh-history": {
+      "path": "packages/functions/src/lib/examples/platform.example.ts#L68-L80"
+    },
+    "au-cancel": {
+      "path": "packages/functions/src/lib/examples/platform.example.ts#L86-L103"
+    },
+    "au-transactional": {
+      "path": "packages/functions/src/lib/examples/platform.example.ts#L107-L120"
+    },
+    "au-read": {
+      "path": "packages/functions/src/lib/examples/platform.example.ts#L124-L142"
+    },
     "rt-wire-addon-local": {
       "path": "packages/functions/src/lib/examples/runtimes.example.ts#L6-L11"
     },
@@ -975,6 +1020,9 @@
     },
     "rt-wire-addon-global-credentials": {
       "path": "packages/functions/src/lib/examples/runtimes.example.ts#L97-L104"
+    },
+    "sc-reference-judge": {
+      "path": "packages/functions/src/lib/examples/scoring.example.ts#L7-L19"
     },
     "sec-social-provider": {
       "path": "packages/functions/src/lib/examples/security.example.ts#L17-L26"
@@ -1723,6 +1771,9 @@
       "path": "packages/functions/src/wirings/shop.variable.ts#L5-L55",
       "trimmed": true
     },
+    "wh-define": {
+      "path": "packages/functions/src/wirings/shop.webhooks.ts#L10-L18"
+    },
     "testing-ladder": {
       "path": "packages/functions/test/scenarios/auth.scenario.ts#L23-L75",
       "trimmed": true
@@ -1801,6 +1852,11 @@
       "lang": "shell"
     },
     "cmd-addons-add": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-addons-openapi": {
       "path": "package.json",
       "trimmed": true,
       "lang": "shell"
@@ -2563,6 +2619,32 @@
     "api-lease": {
       "path": "node_modules/@pikku/core/dist/services/lease-service.d.ts",
       "external": true
+    },
+    "cmd-webhooks-dev": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "api-send-webhook": {
+      "path": "node_modules/@pikku/core/dist/services/webhook-service.d.ts",
+      "external": true
+    },
+    "api-webhook-config": {
+      "path": "node_modules/@pikku/core/dist/services/webhook-service.d.ts",
+      "external": true
+    },
+    "api-audit-log": {
+      "path": "node_modules/@pikku/core/dist/services/audit-service.d.ts",
+      "external": true
+    },
+    "api-audit-event": {
+      "path": "node_modules/@pikku/core/dist/services/audit-service.d.ts",
+      "external": true
+    },
+    "api-kysely-audit": {
+      "path": "node_modules/@pikku/kysely/dist/src/kysely-audit-service.d.ts",
+      "external": true,
+      "trimmed": true
     }
   }
 }

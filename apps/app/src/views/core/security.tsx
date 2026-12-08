@@ -71,7 +71,7 @@ export default function SecurityPage() {
             alt
             grouped
             title="Each check is a line of settings."
-            lede={<>On the function, on the wiring, across the app, and the helpers for signing in and writing checks. <Link to="/core/scopes">Scopes and roles</Link> have a page of their own, and so does <Link to="/core/addons#security">gating an addon</Link>.</>}
+            lede={<>On the function, on the wiring, across the app, and the helpers for signing in and writing checks. <Link to="/core/scopes">Scopes and roles</Link> have a page of their own, and so does <Link to="/extend/security">gating an addon</Link>.</>}
             note="most are one line"
             items={PROPERTY_GROUPS}
           />

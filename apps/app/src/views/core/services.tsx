@@ -86,7 +86,7 @@ export default function ServicesPage() {
 
           <Close
             mascot={false}
-            title="Pikku already knows some services by name. Here they are."
+            title="Your services are handed in. Next, change a contract without breaking callers."
           >
             <Link to="/docs/core-features/services" className="btn-line">Services in the docs</Link>
           </Close>

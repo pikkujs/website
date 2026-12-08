@@ -67,10 +67,10 @@ export default function BuiltInServicesPage() {
 
           <Close
             mascot={false}
-            title="You have the services. Next, what the build checks for you."
+            title="You have the services. Next, ship only the ones each deploy uses."
           >
             <Link to="/docs/api" className="btn-line">Service interfaces in the docs</Link>
-            <Link to="/addons" className="btn-line">Addon catalogue</Link>
+            <Link to="/addons" className="btn-line">Search addons</Link>
           </Close>
         </div>
       </CodeFlipProvider>

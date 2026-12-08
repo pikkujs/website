@@ -162,7 +162,7 @@ export default function TreeShakingPage() {
 
           <Close
             mascot={false}
-            title="Each unit builds only its services. Next, where those units run."
+            title="Each unit builds only its services. Next, whole packages of functions."
           >
             <Link to="/docs/deploy" className="btn-line">Deploying in the docs</Link>
           </Close>

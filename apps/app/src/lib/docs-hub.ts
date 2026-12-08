@@ -43,8 +43,7 @@ export const GROUPS: GroupSpec[] = [
       { url: '/api', icon: 'l:BookOpen', hue: 'moss', title: 'SDK', description: 'Everything Pikku gives you to import, in the order you meet it while building a service' },
       { url: '/docs/api', icon: 'l:Boxes', hue: 'slate' },
       { url: '/docs/pikku-cli/errors', icon: 'l:TriangleAlert', hue: 'rose' },
-      { url: '/addons', icon: 'l:Puzzle', hue: 'ochre', title: 'Addon catalogue', description: 'Every Pikku addon: typed functions for hundreds of services, ready to call over RPC' },
-      { url: '/openapis', icon: 'l:FileJson', hue: 'moss', title: 'OpenAPI catalogue', description: 'Every OpenAPI specification pikku can generate a typed client for, searchable by provider and category' },
+      { url: '/addons', icon: 'l:Puzzle', hue: 'ochre', title: 'Addons', description: 'One search for ready-made addons, and connectors you generate from an OpenAPI spec' },
     ],
   },
   {

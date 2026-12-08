@@ -7,11 +7,10 @@ export type SearchRow = [url: string, title: string, description: string, headin
 // Marketing pages are not in the content tree; list the ones worth finding.
 const SITE_PAGES: SearchRow[] = [
   ['/getting-started', 'Getting started', 'Create a project, run pikku dev, deploy', []],
-  ['/features', 'Features', 'Two concepts, eleven wire types', []],
+  ['/features', 'Features', 'Every feature, with what each one does', []],
   ['/benchmarks', 'Benchmarks', 'Express, Fastify, uWS and in-process fetch compared', []],
   ['/api', 'SDK reference', 'Everything Pikku gives you to import', []],
-  ['/addons', 'Addon catalogue', 'Typed functions for hundreds of services', []],
-  ['/openapis', 'OpenAPI catalogue', 'Generate typed addons from OpenAPI specifications', []],
+  ['/addons', 'Addon search', 'Ready-made addons, and connectors generated from OpenAPI specs', []],
   ['/core/function', 'Pikku functions', 'One function, many ways in', []],
   ['/core/database', 'Database', 'Tables, migrations, pikku db commands, personal data', []],
   ['/core/services', 'Services', 'pikkuServices and pikkuWireServices', []],
@@ -19,8 +18,15 @@ const SITE_PAGES: SearchRow[] = [
   ['/core/secrets', 'Secrets and variables', 'Typed config with Zod', []],
   ['/core/versioning', 'Versioning and contracts', 'Contract hashes and safe evolution', []],
   ['/core/treeshaking', 'Tree-shaking', 'Same codebase, any deployment', []],
-  ['/core/addons', 'Addons', 'Extend Pikku with packages', []],
+  ['/extend', 'Addons', 'Packages of functions, wired in under a name', []],
+  ['/extend/connectors', 'Connectors', 'Stripe, SendGrid and OpenAPI specs as typed functions', []],
+  ['/extend/reuse', 'Your own addons', 'Package part of your app and wire it twice', []],
+  ['/extend/security', 'Addon security', 'What the wiring limits, and what it does not', []],
+  ['/extend/remote', 'Remote addons', 'Call an addon running on its own server', []],
+  ['/core/scorers', 'Scorers and judges', 'Grade agent answers with code or a model', []],
   ['/core/built-in-services', 'Built-in services', 'Every service interface Pikku ships', []],
+  ['/core/webhooks', 'Webhooks', 'Receive signed webhooks through a queue, and send your own', []],
+  ['/core/audit', 'Audit', 'audit: true, the audit log and where events are kept', []],
 ]
 
 async function rows(src: typeof source, includeHeadings: boolean): Promise<SearchRow[]> {

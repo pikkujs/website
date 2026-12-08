@@ -20,10 +20,9 @@ const sectionOf = (url: string): string => {
   if (seg[0] === 'docs') return seg[1] && SECTIONS[seg[1]] ? seg[1] : 'docs'
   if (seg[0] === 'blog') return 'blog'
   if (seg[0] === 'addons') return 'addons'
-  if (seg[0] === 'openapis') return 'openapis'
   return 'site'
 }
-const LABEL = (k: string): [string, string] => SECTIONS[k] ?? ({ docs: ['Documentation', 'l:FileText'], blog: ['Blog', 'l:FileText'], addons: ['Addon catalogue', 'l:Puzzle'], openapis: ['OpenAPI catalogue', 'l:FileJson'], site: ['Site', 'l:FileText'] } as Record<string, [string, string]>)[k]
+const LABEL = (k: string): [string, string] => SECTIONS[k] ?? ({ docs: ['Documentation', 'l:FileText'], blog: ['Blog', 'l:FileText'], addons: ['Addons', 'l:Puzzle'], site: ['Site', 'l:FileText'] } as Record<string, [string, string]>)[k]
 
 // suggested when the box is empty: real pages, resolved against the index (a missing one is skipped)
 const SUGGESTED = ['/getting-started', '/docs/core-features/functions', '/docs/wiring', '/docs/deploy', '/docs/pikku-cli']

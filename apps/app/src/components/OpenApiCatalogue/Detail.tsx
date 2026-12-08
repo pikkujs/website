@@ -227,7 +227,7 @@ export default function Detail({ spec }: { spec: Spec }): React.ReactNode {
      way anyone would type it — one clipped line reads as a broken page. */
   const snippet = gen
     ? `${gen.command.replace(/ --/g, ' \\\n  --')}\n\n# then, in your app\nwireAddon({ name: '${ns}' })`
-    : `# download the spec, then let the generator read it\npikku new addon <name> \\\n  --openapi ./spec.json`;
+    : `# generate an addon from this spec and wire it\npikku addons add ${spec.name}`;
 
   return (
     <Layout
@@ -240,9 +240,9 @@ export default function Detail({ spec }: { spec: Spec }): React.ReactNode {
       <PaperPage>
         <Section>
           <Wrap wide>
-            <Link className={addons.back} to="/openapis">
-              ← OpenAPI catalogue
-            </Link>
+            <a className={addons.back} href="/addons?kind=connectors">
+              ← All connectors
+            </a>
 
             <div className={addons.hero}>
               <div className={addons.heroText}>
@@ -297,19 +297,18 @@ export default function Detail({ spec }: { spec: Spec }): React.ReactNode {
                 <span className={addons.stepN}>Step 1</span>
                 <h2 className={addons.stepTitle}>Generate</h2>
                 <code className={addons.stepCode}>
-                  {gen?.command ?? 'pikku new addon <name> --openapi ./spec.json'}
+                  {gen?.command ?? `pikku addons add ${spec.name}`}
                 </code>
                 <p className={addons.stepBody}>
-                  {spec.specUrl ? (
+                  The catalogue name is enough, so there is nothing to download.
+                  {spec.specUrl && (
                     <>
-                      Save{' '}
+                      {' '}
                       <a href={spec.specUrl} target="_blank" rel="noreferrer noopener">
-                        the specification
-                      </a>{' '}
-                      as <code>spec.json</code> first — the CLI reads a local file.
+                        Read the specification
+                      </a>
+                      .
                     </>
-                  ) : (
-                    <>The CLI reads the specification from a local file.</>
                   )}
                 </p>
               </li>

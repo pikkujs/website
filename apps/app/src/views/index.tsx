@@ -3,6 +3,7 @@ import { ArrowRight } from 'lucide-react';
 import { Pk } from '@pikku/theme-brand';
 import Link from '@/components/site/Link';
 import Layout from '@/components/site/Layout';
+import { featureGroup, type GroupId } from '@/components/site/nav-data';
 import { Close, Hero, SectionHead } from '@/components/Story/Hero';
 import { Sheet, type DeckItem } from '@/components/Story/Deck';
 import { CodeFlipProvider } from '@/components/Story/ScrollStory';
@@ -17,32 +18,57 @@ const GITHUB = 'https://github.com/pikkujs/pikku';
 
 type Feature = { title: string; text: string; to: string; art: React.FC; wide?: boolean };
 type Group = {
-  id: string; title: string; text: string; pig: string; layout: 'lead' | 'two' | 'stack';
+  id: string; title: string; text: string; pig: string; layout: 'lead' | 'two' | 'three' | 'stack';
   features: Feature[]; also?: { name: string; to: string }[];
 };
 
-/* Each group gets one pigment, so the colour says which group a tile belongs to. */
+/* Each group gets one pigment, so the colour says which group a tile belongs to. Names, sentences and colours are
+   shared with the menu and /features. */
+const heading = (key: GroupId) => {
+  const { id, title, text, pig } = featureGroup(key);
+  return { id, title, text, pig };
+};
+
 const GROUPS: Group[] = [
   {
-    id: 'write', title: 'Write it once', pig: 'var(--color-clay)', layout: 'lead',
-    text: 'The function is the unit. Everything else is handed to it or built on it.',
+    ...heading('write'), layout: 'lead',
     features: [
       { title: 'Functions', text: 'Write the logic once, with its input, output and checks, and call it from everything.', to: '/core/function', art: Art.FunctionArt, wide: true },
       { title: 'Services', text: 'Database, files, email and your own clients, passed in.', to: '/core/services', art: Art.ServicesArt },
-      { title: 'Addons', text: 'Add ready-made integrations, or generate one from OpenAPI.', to: '/core/addons', art: Art.AddonsArt },
       { title: 'Versioning', text: 'Change a contract without breaking callers.', to: '/core/versioning', art: Art.VersionArt },
     ],
     also: [
       { name: 'Secrets and variables', to: '/core/secrets' },
       { name: 'Typed errors', to: '/docs/core-features/errors' },
-      { name: 'Tree-shaking', to: '/core/treeshaking' },
-      { name: 'OpenAPI addons', to: '/openapis' },
-      { name: 'Remote addons', to: '/docs/addon/consuming' },
     ],
   },
   {
-    id: 'data', title: 'Database', pig: 'var(--color-ochre)', layout: 'two',
-    text: 'Declare your tables. The SQL, the types and the privacy marks follow from them.',
+    ...heading('platform'), layout: 'two',
+    features: [
+      { title: 'Webhooks', text: 'Stripe’s signed events taken in through a queue, and your own sent out signed and retried.', to: '/core/webhooks', art: Art.WebhooksArt },
+      { title: 'Email', text: 'A React component per email, filled in and sent from any function.', to: '/core/email', art: Art.EmailArt },
+    ],
+    also: [
+      { name: 'Built-in services', to: '/core/built-in-services' },
+      { name: 'Tree-shaking', to: '/core/treeshaking' },
+    ],
+  },
+  {
+    ...heading('addons'), layout: 'two',
+    features: [
+      { title: 'Connectors', text: 'Stripe and two hundred more as typed functions, or one generated from an OpenAPI spec.', to: '/extend/connectors', art: Art.AddonsArt },
+      { title: 'Remote addons', text: 'Call an addon on its own server, with a token you name and a deadline.', to: '/extend/remote', art: Art.RemoteArt },
+    ],
+    also: [
+      { name: 'What an addon is', to: '/extend' },
+      { name: 'Your own addons', to: '/extend/reuse' },
+      { name: 'Addon security', to: '/extend/security' },
+      { name: 'Search all addons', to: '/addons' },
+      { name: 'Widgets (coming soon)', to: '/extend#widgets' },
+    ],
+  },
+  {
+    ...heading('data'), layout: 'two',
     features: [
       { title: 'Tables, migrations and types', text: 'Describe a table, and pikku db writes the migration and types your queries.', to: '/core/database', art: Art.TablesArt },
       { title: 'Personal data and secrets', text: 'Mark a column, and a security build reports it when it reaches a log.', to: '/core/database#settings-security', art: Art.PrivateArt },
@@ -50,13 +76,11 @@ const GROUPS: Group[] = [
     also: [
       { name: 'pikku db commands', to: '/core/database#commands' },
       { name: 'SQLite and Postgres', to: '/core/database#settings-sqlite' },
-      { name: 'Audit trail', to: '/docs/api/audit-service' },
       { name: 'Storage backends', to: '/docs/storage' },
     ],
   },
   {
-    id: 'call', title: 'Call it from anywhere', pig: 'var(--color-slate)', layout: 'two',
-    text: 'The same function answers each of these, with the same checks.',
+    ...heading('call'), layout: 'two',
     features: [
       { title: 'HTTP, queues, cron and triggers', text: 'Requests, background jobs, schedules and outside events.', to: '/wires/http', art: Art.WiresArt },
       { title: 'AI agents and MCP', text: 'Your functions as tools for your own agents and for MCP clients.', to: '/wires/agent', art: Art.AiArt },
@@ -72,8 +96,7 @@ const GROUPS: Group[] = [
     ],
   },
   {
-    id: 'apps', title: 'Build the apps on top', pig: 'var(--color-rose)', layout: 'two',
-    text: 'Web, desktop, mobile and command-line apps, all on the same backend.',
+    ...heading('apps'), layout: 'two',
     features: [
       { title: 'Web, desktop and mobile', text: 'A Vite and React app with a generated client, wrapped for desktop and phones with Tauri.', to: '/clients/apps', art: Art.AppsArt },
       { title: 'CLI', text: 'A command-line program made from your functions, run on your machine or against your server.', to: '/clients/cli', art: Art.CliArt },
@@ -86,22 +109,33 @@ const GROUPS: Group[] = [
     ],
   },
   {
-    id: 'safe', title: 'Keep it safe', pig: 'var(--color-moss)', layout: 'two',
-    text: 'Who is calling, what they may do, and proof that it still works.',
+    ...heading('safe'), layout: 'two',
     features: [
       { title: 'Auth, permissions and middleware', text: 'Checks that run before your code, wherever the call came from.', to: '/core/security', art: Art.SecurityArt },
-      { title: 'Virtual user testing', text: 'AI personas use your running app and report what broke.', to: '/docs/core-features/virtual-users', art: Art.VirtualUsersArt },
+      { title: 'Safety net', text: 'The build refuses open routes, undeclared scopes and changed contracts.', to: '/core/safety-net', art: Art.NetArt },
     ],
     also: [
-      { name: 'Better Auth', to: '/docs/middleware/better-auth' },
+      { name: 'Better Auth', to: '/core/better-auth' },
+      { name: 'Scopes and roles', to: '/core/scopes' },
+      { name: 'Audit', to: '/core/audit' },
+      { name: 'Secrets', to: '/core/secrets' },
       { name: 'Credentials and OAuth2', to: '/docs/wiring/credentials' },
+    ],
+  },
+  {
+    ...heading('test'), layout: 'three',
+    features: [
+      { title: 'Tests', text: 'Write what a person does once, and run it over the API or in a browser.', to: '/core/testing', art: Art.TestsArt },
+      { title: 'Virtual users', text: 'Made-up people use your running app and report what broke.', to: '/core/virtual-users', art: Art.VirtualUsersArt },
+      { title: 'Scorers & Judges', text: 'Grade your agents’ answers with code or a model.', to: '/core/scorers', art: Art.ScoresArt },
+    ],
+    also: [
       { name: 'Scenarios', to: '/docs/core-features/scenarios' },
       { name: 'Unit tests', to: '/docs/core-features/testing' },
     ],
   },
   {
-    id: 'ship', title: 'Ship it and watch it', pig: 'var(--color-ochre)', layout: 'two',
-    text: 'Run it where you like, then see what it is doing.',
+    ...heading('ship'), layout: 'two',
     features: [
       { title: 'Deploy anywhere', text: 'One binary with your app inside, or the API on Cloudflare, AWS or Azure.', to: '/docs/deploy', art: Art.DeployArt },
       { title: 'Telemetry and analytics', text: 'OTLP traces and logs, and typed product events.', to: '/docs/core-features/analytics', art: Art.TelemetryArt },
@@ -110,7 +144,6 @@ const GROUPS: Group[] = [
       { name: 'Standalone', to: '/deploy/standalone' },
       { name: 'Runtimes', to: '/docs/runtimes' },
       { name: 'Feature flags', to: '/docs/core-features/feature-flags' },
-      { name: 'Audit trail', to: '/docs/api/audit-service' },
       { name: 'Logging', to: '/docs/api/logger' },
     ],
   },
@@ -134,7 +167,7 @@ function Tile({ f }: { f: Feature }) {
 function FeatureGroup({ g }: { g: Group }) {
   const lead = g.layout === 'lead' ? g.features[0] : undefined;
   const rest = lead ? g.features.slice(1) : g.features;
-  const cols = g.layout === 'lead' ? ' sh-tiles-3' : g.layout === 'two' ? ' sh-tiles-2' : '';
+  const cols = g.layout === 'three' || (lead && rest.length === 3) ? ' sh-tiles-3' : g.layout === 'two' || lead ? ' sh-tiles-2' : '';
   return (
     <section className="sh-fgroup" aria-labelledby={`g-${g.id}`} style={{ '--pig': g.pig } as React.CSSProperties}>
       <header className="sh-group-head">
@@ -429,12 +462,7 @@ export default function Home() {
                 note="pick a thread"
               />
               <div className="sh-groups">
-                <FeatureGroup g={GROUPS[0]} />
-                <FeatureGroup g={GROUPS[1]} />
-                <FeatureGroup g={GROUPS[2]} />
-                <FeatureGroup g={GROUPS[3]} />
-                <FeatureGroup g={GROUPS[4]} />
-                <FeatureGroup g={GROUPS[5]} />
+                {GROUPS.map((g) => <FeatureGroup key={g.id} g={g} />)}
                 <Link to="/features" className="sh-tile sh-tile-more">
                   <h4 className="display">
                     And the rest

@@ -1,6 +1,6 @@
 # pikku.dev
 
-The Pikku website: marketing pages, docs, blog, the SDK explorer and the addon / OpenAPI catalogue.
+The Pikku website: marketing pages, docs, blog, the SDK explorer and the addon search (ready addons and OpenAPI connectors).
 
 Built with TanStack Start (Vite 8, React 19, Tailwind 4) and Fumadocs in headless mode for content. The site is
 fully static: everything is prerendered into `dist/client` at build time and published to GitHub Pages
@@ -31,7 +31,7 @@ against `npm run build && npm run preview`.
 | --- | --- |
 | `content/docs`, `content/blog` | All prose, as `.mdx`. Sidebar order comes from `meta.json` files. |
 | `src/routes` | File routes. Marketing pages are thin wrappers around `src/views`; `docs.$` and `blog.*` render content from prerendered JSON payloads. |
-| `src/views` | Marketing page bodies (home, developers, features, wires, core, deploy, openapis, addons). |
+| `src/views` | Marketing page bodies (home, developers, features, wires, core, deploy). |
 | `src/components` | Paper-theme kit (`PaperLayout`), MDX components, `site/` (navbar, footer, search, theme toggle, 404). |
 | `src/lib` | Content source, payload builders, SEO helpers, search index, catalogue loaders. |
 | `src/styles` | Tokens (`--paper-*`), base, prose, shell, docs, animation CSS. |
@@ -59,13 +59,16 @@ ported (`pendingPages`, empty) and ignored patterns.
 
 ## Catalogue
 
+`/addons` is one search over the ready addons and the OpenAPI specs ("connectors"), and `/openapis` redirects to it.
+Which spec belongs to which addon is listed by hand in `src/data/addon-specs.json`.
+
 `/addons` (218 addons) and `/openapis` (2,523 specs) are fully prerendered, one HTML page each, and nothing calls the
 hosted registry at runtime. The data is the vendored snapshot: `src/data/addons.json`, `public/registry/openapis.json`
 and the generated per-spec detail files in `src/data/openapi-specs/` (untracked), refreshed by `npm run sync-registry`
 in CI (best effort: if the registry is down the committed snapshot is used).
 
 `scripts/gen-data.mjs` (run by `build` and `dev`) splits that snapshot into small files under `__data/`; the prerender
-reads them from disk and client-side navigation fetches them (`/__data/openapis-browse.json` for the table,
+reads them from disk and client-side navigation fetches them (`/__data/openapis-browse.json` for the connectors,
 `/__data/openapis/<slug>.json` and `/__data/addons/<slug>.json` for details).
 
 Why prerender all 2,523 spec pages rather than a client-rendered detail page behind the `404.html` fallback: it
