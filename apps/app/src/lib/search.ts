@@ -27,6 +27,11 @@ const SITE_PAGES: SearchRow[] = [
   ['/core/built-in-services', 'Built-in services', 'Every service interface Pikku ships', []],
   ['/core/webhooks', 'Webhooks', 'Receive signed webhooks through a queue, and send your own', []],
   ['/core/audit', 'Audit', 'audit: true, the audit log and where events are kept', []],
+  ['/deploy/existing-app', 'Add to an existing app', 'Express, Fastify, Bun, Next.js and TanStack Start', []],
+  ['/core/files', 'Files', 'Uploads, signed URLs, buckets, S3 and Backblaze B2', []],
+  ['/core/analytics', 'Analytics and telemetry', 'Typed events, consent, sinks and OpenTelemetry', []],
+  ['/clients/translations', 'Translations', 'Typed messages and the pikku i18n commands', []],
+  ['/core/coding-agents', 'Coding agents', 'pikku skills, meta, graph, changes and knowledge', []],
 ]
 
 async function rows(src: typeof source, includeHeadings: boolean): Promise<SearchRow[]> {

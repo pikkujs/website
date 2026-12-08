@@ -40,6 +40,7 @@ const GROUPS: Group[] = [
     also: [
       { name: 'Secrets and variables', to: '/core/secrets' },
       { name: 'Typed errors', to: '/docs/core-features/errors' },
+      { name: 'Coding agents', to: '/core/coding-agents' },
     ],
   },
   {
@@ -49,6 +50,7 @@ const GROUPS: Group[] = [
       { title: 'Email', text: 'A React component per email, filled in and sent from any function.', to: '/core/email', art: Art.EmailArt },
     ],
     also: [
+      { name: 'Files', to: '/core/files' },
       { name: 'Built-in services', to: '/core/built-in-services' },
       { name: 'Tree-shaking', to: '/core/treeshaking' },
     ],
@@ -105,7 +107,7 @@ const GROUPS: Group[] = [
     also: [
       { name: 'React hooks', to: '/docs/frontend/react' },
       { name: 'React Query hooks', to: '/docs/wiring/rpcs/react-query' },
-      { name: 'Translations', to: '/docs/frontend/i18n' },
+      { name: 'Translations', to: '/clients/translations' },
       { name: 'Native apps', to: '/docs/deploy/native-apps' },
     ],
   },
@@ -139,9 +141,10 @@ const GROUPS: Group[] = [
     ...heading('ship'), layout: 'two',
     features: [
       { title: 'Deploy anywhere', text: 'One binary with your app inside, or the API on Cloudflare, AWS or Azure.', to: '/docs/deploy', art: Art.DeployArt },
-      { title: 'Telemetry and analytics', text: 'OTLP traces and logs, and typed product events.', to: '/docs/core-features/analytics', art: Art.TelemetryArt },
+      { title: 'Telemetry and analytics', text: 'OTLP traces and logs, and typed product events.', to: '/core/analytics', art: Art.TelemetryArt },
     ],
     also: [
+      { name: 'Add to an existing app', to: '/deploy/existing-app' },
       { name: 'Standalone', to: '/deploy/standalone' },
       { name: 'Runtimes', to: '/docs/runtimes' },
       { name: 'Feature flags', to: '/docs/core-features/feature-flags' },
@@ -268,7 +271,7 @@ const BACKEND: Gets[] = [
   { title: 'A database', text: 'SQLite or Postgres, typed queries, and migrations that pikku db generate writes from your changes.', to: '/core/database' },
   { title: 'Sign-in and permissions', text: 'Sessions through Better Auth, and who-may-do-what declared on each function, checked on every call.', to: '/core/security' },
   { title: 'Background work', text: 'Queues, schedules, and workflows whose finished steps are not repeated after a crash.', to: '/wires/queue' },
-  { title: 'Email and files', text: 'Email templates with a version per language, and file storage.', to: '/core/email' },
+  { title: 'Email and files', text: 'Email templates with a version per language, and uploads sent straight to storage.', to: '/core/files' },
   { title: 'AI agents', text: 'Agents that use your functions as tools, and an MCP server for AI clients.', to: '/wires/agent' },
 ]
 
@@ -278,7 +281,7 @@ const FRONTEND: Gets[] = [
   { title: 'Clients it writes for you', text: 'Typed SDKs for routes, functions, hooks and WebSocket channels. Rename a field on the server and the app stops compiling until it is fixed.', to: '/clients/sdks' },
   { title: 'Hooks for every call', text: 'usePikkuQuery and usePikkuMutation load and change data by function name, through React Query.', to: '/docs/frontend/react' },
   { title: 'Sign-in from the app', text: 'The Better Auth client, already pointed at your API.', to: '/docs/middleware/better-auth' },
-  { title: 'Translations', text: 'Every string the user sees comes from a message file, and TypeScript catches a missing one.', to: '/docs/frontend/i18n' },
+  { title: 'Translations', text: 'Every string the user sees comes from a message file, and TypeScript catches a missing one.', to: '/clients/translations' },
   { title: 'A chat for your agents', text: 'A ready-made chat component that talks to the agents on your backend.', to: '/docs/frontend/ui-packages' },
 ]
 

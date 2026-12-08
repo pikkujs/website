@@ -1,11 +1,14 @@
 {
-  "base": "https://github.com/pikkujs/template-online-shop/blob/b04995aa76200f02f421e36f1ab08bf5557eefc3/",
+  "base": "https://github.com/pikkujs/template-online-shop/blob/0cddcc62207dc7da7fda46868b3378d63ddcc226/",
   "sources": {
+    "fi-service-type": {
+      "path": "packages/functions/src/application-types.d.ts#L56-L57"
+    },
     "shopSingletonServicesType": {
-      "path": "packages/functions/src/application-types.d.ts#L30-L54"
+      "path": "packages/functions/src/application-types.d.ts#L31-L59"
     },
     "shopServicesType": {
-      "path": "packages/functions/src/application-types.d.ts#L58-L58"
+      "path": "packages/functions/src/application-types.d.ts#L63-L63"
     },
     "betterAuthConfig": {
       "path": "packages/functions/src/auth.ts#L32-L91"
@@ -67,6 +70,12 @@
     "listItems": {
       "path": "packages/functions/src/functions/items/list-items.function.ts#L30-L83",
       "trimmed": true
+    },
+    "fi-upload-url": {
+      "path": "packages/functions/src/functions/items/request-item-photo-upload.function.ts#L22-L39"
+    },
+    "fi-save": {
+      "path": "packages/functions/src/functions/items/save-item-photo.function.ts#L14-L40"
     },
     "updateItem": {
       "path": "packages/functions/src/functions/items/update-item.function.ts#L15-L37"
@@ -211,6 +220,12 @@
     },
     "ad-remote-per-user": {
       "path": "packages/functions/src/lib/examples/addons.example.ts#L100-L106"
+    },
+    "an-record": {
+      "path": "packages/functions/src/lib/examples/analytics-page.example.ts#L11-L23"
+    },
+    "an-debug": {
+      "path": "packages/functions/src/lib/examples/analytics-page.example.ts#L28-L29"
     },
     "cli-remote-ask": {
       "path": "packages/functions/src/lib/examples/cli-remote.example.ts#L12-L20"
@@ -649,6 +664,12 @@
     "eb-wire-graph-addon": {
       "path": "packages/functions/src/lib/examples/errors-b.example.ts#L115-L117"
     },
+    "ea-options": {
+      "path": "packages/functions/src/lib/examples/existing-app.example.ts#L12-L21"
+    },
+    "ea-fastify-options": {
+      "path": "packages/functions/src/lib/examples/existing-app.example.ts#L27-L29"
+    },
     "ft-mcp-checks": {
       "path": "packages/functions/src/lib/examples/features-ai.example.ts#L23-L35"
     },
@@ -786,6 +807,24 @@
     },
     "ft-gateway-wiring": {
       "path": "packages/functions/src/lib/examples/features-machines.example.ts#L281-L293"
+    },
+    "fi-private-url": {
+      "path": "packages/functions/src/lib/examples/files.example.ts#L18-L33"
+    },
+    "fi-write": {
+      "path": "packages/functions/src/lib/examples/files.example.ts#L37-L49"
+    },
+    "fi-read": {
+      "path": "packages/functions/src/lib/examples/files.example.ts#L53-L65"
+    },
+    "fi-delete": {
+      "path": "packages/functions/src/lib/examples/files.example.ts#L69-L81"
+    },
+    "fi-s3": {
+      "path": "packages/functions/src/lib/examples/files.example.ts#L86-L96"
+    },
+    "fi-b2": {
+      "path": "packages/functions/src/lib/examples/files.example.ts#L103-L112"
     },
     "pa-sign-in": {
       "path": "packages/functions/src/lib/examples/pages-a.example.ts#L77-L85"
@@ -1498,6 +1537,9 @@
     "wb-agent-voice": {
       "path": "packages/functions/src/lib/examples/wiring-b.example.ts#L923-L933"
     },
+    "fi-file-key": {
+      "path": "packages/functions/src/lib/file-keys.ts#L7-L11"
+    },
     "firstMiddleware": {
       "path": "packages/functions/src/lib/middleware.example.ts#L27-L39"
     },
@@ -1823,17 +1865,32 @@
     "em-types": {
       "path": "packages/emails/src/types.ts#L4-L18"
     },
+    "an-provider": {
+      "path": "apps/app/src/examples/analytics.example.tsx#L8-L22"
+    },
     "co-react-provider": {
       "path": "apps/app/src/examples/core.example.tsx#L7-L13"
     },
     "co-react-feature-flags": {
       "path": "apps/app/src/examples/core.example.tsx#L17-L26"
     },
+    "ea-start-loader": {
+      "path": "apps/app/src/examples/existing-app.example.tsx#L4-L6"
+    },
+    "fi-browser-upload": {
+      "path": "apps/app/src/examples/files.example.tsx#L4-L17"
+    },
     "sdk-react": {
       "path": "apps/app/src/examples/sdk.example.tsx#L5-L20"
     },
     "sdk-types": {
       "path": "apps/app/src/examples/sdk.example.tsx#L24-L27"
+    },
+    "tr-gate": {
+      "path": "apps/app/src/examples/translations.example.tsx#L6-L18"
+    },
+    "tr-sep": {
+      "path": "apps/app/src/examples/translations.example.tsx#L22-L31"
     },
     "i18n-messages-usage": {
       "path": "apps/app/src/i18n/i18n-usage.example.tsx#L6-L17"
@@ -1847,6 +1904,12 @@
     "authClientSignIn": {
       "path": "apps/app/src/lib/auth.ts#L16-L60",
       "trimmed": true
+    },
+    "tr-param": {
+      "path": "apps/app/src/pages/CataloguePage.tsx#L44-L63"
+    },
+    "tr-card": {
+      "path": "apps/app/src/pages/CataloguePage.tsx#L153-L183"
     },
     "ft-rpc-react": {
       "path": "apps/app/src/pages/OrderPage.tsx#L34-L35"
@@ -2701,6 +2764,307 @@
       "path": "node_modules/@pikku/kysely/dist/src/kysely-audit-service.d.ts",
       "external": true,
       "trimmed": true
+    },
+    "cmd-ea-express-install": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-ea-fastify-install": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-ea-next-install": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-ea-express": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-ea-fastify": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-ea-bun": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-ea-next": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "ea-file-start": {
+      "path": "packages/functions/servers/start-shop.ts",
+      "lang": "typescript"
+    },
+    "ea-file-express": {
+      "path": "packages/functions/servers/express.ts",
+      "lang": "typescript"
+    },
+    "ea-file-fastify": {
+      "path": "packages/functions/servers/fastify.ts",
+      "lang": "typescript"
+    },
+    "ea-file-bun": {
+      "path": "packages/functions/servers/bun.ts",
+      "lang": "typescript"
+    },
+    "cfg-ea-next": {
+      "path": "pikku.example.config.json",
+      "trimmed": true,
+      "lang": "json"
+    },
+    "cfg-ea-rpc": {
+      "path": "pikku.config.json",
+      "trimmed": true,
+      "lang": "json"
+    },
+    "cfg-fi-buckets": {
+      "path": "pikku.config.json",
+      "trimmed": true,
+      "lang": "json"
+    },
+    "cfg-fi-backend": {
+      "path": "pikku.config.json",
+      "trimmed": true,
+      "lang": "json"
+    },
+    "cfg-fi-size": {
+      "path": "pikku.config.json",
+      "trimmed": true,
+      "lang": "json"
+    },
+    "cfg-fi-path": {
+      "path": "pikku.example.config.json",
+      "trimmed": true,
+      "lang": "json"
+    },
+    "cfg-fi-prefixes": {
+      "path": "pikku.config.json",
+      "trimmed": true,
+      "lang": "json"
+    },
+    "cmd-fi-s3": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-fi-b2": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cfg-an-scaffold": {
+      "path": "pikku.example.config.json",
+      "trimmed": true,
+      "lang": "json"
+    },
+    "cfg-an-otlp-runs": {
+      "path": "pikku.example.config.json",
+      "trimmed": true,
+      "lang": "json"
+    },
+    "cmd-an-tables": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-tel-dev": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-tel-headers": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-tel-fields": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-tel-name": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-tel-off": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cfg-tr-messages": {
+      "path": "apps/app/messages/en.json",
+      "trimmed": true,
+      "lang": "json"
+    },
+    "cfg-tr-settings": {
+      "path": "apps/app/project.inlang/settings.json",
+      "trimmed": true,
+      "lang": "json"
+    },
+    "cfg-tr-active": {
+      "path": "apps/app/src/i18n/active.json",
+      "trimmed": true,
+      "lang": "json"
+    },
+    "cfg-tr-ignore": {
+      "path": "pikku.example.config.json",
+      "trimmed": true,
+      "lang": "json"
+    },
+    "cmd-tr-list": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-tr-add": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-tr-key": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-tr-sync": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-tr-check": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-tr-unused": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-tr-usage": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-tr-default": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-ag-skills": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-ag-skills-list": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-ag-skills-update": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-ag-doc": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-ag-map": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-ag-grep": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-ag-table": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-ag-screens": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-ag-graph": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-ag-apply": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-ag-examples": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-ch-file": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-ch-list": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-ch-claim": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-ch-ask": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-ch-reply": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-ch-wait": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-ch-done": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-kn-validate": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-kn-index": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-kn-gaps": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
     }
   }
 }

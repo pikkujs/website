@@ -10,9 +10,11 @@ const ORDER: [path: string, label: string][] = [
   ['/core/function', 'Functions'],
   ['/core/services', 'Services'],
   ['/core/versioning', 'Versioning'],
+  ['/core/coding-agents', 'Coding agents'],
   // Platform
   ['/core/webhooks', 'Webhooks'],
   ['/core/email', 'Email'],
+  ['/core/files', 'Files'],
   ['/core/built-in-services', 'Built-in services'],
   ['/core/treeshaking', 'Tree-shaking'],
   // Addons
@@ -27,6 +29,7 @@ const ORDER: [path: string, label: string][] = [
   ['/clients/sdks', 'Typed SDKs'],
   ['/clients/apps', 'Apps'],
   ['/clients/cli', 'CLI'],
+  ['/clients/translations', 'Translations'],
   // Call it from anywhere
   ['/wires/http', 'HTTP'],
   ['/wires/websocket', 'WebSockets'],
@@ -50,10 +53,12 @@ const ORDER: [path: string, label: string][] = [
   ['/core/virtual-users', 'Virtual users'],
   ['/core/scorers', 'Scorers and judges'],
   // Ship it and watch it
+  ['/deploy/existing-app', 'Add to an existing app'],
   ['/deploy/standalone', 'Standalone'],
   ['/deploy/cloudflare', 'Cloudflare'],
   ['/deploy/serverless', 'AWS Lambda'],
   ['/deploy/azure', 'Azure Functions'],
+  ['/core/analytics', 'Analytics and telemetry'],
 ]
 
 const indexOf = (pathname: string) => ORDER.findIndex(([path]) => path === pathname.replace(/\/$/, ''))

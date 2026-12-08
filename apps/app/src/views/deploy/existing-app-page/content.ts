@@ -1,0 +1,75 @@
+import type { DeckItem } from '@/components/Story/Deck'
+import type { Gotcha } from '@/components/Story/GoodToKnow'
+import { inGroups } from '@/components/Story/Timeline'
+
+/* Checked against @pikku/core 0.12.166 (wirings/http/http-runner), @pikku/express-middleware 0.12.11,
+   @pikku/fastify-plugin 0.12.11, @pikku/next 0.12.13 and @pikku/cli 0.12.221 (runtimes/nextjs, the rpcFile client),
+   and by running packages/functions/servers/{express,fastify,bun}.ts against a copy of the shop with a fresh database. */
+
+const RUNTIMES = { to: '/docs/runtimes/express-middleware', label: 'Read more about runtimes' }
+
+/** The cappuccino cups, answered by getItem from inside an Express app the shop already had. */
+export const STORY: DeckItem[] = [
+  { name: 'Install', title: 'Add one package to the server you have', text: 'The adapter takes Express as a peer, so it brings no second server with it.', snippet: 'cmd-ea-express-install', more: RUNTIMES },
+  { name: 'Generate', title: 'pikku all writes the bootstrap', text: 'Besides the clients, it writes pikku-bootstrap.gen.ts: one import that registers every route, function, schema and permission it found.', snippet: 'cmd-sdk' },
+  { name: 'Start', title: 'Create the services once, at startup', text: 'Import the bootstrap, then call your createSingletonServices. The shop passes in what pikku dev would have handed it: the generated createLocalServices fills in queues, workflows and the rest over its own database.', snippet: 'ea-file-start', focus: ['pikku-bootstrap.gen.js', 'createLocalServices({}', 'createSingletonServices(config'] },
+  { name: 'Mount', title: 'Hand the rest of the requests to Pikku', text: 'Your own routes come first. pikkuExpressMiddleware goes last and answers the routes the shop wired with wireHTTP, with the same middleware, permissions and schemas as under pikku dev.', snippet: 'ea-file-express', focus: ['express.json()', "app.get('/health'", 'pikkuExpressMiddleware({ logger })'], main: true },
+  { name: 'Run it', title: 'One process, both sets of routes', text: 'GET /health is answered by Express. GET /items/itm_cup is answered by getItem with the cups. POST /orders without a session is refused with MissingSessionError, as it is under pikku dev, and a path nobody wired gets a 404 from Pikku.', snippet: 'cmd-ea-express' },
+]
+
+const EXPRESS = 'express'
+const FASTIFY = 'fastify'
+const FETCH = 'fetch'
+const NEXT = 'next'
+const START = 'start'
+
+const KINDS: DeckItem[] = [
+  { group: EXPRESS, name: 'pikkuExpressMiddleware', title: 'Middleware for Express 5', text: 'Reads the body Express already parsed, so express.json() goes before it. Mount it after your own routes.', snippet: 'ea-file-express', focus: ['pikkuExpressMiddleware'], more: { to: '/docs/runtimes/express-middleware', label: 'Read about the Express middleware' } },
+  { group: EXPRESS, name: 'bun add', title: 'The package', text: '@pikku/express-middleware, beside the express you have.', snippet: 'cmd-ea-express-install' },
+  { group: FASTIFY, name: 'pikkuFastifyPlugin', title: 'A plugin for Fastify 5', text: 'Registers one catch-all route, so the routes you declare yourself still match first. Options go under pikku.', snippet: 'ea-file-fastify', focus: ['register(pikkuFastifyPlugin'], more: { to: '/docs/runtimes/fastify-plugin', label: 'Read about the Fastify plugin' } },
+  { group: FASTIFY, name: 'bun add', title: 'The package', text: '@pikku/fastify-plugin, beside the fastify you have.', snippet: 'cmd-ea-fastify-install' },
+  { group: FETCH, name: 'fetch', title: 'Anything that hands you a web Request', text: 'fetch from @pikku/core/http takes a Request and returns a Response. Here it sits behind Bun’s own server, which serves a module whose default export has a fetch.', snippet: 'ea-file-bun', focus: ['pikku(request)', 'export default'] },
+  { group: FETCH, name: 'bun run', title: 'Run it', text: 'Bun serves the default export on the port it names.', snippet: 'cmd-ea-bun' },
+  { group: NEXT, name: 'nextBackendFile', title: 'Name the file to write', text: 'Next.js runs your functions in its own server process. Set clientFiles.nextBackendFile, and install @pikku/next.', snippet: 'cfg-ea-next', more: { to: '/docs/runtimes/nextjs-app', label: 'Read about Next.js' } },
+  { group: NEXT, name: 'pikku nextjs', title: 'Write the helper', text: 'Writes pikku(), with get, post, patch and del typed against your routes and staticGet for pages that read no headers, and pikkuAPIRequest to export as GET and POST from a catch-all API route. Services are created on the first call.', snippet: 'cmd-ea-next' },
+  { group: START, name: 'rpcFile', title: 'Call it from loaders', text: 'The shop’s app is TanStack Start. pikku all writes an RPC client for it that works on both sides: one client in the browser, and on the server a new one per request that forwards the visitor’s cookie.', snippet: 'cfg-ea-rpc' },
+  { group: START, name: 'rpc().invoke', title: 'A typed call in a loader', text: 'The function name and its input are checked against the shop’s RPC map, as on the typed SDKs page.', snippet: 'ea-start-loader', more: { to: '/clients/sdks', label: 'See the typed SDKs' } },
+]
+
+const SECTIONS = [
+  { group: EXPRESS, title: 'Express', label: 'Express' },
+  { group: FASTIFY, title: 'Fastify', label: 'Fastify' },
+  { group: FETCH, title: 'Bun, and any fetch handler', label: 'Bun' },
+  { group: NEXT, title: 'Next.js', label: 'Next.js' },
+  { group: START, title: 'TanStack Start', label: 'TanStack Start' },
+]
+
+export const KIND_GROUPS = inGroups(KINDS, SECTIONS.map((s) => [s.group, s.title]))
+  .map((item, i) => ({ ...item, anchor: `with-${SECTIONS[i].group}` }))
+
+const OPTS = 'options'
+const OPTIONS: DeckItem[] = [
+  { group: OPTS, name: 'respondWith404', title: 'Answer paths nobody wired', text: 'On by default: an unmatched path gets a 404 from Pikku.', snippet: 'ea-options', focus: ['respondWith404'] },
+  { group: OPTS, name: 'logRoutes', title: 'List the routes at startup', text: 'Logs every wired route once, when the adapter is created.', snippet: 'ea-options', focus: ['logRoutes'] },
+  { group: OPTS, name: 'loadSchemas', title: 'Compile the schemas early', text: 'Compiles every input and output schema when the adapter is created, not on the first call that needs one.', snippet: 'ea-options', focus: ['loadSchemas'] },
+  { group: OPTS, name: 'coerceDataFromSchema', title: 'Turn query strings into numbers', text: 'On by default: a path or query value becomes the type its schema says.', snippet: 'ea-options', focus: ['coerceDataFromSchema'] },
+  { group: OPTS, name: 'exposeErrors', title: 'Show what failed, while developing', text: 'Puts the message and stack of a 5xx in the response. It is ignored in production.', snippet: 'ea-options', focus: ['exposeErrors'] },
+  { group: OPTS, name: 'maxBodySize', title: 'Cap the request body', text: 'In bytes, 10 MB when left out. A larger body gets a 413. Fastify takes it as its bodyLimit too.', snippet: 'ea-fastify-options', focus: ['maxBodySize'] },
+  { group: OPTS, name: 'trustInboundTraceparent', title: 'Continue a caller’s trace', text: 'Off by default, because the traceparent header is whatever the caller sent.', snippet: 'ea-options', focus: ['trustInboundTraceparent'] },
+]
+
+export const OPTION_GROUPS = inGroups(OPTIONS, [[OPTS, 'Options every adapter takes']])
+
+export const JUMPS = [
+  { id: 'how-it-works', label: 'How it works' },
+  ...SECTIONS.map((s) => ({ id: `with-${s.group}`, label: s.label })),
+  { id: 'options', label: 'Options' },
+]
+
+export const GOTCHAS: Gotcha[] = [
+  { text: 'The Express middleware ends every response it sees and then calls next(), so a route added after it never answers: Express throws ERR_HTTP_HEADERS_SENT. respondWith404: false does not help; the response goes out empty with a 200. Mount it last.' },
+  { text: 'Express hands Pikku the body it parsed. Without express.json() before the middleware, a JSON body arrives empty.' },
+  { text: 'pikkuServerLifecycle hooks run under pikku dev and pikku serve only. In your own server, do that work before you start listening.' },
+  { text: 'The generated Next.js helper calls createSingletonServices(config) with nothing passed in, so your factory has to build every service it needs itself.' },
+  { text: 'createLocalServices is what pikku dev uses: its queue, scheduler and triggers live in memory and go when the process stops.' },
+]

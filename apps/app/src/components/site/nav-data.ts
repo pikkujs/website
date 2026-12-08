@@ -1,4 +1,4 @@
-import { AppWindow, Blocks, Braces, Box, Cloud, Code2, Database, FlaskConical, Gauge, GitBranch, Globe, Key, LayoutGrid, Lock, LogIn, Mail, Package, Plug, Puzzle, Scale, Scissors, ScrollText, Server, Shield, ShieldCheck, UserCog, Users, Webhook, Wrench } from 'lucide-react'
+import { Activity, AppWindow, Blocks, Bot, Braces, Box, Cloud, Code2, Database, FileUp, FlaskConical, Gauge, GitBranch, Globe, Key, Languages, LayoutGrid, Lock, LogIn, Mail, Package, Plug, Plus, Puzzle, Scale, Scissors, ScrollText, Server, Shield, ShieldCheck, UserCog, Users, Webhook, Wrench } from 'lucide-react'
 import type { FC } from 'react'
 import { BotIcon, CLIIcon, CronIcon, GatewayIcon, HttpIcon, MCPIcon, QueueIcon, RPCIcon, TriggerIcon, WebSocketIcon, WorkflowIcon } from '@/components/WiringIcons'
 
@@ -33,6 +33,7 @@ export const featureGroups: FeatureGroupData[] = [
       entry('function', 'Functions', '/core/function', Code2, 'Write the logic once, with its input, output and checks, and call it from everything.'),
       entry('services', 'Services', '/core/services', Wrench, 'You build your database, mailer and clients, and each function names the ones it uses.'),
       entry('versioning', 'Versioning', '/core/versioning', GitBranch, 'Change what a function takes or returns without breaking callers who rely on the old shape.'),
+      entry('coding-agents', 'Coding agents', '/core/coding-agents', Bot, 'Skills, a map of your project and a queue of changes, for the agent that writes your code.'),
     ],
   },
   {
@@ -41,6 +42,7 @@ export const featureGroups: FeatureGroupData[] = [
     entries: [
       entry('webhooks', 'Webhooks', '/core/webhooks', Webhook, 'Take signed webhooks from Stripe and others through a queue, and send your own, signed and retried.'),
       entry('email', 'Email', '/core/email', Mail, 'Typed email templates with a version per language, sent from any function through your own provider.'),
+      entry('files', 'Files', '/core/files', FileUp, 'Uploads sent straight to storage on a URL your function signs, kept on disk, in S3 or in B2.'),
       entry('built-in-services', 'Built-in Services', '/core/built-in-services', Package, 'The services Pikku looks up by name, and the implementations that ship for each.'),
       entry('treeshaking', 'Tree-Shaking', '/core/treeshaking', Scissors, 'Each deploy carries only the functions it serves and builds only the services they use.'),
     ],
@@ -71,6 +73,7 @@ export const featureGroups: FeatureGroupData[] = [
       entry('sdks', 'Typed SDKs', '/clients/sdks', Braces, 'Generated clients for HTTP, RPC, React, WebSockets, workflows and agents, checked against your functions.'),
       entry('apps', 'Apps', '/clients/apps', AppWindow, 'A React app on that client, packaged for desktop and phones with Tauri.'),
       entry('cli', 'CLI', '/clients/cli', CLIIcon, 'A command-line program made from your functions: run it on your machine, or against your server as a signed-in user.'),
+      entry('translations', 'Translations', '/clients/translations', Languages, 'Every word on screen is a message with a key, and the CLI keeps each language complete.'),
     ],
   },
   {
@@ -114,10 +117,12 @@ export const featureGroups: FeatureGroupData[] = [
     id: 'ship', title: 'Ship it and watch it', short: 'Ship it', pig: 'var(--color-ochre)',
     text: 'Run it where you like, then see what it is doing.',
     entries: [
+      entry('existing-app', 'Existing app', '/deploy/existing-app', Plus, 'Serve your functions from Express, Fastify or Bun, or use them from Next.js and TanStack Start.'),
       entry('deploy-standalone', 'Standalone', '/deploy/standalone', Box, 'Your API and web app compiled into one file that you copy to a machine and run.'),
       entry('deploy-cloudflare', 'Cloudflare Workers', '/deploy/cloudflare', Cloud, 'Your API deployed as Workers, with their queues, cron triggers and databases created for you.'),
       entry('deploy-serverless', 'AWS Serverless', '/deploy/serverless', Server, 'A serverless.yml and a bundle per Lambda, shipped with the Serverless Framework (beta).'),
       entry('deploy-azure', 'Azure Functions', '/deploy/azure', Globe, 'Azure Functions code with HTTP, queue and timer triggers, ready to publish (beta).'),
+      entry('analytics', 'Analytics and telemetry', '/core/analytics', Activity, 'Typed events recorded from any function, with consent, and every call exported over OpenTelemetry.'),
       entry('benchmarks', 'Benchmarks', '/benchmarks', Gauge, 'Express, Fastify, uWS and in-process fetch, measured side by side.'),
     ],
   },
