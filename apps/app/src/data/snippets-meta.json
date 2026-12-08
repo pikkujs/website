@@ -1,5 +1,5 @@
 {
-  "base": "https://github.com/pikkujs/template-online-shop/blob/f48f8c5c46d4aabda73fae10824e27867b0373e7/",
+  "base": "https://github.com/pikkujs/template-online-shop/blob/b04995aa76200f02f421e36f1ab08bf5557eefc3/",
   "sources": {
     "shopSingletonServicesType": {
       "path": "packages/functions/src/application-types.d.ts#L30-L54"
@@ -211,6 +211,12 @@
     },
     "ad-remote-per-user": {
       "path": "packages/functions/src/lib/examples/addons.example.ts#L100-L106"
+    },
+    "cli-remote-ask": {
+      "path": "packages/functions/src/lib/examples/cli-remote.example.ts#L12-L20"
+    },
+    "cli-remote-client": {
+      "path": "packages/functions/src/lib/examples/cli-remote.example.ts#L24-L41"
     },
     "co-func-basic": {
       "path": "packages/functions/src/lib/examples/core.example.ts#L49-L63"
@@ -1024,6 +1030,30 @@
     "sc-reference-judge": {
       "path": "packages/functions/src/lib/examples/scoring.example.ts#L7-L19"
     },
+    "sdk-rpc": {
+      "path": "packages/functions/src/lib/examples/sdks.example.ts#L15-L24"
+    },
+    "sdk-fetch": {
+      "path": "packages/functions/src/lib/examples/sdks.example.ts#L28-L36"
+    },
+    "sdk-workflow": {
+      "path": "packages/functions/src/lib/examples/sdks.example.ts#L40-L49"
+    },
+    "sdk-agent": {
+      "path": "packages/functions/src/lib/examples/sdks.example.ts#L53-L62"
+    },
+    "sdk-websocket": {
+      "path": "packages/functions/src/lib/examples/sdks.example.ts#L70-L80"
+    },
+    "sdk-sse": {
+      "path": "packages/functions/src/lib/examples/sdks.example.ts#L87-L95"
+    },
+    "sdk-queue": {
+      "path": "packages/functions/src/lib/examples/sdks.example.ts#L101-L116"
+    },
+    "sdk-events": {
+      "path": "packages/functions/src/lib/examples/sdks.example.ts#L120-L127"
+    },
     "sec-social-provider": {
       "path": "packages/functions/src/lib/examples/security.example.ts#L17-L26"
     },
@@ -1799,6 +1829,12 @@
     "co-react-feature-flags": {
       "path": "apps/app/src/examples/core.example.tsx#L17-L26"
     },
+    "sdk-react": {
+      "path": "apps/app/src/examples/sdk.example.tsx#L5-L20"
+    },
+    "sdk-types": {
+      "path": "apps/app/src/examples/sdk.example.tsx#L24-L27"
+    },
     "i18n-messages-usage": {
       "path": "apps/app/src/i18n/i18n-usage.example.tsx#L6-L17"
     },
@@ -2437,6 +2473,26 @@
       "path": "pikku.example.config.json",
       "trimmed": true,
       "lang": "json"
+    },
+    "cmd-cli-login": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-cli-remote": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-cli-remote-key": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-cli-remote-build": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
     },
     "cfg-scaffold-rpc": {
       "path": "pikku.config.json",

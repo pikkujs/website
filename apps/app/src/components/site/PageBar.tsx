@@ -23,7 +23,8 @@ const ORDER: [path: string, label: string][] = [
   ['/extend/remote', 'Remote addons'],
   // Database
   ['/core/database', 'Database'],
-  // Build the apps on top
+  // Build on top of it
+  ['/clients/sdks', 'Typed SDKs'],
   ['/clients/apps', 'Apps'],
   ['/clients/cli', 'CLI'],
   // Call it from anywhere

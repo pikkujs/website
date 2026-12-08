@@ -64,7 +64,7 @@ export function Timeline({ id, title, lede, note, items, alt, grouped }: {
         <ol className="tl-list" style={{ '--cols': cols } as React.CSSProperties}>
           {items.map((it, i) => (
             it.parts ? (
-              <li key={`${i}-${it.name}`} className="tl-step tl-group">
+              <li key={`${i}-${it.name}`} id={it.anchor} className="tl-step tl-group">
                 {!grouped && <span className="tl-node" aria-hidden="true">{pad(i + 1)}</span>}
                 <h3 className="display tl-group-h">{it.title}</h3>
                 <ul className="tl-parts">

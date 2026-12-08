@@ -3,16 +3,6 @@
 @media (min-width: 960px) { .sh .ft-hero { padding: 80px 0 32px; } }
 .sh .ft-h1 { max-width: 16ch; font-size: clamp(2.6rem, 6vw, 4.3rem); line-height: 1.02; }
 .sh .ft-lede { margin-top: 20px; max-width: 36rem; font-size: 1.25rem; line-height: 1.5; color: var(--color-soft); text-wrap: pretty; }
-/* one row under the header; on a narrow screen it scrolls sideways rather than wrapping */
-.sh .ft-bar { position: sticky; top: var(--nav-h); z-index: 20; background: var(--paper-bg); border-bottom: 1px solid var(--paper-border); }
-.sh .ft-jump { display: flex; gap: 10px; padding-top: 10px; padding-bottom: 10px; overflow-x: auto; scrollbar-width: none; }
-.sh .ft-jump li { flex: none; }
-.sh .ft-group { scroll-margin-top: calc(var(--nav-h) + 66px); }
-.sh .ft-jump a { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 6px 16px; font-size: 15px; font-weight: 600; color: var(--color-ink); text-decoration: none; background: var(--color-card); border: 2px solid var(--color-ink); border-radius: var(--radius-hand-a); }
-.sh .ft-jump li:nth-child(even) a { border-radius: var(--radius-hand-b); }
-.sh .ft-jump a::before { content: ''; flex: none; width: 10px; height: 10px; background: var(--pig); border-radius: var(--radius-organic); }
-.sh .ft-jump a:hover { background: var(--color-paper2); }
-
 /* one group: its name in the margin, its entries beside it */
 .sh .ft-index { padding-bottom: 72px; }
 .sh .ft-group { display: grid; gap: 16px; padding: 40px 0 28px; border-top: 2px solid var(--color-ink); }
@@ -43,3 +33,4 @@
 .sh .ft-cmd:hover { border-color: var(--color-ink); }
 .sh .ft-cmd svg { flex: none; }
 .sh .sh-close .ft-actions { margin-top: 24px; }
+.sh .ft-index > .ft-group:first-child { border-top: 0; }

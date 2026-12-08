@@ -49,7 +49,7 @@ export default function AppsPage() {
         <div className="sh">
           <Hero
             title="Apps"
-            tagline="Write the function, get the typed client, and ship the app with the server inside."
+            tagline="A React app on the typed client, shipped to the browser, the desktop and phones, or inside one binary with the server."
             art={<AppsHeroArt />}
             note="web, desktop and mobile, one repo"
           >
@@ -58,7 +58,7 @@ export default function AppsPage() {
           </Hero>
           <HowItWorks
             title="It starts with a function your app can call."
-            lede="Take the shop's cancelOrder. It is exposed, so pikku all puts it in a typed client, and the order page's Cancel button calls it by name. No URL typed by hand. The built app can then go to a browser, into a native shell or inside one binary."
+            lede={<>Take the shop’s cancelOrder. It is exposed, so pikku all puts it in the <Link to="/clients/sdks">typed SDK</Link>, and the order page’s Cancel button calls it by name. No URL typed by hand. The built app can then go to a browser, into a native shell or inside one binary.</>}
           >
             <Journey />
           </HowItWorks>

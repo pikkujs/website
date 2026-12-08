@@ -57,6 +57,21 @@ export const AppsArt = () => (
   </Art>
 )
 
+/** One function, with the clients written from it pinned around it. */
+export const SdkArt = () => (
+  <Art>
+    <path className="ink ink-fill" d={box(92, 40, 56, 62)} />
+    <path className="ink ink-thin" d="M102 58 H138 M102 70 H130 M102 82 H134" />
+    {([['fetch', 14, 22], ['RPC', 14, 98], ['React', 166, 22], ['WS', 166, 98]] as const).map(([word, x, y]) => (
+      <g key={word}>
+        <path className="ink ink-pig" d={x < 100 ? `M74 ${y + 10} C 84 ${y + 10}, 84 71, 92 71` : `M166 ${y + 10} C 156 ${y + 10}, 156 71, 148 71`} />
+        <path className="ink ink-fill" d={box(x, y, 60, 22)} />
+        <text className="mono" x={x + 30} y={y + 15} textAnchor="middle">{word}</text>
+      </g>
+    ))}
+  </Art>
+)
+
 /** A terminal window with a command typed into it. */
 export const CliArt = () => (
   <Art>

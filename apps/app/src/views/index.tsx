@@ -96,10 +96,11 @@ const GROUPS: Group[] = [
     ],
   },
   {
-    ...heading('apps'), layout: 'two',
+    ...heading('apps'), layout: 'three',
     features: [
+      { title: 'Typed SDKs', text: 'Clients for HTTP, RPC, React and WebSockets, written from your functions, so a wrong call fails to compile.', to: '/clients/sdks', art: Art.SdkArt },
       { title: 'Web, desktop and mobile', text: 'A Vite and React app with a generated client, wrapped for desktop and phones with Tauri.', to: '/clients/apps', art: Art.AppsArt },
-      { title: 'CLI', text: 'A command-line program made from your functions, run on your machine or against your server.', to: '/clients/cli', art: Art.CliArt },
+      { title: 'CLI', text: 'A command-line program made from your functions, run on your machine or on your server as a signed-in user.', to: '/clients/cli', art: Art.CliArt },
     ],
     also: [
       { name: 'React hooks', to: '/docs/frontend/react' },
@@ -274,7 +275,7 @@ const BACKEND: Gets[] = [
 /** What the frontend half gives you, from @pikku/react, the generated SDK and the starter template. */
 const FRONTEND: Gets[] = [
   { title: 'A React app to start from', text: 'pikku app new adds a Vite and React app to the project, from the starter template.', to: '/clients/apps' },
-  { title: 'A client it writes for you', text: 'Typed from your functions. Rename a field on the server and the app stops compiling until it is fixed.', to: '/wires/rpc' },
+  { title: 'Clients it writes for you', text: 'Typed SDKs for routes, functions, hooks and WebSocket channels. Rename a field on the server and the app stops compiling until it is fixed.', to: '/clients/sdks' },
   { title: 'Hooks for every call', text: 'usePikkuQuery and usePikkuMutation load and change data by function name, through React Query.', to: '/docs/frontend/react' },
   { title: 'Sign-in from the app', text: 'The Better Auth client, already pointed at your API.', to: '/docs/middleware/better-auth' },
   { title: 'Translations', text: 'Every string the user sees comes from a message file, and TypeScript catches a missing one.', to: '/docs/frontend/i18n' },

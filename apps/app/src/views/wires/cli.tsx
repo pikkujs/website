@@ -5,8 +5,9 @@ import { Close, Hero } from '@/components/Story/Hero'
 import { HowItWorks } from '@/components/Story/Figure'
 import { Timeline } from '@/components/Story/Timeline'
 import { CodeFlipProvider } from '@/components/Story/ScrollStory'
-import { PROPERTY_GROUPS, STORY } from './cli-page/content'
+import { PROPERTY_GROUPS, REMOTE_STORY, STORY } from './cli-page/content'
 import { CliFigure } from './cli-page/Figure'
+import { RemoteFigure } from './cli-page/RemoteFigure'
 import './cli-page/cli.css'
 
 /** A terminal sheet with a typed command and a printed table. */
@@ -52,37 +53,53 @@ export default function CliPage() {
         <div className="sh cl-page">
           <Hero
             title="CLI"
-            tagline="Type a word, run a function."
+            tagline="Type a word, run a function: on your machine, or on your server as a signed-in user."
             art={<TerminalArt />}
-            note="your functions, as a command-line program"
+            note="local, or remote over a WebSocket"
           >
             <Link to="/docs/wiring/cli" className="btn-ink">Read the docs</Link>
             <a href="#how-it-works" className="btn-line">How it works</a>
           </Hero>
           <HowItWorks
             title="A command line is another way to call a function."
-            lede="The shop wires listItems to shop items. What you type is split into a command and its flags, shaped into the function’s input, checked, run, and printed."
+            lede="The shop wires listItems to shop items. Run on your machine, what you type is split into a command and its flags, shaped into the function’s input, checked, run, and printed. Run remotely, the same words go to your server, which does all of that as you."
           >
             <CliFigure />
           </HowItWorks>
           <Timeline
             id="what-it-does"
-            title="Here is one command, from enter to exit."
-            lede="A local run of the shop program, in the order Pikku handles it."
+            title="Here is one local command, from enter to exit."
+            lede="A local run of the shop program, in the order Pikku handles it: your services are built on your machine and the function runs there."
             note="follow the command down"
             items={STORY}
+          />
+          <HowItWorks
+            id="remote"
+            title="Or run it on the server, from anywhere."
+            lede="A remote program is a small client and a WebSocket channel. The client sends what you typed and prints what comes back; the server parses it, runs the function as the person who signed in, and keeps its services, secrets and database to itself."
+            note="only renderers on the laptop"
+          >
+            <RemoteFigure />
+          </HowItWorks>
+          <Timeline
+            id="remote-run"
+            title="Here is one remote command, from sign-in to exit."
+            lede="The same shop items, run from a laptop against the deployed shop, in the order the client and the server handle it."
+            note="laptop, socket, server, laptop"
+            items={REMOTE_STORY}
           />
           <Timeline
             id="properties"
             alt
             grouped
             title="The wiring is one object. Here is everything on it."
-            lede="On the program, on each command, on each option, and where the program runs."
+            lede="On the program, on each command, on each option, where the program runs, and what a remote run needs."
             note="program and commands are needed"
             items={PROPERTY_GROUPS}
           />
-          <Close mascot={false} title="The same function, now at a prompt.">
+          <Close mascot={false} title="The same function, at a prompt on your machine or on your server.">
             <Link to="/docs/wiring/cli" className="btn-line">CLI in the docs</Link>
+            <Link to="/docs/wiring/cli/remote-cli" className="btn-line">The remote CLI</Link>
           </Close>
         </div>
       </CodeFlipProvider>

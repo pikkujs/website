@@ -1,4 +1,4 @@
-import { AppWindow, Blocks, Box, Cloud, Code2, Database, FlaskConical, Gauge, GitBranch, Globe, Key, LayoutGrid, Lock, LogIn, Mail, Package, Plug, Puzzle, Scale, Scissors, ScrollText, Server, Shield, ShieldCheck, UserCog, Users, Webhook, Wrench } from 'lucide-react'
+import { AppWindow, Blocks, Braces, Box, Cloud, Code2, Database, FlaskConical, Gauge, GitBranch, Globe, Key, LayoutGrid, Lock, LogIn, Mail, Package, Plug, Puzzle, Scale, Scissors, ScrollText, Server, Shield, ShieldCheck, UserCog, Users, Webhook, Wrench } from 'lucide-react'
 import type { FC } from 'react'
 import { BotIcon, CLIIcon, CronIcon, GatewayIcon, HttpIcon, MCPIcon, QueueIcon, RPCIcon, TriggerIcon, WebSocketIcon, WorkflowIcon } from '@/components/WiringIcons'
 
@@ -65,11 +65,12 @@ export const featureGroups: FeatureGroupData[] = [
     ],
   },
   {
-    id: 'apps', title: 'Build the apps on top', short: 'The apps', pig: 'var(--color-rose)',
-    text: 'Web, desktop, mobile and command-line apps, all on the same backend.',
+    id: 'apps', title: 'Build on top of it', short: 'Build on it', pig: 'var(--color-rose)',
+    text: 'Clients generated and typed from your functions, and the web, desktop, mobile and command-line apps built on them.',
     entries: [
-      entry('apps', 'Apps', '/clients/apps', AppWindow, 'A React app with a generated, typed client, packaged for desktop and phones with Tauri.'),
-      entry('cli', 'CLI', '/clients/cli', CLIIcon, 'A command-line program made from your functions, run on your machine or against your server.'),
+      entry('sdks', 'Typed SDKs', '/clients/sdks', Braces, 'Generated clients for HTTP, RPC, React, WebSockets, workflows and agents, checked against your functions.'),
+      entry('apps', 'Apps', '/clients/apps', AppWindow, 'A React app on that client, packaged for desktop and phones with Tauri.'),
+      entry('cli', 'CLI', '/clients/cli', CLIIcon, 'A command-line program made from your functions: run it on your machine, or against your server as a signed-in user.'),
     ],
   },
   {

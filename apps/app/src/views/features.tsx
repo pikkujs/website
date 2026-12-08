@@ -1,6 +1,7 @@
 import React from 'react';
 import Link from '@/components/site/Link';
 import Layout from '@/components/site/Layout';
+import { JumpBar } from '@/components/Story/JumpBar';
 import { featureGroups, type FeatureGroupData } from '@/components/site/nav-data';
 import { Check, Copy } from 'lucide-react';
 import '@/components/Story/story.css';
@@ -21,18 +22,7 @@ function Hero() {
   );
 }
 
-/** Stays under the site header while the list scrolls, so any group is one click away. */
-function Jump() {
-  return (
-    <nav className="ft-bar" aria-label="Feature groups">
-      <ul className="sh-wrap ft-jump">
-        {featureGroups.map((g) => (
-          <li key={g.id} style={pig(g)}><a href={`#${g.id}`}>{g.short ?? g.title}</a></li>
-        ))}
-      </ul>
-    </nav>
-  );
-}
+const JUMPS = featureGroups.map((g) => ({ id: g.id, label: g.short ?? g.title }));
 
 function Group({ g }: { g: FeatureGroupData }) {
   return (
@@ -97,7 +87,7 @@ export default function FeaturesPage(): React.ReactNode {
     <Layout title="Features" description={DESCRIPTION}>
       <div className="sh ft">
         <Hero />
-        <Jump />
+        <JumpBar label="Feature groups" items={JUMPS} />
         <div className="sh-wrap ft-index">
           {featureGroups.map((g) => <Group key={g.id} g={g} />)}
         </div>
