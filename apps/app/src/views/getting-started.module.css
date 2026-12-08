@@ -202,3 +202,7 @@
 }
 
 .nextActions { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 42px; }
+
+.cmd + .stepBody {
+  margin-top: 1.5rem;
+}
