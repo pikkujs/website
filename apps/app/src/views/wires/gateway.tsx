@@ -2,11 +2,11 @@ import React from 'react'
 import Link from '@/components/site/Link'
 import Layout from '@/components/site/Layout'
 import { Close, Hero } from '@/components/Story/Hero'
-import { Flow, HowItWorks } from '@/components/Story/Figure'
-import { CodeFlipProvider, ScrollStory } from '@/components/Story/ScrollStory'
-import { Limits } from '@/components/Story/Limits'
-import { FLOW, LIMITS, PROPERTIES, STORY, TRANSPORTS } from './gateway-page/content'
-import './gateway-page/gateway.css'
+import { HowItWorks } from '@/components/Story/Figure'
+import { Timeline } from '@/components/Story/Timeline'
+import { CodeFlipProvider } from '@/components/Story/ScrollStory'
+import { PROPERTY_GROUPS, STORY } from './gateway-page/content'
+import { GatewayFigure } from './gateway-page/Figure'
 
 /** Speech bubbles from three places funnel into one function, and one reply bubble goes back out. */
 function BubblesArt() {
@@ -35,24 +35,11 @@ function BubblesArt() {
   )
 }
 
-/** A small drawn arrow for each transport: into your app, both ways, or out from it. */
-function Direction({ dir }: { dir: 'in' | 'both' | 'out' }) {
-  return (
-    <svg className="gw-dir" viewBox="0 0 120 44" aria-hidden="true">
-      <text className="label" x="2" y="14" style={{ fontSize: 13 }}>them</text>
-      <text className="label" x="118" y="14" textAnchor="end" style={{ fontSize: 13 }}>you</text>
-      {dir !== 'out' && <path className="ink ink-clay" d="M10 30 C 40 27, 80 33, 108 30 M98 23 L109 30 L98 37" />}
-      {dir === 'out' && <path className="ink ink-clay" d="M110 30 C 80 33, 40 27, 12 30 M22 23 L11 30 L22 37" />}
-      {dir === 'both' && <path className="ink ink-clay" d="M21 23 L10 30 L21 37" />}
-    </svg>
-  )
-}
-
 export default function GatewayPage() {
   return (
     <Layout>
       <CodeFlipProvider>
-        <div className="sh gw-page">
+        <div className="sh">
           <Hero
             title="Chat gateways"
             tagline="Answer people where they already talk."
@@ -63,46 +50,28 @@ export default function GatewayPage() {
             <a href="#how-it-works" className="btn-line">How it works</a>
           </Hero>
           <HowItWorks
-            title="Every platform talks differently. Your function hears one voice."
-            lede="The shop wires a web chat at /chat to handleChatMessage. An adapter sits between each platform and the function: it reads the platform’s own payload into one message shape, and sends the reply back in the platform’s own way."
-            note="the adapter does the translating"
+            title="A chat message is a call with a reply."
+            lede="A shopper asks about an order in a chat app. An adapter reads the platform’s format, one function answers, and the reply goes back to the same person."
           >
-            <Flow title="One chat message from arrival to reply" stages={FLOW} />
-            <ul className="gw-transports" aria-label="The three ways a message gets in">
-              {TRANSPORTS.map((t) => (
-                <li key={t.type}>
-                  <code>{t.type}</code>
-                  <Direction dir={t.dir} />
-                  <div>
-                    <strong>{t.who}</strong>
-                    <p>{t.text}</p>
-                  </div>
-                </li>
-              ))}
-            </ul>
+            <GatewayFigure />
           </HowItWorks>
-          <ScrollStory
+          <Timeline
             id="what-it-does"
-            title="Here is a message posted to a webhook gateway, all the way through."
-            lede="In the order Pikku handles it. A WebSocket gateway and a listener follow the same steps from the parse onwards."
-            note="scroll, and follow the message"
+            title="Follow one message and its answer."
+            lede="A webhook gateway, in the order Pikku handles each message."
+            note="follow the message down"
             items={STORY}
           />
-          <ScrollStory
+          <Timeline
             id="properties"
             alt
-            variant="list"
-            title="A transport, an adapter and a handler. There is more you can say."
-            lede="On the gateway, on the adapter, inside the handler, and on what runs it."
-            note="the handler stays the same throughout"
-            items={PROPERTIES}
+            grouped
+            title="One wiring per platform. One function for all of them."
+            lede="On the wiring, on the adapter, inside the handler and when you run it."
+            note="name, type, adapter and func are needed"
+            items={PROPERTY_GROUPS}
           />
-          <section className="sh-band" aria-labelledby="h-limits">
-            <div className="sh-wrap">
-              <Limits id="h-limits" level="h2" items={LIMITS} />
-            </div>
-          </section>
-          <Close title="People can talk to it now. Next, so can their agents.">
+          <Close mascot={false} title="Your function now answers in a chat.">
             <Link to="/docs/wiring/gateway" className="btn-line">Gateways in the docs</Link>
           </Close>
         </div>

@@ -1,5 +1,5 @@
 {
-  "base": "https://github.com/pikkujs/template-online-shop/blob/e861409a356afefa024f19a5f2f09449ce23c4ec/",
+  "base": "https://github.com/pikkujs/template-online-shop/blob/6231ea4611899b5abe4ca7f85c691c3643a0d8b5/",
   "sources": {
     "shopSingletonServicesType": {
       "path": "packages/functions/src/application-types.d.ts#L30-L54"
@@ -597,6 +597,141 @@
     },
     "eb-wire-graph-addon": {
       "path": "packages/functions/src/lib/examples/errors-b.example.ts#L115-L117"
+    },
+    "ft-mcp-checks": {
+      "path": "packages/functions/src/lib/examples/features-ai.example.ts#L23-L35"
+    },
+    "ft-mcp-server": {
+      "path": "packages/functions/src/lib/examples/features-ai.example.ts#L40-L49"
+    },
+    "ft-agent-settings": {
+      "path": "packages/functions/src/lib/examples/features-ai.example.ts#L69-L88"
+    },
+    "ft-agent-modes": {
+      "path": "packages/functions/src/lib/examples/features-ai.example.ts#L92-L101"
+    },
+    "ft-wf-approval": {
+      "path": "packages/functions/src/lib/examples/features-ai.example.ts#L107-L125"
+    },
+    "ft-wf-settings": {
+      "path": "packages/functions/src/lib/examples/features-ai.example.ts#L129-L147"
+    },
+    "ft-wf-compensate-off": {
+      "path": "packages/functions/src/lib/examples/features-ai.example.ts#L153-L158"
+    },
+    "ft-wf-foreach": {
+      "path": "packages/functions/src/lib/examples/features-ai.example.ts#L164-L175"
+    },
+    "ft-wf-recovery": {
+      "path": "packages/functions/src/lib/examples/features-ai.example.ts#L179-L186"
+    },
+    "ft-wf-store": {
+      "path": "packages/functions/src/lib/examples/features-ai.example.ts#L192-L201"
+    },
+    "ft-http-query": {
+      "path": "packages/functions/src/lib/examples/features-calls.example.ts#L51-L58"
+    },
+    "ft-http-headers": {
+      "path": "packages/functions/src/lib/examples/features-calls.example.ts#L62-L69"
+    },
+    "ft-http-route-rate-limit": {
+      "path": "packages/functions/src/lib/examples/features-calls.example.ts#L73-L79"
+    },
+    "ft-http-returns-json": {
+      "path": "packages/functions/src/lib/examples/features-calls.example.ts#L83-L89"
+    },
+    "ft-http-response": {
+      "path": "packages/functions/src/lib/examples/features-calls.example.ts#L94-L102"
+    },
+    "ft-http-host": {
+      "path": "packages/functions/src/lib/examples/features-calls.example.ts#L106-L114"
+    },
+    "ft-ws-upgrade": {
+      "path": "packages/functions/src/lib/examples/features-calls.example.ts#L121-L122"
+    },
+    "ft-ws-state": {
+      "path": "packages/functions/src/lib/examples/features-calls.example.ts#L131-L135"
+    },
+    "ft-ws-channel": {
+      "path": "packages/functions/src/lib/examples/features-calls.example.ts#L148-L161"
+    },
+    "ft-ws-relay": {
+      "path": "packages/functions/src/lib/examples/features-calls.example.ts#L166-L173"
+    },
+    "ft-ws-client": {
+      "path": "packages/functions/src/lib/examples/features-calls.example.ts#L178-L184"
+    },
+    "ft-rpc-remote": {
+      "path": "packages/functions/src/lib/examples/features-calls.example.ts#L191-L196"
+    },
+    "ft-rpc-agent": {
+      "path": "packages/functions/src/lib/examples/features-calls.example.ts#L200-L208"
+    },
+    "ft-rpc-client-workflow": {
+      "path": "packages/functions/src/lib/examples/features-calls.example.ts#L215-L219"
+    },
+    "ft-rpc-client-agent": {
+      "path": "packages/functions/src/lib/examples/features-calls.example.ts#L223-L236"
+    },
+    "ft-rpc-client-error": {
+      "path": "packages/functions/src/lib/examples/features-calls.example.ts#L240-L247"
+    },
+    "ft-cli-program": {
+      "path": "packages/functions/src/lib/examples/features-calls.example.ts#L267-L280"
+    },
+    "ft-cli-command": {
+      "path": "packages/functions/src/lib/examples/features-calls.example.ts#L284-L299"
+    },
+    "ft-cli-options": {
+      "path": "packages/functions/src/lib/examples/features-calls.example.ts#L310-L327"
+    },
+    "ft-queue-signed": {
+      "path": "packages/functions/src/lib/examples/features-machines.example.ts#L31-L36"
+    },
+    "ft-queue-job-options": {
+      "path": "packages/functions/src/lib/examples/features-machines.example.ts#L45-L56"
+    },
+    "ft-queue-traceparent": {
+      "path": "packages/functions/src/lib/examples/features-machines.example.ts#L65-L68"
+    },
+    "ft-queue-worker": {
+      "path": "packages/functions/src/lib/examples/features-machines.example.ts#L81-L97"
+    },
+    "ft-cron-history": {
+      "path": "packages/functions/src/lib/examples/features-machines.example.ts#L104-L110"
+    },
+    "ft-cron-unschedule": {
+      "path": "packages/functions/src/lib/examples/features-machines.example.ts#L114-L119"
+    },
+    "ft-cron-wire": {
+      "path": "packages/functions/src/lib/examples/features-machines.example.ts#L123-L128"
+    },
+    "ft-trigger-source": {
+      "path": "packages/functions/src/lib/examples/features-machines.example.ts#L141-L161"
+    },
+    "ft-trigger-user": {
+      "path": "packages/functions/src/lib/examples/features-machines.example.ts#L169-L175"
+    },
+    "ft-trigger-described": {
+      "path": "packages/functions/src/lib/examples/features-machines.example.ts#L180-L185"
+    },
+    "ft-trigger-webhook": {
+      "path": "packages/functions/src/lib/examples/features-machines.example.ts#L198-L217"
+    },
+    "ft-gateway-slack": {
+      "path": "packages/functions/src/lib/examples/features-machines.example.ts#L226-L236"
+    },
+    "ft-gateway-verify": {
+      "path": "packages/functions/src/lib/examples/features-machines.example.ts#L240-L249"
+    },
+    "ft-gateway-wire": {
+      "path": "packages/functions/src/lib/examples/features-machines.example.ts#L253-L260"
+    },
+    "ft-gateway-reply": {
+      "path": "packages/functions/src/lib/examples/features-machines.example.ts#L264-L272"
+    },
+    "ft-gateway-wiring": {
+      "path": "packages/functions/src/lib/examples/features-machines.example.ts#L281-L293"
     },
     "pa-sign-in": {
       "path": "packages/functions/src/lib/examples/pages-a.example.ts#L77-L85"
@@ -1602,6 +1737,9 @@
       "path": "apps/app/src/lib/auth.ts#L16-L60",
       "trimmed": true
     },
+    "ft-rpc-react": {
+      "path": "apps/app/src/pages/OrderPage.tsx#L34-L35"
+    },
     "paraglide-enums-vite-config": {
       "path": "apps/app/vite.config.ts#L17-L26"
     },
@@ -2143,6 +2281,208 @@
       "path": "pikku.config.json",
       "trimmed": true,
       "lang": "json"
+    },
+    "cmd-cli-help": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-cli-items": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-cli-verbose": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cfg-cli-entrypoints": {
+      "path": "pikku.example.config.json",
+      "trimmed": true,
+      "lang": "json"
+    },
+    "cfg-scaffold-rpc": {
+      "path": "pikku.config.json",
+      "trimmed": true,
+      "lang": "json"
+    },
+    "cmd-webhooks": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-deploy-info": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-sa-install": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-sa-build": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-sa-linux": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-sa-port": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-sa-postgres": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-sa-migrations": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-sa-otlp": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-cf-install": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-cf-plan": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-cf-apply": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-cf-secret": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-cf-backend": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-sls-install": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-sls-plan": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-sls-apply": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-sls-ship": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-sls-ssm": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-sls-offline": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-sls-backend": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-az-install": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-az-plan": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-az-apply": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-az-local": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-az-publish": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-az-settings": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-az-backend": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cfg-deploy-provider": {
+      "path": "pikku.example.config.json",
+      "trimmed": true,
+      "lang": "json"
+    },
+    "cfg-deploy-mangle": {
+      "path": "pikku.example.config.json",
+      "trimmed": true,
+      "lang": "json"
+    },
+    "cfg-deploy-embed": {
+      "path": "pikku.example.config.json",
+      "trimmed": true,
+      "lang": "json"
+    },
+    "cfg-bundle-server": {
+      "path": "pikku.example.config.json",
+      "trimmed": true,
+      "lang": "json"
+    },
+    "api-trigger-service": {
+      "path": "node_modules/@pikku/core/dist/services/trigger-service.d.ts",
+      "external": true
+    },
+    "api-incoming-webhooks": {
+      "path": "node_modules/@pikku/core/dist/services/incoming-webhook-service.d.ts",
+      "external": true,
+      "trimmed": true
+    },
+    "api-trigger-sources": {
+      "path": "node_modules/@pikku/core/dist/services/trigger-source-store.d.ts",
+      "external": true
+    },
+    "api-lease": {
+      "path": "node_modules/@pikku/core/dist/services/lease-service.d.ts",
+      "external": true
     }
   }
 }

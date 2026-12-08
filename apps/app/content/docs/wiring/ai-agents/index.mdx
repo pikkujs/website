@@ -363,6 +363,13 @@ Declare the workflow with `pikkuWorkflowGraph`. In `nodes`, map a node name to t
 
 Declare an `output` schema on the agent when downstream nodes need typed access to its result — `ref()` resolves the agent's output keys. See [Graph Workflows](/docs/wiring/workflows/graph-workflows) for the full graph syntax.
 
+## Good to know
+
+- Live scoring needs a queue service. Without one, runs are not graded and a warning is logged.
+- Only the number of recent messages is configurable. The token budget that trims the history is fixed.
+- Recall is the recent messages plus working memory. There is no vector search over older conversations.
+- A paused run waits 10 minutes by default for an answer, and the wait cannot be switched off.
+
 ## Next Steps
 
 - **[Channels](/docs/wiring/channels)**: Learn about the streaming transport used by agents

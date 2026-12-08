@@ -123,6 +123,15 @@ From the [online shop template](https://github.com/pikkujs/template-online-shop)
 ```typescript @snippet queueWirings
 ```
 
+## Good to know
+
+- Each backend applies only some worker settings, and warns at start-up about the ones it ignored. No shipped adapter applies `prefetch` or `visibilityTimeout`.
+- SQS, Cloudflare Queues and NATS keep no results, so a job cannot be looked up or waited on there. SQS also caps a delay at 15 minutes.
+- On Cloudflare Queues every error goes back to the batch, so a discarded job is tried again like a failed one.
+- Without `SignedQueueService` and its secret, a job never carries a user id to the worker.
+- The in-memory queue is for development and tests: jobs still waiting when the process stops are lost.
+- The `errors` option on a worker is in the types, but nothing reads it at runtime. A thrown error is retried like any other.
+
 ## Next Steps
 
 - [Queue Client](/docs/wiring/queue/client) - Adding and monitoring jobs with type safety

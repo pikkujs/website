@@ -93,6 +93,12 @@ See [Remote](/docs/wiring/rpcs/deployment) for details.
 
 **Remote Discovery**: Deployment service automatically routes remote calls to the correct instance
 
+## Good to know
+
+- An exposed function with no session requirement, scope or permission can be called by anyone. Put the checks on the function.
+- `rpc.mesh` needs a deployment service. Without one, the call throws rather than falling back to a local function.
+- `rpc.depth` is always 0: nothing counts how deep calls go, so a function that calls itself keeps going.
+
 ## Next Steps
 
 - [Internal RPCs](/docs/wiring/rpcs/internal) - Function-to-function calls

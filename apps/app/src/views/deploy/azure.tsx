@@ -1,10 +1,12 @@
+import React from 'react'
 import Link from '@/components/site/Link'
 import Layout from '@/components/site/Layout'
 import { Close, Hero } from '@/components/Story/Hero'
-import { Limits } from '@/components/Story/Limits'
-import { Flow, HowItWorks } from '@/components/Story/Figure'
-import { CodeFlipProvider, ScrollStory } from '@/components/Story/ScrollStory'
-import { LIMITS, SETTINGS, STORY } from './azure-page/content'
+import { HowItWorks } from '@/components/Story/Figure'
+import { Timeline } from '@/components/Story/Timeline'
+import { CodeFlipProvider } from '@/components/Story/ScrollStory'
+import { PROPERTY_GROUPS, STORY } from './azure-page/content'
+import { AzureFigure } from './azure-page/Figure'
 
 /** A slightly wonky box, as if drawn freehand. */
 const box = (x: number, y: number, w: number, h: number) =>
@@ -55,45 +57,29 @@ export default function AzureDeployPage() {
             <a href="#how-it-works" className="btn-line">How it works</a>
           </Hero>
           <HowItWorks
-            title="It starts with the same units."
-            lede="Functions are grouped by the services they use and each group is generated and bundled on its own, as for every cloud. For Azure, each unit ends as an entry file that registers its triggers in code."
-            note="build here, publish there"
+            title="Your wirings become Azure triggers."
+            lede="Take the shop’s morning report. For Azure, the build registers it as a timer in generated code, with the settings files beside it, ready for you to publish."
           >
-            <Flow
-              title="How functions become Azure Functions"
-              stages={[
-                { title: 'Your functions', lines: ['cancelOrder', 'dailySalesReport', 'sendOrderConfirmation'], mono: true },
-                { title: 'Units', via: 'grouped', chips: ['by shared services', 'by tag or route', 'or one each'] },
-                { title: 'v4 entries', main: true, via: 'written', lines: ['plus host.json and local.settings.json'] },
-                { title: 'Your Function App', via: 'publish', chips: ['HTTP', 'Storage Queues', 'Timers', 'Web PubSub'] },
-              ]}
-              note="the frontend is hosted elsewhere"
-            />
+            <AzureFigure />
           </HowItWorks>
-          <ScrollStory
+          <Timeline
             id="what-it-does"
-            title="Then every wiring becomes a trigger."
-            lede="What the build does, in order, and what each kind of wiring becomes in the generated code."
-            note="scroll, the words follow"
+            title="Follow one build to Azure."
+            lede="What the build does, in order, and what each kind of wiring becomes."
+            note="follow the build down"
             items={STORY}
           />
-          <ScrollStory
+          <Timeline
             id="settings"
             alt
-            variant="list"
-            title="With the usual commands, and a few files to fill in."
-            lede="What you run, what you set in pikku.config.json, and what the generated code expects from Azure."
-            note="names only, never values"
-            items={SETTINGS}
+            grouped
+            title="With the usual commands, and your own Function App."
+            lede="What you run, what you set in pikku.config.json, and what the generated code expects to find."
+            note="nothing is created for you"
+            items={PROPERTY_GROUPS}
           />
-          <section id="limits" className="sh-band" aria-labelledby="h-limits">
-            <div className="sh-wrap">
-              <Limits id="h-limits" level="h2" items={LIMITS} more={{ to: '/docs/runtimes/azure-functions', label: 'The Azure Functions docs' }} />
-            </div>
-          </section>
-          <Close title="Or keep it all in one file, on a machine you choose.">
-            <Link to="/deploy/standalone" className="btn-ink">Standalone</Link>
-            <Link to="/deploy/cloudflare" className="btn-line">Cloudflare</Link>
+          <Close mascot={false} title="Azure runs it. Your code stays the same.">
+            <Link to="/docs/runtimes/azure-functions" className="btn-line">Azure in the docs</Link>
           </Close>
         </div>
       </CodeFlipProvider>

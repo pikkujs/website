@@ -2,11 +2,11 @@ import React from 'react'
 import Link from '@/components/site/Link'
 import Layout from '@/components/site/Layout'
 import { Close, Hero } from '@/components/Story/Hero'
-import { Flow, HowItWorks } from '@/components/Story/Figure'
-import { CodeFlipProvider, ScrollStory } from '@/components/Story/ScrollStory'
-import { Limits } from '@/components/Story/Limits'
-import { LIMITS, PROPERTIES, RUN } from './agent-page/content'
-import './agent-page/agent.css'
+import { HowItWorks } from '@/components/Story/Figure'
+import { Timeline } from '@/components/Story/Timeline'
+import { CodeFlipProvider } from '@/components/Story/ScrollStory'
+import { PROPERTY_GROUPS, RUN } from './agent-page/content'
+import { AgentFigure } from './agent-page/Figure'
 
 /** A message arrives, the agent thinks, and reaches for a shelf of tools. */
 function AgentArt() {
@@ -43,32 +43,6 @@ function AgentArt() {
   )
 }
 
-function Loop() {
-  return (
-    <HowItWorks
-      title="Take the shop assistant."
-      lede="The online-shop template ships an agent called the shop assistant. Its tools are six ordinary functions from the shop. It works in a loop: the model reads the conversation, picks one of those functions, the call runs through the same checks as any other, and then it decides what to do next."
-      note="the model only sees tools this caller may use"
-    >
-      <Flow
-        title="One run of the shop assistant"
-        note="steps loop between the model and the tools, up to ten times here"
-        stages={[
-          { title: 'A message', lines: ['POST /agents/shop', 'with a thread id'], mono: true },
-          { title: 'The caller is checked', lines: ['the route needs a signed-in user'], via: 'first' },
-          { title: 'Memory and goal', lines: ['the last 20 messages on the thread', 'its goal: help users find products'] },
-          { title: 'The model', lines: ['answers, or asks for tools'], via: 'step' },
-          { title: 'Your functions', main: true, chips: ['listItems', 'getItem', 'getBasket', 'addToBasket', '+2 more'], via: 'calls' },
-          { title: 'Graded later', lines: ['code checks quoted prices, on half the runs', 'a judge model, one run in ten'], via: 'done' },
-        ]}
-      />
-      <p className="sh-agent-mcp">
-        Want another app’s AI to call your functions instead? That is <Link to="/wires/mcp">MCP</Link>, which has its own page.
-      </p>
-    </HowItWorks>
-  )
-}
-
 export default function AgentPage() {
   return (
     <Layout>
@@ -83,29 +57,29 @@ export default function AgentPage() {
             <Link to="/docs/wiring/ai-agents" className="btn-ink">Read the docs</Link>
             <a href="#how-it-works" className="btn-line">How it works</a>
           </Hero>
-          <Loop />
-          <ScrollStory
+          <HowItWorks
+            title="An agent is a model that may call your functions."
+            lede="The shop assistant helps people find things and manage their basket. Asked for a USB hub, it calls the same listItems the web app calls, as the person asking."
+          >
+            <AgentFigure />
+          </HowItWorks>
+          <Timeline
             id="what-it-does"
-            title="Ask it something, and this happens."
-            lede="From the message coming in to the run being graded, in the order the runner does it. Pieces you have not set up are skipped."
-            note="scroll, and follow the run"
+            title="Follow one run."
+            lede="From the message to the saved answer, in the order Pikku does it."
+            note="follow the run down"
             items={RUN}
           />
-          <ScrollStory
+          <Timeline
             id="properties"
             alt
-            variant="list"
-            title="And you shape it with these."
-            lede="Every field on an agent, and the settings on your functions that agents read, grouped by the question they answer."
+            grouped
+            title="A goal and a model are required. The rest shapes it."
+            lede="What it is, how it thinks, what it can use and remember, who may run it, and what grades it."
             note="most of it is optional"
-            items={PROPERTIES}
+            items={PROPERTY_GROUPS}
           />
-          <section className="sh-band sh-page-limits" aria-label="Limits">
-            <div className="sh-wrap">
-              <Limits items={LIMITS} more={{ to: '/docs/wiring/ai-agents', label: 'The full agent guide' }} />
-            </div>
-          </section>
-          <Close title="For jobs longer than one run, give it a workflow.">
+          <Close mascot={false} title="Your functions are the tools. Their rules come with them.">
             <Link to="/docs/wiring/ai-agents" className="btn-line">Agents in the docs</Link>
           </Close>
         </div>

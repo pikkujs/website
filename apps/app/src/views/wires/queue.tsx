@@ -3,10 +3,10 @@ import Link from '@/components/site/Link'
 import Layout from '@/components/site/Layout'
 import { Close, Hero } from '@/components/Story/Hero'
 import { HowItWorks } from '@/components/Story/Figure'
-import { CodeFlipProvider, ScrollStory } from '@/components/Story/ScrollStory'
-import { Limits } from '@/components/Story/Limits'
-import { LIMITS, PROPERTIES, STORY } from './queue-page/content'
-import './queue-page/queue.css'
+import { Timeline } from '@/components/Story/Timeline'
+import { CodeFlipProvider } from '@/components/Story/ScrollStory'
+import { PROPERTY_GROUPS, STORY } from './queue-page/content'
+import { QueueFigure } from './queue-page/Figure'
 
 /** Job tickets waiting in a lane, the next one sliding into the worker, and a loop back for another try. */
 function LaneArt() {
@@ -39,61 +39,11 @@ function LaneArt() {
   )
 }
 
-const BACKENDS = ['BullMQ on Redis', 'pg-boss on Postgres', 'NATS JetStream', 'SQS on AWS Lambda', 'Cloudflare Queues', 'Azure Storage queues', 'In memory, for development']
-
-/** The job as a ticket: who wrote it, what it carries, who takes it, and the three ways it can end. */
-function Ticket() {
-  return (
-    <HowItWorks
-      title="Checkout doesn’t send the email. It leaves a note."
-      lede="When an order is paid, finalizeOrder adds a job to the send-order-confirmation queue and returns. The job waits in your backend until a worker takes it and runs sendOrderConfirmation with what the job carries. The request that paid never waits for the email."
-      note="the queue name is the whole contract"
-    >
-      <figure className="sh-figure sh-ticket">
-        <div className="sh-ticket-row">
-          <div className="sh-ticket-end">
-            <p className="sh-ticket-cap">Adds it</p>
-            <strong className="display">finalizeOrder</strong>
-            <span>marks the order paid, clears the basket, adds the job</span>
-          </div>
-          <div className="sh-ticket-arrow" aria-hidden="true"><span className="note">add</span></div>
-          <div className="sh-ticket-card">
-            <p className="sh-ticket-cap">The job</p>
-            <dl>
-              <div><dt>queue</dt><dd><code>send-order-confirmation</code></dd></div>
-              <div><dt>data</dt><dd><code>{'{ orderId, userId }'}</code></dd></div>
-              <div><dt>trace</dt><dd>the one finalizeOrder was in</dd></div>
-              <div><dt>user</dt><dd>only if signed</dd></div>
-            </dl>
-          </div>
-          <div className="sh-ticket-arrow" aria-hidden="true"><span className="note">taken</span></div>
-          <div className="sh-ticket-end is-fn">
-            <p className="sh-ticket-cap">Runs it</p>
-            <strong className="display">sendOrderConfirmation</strong>
-            <span>checked and run like any call</span>
-          </div>
-        </div>
-        <ul className="sh-ticket-ends" aria-label="How a job ends">
-          <li><strong>It returns</strong><span>The job is completed.</span></li>
-          <li className="is-retry"><strong>It throws, or calls queue.fail</strong><span>That attempt failed. The backend tries again while attempts remain.</span></li>
-          <li className="is-drop"><strong>It calls queue.discard</strong><span>The job ends here, and is not tried again.</span></li>
-        </ul>
-        <div className="sh-hosts">
-          <p className="note">the same worker runs on</p>
-          <ul className="sh-chips">
-            {BACKENDS.map((b) => <li key={b}>{b}</li>)}
-          </ul>
-        </div>
-      </figure>
-    </HowItWorks>
-  )
-}
-
 export default function QueuePage() {
   return (
     <Layout>
       <CodeFlipProvider>
-        <div className="sh sh-queue">
+        <div className="sh">
           <Hero
             title="Queues"
             tagline="Hand the slow part to a worker, and answer now."
@@ -103,29 +53,29 @@ export default function QueuePage() {
             <Link to="/docs/wiring/queue" className="btn-ink">Read the docs</Link>
             <a href="#how-it-works" className="btn-line">How it works</a>
           </Hero>
-          <Ticket />
-          <ScrollStory
+          <HowItWorks
+            title="Hand off the slow part, and carry on."
+            lede="When checkout marks an order paid, the shop does not make the buyer wait for an email. It adds a job, and a worker runs sendOrderConfirmation when it gets to it."
+          >
+            <QueueFigure />
+          </HowItWorks>
+          <Timeline
             id="what-it-does"
-            title="Here is one job, from the note to the email."
-            lede="From the moment finalizeOrder adds it to the moment the backend marks it done, in the order it happens."
-            note="scroll, and follow the job"
+            title="Follow that job from add to done."
+            lede="What happens to one job, in order, from the function that adds it to the result you can read back."
+            note="follow the job down"
             items={STORY}
           />
-          <ScrollStory
+          <Timeline
             id="properties"
             alt
-            variant="list"
-            title="A name and a function is enough. Then you tune it."
-            lede="On the wiring, on the worker that takes jobs, and on each job as it is added. Not every backend honours every worker setting; each item says which do."
-            note="only name and func are needed"
-            items={PROPERTIES}
+            grouped
+            title="A name and a function make a worker. The rest is tuning."
+            lede="On the wiring, on how the worker takes jobs, and on each job you add."
+            note="each backend applies what it can"
+            items={PROPERTY_GROUPS}
           />
-          <section className="sh-band" aria-labelledby="h-limits">
-            <div className="sh-wrap">
-              <Limits id="h-limits" level="h2" items={LIMITS} more={{ to: '/docs/wiring/queue', label: 'Queues in the docs' }} />
-            </div>
-          </section>
-          <Close title="Work on demand, done. Next, work on a clock.">
+          <Close mascot={false} title="The slow work is out of the way.">
             <Link to="/docs/wiring/queue" className="btn-line">Queues in the docs</Link>
           </Close>
         </div>

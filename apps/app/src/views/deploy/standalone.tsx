@@ -1,10 +1,12 @@
+import React from 'react'
 import Link from '@/components/site/Link'
 import Layout from '@/components/site/Layout'
 import { Close, Hero } from '@/components/Story/Hero'
-import { Limits } from '@/components/Story/Limits'
-import { Flow, HowItWorks } from '@/components/Story/Figure'
-import { CodeFlipProvider, ScrollStory } from '@/components/Story/ScrollStory'
-import { LIMITS, SETTINGS, STORY } from './standalone-page/content'
+import { HowItWorks } from '@/components/Story/Figure'
+import { Timeline } from '@/components/Story/Timeline'
+import { CodeFlipProvider } from '@/components/Story/ScrollStory'
+import { PROPERTY_GROUPS, STORY } from './standalone-page/content'
+import { StandaloneFigure } from './standalone-page/Figure'
 
 /** A slightly wonky box, as if drawn freehand. */
 const box = (x: number, y: number, w: number, h: number) =>
@@ -49,7 +51,7 @@ export default function StandaloneDeployPage() {
         <div className="sh">
           <Hero
             title="Standalone"
-            tagline="Your API, your web app and its database, compiled into one file you copy to a machine and run."
+            tagline="Your API and your web app, compiled into one file with its database support. Copy it to a machine and run it."
             art={<StandaloneHeroArt />}
             note="no cloud account needed"
           >
@@ -57,45 +59,29 @@ export default function StandaloneDeployPage() {
             <a href="#how-it-works" className="btn-line">How it works</a>
           </Hero>
           <HowItWorks
-            title="It starts with the whole project."
-            lede="One command takes every function, the web app you already built and your migrations, bundles them as one unit and compiles that into a single Bun executable. The same binary can also ride inside your desktop app."
-            note="one command, one file"
+            title="The whole shop, in one file."
+            lede="One command takes every function, the web app you already built and your migrations, and compiles them into a single Bun executable. You copy it to a machine and run it."
           >
-            <Flow
-              title="How a project becomes one binary"
-              stages={[
-                { title: 'Your project', chips: ['functions', 'built web app', 'migrations'] },
-                { title: 'pikku deploy apply', lines: ['--provider standalone'], mono: true, via: 'run' },
-                { title: 'One bundle', lines: ['every function in one unit, only the code it reaches'], via: 'bundles' },
-                { title: 'One binary', main: true, chips: ['on a server', 'in a desktop app'], via: 'compiles' },
-              ]}
-              note="the web app is built by you, then carried inside"
-            />
+            <StandaloneFigure />
           </HowItWorks>
-          <ScrollStory
+          <Timeline
             id="what-it-does"
-            title="Then it packs everything, and runs it in one process."
+            title="Follow the shop into the file."
             lede="What happens when you run the build, in order, and what the binary does once it is on a machine."
-            note="scroll, the words follow"
+            note="follow the build down"
             items={STORY}
           />
-          <ScrollStory
+          <Timeline
             id="settings"
             alt
-            variant="list"
+            grouped
             title="With a handful of settings."
-            lede="What you pass when you build, what you set in pikku.config.json, and what the machine running it reads from its environment."
+            lede="What you run when you build, what you set in pikku.config.json, and what the machine running it reads from its environment."
             note="most have good defaults"
-            items={SETTINGS}
+            items={PROPERTY_GROUPS}
           />
-          <section id="limits" className="sh-band" aria-labelledby="h-limits">
-            <div className="sh-wrap">
-              <Limits id="h-limits" level="h2" items={LIMITS} more={{ to: '/docs/deploy', label: 'The deploy docs' }} />
-            </div>
-          </section>
-          <Close title="Or put the API in the cloud, one Worker per part.">
-            <Link to="/deploy/cloudflare" className="btn-ink">Cloudflare</Link>
-            <Link to="/core/apps" className="btn-line">Web, desktop and mobile apps</Link>
+          <Close mascot={false} title="One file to copy, one file to run.">
+            <Link to="/docs/deploy" className="btn-line">Deploying in the docs</Link>
           </Close>
         </div>
       </CodeFlipProvider>

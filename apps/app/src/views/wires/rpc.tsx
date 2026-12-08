@@ -3,10 +3,10 @@ import Link from '@/components/site/Link'
 import Layout from '@/components/site/Layout'
 import { Close, Hero } from '@/components/Story/Hero'
 import { HowItWorks } from '@/components/Story/Figure'
-import { CodeFlipProvider, ScrollStory } from '@/components/Story/ScrollStory'
-import { Limits } from '@/components/Story/Limits'
-import { LIMITS, PROPERTIES, STORY } from './rpc-page/content'
-import './rpc-page/rpc.css'
+import { Timeline } from '@/components/Story/Timeline'
+import { CodeFlipProvider } from '@/components/Story/ScrollStory'
+import { PROPERTY_GROUPS, STORY } from './rpc-page/content'
+import { RpcFigure } from './rpc-page/Figure'
 
 /** A tin can lying on its side, open end facing the middle. `flip` mirrors it for the right-hand side. */
 function Can({ flip }: { flip: boolean }) {
@@ -38,56 +38,6 @@ function CansArt() {
   )
 }
 
-type Lane = { name: string; note: string; steps: { label: string; mono?: boolean; main?: boolean }[]; via: string[] }
-const LANES: Lane[] = [
-  {
-    name: 'Inside one app',
-    note: 'same process, same session, same trace',
-    steps: [{ label: 'sweepLowStock', mono: true }, { label: 'onLowStock', mono: true, main: true }],
-    via: ['rpc.invoke'],
-  },
-  {
-    name: 'Across deployments',
-    note: 'the deployment service knows who hosts what',
-    steps: [{ label: 'a function', mono: false }, { label: 'deployment service' }, { label: 'the unit that has it', main: true }],
-    via: ['rpc.mesh', 'forwarded'],
-  },
-  {
-    name: 'From your app',
-    note: 'only functions marked expose: true answer',
-    steps: [{ label: 'web app' }, { label: 'POST /rpc/cancelOrder', mono: true }, { label: 'cancelOrder', mono: true, main: true }],
-    via: ['pikkuRPC.invoke', 'rpc.exposed'],
-  },
-]
-
-function Lanes() {
-  return (
-    <figure className="sh-figure sh-lanes">
-      <ul aria-label="Three ways a function is called by name">
-        {LANES.map((l) => (
-          <li key={l.name} className="sh-lane">
-            <div className="sh-lane-head">
-              <h3 className="display">{l.name}</h3>
-              <p>{l.note}</p>
-            </div>
-            <ol className="sh-lane-steps">
-              {l.steps.map((s, i) => (
-                <li key={s.label} className={s.main ? 'is-main' : undefined}>
-                  {i > 0 && <span className="sh-lane-arrow"><span className="note">{l.via[i - 1]}</span></span>}
-                  <span className="sh-lane-box">
-                    {s.mono ? <code>{s.label}</code> : <span>{s.label}</span>}
-                  </span>
-                </li>
-              ))}
-            </ol>
-          </li>
-        ))}
-      </ul>
-      <figcaption className="note">every one of them runs the callee’s own checks</figcaption>
-    </figure>
-  )
-}
-
 export default function RPCPage() {
   return (
     <Layout>
@@ -103,34 +53,28 @@ export default function RPCPage() {
             <a href="#how-it-works" className="btn-line">How it works</a>
           </Hero>
           <HowItWorks
-            title="A function can ask another for help, by name."
-            lede="Every function gets rpc on its wire. Inside the shop, the low-stock sweep calls onLowStock for each item that is running out. The same name-based call reaches a function in another deployment, and, for the ones you choose, it reaches the web app through one generated route and a typed client."
-            note="the name is the address"
+            title="A function can be asked for by name."
+            lede="Take the shop’s cancelOrder. Marked expose: true, it answers the web app through one generated route and a typed client. Inside the app, and across deployments, other functions call it the same way: by name."
           >
-            <Lanes />
+            <RpcFigure />
           </HowItWorks>
-          <ScrollStory
+          <Timeline
             id="what-it-does"
             title="Here is the web app cancelling an order."
             lede="From the click in the app to the answer coming back, in the order Pikku handles it. The last steps happen to every call between functions too."
-            note="scroll, and follow the call"
+            note="follow the call down"
             items={STORY}
           />
-          <ScrollStory
+          <Timeline
             id="properties"
             alt
-            variant="list"
+            grouped
             title="A name and its input is the whole call. Here is what is around it."
             lede="Flags on the function, the calls inside one, the generated client in your app, and the config that switches it on."
             note="expose is the one to think about"
-            items={PROPERTIES}
+            items={PROPERTY_GROUPS}
           />
-          <section className="sh-band" aria-labelledby="h-limits">
-            <div className="sh-wrap">
-              <Limits id="h-limits" level="h2" items={LIMITS} />
-            </div>
-          </section>
-          <Close title="The functions can call each other. Now put an app on top.">
+          <Close mascot={false} title="Calling by name needs no routes of your own.">
             <Link to="/docs/wiring/rpcs" className="btn-line">RPC in the docs</Link>
           </Close>
         </div>

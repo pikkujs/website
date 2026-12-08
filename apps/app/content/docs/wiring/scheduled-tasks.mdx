@@ -138,6 +138,14 @@ From the [online shop template](https://github.com/pikkujs/template-online-shop)
 ```typescript @snippet cronWirings
 ```
 
+## Good to know
+
+- A schedule follows the clock of whatever runs it, so `0 6 * * *` is six in that machine’s time zone.
+- The in-process scheduler runs in every process that starts it. Run two copies of your server and each task runs twice; use the BullMQ, pg-boss or NATS scheduler to run it once.
+- With the in-process, pg-boss and NATS schedulers, a tick missed while nothing was running is not made up later.
+- On AWS Lambda and Azure Functions, a timer runs every scheduled task in that deployed function. On Cloudflare, two tasks with the same schedule string only run the first.
+- Only the in-process scheduler keeps a history of runs, and it does not retry a failed one.
+
 ## Next Steps
 
 - [Middleware](/docs/core-features/middleware) - Adding observability to scheduled tasks

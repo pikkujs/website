@@ -499,6 +499,14 @@ existing `.deploy/<provider>/` build without rebuilding.
 - Function filtering lives only in `backends.<name>.filter` in `pikku.config.json`; there are no `--tags` or `--http-routes` flags.
 - `pikku deploy plan` does not read your cloud account, so everything is listed as new.
 - Cloudflare, AWS and Azure deploy the API only. A built frontend is served by the standalone build or hosted elsewhere.
+- Standalone builds with Bun only, serves exactly one single-page or static frontend, and never builds that frontend for you.
+- In a standalone binary, queue jobs and cron schedules run in memory in one process, so a job still waiting when it stops is lost. Workflow runs are kept in the database, when there is one.
+- A desktop sidecar is built for the machine you build on, is not signed or notarised, and does not update itself. Mobile apps never carry the server.
+- `backup` is for SQLite. Back a Postgres build up with `pg_dump`.
+- Cloudflare deploys only add and update: a unit that disappears from your app stays live until you delete its Worker. Secret values are never uploaded, and server-target functions are built as a container but not deployed.
+- AWS is in beta: custom domains and more than one region are not generated. Secrets must already exist in SSM Parameter Store under the project and stage.
+- Azure is in beta: WebSocket channels answer 501 for now, and Pikku does not create the Function App, its storage account or Web PubSub, and does not publish. No route uses an Azure function key; auth is Pikku’s.
+- The generated Lambda and Azure handlers log JSON to the console. OTLP traces are exported by `pikku serve` and standalone builds.
 
 ## Next Steps
 

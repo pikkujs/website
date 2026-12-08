@@ -171,3 +171,11 @@ Register as many gateways as you need — they all share the same handler functi
 ```
 
 Your handler function stays the same — the adapter normalizes platform differences. Use `wire.gateway.platform` if you need platform-specific behavior. See the [`#pikku/gateway` door in the SDK explorer](/api#app/gateway) for every export on the door.
+
+## Good to know
+
+- Gateway routes are open. Check the platform’s signature in the adapter or in the gateway’s middleware; an adapter you write yourself does not do it for you.
+- Slack is the platform with a ready-made adapter (`@pikku/gateway-slack`). For another, you write `parse` and `send`, plus `init` and `close` for a listener.
+- `LocalGatewayService` runs listeners in one process. A second instance connects every listener again.
+- `send` answers by sender id alone. Platforms that reply in threads need the context from the message, which the Slack helper adds.
+- A WebSocket gateway is a channel, so it needs a runtime that holds WebSocket connections.

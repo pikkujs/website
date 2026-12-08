@@ -2,6 +2,7 @@ import React from 'react'
 import { ArrowRight } from 'lucide-react'
 import Link from '@/components/site/Link'
 import snippets from '@/data/snippets.json'
+import { snippetLanguage } from '@/lib/snippets'
 import { SectionHead } from './Hero'
 import { Sheet, type DeckItem } from './Deck'
 import './story.css'
@@ -9,6 +10,12 @@ import './deck.css'
 import './timeline.css'
 
 const pad = (n: number) => String(n).padStart(2, '0')
+const slug = (s: string) => s.replace(/[^a-z]+/gi, '-').replace(/^-+|-+$/g, '').toLowerCase()
+
+/** Settings carrying a `group`, gathered under a heading each, for a `grouped` Timeline. */
+export function inGroups(items: DeckItem[], groups: [group: string, title: string][]): DeckItem[] {
+  return groups.map(([group, title]) => ({ name: title, title, text: '', parts: items.filter((p) => p.group === group) }))
+}
 
 function Words({ item, lead }: { item: DeckItem; lead: React.ReactNode }) {
   return (
@@ -41,8 +48,15 @@ export function Timeline({ id, title, lede, note, items, alt, grouped }: {
   /** Not a sequence: no rail or numbers, just each group under its own heading. */
   grouped?: boolean
 }) {
-  const anchorOf = (p: DeckItem) => p.anchor ?? `${id}-${p.name.replace(/[^a-z]+/gi, '-').replace(/-+$/, '').toLowerCase()}`
-  const cols = Math.max(40, ...items.flatMap((it) => it.parts ?? [it]).map((it) => (it.snippet ? Math.max(...snippets[it.snippet].split('\n').map((l) => l.length)) : 0))) + 5
+  // the same setting name can sit in two groups; then the group goes into the id too
+  const names = items.flatMap((it) => it.parts ?? []).map((p) => slug(p.name))
+  const anchorOf = (p: DeckItem) => {
+    if (p.anchor) return p.anchor
+    const repeated = names.filter((n) => n === slug(p.name)).length > 1
+    return [id, repeated && p.group ? slug(p.group) : '', slug(p.name)].filter(Boolean).join('-')
+  }
+  // a terminal wraps, so a long command must not shrink the type of every code sheet
+  const cols = Math.max(40, ...items.flatMap((it) => it.parts ?? [it]).map((it) => (it.snippet && snippetLanguage(it.snippet) !== 'shell' ? Math.max(...snippets[it.snippet].split('\n').map((l) => l.length)) : 0))) + 5
   return (
     <section id={id} className={`sh-band tl${grouped ? ' tl-grouped' : ''}${alt ? ' sh-alt' : ''}`} aria-labelledby={`h-${id}`}>
       <div className="sh-wrap">

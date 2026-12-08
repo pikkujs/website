@@ -1,10 +1,12 @@
+import React from 'react'
 import Link from '@/components/site/Link'
 import Layout from '@/components/site/Layout'
 import { Close, Hero } from '@/components/Story/Hero'
-import { Limits } from '@/components/Story/Limits'
-import { Flow, HowItWorks } from '@/components/Story/Figure'
-import { CodeFlipProvider, ScrollStory } from '@/components/Story/ScrollStory'
-import { LIMITS, SETTINGS, STORY } from './serverless-page/content'
+import { HowItWorks } from '@/components/Story/Figure'
+import { Timeline } from '@/components/Story/Timeline'
+import { CodeFlipProvider } from '@/components/Story/ScrollStory'
+import { PROPERTY_GROUPS, STORY } from './serverless-page/content'
+import { ServerlessFigure } from './serverless-page/Figure'
 
 /** A slightly wonky box, as if drawn freehand. */
 const box = (x: number, y: number, w: number, h: number) =>
@@ -57,45 +59,29 @@ export default function ServerlessDeployPage() {
             <a href="#how-it-works" className="btn-line">How it works</a>
           </Hero>
           <HowItWorks
-            title="It starts with the same units."
-            lede="Functions are grouped by the services they use, and each group is generated and bundled on its own, exactly as for Cloudflare. For AWS, the build ends in one serverless.yml that you deploy with the Serverless Framework."
-            note="build here, ship there"
+            title="Your wirings become a serverless.yml."
+            lede="Take the shop’s order confirmation worker. For AWS, the build turns it into a Lambda with an SQS queue in front, written into one file you deploy with the Serverless Framework."
           >
-            <Flow
-              title="How functions become Lambdas"
-              stages={[
-                { title: 'Your functions', lines: ['cancelOrder', 'dailySalesReport', 'sendOrderConfirmation'], mono: true },
-                { title: 'Units', via: 'grouped', chips: ['by shared services', 'by tag or route', 'or one each'] },
-                { title: 'serverless.yml', main: true, via: 'written', lines: ['plus one bundle per Lambda'] },
-                { title: 'AWS', via: 'deploy', chips: ['Lambda', 'HTTP API', 'SQS', 'EventBridge', 'WebSocket API', 'S3'] },
-              ]}
-              note="the frontend is hosted elsewhere"
-            />
+            <ServerlessFigure />
           </HowItWorks>
-          <ScrollStory
+          <Timeline
             id="what-it-does"
-            title="Then every wiring finds its AWS service."
+            title="Follow one build to AWS."
             lede="What the build does, in order, and what each kind of wiring becomes in the file."
-            note="scroll, the words follow"
+            note="follow the build down"
             items={STORY}
           />
-          <ScrollStory
+          <Timeline
             id="settings"
             alt
-            variant="list"
+            grouped
             title="With the usual commands, and a file you can read."
             lede="What you run, what you set in pikku.config.json, and the parts of serverless.yml worth knowing about."
             note="all of it plain YAML"
-            items={SETTINGS}
+            items={PROPERTY_GROUPS}
           />
-          <section id="limits" className="sh-band" aria-labelledby="h-limits">
-            <div className="sh-wrap">
-              <Limits id="h-limits" level="h2" items={LIMITS} more={{ to: '/docs/runtimes/aws-lambda', label: 'The AWS Lambda docs' }} />
-            </div>
-          </section>
-          <Close title="On Azure instead? The same units become Functions.">
-            <Link to="/deploy/azure" className="btn-ink">Azure Functions</Link>
-            <Link to="/deploy/standalone" className="btn-line">Or one binary</Link>
+          <Close mascot={false} title="You read the file before it ships.">
+            <Link to="/docs/runtimes/aws-lambda" className="btn-line">AWS Lambda in the docs</Link>
           </Close>
         </div>
       </CodeFlipProvider>

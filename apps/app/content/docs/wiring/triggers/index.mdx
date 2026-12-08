@@ -127,6 +127,15 @@ In production you'd replace the `logger.warn` with a Slack notification, a resto
 - **File system** — File watchers, directory monitors
 - **Custom sources** — Any event-driven system
 
+## Good to know
+
+- The built-in trigger service runs in one process. Start it on a second instance and every source subscribes twice.
+- A source with no trigger of the same name is skipped, and a trigger with no source never fires. Both are logged, not errors.
+- A listened event that fails is logged, not retried. Use a webhook source, or put the work on a queue, when it has to happen.
+- A trigger function runs with no session unless the source names a user.
+- The built-in service calls functions. To start a workflow from an event, have the trigger’s function start it.
+- A webhook source with events to deliver needs an `incomingWebhookService` to queue them; without one the request fails.
+
 ## Next Steps
 
 - [Functions](/docs/core-features/functions) — Understanding Pikku functions

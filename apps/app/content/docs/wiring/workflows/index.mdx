@@ -144,6 +144,14 @@ From the [online shop template](https://github.com/pikkujs/template-online-shop)
 
 Each step's result is cached by its step name (`'Validate basket'`, `'Create order'`, `'Process payment'`), so if the workflow restarts after a failure the completed steps are replayed from the store — no duplicate charges, no duplicate orders.
 
+## Good to know
+
+- The in-memory workflow store runs everything in one process and loses its runs on a restart. Use it for tests and single-process tools.
+- A sleep only survives a restart when you have a queue service and a scheduler service. Otherwise it waits inside the process.
+- A step whose function sets `workflowQueued` throws if there is no queue service.
+- `workflowRetries` and `workflowTimeout` on a function are not read by the workflow engine. Set `retries` on the step.
+- Renaming or inserting steps while runs are in flight breaks their replay. Add new steps after the ones that already ran.
+
 ## Next Steps
 
 - **[Getting Started](/docs/wiring/workflows/getting-started)**: Set up workflows in your project

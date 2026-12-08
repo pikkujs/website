@@ -3,10 +3,10 @@ import Link from '@/components/site/Link'
 import Layout from '@/components/site/Layout'
 import { Close, Hero } from '@/components/Story/Hero'
 import { HowItWorks } from '@/components/Story/Figure'
-import { CodeFlipProvider, ScrollStory } from '@/components/Story/ScrollStory'
-import { Limits } from '@/components/Story/Limits'
-import { LIMITS, PROPERTIES, STORY } from './websocket-page/content'
-import './websocket-page/websocket.css'
+import { Timeline } from '@/components/Story/Timeline'
+import { CodeFlipProvider } from '@/components/Story/ScrollStory'
+import { PROPERTY_GROUPS, STORY } from './websocket-page/content'
+import { RealtimeFigure } from './websocket-page/Figure'
 
 /** A function pins a note to a topic, and two open pages hear it: one over a stream, one over a socket. */
 function NoticeArt() {
@@ -45,45 +45,6 @@ function NoticeArt() {
   )
 }
 
-/** The mechanism: asking to listen and publishing both meet at a topic, and the hub hands the event to everyone on it. */
-function Hub() {
-  return (
-    <figure className="sh-figure rt-hub">
-      <div className="rt-card rt-ask">
-        <strong>The page asks to listen</strong>
-        <span>over a stream</span>
-        <code>GET /orders/o_1/events</code>
-        <span>or on a socket</span>
-        <code>{"{ type: 'subscribe', orderId: 'o_1' }"}</code>
-        <ul className="sh-chips"><li>a subscribe function checks it</li></ul>
-      </div>
-      <div className="rt-card rt-tell">
-        <strong>Something changes</strong>
-        <span>the function that ships the order publishes</span>
-        <code>{"order:o_1  { status: 'shipped' }"}</code>
-        <ul className="sh-chips"><li>any function: a route, a job, a step</li></ul>
-      </div>
-      <span className="rt-arrow rt-a1" aria-hidden="true"><span className="note">returns order:o_1</span></span>
-      <span className="rt-arrow rt-a2" aria-hidden="true"><span className="note">publish</span></span>
-      <span className="rt-arrow rt-amob" aria-hidden="true"><span className="note">both meet at the topic</span></span>
-      <div className="rt-card rt-centre">
-        <strong className="display">event hub</strong>
-        <code>order:o_1</code>
-        <span>everyone following it</span>
-      </div>
-      <span className="rt-arrow rt-a3" aria-hidden="true"><span className="note">delivered</span></span>
-      <ul className="rt-card rt-ears" aria-label="Who hears it">
-        <li><strong>The order page</strong><span>an SSE stream</span></li>
-        <li><strong>The phone app</strong><span>a WebSocket channel</span></li>
-        <li><strong>Another server</strong><span>through a relay, to its own listeners</span></li>
-      </ul>
-      <figcaption className="note">the client never names the topic; the server works it out</figcaption>
-    </figure>
-  )
-}
-
-const HOSTS = ['Node with ws', 'Express', 'Fastify', 'uWebSockets', 'Bun', 'AWS Lambda', 'Cloudflare']
-
 export default function WebSocketPage() {
   return (
     <Layout>
@@ -101,39 +62,26 @@ export default function WebSocketPage() {
           <HowItWorks
             title="Listening and telling meet at a topic."
             lede="A page that wants to follow order o_1 asks a subscribe function, which checks who is asking and answers with a topic. When the order ships, the function that ships it publishes to that topic, and the event hub passes it to everyone following it."
-            note="nobody polls"
           >
-            <Hub />
-            <div className="rt-hosts">
-              <p className="note">sockets and streams open on</p>
-              <ul className="sh-chips">
-                {HOSTS.map((h) => <li key={h}>{h}</li>)}
-              </ul>
-              <p className="rt-hosts-fine">The event hub needs a long-running server; see where it stops, below.</p>
-            </div>
+            <RealtimeFigure />
           </HowItWorks>
-          <ScrollStory
+          <Timeline
             id="what-it-does"
             title="Follow one socket from open to close."
             lede="The shop’s order-status channel, in the order Pikku handles it: the socket opens, the page asks to follow an order, the order ships, and the news arrives."
-            note="scroll, and follow the socket"
+            note="follow the socket down"
             items={STORY}
           />
-          <ScrollStory
+          <Timeline
             id="properties"
             alt
-            variant="list"
+            grouped
             title="A channel needs a name and a route. The rest is up to you."
-            lede="On the channel, inside the functions it runs, on the event hub, and on the client that connects."
+            lede="On the channel, around its messages, inside the functions it runs, on the event hub and on the client that connects."
             note="only name and route are needed"
-            items={PROPERTIES}
+            items={PROPERTY_GROUPS}
           />
-          <section className="sh-band" aria-labelledby="h-limits">
-            <div className="sh-wrap">
-              <Limits id="h-limits" level="h2" items={LIMITS} more={{ to: '/docs/wiring/http/server-sent-events', label: 'Server-sent events in the docs' }} />
-            </div>
-          </section>
-          <Close title="The page hears it. People can hear it too, by email.">
+          <Close mascot={false} title="Nobody has to poll for the news.">
             <Link to="/docs/wiring/channels" className="btn-line">Channels in the docs</Link>
           </Close>
         </div>

@@ -1,10 +1,12 @@
+import React from 'react'
 import Link from '@/components/site/Link'
 import Layout from '@/components/site/Layout'
 import { Close, Hero } from '@/components/Story/Hero'
-import { Limits } from '@/components/Story/Limits'
-import { Flow, HowItWorks } from '@/components/Story/Figure'
-import { CodeFlipProvider, ScrollStory } from '@/components/Story/ScrollStory'
-import { LIMITS, SETTINGS, STORY } from './cloudflare-page/content'
+import { HowItWorks } from '@/components/Story/Figure'
+import { Timeline } from '@/components/Story/Timeline'
+import { CodeFlipProvider } from '@/components/Story/ScrollStory'
+import { PROPERTY_GROUPS, STORY } from './cloudflare-page/content'
+import { CloudflareFigure } from './cloudflare-page/Figure'
 
 /** A slightly wonky box, as if drawn freehand. */
 const box = (x: number, y: number, w: number, h: number) =>
@@ -59,45 +61,29 @@ export default function CloudflareDeployPage() {
             <a href="#how-it-works" className="btn-line">How it works</a>
           </Hero>
           <HowItWorks
-            title="It starts by cutting the API into units."
-            lede="Pikku reads which services each function uses and groups the functions that need the same ones. Each group is generated, checked and bundled on its own, then deployed as its own Worker."
-            note="small Workers, nothing extra"
+            title="Each Worker carries only what it uses."
+            lede="Take the shop’s cancelOrder. Pikku reads which services it uses, groups it with the functions that need the same ones, and deploys that group as its own Worker."
           >
-            <Flow
-              title="How functions become Workers"
-              stages={[
-                { title: 'Your functions', lines: ['cancelOrder', 'dailySalesReport', 'sendOrderConfirmation'], mono: true },
-                { title: 'Units', via: 'grouped', chips: ['by shared services', 'by tag or route', 'or one each'] },
-                { title: 'Bundles', via: 'trimmed', lines: ['each holds only what its functions reach'] },
-                { title: 'Workers', main: true, via: 'apply', chips: ['queues', 'cron triggers', 'D1', 'R2', 'service bindings'] },
-              ]}
-              note="the frontend is hosted elsewhere"
-            />
+            <CloudflareFigure />
           </HowItWorks>
-          <ScrollStory
+          <Timeline
             id="what-it-does"
-            title="Then one command builds it and puts it live."
+            title="Follow one deploy."
             lede="Everything pikku deploy apply does for Cloudflare, in the order it does it."
-            note="scroll, the words follow"
+            note="follow the build down"
             items={STORY}
           />
-          <ScrollStory
+          <Timeline
             id="settings"
             alt
-            variant="list"
+            grouped
             title="With a few commands, and two keys."
             lede="What you run, what you set in pikku.config.json, what your account needs, and what each kind of wiring turns into."
             note="the rest is in your code"
-            items={SETTINGS}
+            items={PROPERTY_GROUPS}
           />
-          <section id="limits" className="sh-band" aria-labelledby="h-limits">
-            <div className="sh-wrap">
-              <Limits id="h-limits" level="h2" items={LIMITS} more={{ to: '/docs/runtimes/cloudflare-functions', label: 'The Cloudflare docs' }} />
-            </div>
-          </section>
-          <Close title="Rather run it on Lambda? The same units go to AWS.">
-            <Link to="/deploy/serverless" className="btn-ink">AWS Lambda</Link>
-            <Link to="/core/treeshaking" className="btn-line">Targeted deploys</Link>
+          <Close mascot={false} title="Your API is at the edge. Your code did not move.">
+            <Link to="/docs/runtimes/cloudflare-functions" className="btn-line">Cloudflare in the docs</Link>
           </Close>
         </div>
       </CodeFlipProvider>

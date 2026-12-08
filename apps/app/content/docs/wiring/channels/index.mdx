@@ -178,6 +178,15 @@ From the [online shop template](https://github.com/pikkujs/template-online-shop)
 
 `subscribeToOrder` takes an `orderId` and returns the `order:<orderId>` topic, and anything published to that topic is pushed down the connection. Wire it as an action on a channel with `auth: true` so only logged-in users can subscribe. The `owner` permission means a caller can only follow their own order.
 
+## Good to know
+
+- Published events reach listeners only on a long-running server. `pikku dev`, `pikku serve` and standalone builds set the event hub up for you.
+- AWS Lambda and Cloudflare hold WebSockets, and a function can answer on its own socket, but they have no event hub, so a publish does not reach anyone there.
+- WebSocket channels do not work on Azure Functions yet: the negotiate endpoint answers 501.
+- Across several servers you need a relay. `PgEventHubRelay` uses Postgres `NOTIFY`, which refuses events of 8000 bytes or more.
+- Open subscriptions are checked again every minute, and idle SSE streams get a comment line every five seconds. `pikku dev`, `pikku serve` and standalone builds do not expose either setting.
+- `onDisconnect` is best effort. On serverless hosts it can run more than once for one socket, so make it safe to repeat.
+
 ## Next Steps
 
 - [Wiring Channels](/docs/wiring/channels/channel-route)

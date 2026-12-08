@@ -3,10 +3,10 @@ import Link from '@/components/site/Link'
 import Layout from '@/components/site/Layout'
 import { Close, Hero } from '@/components/Story/Hero'
 import { HowItWorks } from '@/components/Story/Figure'
-import { CodeFlipProvider, ScrollStory } from '@/components/Story/ScrollStory'
-import { Limits } from '@/components/Story/Limits'
-import { LIMITS, PROPERTIES, STORY } from './cron-page/content'
-import './cron-page/cron.css'
+import { Timeline } from '@/components/Story/Timeline'
+import { CodeFlipProvider } from '@/components/Story/ScrollStory'
+import { PROPERTY_GROUPS, STORY } from './cron-page/content'
+import { CronFigure } from './cron-page/Figure'
 
 /** A wall clock at six, a calendar card with the cron line, and the call it makes. */
 function ClockArt() {
@@ -45,57 +45,11 @@ function ClockArt() {
   )
 }
 
-const FIELDS = [
-  { value: '0', label: 'minute', read: 'on the hour' },
-  { value: '6', label: 'hour', read: 'at six' },
-  { value: '*', label: 'day of month', read: 'any day' },
-  { value: '*', label: 'month', read: 'any month' },
-  { value: '*', label: 'day of week', read: 'any weekday' },
-]
-
-const CLOCKS = ['In process, with @pikku/schedule', 'BullMQ on Redis', 'pg-boss on Postgres', 'NATS JetStream', 'EventBridge on AWS Lambda', 'Azure timer triggers', 'Cloudflare cron triggers']
-
-/** The cron line read field by field, and what keeps the time. */
-function Fields() {
-  return (
-    <HowItWorks
-      title="Six in the morning, in five fields."
-      lede="The shop sends itself a sales summary every morning. The schedule is a standard cron line: five fields, read left to right, minute first. Pikku hands that line to whatever keeps time, and at each match it runs dailySalesReport by name."
-      note="nobody calls it, so it takes no input"
-    >
-      <figure className="sh-figure sh-cron">
-        <div className="sh-cron-row">
-          <ol className="sh-cron-fields" aria-label="The schedule 0 6 * * *, field by field">
-            {FIELDS.map((f, i) => (
-              <li key={i}>
-                <code>{f.value}</code>
-                <strong>{f.label}</strong>
-                <span className="note">{f.read}</span>
-              </li>
-            ))}
-          </ol>
-          <div className="sh-cron-arrow" aria-hidden="true"><span className="note">every match</span></div>
-          <div className="sh-cron-fn">
-            <strong className="display">dailySalesReport</strong>
-            <span>runs at 06:00, by the server’s clock</span>
-          </div>
-        </div>
-        <div className="sh-cron-clocks">
-          <p className="note">and the clock can be</p>
-          <ul className="sh-chips">
-            {CLOCKS.map((c) => <li key={c}>{c}</li>)}
-          </ul>
-        </div>
-      </figure>
-    </HowItWorks>
-  )
-}
-
 export default function CronPage() {
   return (
     <Layout>
       <CodeFlipProvider>
-        <div className="sh sh-cronpage">
+        <div className="sh">
           <Hero
             title="Scheduled tasks"
             tagline="Give a function a time of day."
@@ -105,29 +59,29 @@ export default function CronPage() {
             <Link to="/docs/wiring/scheduled-tasks" className="btn-ink">Read the docs</Link>
             <a href="#how-it-works" className="btn-line">How it works</a>
           </Hero>
-          <Fields />
-          <ScrollStory
+          <HowItWorks
+            title="Some work starts because it is time."
+            lede="The shop wants a sales report every morning. It gives dailySalesReport a schedule, and a clock does the calling."
+          >
+            <CronFigure />
+          </HowItWorks>
+          <Timeline
             id="what-it-does"
-            title="Here is one morning, tick by tick."
-            lede="From wiring the task to writing down how the run went, in the order it happens."
-            note="scroll, and follow the run"
+            title="Follow one tick."
+            lede="From the wiring to the line in the log, in the order it happens."
+            note="follow the clock down"
             items={STORY}
           />
-          <ScrollStory
+          <Timeline
             id="properties"
             alt
-            variant="list"
-            title="A name, a time and a function. That is most of it."
-            lede="On the task, on the wire during a run, and on the scheduler service, for work that should happen once rather than on a timetable."
-            note="only name, schedule and func are needed"
-            items={PROPERTIES}
+            grouped
+            title="A task is three fields. Here are the others."
+            lede="On the task, during a run, and for work that should happen once, later."
+            note="name, schedule and func are needed"
+            items={PROPERTY_GROUPS}
           />
-          <section className="sh-band" aria-labelledby="h-limits">
-            <div className="sh-wrap">
-              <Limits id="h-limits" level="h2" items={LIMITS} more={{ to: '/docs/wiring/scheduled-tasks', label: 'Scheduled tasks in the docs' }} />
-            </div>
-          </section>
-          <Close title="It runs on time now. Next, when the world says so.">
+          <Close mascot={false} title="Nobody has to remember to run it.">
             <Link to="/docs/wiring/scheduled-tasks" className="btn-line">Scheduled tasks in the docs</Link>
           </Close>
         </div>

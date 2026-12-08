@@ -41,7 +41,7 @@ bunx pikku deploy plan
 bunx pikku deploy apply
 ```
 
-The pipeline provisions one Azure Function per deployment unit, with queue triggers, timer triggers (cron), and generated `host.json` / `local.settings.json`.
+The pipeline writes the code for each deployment unit, with queue triggers, timer triggers (cron), and generated `host.json` / `local.settings.json`. It does not create the Function App or publish to it; you do that with Azure’s own tools.
 
 See the [Deploy guide](/docs/deploy#azure-functions) for full documentation.
 

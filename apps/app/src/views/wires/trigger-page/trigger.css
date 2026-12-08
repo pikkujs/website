@@ -1,5 +1,0 @@
-/* /wires/trigger only: the two ways a trigger is pulled, one above the other. */
-.sh.tg-page .tg-paths { display: grid; gap: 40px; margin-top: 48px; }
-.sh.tg-page .tg-paths .sh-figure { margin-top: 0; }
-.sh.tg-page .tg-path-h { margin-bottom: 16px; font-size: 1.3rem; line-height: 1.25; }
-@media (min-width: 960px) { .sh.tg-page .tg-path-h { font-size: 1.75rem; } }

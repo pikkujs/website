@@ -3,10 +3,10 @@ import Link from '@/components/site/Link'
 import Layout from '@/components/site/Layout'
 import { Close, Hero } from '@/components/Story/Hero'
 import { HowItWorks } from '@/components/Story/Figure'
-import { CodeFlipProvider, ScrollStory } from '@/components/Story/ScrollStory'
-import { Limits } from '@/components/Story/Limits'
-import { LIMITS, PROPERTIES, STORY } from './mcp-page/content'
-import './mcp-page/mcp.css'
+import { Timeline } from '@/components/Story/Timeline'
+import { CodeFlipProvider } from '@/components/Story/ScrollStory'
+import { PROPERTY_GROUPS, STORY } from './mcp-page/content'
+import { McpFigure } from './mcp-page/Figure'
 
 /** A menu card of tools, resources and prompts, plugged in at /mcp. */
 function MenuArt() {
@@ -44,43 +44,6 @@ function MenuArt() {
   )
 }
 
-const KINDS = [
-  { kind: 'Tools', does: 'The model calls them to act.', example: 'getItemForAI', how: 'pikkuMCPToolFunc, or mcp: true on a function you already have' },
-  { kind: 'Resources', does: 'The model reads them by URI.', example: 'shop://items/{itemId}', how: 'wireMCPResource with a URI template' },
-  { kind: 'Prompts', does: 'A person picks one to start a conversation.', example: 'product_recommendation', how: 'wireMCPPrompt with a name' },
-]
-const HOSTS = ['Node', 'Bun', 'Cloudflare Workers']
-
-function Menu() {
-  return (
-    <figure className="sh-figure sh-menu">
-      <ul className="sh-menu-kinds" aria-label="What an MCP client is offered">
-        {KINDS.map((k) => (
-          <li key={k.kind} className="sh-menu-kind">
-            <h3 className="display">{k.kind}</h3>
-            <p>{k.does}</p>
-            <code>{k.example}</code>
-            <p className="sh-menu-how">{k.how}</p>
-          </li>
-        ))}
-      </ul>
-      <div className="sh-menu-run" aria-hidden="true">
-        <span className="note">whichever it picks, the same function runs, with the same checks</span>
-      </div>
-      <div className="sh-menu-core">
-        <strong className="display">your functions</strong>
-      </div>
-      <div className="sh-hosts">
-        <p className="note">served over HTTP at /mcp, on</p>
-        <ul className="sh-chips">
-          {HOSTS.map((h) => <li key={h}>{h}</li>)}
-        </ul>
-        <p className="note">or over stdio, for a client on the same machine</p>
-      </div>
-    </figure>
-  )
-}
-
 export default function MCPPage() {
   return (
     <Layout>
@@ -96,34 +59,28 @@ export default function MCPPage() {
             <a href="#how-it-works" className="btn-line">How it works</a>
           </Hero>
           <HowItWorks
-            title="Put the shop on the menu, and any AI client can use it."
-            lede="The Model Context Protocol lets an AI client such as a desktop assistant or an editor ask a server what it offers, then use it. The online-shop template offers three kinds of thing. Each is a Pikku function underneath, so a tool call is checked exactly like a request from the web app."
-            note="no second copy of your logic"
+            title="Your functions, on an AI client’s menu."
+            lede="Someone asks their assistant whether a mug is in stock. The shop offers getItemForAI as a tool, so the assistant can look instead of guessing."
           >
-            <Menu />
+            <McpFigure />
           </HowItWorks>
-          <ScrollStory
+          <Timeline
             id="what-it-does"
-            title="Here is one tool call, start to finish."
-            lede="A client asks the shop for an item over HTTP. This is what happens, in order, from the menu to the answer."
-            note="scroll, and follow the call"
+            title="Follow one tool call."
+            lede="A tools/call over HTTP, in the order it is handled, from the menu the client reads to the answer it gets."
+            note="follow the call down"
             items={STORY}
           />
-          <ScrollStory
+          <Timeline
             id="properties"
             alt
-            variant="list"
-            title="A description is all a tool needs. Here is the rest."
-            lede="Settings for tools, resources and prompts, what a function can do while it runs, and how the server is set up."
-            note="most of it is optional"
-            items={PROPERTIES}
+            grouped
+            title="Tools, resources and prompts. Here is all you can set."
+            lede="On each kind of entry, inside the function, around each call and on the server."
+            note="a description is what the model reads"
+            items={PROPERTY_GROUPS}
           />
-          <section className="sh-band" aria-labelledby="h-limits">
-            <div className="sh-wrap">
-              <Limits id="h-limits" level="h2" items={LIMITS} />
-            </div>
-          </section>
-          <Close title="Other people’s agents can use it now. So can yours.">
+          <Close mascot={false} title="The model asks, and your own rules still apply.">
             <Link to="/docs/wiring/mcp" className="btn-line">MCP in the docs</Link>
           </Close>
         </div>

@@ -134,6 +134,13 @@ Now use your custom error in functions:
 
 See [Errors](/docs/core-features/errors) for more on error handling.
 
+## Good to know
+
+- A route with `sse: true` always streams. To answer the same function once as plain JSON, wire it on a second route.
+- Routes have no permissions setting. Permissions live on the function, so they run however it is called.
+- Rate limits count per route. To count per client, name the header that carries the client address with `ipHeader`; there is no default.
+- The route options `timeout` and `contentType` are in the types, but nothing reads them at runtime.
+
 ## Next Steps
 
 - [Route Groups](/docs/wiring/http/route-groups) - Composable route contracts with `defineHTTPRoutes` / `wireHTTPRoutes`

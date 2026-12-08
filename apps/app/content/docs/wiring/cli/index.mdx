@@ -168,6 +168,14 @@ Run `bunx pikku` to generate the CLI executables. Each entrypoint can have both 
 
 A field with no entry in `options` is still accepted as `--field`; an entry is how it gets a short form, a default, or help text.
 
+## Good to know
+
+- A local run has no session of its own. A command that runs a function needing one fails unless your middleware signs someone in.
+- The remote CLI needs a running server that can hold WebSocket channels.
+- On the remote CLI, renderers run on your machine, where the only service is `logger`. A renderer that asks for another one stops client generation.
+- A command’s channel carries messages, not bytes: sending binary data from a CLI command throws.
+- A wiring in the same file as the function it wires gets no metadata, and the program is skipped with a warning.
+
 ## Next Steps
 
 - **[Local CLI](/docs/wiring/cli/local-cli)** - Run commands directly in-process

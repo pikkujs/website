@@ -3,10 +3,10 @@ import Link from '@/components/site/Link'
 import Layout from '@/components/site/Layout'
 import { Close, Hero } from '@/components/Story/Hero'
 import { HowItWorks } from '@/components/Story/Figure'
-import { CodeFlipProvider, ScrollStory } from '@/components/Story/ScrollStory'
-import { Limits } from '@/components/Story/Limits'
-import { LIMITS, PROPERTIES, RUN } from './workflow-page/content'
-import './workflow-page/workflow.css'
+import { Timeline } from '@/components/Story/Timeline'
+import { CodeFlipProvider } from '@/components/Story/ScrollStory'
+import { PROPERTY_GROUPS, RUN } from './workflow-page/content'
+import { WorkflowFigure } from './workflow-page/Figure'
 
 /** A run log with ticks, a lightning strike, and an arrow back to the top: replay. */
 function LedgerArt() {
@@ -39,73 +39,6 @@ function LedgerArt() {
   )
 }
 
-type Row = { step: string; status: 'succeeded' | 'failed' | 'running' | 'compensated'; note?: string; cached?: boolean }
-const LOG: Row[] = [
-  { step: 'Validate basket', status: 'succeeded', cached: true },
-  { step: 'Create order', status: 'succeeded', cached: true },
-  { step: 'Process payment', status: 'failed', note: 'attempt 1: the provider timed out' },
-  { step: 'Process payment', status: 'succeeded', note: 'attempt 2' },
-  { step: 'Finalize', status: 'running' },
-]
-const UNWIND: Row[] = [{ step: 'Create order:compensate', status: 'compensated' }]
-
-function Ledger() {
-  return (
-    <HowItWorks
-      title="Take checkout."
-      lede="The online-shop template’s checkout is a workflow of four steps: check the basket, create the order, take payment, finalise. Each step’s result goes into a run log in your database. If the process dies, the function runs again from the top, and steps already in the log hand back their stored result instead of running twice."
-      note="the log is the workflow’s memory"
-    >
-      <figure className="sh-figure sh-ledger">
-        <div className="sh-ledger-body">
-          <p className="sh-ledger-cap">The function</p>
-          <ol>
-            <li><code>workflow.do('Validate basket', 'validateBasket')</code></li>
-            <li><code>workflow.do('Create order', 'createOrderRecord')</code></li>
-            <li><code>workflow.do('Process payment', 'chargeCard')</code></li>
-            <li><code>workflow.do('Finalize', 'finalizeOrder')</code></li>
-          </ol>
-        </div>
-        <div className="sh-ledger-crash" aria-hidden="true">
-          <span className="note">process dies, then replays from the top</span>
-        </div>
-        <div className="sh-ledger-log">
-          <p className="sh-ledger-cap">The run log</p>
-          <table>
-            <caption className="sr-only">Steps recorded for one run, with their status</caption>
-            <thead><tr><th scope="col">Step</th><th scope="col">Status</th></tr></thead>
-            <tbody>
-              {LOG.map((r, i) => (
-                <tr key={i}>
-                  <td>
-                    {r.step}
-                    {r.note && <span className="sh-ledger-note">{r.note}</span>}
-                    {r.cached && <span className="sh-ledger-cached">stored, not run again</span>}
-                  </td>
-                  <td><span className={`sh-status is-${r.status}`}>{r.status}</span></td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-          <p className="sh-ledger-cap sh-ledger-cap-2">Give createOrderRecord a compensate, and a run that fails for good unwinds</p>
-          <table>
-            <caption className="sr-only">Undo steps recorded when a run fails</caption>
-            <tbody>
-              {UNWIND.map((r) => (
-                <tr key={r.step}>
-                  <td><code>{r.step}</code></td>
-                  <td><span className={`sh-status is-${r.status}`}>{r.status}</span></td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        <figcaption className="note">needs a workflow store and a lease service; the in-memory one forgets on restart</figcaption>
-      </figure>
-    </HowItWorks>
-  )
-}
-
 export default function WorkflowPage() {
   return (
     <Layout>
@@ -120,29 +53,29 @@ export default function WorkflowPage() {
             <Link to="/docs/wiring/workflows" className="btn-ink">Read the docs</Link>
             <a href="#how-it-works" className="btn-line">How it works</a>
           </Hero>
-          <Ledger />
-          <ScrollStory
+          <HowItWorks
+            title="Some work has to finish, however long it takes."
+            lede="Checkout is four steps, and one of them charges a card. As a workflow, each step is written down, so a crash picks up where it stopped."
+          >
+            <WorkflowFigure />
+          </HowItWorks>
+          <Timeline
             id="what-it-does"
-            title="Start one, and this happens."
-            lede="From the first call to the last step, in the order the engine does it. Waiting, approvals and undo only apply once you use them."
-            note="scroll, and follow the run"
+            title="Follow one run."
+            lede="What happens to a run, in order, and what it can do on the way."
+            note="follow the run down"
             items={RUN}
           />
-          <ScrollStory
+          <Timeline
             id="properties"
             alt
-            variant="list"
-            title="And you tune it with these."
-            lede="Settings on the workflow, on each step, on approval gates and graph nodes, and the services it runs on."
-            note="most of it is optional"
-            items={PROPERTIES}
+            grouped
+            title="Steps are enough to start. Here is the rest."
+            lede="On the workflow, on each step and its function, on approval gates, on graph nodes and on the services underneath."
+            note="all optional"
+            items={PROPERTY_GROUPS}
           />
-          <section className="sh-band sh-page-limits" aria-label="Limits">
-            <div className="sh-wrap">
-              <Limits items={LIMITS} more={{ to: '/docs/wiring/workflows/configuration', label: 'Storage and queues in the docs' }} />
-            </div>
-          </section>
-          <Close title="Next, run things from a terminal.">
+          <Close mascot={false} title="A crash is no longer the end of the story.">
             <Link to="/docs/wiring/workflows" className="btn-line">Workflows in the docs</Link>
           </Close>
         </div>

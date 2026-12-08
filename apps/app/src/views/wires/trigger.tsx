@@ -2,11 +2,11 @@ import React from 'react'
 import Link from '@/components/site/Link'
 import Layout from '@/components/site/Layout'
 import { Close, Hero } from '@/components/Story/Hero'
-import { Flow, HowItWorks } from '@/components/Story/Figure'
-import { CodeFlipProvider, ScrollStory } from '@/components/Story/ScrollStory'
-import { Limits } from '@/components/Story/Limits'
-import { LIMITS, LISTEN, PROPERTIES, PUSHED, STORY } from './trigger-page/content'
-import './trigger-page/trigger.css'
+import { HowItWorks } from '@/components/Story/Figure'
+import { Timeline } from '@/components/Story/Timeline'
+import { CodeFlipProvider } from '@/components/Story/ScrollStory'
+import { PROPERTY_GROUPS, STORY } from './trigger-page/content'
+import { TriggerFigure } from './trigger-page/Figure'
 
 /** A bell on a long pull-cord: the warehouse outside the wall tugs it. */
 function BellArt() {
@@ -44,7 +44,7 @@ export default function TriggerPage() {
   return (
     <Layout>
       <CodeFlipProvider>
-        <div className="sh tg-page">
+        <div className="sh">
           <Hero
             title="Triggers"
             tagline="When something out there happens, run a function in here."
@@ -55,43 +55,28 @@ export default function TriggerPage() {
             <a href="#how-it-works" className="btn-line">How it works</a>
           </Hero>
           <HowItWorks
-            title="A trigger is a name. Something outside pulls it."
-            lede="The shop wants to know when an item runs low. onLowStock is wired to the trigger named low-stock. What pulls it is wired apart: a source that holds a subscription open, or a webhook the warehouse posts to. Either way, onLowStock just gets the event."
-            note="the function never knows which"
+            title="Something happens outside, and a function runs."
+            lede="The shop wants to know when a mug is running out. A trigger gives that event a name and a function, and whatever notices it fires the name."
           >
-            <div className="tg-paths">
-              <div>
-                <h3 className="display tg-path-h">A source that listens</h3>
-                <Flow title="A listening source firing the low-stock trigger" stages={LISTEN} />
-              </div>
-              <div>
-                <h3 className="display tg-path-h">Or a webhook that is posted to</h3>
-                <Flow title="A webhook delivery queued for the trigger" stages={PUSHED} note="if onLowStock fails here, the queue tries again" />
-              </div>
-            </div>
+            <TriggerFigure />
           </HowItWorks>
-          <ScrollStory
+          <Timeline
             id="what-it-does"
-            title="Here is a listening trigger, from boot to shutdown."
-            lede="The order the trigger service runs things in, for a source that holds its subscription open."
-            note="scroll, and follow one event"
+            title="Follow a listening trigger from boot to shutdown."
+            lede="A source that holds a subscription open, in the order Pikku runs it."
+            note="follow the event down"
             items={STORY}
           />
-          <ScrollStory
+          <Timeline
             id="properties"
             alt
-            variant="list"
-            title="Two names and a function get it going. There is more you can say."
-            lede="On the trigger, on a listening source, on a webhook source, and on the services that run them."
-            note="name and func are all a trigger needs"
-            items={PROPERTIES}
+            grouped
+            title="Two wirings make a trigger. Here is all they can say."
+            lede="On the trigger, on a source that listens, on a webhook source and on the services that run them."
+            note="name and func are enough to start"
+            items={PROPERTY_GROUPS}
           />
-          <section className="sh-band" aria-labelledby="h-limits">
-            <div className="sh-wrap">
-              <Limits id="h-limits" level="h2" items={LIMITS} />
-            </div>
-          </section>
-          <Close title="Events come in. Next, so do people talking.">
+          <Close mascot={false} title="The event arrives, and your function is already there.">
             <Link to="/docs/wiring/triggers" className="btn-line">Triggers in the docs</Link>
           </Close>
         </div>

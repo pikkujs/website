@@ -2,11 +2,11 @@ import React from 'react'
 import Link from '@/components/site/Link'
 import Layout from '@/components/site/Layout'
 import { Close, Hero } from '@/components/Story/Hero'
-import { Flow, HowItWorks } from '@/components/Story/Figure'
-import { CodeFlipProvider, ScrollStory } from '@/components/Story/ScrollStory'
-import { Limits } from '@/components/Story/Limits'
-import { LIMITS, PROPERTIES, STORY } from './http-page/content'
-import './http.css'
+import { HowItWorks } from '@/components/Story/Figure'
+import { Timeline } from '@/components/Story/Timeline'
+import { CodeFlipProvider } from '@/components/Story/ScrollStory'
+import { PROPERTY_GROUPS, STORY } from './http-page/content'
+import { HttpFigure } from './http-page/Figure'
 
 /** A letter addressed to a route, posted into a function. */
 function LetterArt() {
@@ -30,8 +30,6 @@ function LetterArt() {
   )
 }
 
-const HOSTS = ['Express', 'Fastify', 'uWebSockets', 'Node', 'Bun', 'Cloudflare', 'AWS Lambda', 'Azure Functions', 'Next.js', 'TanStack Start']
-
 export default function HttpPage() {
   return (
     <Layout>
@@ -48,48 +46,27 @@ export default function HttpPage() {
           </Hero>
           <HowItWorks
             title="Give cancelOrder a route, and a request finds it."
-            lede="The shop wires cancelOrder to POST /orders/:orderId/cancel. The path, the query string and the body are three places a caller can put data; Pikku folds them into the one input the function declares, checks it, and turns whatever comes back into a response."
-            note="your function never parses a request"
+            lede="The shop wires cancelOrder to POST /orders/:orderId/cancel. The path, the query string and the body are three places a caller can put data. Pikku folds them into the one input the function declares, checks it, and turns whatever comes back into a response."
           >
-            <Flow
-              title="One request from start to finish"
-              stages={[
-                { title: 'The request', mono: true, lines: ['POST', '/orders/o_1', '/cancel'] },
-                { title: 'Three places', via: 'split', mono: true, lines: ["params { orderId: 'o_1' }", 'query {}', 'body {}'] },
-                { title: 'One input', via: 'merged', mono: true, lines: ['{ orderId }'], chips: ['a clash is a 422'] },
-                { title: 'cancelOrder', via: 'checked', main: true },
-                { title: 'The response', via: 'returned', lines: ['200 and JSON by default', 'a web Response passes through', 'a thrown error becomes its status'] },
-              ]}
-            />
-            <div className="sh-hosts">
-              <p className="note">and it runs on</p>
-              <ul className="sh-chips">
-                {HOSTS.map((h) => <li key={h}>{h}</li>)}
-              </ul>
-            </div>
+            <HttpFigure />
           </HowItWorks>
-          <ScrollStory
+          <Timeline
             id="what-it-does"
             title="Here is that request, all the way through."
             lede="One cancel request, in the order Pikku handles it, from your server handing it over to the status code that goes back."
-            note="scroll, and follow the request"
+            note="follow the request down"
             items={STORY}
           />
-          <ScrollStory
+          <Timeline
             id="properties"
             alt
-            variant="list"
+            grouped
             title="The route took one line. There is more you can say."
             lede="On a route, on a group of routes, across the app, and on the server that hosts it."
             note="only method, route and func are needed"
-            items={PROPERTIES}
+            items={PROPERTY_GROUPS}
           />
-          <section className="sh-band" aria-labelledby="h-limits">
-            <div className="sh-wrap">
-              <Limits id="h-limits" level="h2" items={LIMITS} />
-            </div>
-          </section>
-          <Close title="People can reach it now. Next, keep the line open.">
+          <Close mascot={false} title="A route answers once. A channel stays open.">
             <Link to="/docs/wiring/http" className="btn-line">HTTP in the docs</Link>
           </Close>
         </div>
