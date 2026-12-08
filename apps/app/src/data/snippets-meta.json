@@ -1,5 +1,5 @@
 {
-  "base": "https://github.com/pikkujs/template-online-shop/blob/6231ea4611899b5abe4ca7f85c691c3643a0d8b5/",
+  "base": "https://github.com/pikkujs/template-online-shop/blob/da104f122330ca6f5100ff144cd689e83f74b983/",
   "sources": {
     "shopSingletonServicesType": {
       "path": "packages/functions/src/application-types.d.ts#L30-L54"
@@ -629,61 +629,64 @@
       "path": "packages/functions/src/lib/examples/features-ai.example.ts#L192-L201"
     },
     "ft-http-query": {
-      "path": "packages/functions/src/lib/examples/features-calls.example.ts#L51-L58"
+      "path": "packages/functions/src/lib/examples/features-calls.example.ts#L52-L59"
     },
     "ft-http-headers": {
-      "path": "packages/functions/src/lib/examples/features-calls.example.ts#L62-L69"
+      "path": "packages/functions/src/lib/examples/features-calls.example.ts#L63-L70"
     },
     "ft-http-route-rate-limit": {
-      "path": "packages/functions/src/lib/examples/features-calls.example.ts#L73-L79"
+      "path": "packages/functions/src/lib/examples/features-calls.example.ts#L74-L80"
     },
     "ft-http-returns-json": {
-      "path": "packages/functions/src/lib/examples/features-calls.example.ts#L83-L89"
+      "path": "packages/functions/src/lib/examples/features-calls.example.ts#L84-L90"
     },
     "ft-http-response": {
-      "path": "packages/functions/src/lib/examples/features-calls.example.ts#L94-L102"
+      "path": "packages/functions/src/lib/examples/features-calls.example.ts#L95-L103"
     },
     "ft-http-host": {
-      "path": "packages/functions/src/lib/examples/features-calls.example.ts#L106-L114"
+      "path": "packages/functions/src/lib/examples/features-calls.example.ts#L107-L115"
     },
     "ft-ws-upgrade": {
-      "path": "packages/functions/src/lib/examples/features-calls.example.ts#L121-L122"
+      "path": "packages/functions/src/lib/examples/features-calls.example.ts#L122-L123"
     },
     "ft-ws-state": {
-      "path": "packages/functions/src/lib/examples/features-calls.example.ts#L131-L135"
+      "path": "packages/functions/src/lib/examples/features-calls.example.ts#L132-L136"
     },
     "ft-ws-channel": {
-      "path": "packages/functions/src/lib/examples/features-calls.example.ts#L148-L161"
+      "path": "packages/functions/src/lib/examples/features-calls.example.ts#L149-L162"
     },
     "ft-ws-relay": {
-      "path": "packages/functions/src/lib/examples/features-calls.example.ts#L166-L173"
+      "path": "packages/functions/src/lib/examples/features-calls.example.ts#L167-L174"
     },
     "ft-ws-client": {
-      "path": "packages/functions/src/lib/examples/features-calls.example.ts#L178-L184"
+      "path": "packages/functions/src/lib/examples/features-calls.example.ts#L179-L185"
     },
     "ft-rpc-remote": {
-      "path": "packages/functions/src/lib/examples/features-calls.example.ts#L191-L196"
+      "path": "packages/functions/src/lib/examples/features-calls.example.ts#L192-L197"
     },
     "ft-rpc-agent": {
-      "path": "packages/functions/src/lib/examples/features-calls.example.ts#L200-L208"
+      "path": "packages/functions/src/lib/examples/features-calls.example.ts#L201-L209"
     },
     "ft-rpc-client-workflow": {
-      "path": "packages/functions/src/lib/examples/features-calls.example.ts#L215-L219"
+      "path": "packages/functions/src/lib/examples/features-calls.example.ts#L216-L220"
     },
     "ft-rpc-client-agent": {
-      "path": "packages/functions/src/lib/examples/features-calls.example.ts#L223-L236"
+      "path": "packages/functions/src/lib/examples/features-calls.example.ts#L224-L237"
     },
     "ft-rpc-client-error": {
-      "path": "packages/functions/src/lib/examples/features-calls.example.ts#L240-L247"
+      "path": "packages/functions/src/lib/examples/features-calls.example.ts#L241-L248"
     },
     "ft-cli-program": {
-      "path": "packages/functions/src/lib/examples/features-calls.example.ts#L267-L280"
+      "path": "packages/functions/src/lib/examples/features-calls.example.ts#L268-L281"
     },
     "ft-cli-command": {
-      "path": "packages/functions/src/lib/examples/features-calls.example.ts#L284-L299"
+      "path": "packages/functions/src/lib/examples/features-calls.example.ts#L285-L300"
     },
     "ft-cli-options": {
-      "path": "packages/functions/src/lib/examples/features-calls.example.ts#L310-L327"
+      "path": "packages/functions/src/lib/examples/features-calls.example.ts#L311-L328"
+    },
+    "ft-http-order-error": {
+      "path": "packages/functions/src/lib/examples/features-calls.example.ts#L333-L336"
     },
     "ft-queue-signed": {
       "path": "packages/functions/src/lib/examples/features-machines.example.ts#L31-L36"
