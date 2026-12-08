@@ -7,11 +7,15 @@ export type MenuEntry = { id: string; label: string; description: string; url: s
 export const coreEntries: MenuEntry[] = [
   { id: 'function', label: 'Functions', description: 'One function, many ways in', url: '/core/function', icon: Code2 },
   { id: 'database', label: 'Database', description: 'Tables, migrations, typed queries', url: '/core/database', icon: Database },
-  { id: 'apps', label: 'Apps', description: 'Web, desktop and mobile, typed end to end', url: '/core/apps', icon: AppWindow },
   { id: 'services', label: 'Services', description: 'Service lookup with tree-shaking', url: '/core/services', icon: Wrench },
   { id: 'safety-net', label: 'Safety net', description: 'What the build catches before anything runs', url: '/core/safety-net', icon: ShieldCheck },
   { id: 'email', label: 'Email', description: 'Typed templates, your own provider', url: '/core/email', icon: Mail },
   { id: 'versioning', label: 'Versioning', description: 'Contract hashing & CI enforcement', url: '/core/versioning', icon: GitBranch },
+]
+/** What people run: the apps and the command line. CLI keeps its wire's name and icon. */
+export const clientEntries: MenuEntry[] = [
+  { id: 'apps', label: 'Apps', description: 'Web, desktop and mobile, typed end to end', url: '/clients/apps', icon: AppWindow },
+  ...(wireTypes.filter((w) => w.url.startsWith('/clients/')) as MenuEntry[]),
 ]
 export const securityEntries: MenuEntry[] = [
   { id: 'better-auth', label: 'Better Auth', description: 'Sign-in and sessions, set up first', url: '/core/better-auth', icon: LogIn },
@@ -44,9 +48,10 @@ export const categoryExtras: Partial<Record<WireCategory, MenuEntry[]>> = {
 }
 export const menuColumns: { label: string; entries: MenuEntry[] }[] = [
   { label: 'Core', entries: coreEntries },
+  { label: 'Clients', entries: clientEntries },
   { label: 'Security', entries: securityEntries },
   { label: 'Testing', entries: testingEntries },
-  ...wireCategories.map((cat) => ({ label: cat as string, entries: [...(wireTypes.filter((w) => w.category === cat) as MenuEntry[]), ...(categoryExtras[cat] ?? [])] })),
+  ...wireCategories.map((cat) => ({ label: cat as string, entries: [...(wireTypes.filter((w) => w.category === cat && !w.url.startsWith('/clients/')) as MenuEntry[]), ...(categoryExtras[cat] ?? [])] })),
   { label: 'Deployment', entries: deploymentEntries },
   { label: 'Platform', entries: platformEntries },
 ]

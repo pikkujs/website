@@ -75,8 +75,8 @@ const GROUPS: Group[] = [
     id: 'apps', title: 'Build the apps on top', pig: 'var(--color-rose)', layout: 'two',
     text: 'Web, desktop, mobile and command-line apps, all on the same backend.',
     features: [
-      { title: 'Web, desktop and mobile', text: 'A Vite and React app with a generated client, wrapped for desktop and phones with Tauri.', to: '/core/apps', art: Art.AppsArt },
-      { title: 'CLI', text: 'A command-line program made from your functions, run on your machine or against your server.', to: '/wires/cli', art: Art.CliArt },
+      { title: 'Web, desktop and mobile', text: 'A Vite and React app with a generated client, wrapped for desktop and phones with Tauri.', to: '/clients/apps', art: Art.AppsArt },
+      { title: 'CLI', text: 'A command-line program made from your functions, run on your machine or against your server.', to: '/clients/cli', art: Art.CliArt },
     ],
     also: [
       { name: 'React hooks', to: '/docs/frontend/react' },
@@ -240,7 +240,7 @@ const BACKEND: Gets[] = [
 
 /** What the frontend half gives you, from @pikku/react, the generated SDK and the starter template. */
 const FRONTEND: Gets[] = [
-  { title: 'A React app to start from', text: 'pikku app new adds a Vite and React app to the project, from the starter template.', to: '/core/apps' },
+  { title: 'A React app to start from', text: 'pikku app new adds a Vite and React app to the project, from the starter template.', to: '/clients/apps' },
   { title: 'A client it writes for you', text: 'Typed from your functions. Rename a field on the server and the app stops compiling until it is fixed.', to: '/wires/rpc' },
   { title: 'Hooks for every call', text: 'usePikkuQuery and usePikkuMutation load and change data by function name, through React Query.', to: '/docs/frontend/react' },
   { title: 'Sign-in from the app', text: 'The Better Auth client, already pointed at your API.', to: '/docs/middleware/better-auth' },
@@ -300,7 +300,7 @@ type Place = { title: string; text: string; to: string }
 
 /** Where the finished project can go (the Apps and deploy pages). */
 const SHIP: Place[] = [
-  { title: 'The web', text: 'served by your API, from the same address', to: '/core/apps' },
+  { title: 'The web', text: 'served by your API, from the same address', to: '/clients/apps' },
   { title: 'Desktop', text: 'macOS, Windows and Linux, with Tauri', to: '/docs/deploy/native-apps' },
   { title: 'Phones', text: 'Android and iOS, from the same app', to: '/docs/deploy/native-apps' },
   { title: 'One binary', text: 'the API and the app in a single file', to: '/deploy/standalone' },

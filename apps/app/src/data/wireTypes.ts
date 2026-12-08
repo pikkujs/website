@@ -94,7 +94,7 @@ export const wireTypes: WireType[] = [
     id: 'cli',
     label: 'CLI',
     description: 'Command-line interface tools',
-    url: '/wires/cli',
+    url: '/clients/cli',
     category: 'Scheduling & Processing',
     icon: CLIIcon,
   },

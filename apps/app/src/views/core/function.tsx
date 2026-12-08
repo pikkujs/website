@@ -43,7 +43,7 @@ const PEOPLE: Way[] = [
   { label: 'HTTP', hint: 'routes and webhooks', to: '/wires/http' },
   { label: 'RPC', hint: 'your apps, typed', to: '/wires/rpc' },
   { label: 'WebSocket', hint: 'live channels', to: '/wires/websocket' },
-  { label: 'CLI', hint: 'commands in a terminal', to: '/wires/cli' },
+  { label: 'CLI', hint: 'commands in a terminal', to: '/clients/cli' },
   { label: 'Gateway', hint: 'chat apps', to: '/wires/gateway' },
 ]
 const MACHINES: Way[] = [

@@ -80,7 +80,7 @@ export default function AppsPage() {
           />
           <Close
             mascot={false}
-            title="Underneath the apps sit your services."
+            title="The same backend answers a terminal too."
           >
             <Link to="/docs/frontend/react" className="btn-line">The React docs</Link>
           </Close>
