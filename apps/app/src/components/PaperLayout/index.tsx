@@ -124,7 +124,7 @@ export function Terminal() {
         <span className={styles.termTitle}>~/shop — zsh</span>
       </div>
       <div className={styles.termBody}>
-        <div><span className={styles.tPrompt}>$</span> npx pikku dev</div>
+        <div><span className={styles.tPrompt}>$</span> bunx pikku dev</div>
         <div className={styles.tDim}>◇◆ pikku ::</div>
         <div className={styles.tSpacer} />
         <div className={styles.tDim}>pikku all (completed in 1.8s)</div>

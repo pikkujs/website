@@ -1,6 +1,12 @@
 {
-  "base": "https://github.com/pikkujs/template-online-shop/blob/295f65c532518fc31cece3b0caa69553a064f266/",
+  "base": "https://github.com/pikkujs/template-online-shop/blob/1f5a6ef72d0f41f14ddc01bfecf220b9df76f3ec/",
   "sources": {
+    "shopSingletonServicesType": {
+      "path": "packages/functions/src/application-types.d.ts#L28-L52"
+    },
+    "shopServicesType": {
+      "path": "packages/functions/src/application-types.d.ts#L56-L56"
+    },
     "betterAuthConfig": {
       "path": "packages/functions/src/auth.ts#L32-L91"
     },
@@ -43,12 +49,15 @@
     "createItem": {
       "path": "packages/functions/src/functions/items/create-item.function.ts#L24-L62"
     },
+    "shopItemOutput": {
+      "path": "packages/functions/src/functions/items/get-item.function.ts#L7-L19"
+    },
     "getItem": {
-      "path": "packages/functions/src/functions/items/get-item.function.ts#L44-L74",
+      "path": "packages/functions/src/functions/items/get-item.function.ts#L46-L76",
       "trimmed": true
     },
     "shopVersionedItem": {
-      "path": "packages/functions/src/functions/items/get-item.function.ts#L21-L75",
+      "path": "packages/functions/src/functions/items/get-item.function.ts#L23-L77",
       "trimmed": true
     },
     "readFunction": {
@@ -144,10 +153,13 @@
       "path": "packages/functions/src/lib/analytics.example.ts#L108-L113"
     },
     "analyticsServices": {
-      "path": "packages/functions/src/lib/analytics.example.ts#L117-L121"
+      "path": "packages/functions/src/lib/analytics.example.ts#L117-L124"
     },
     "fanOutAnalytics": {
-      "path": "packages/functions/src/lib/analytics.example.ts#L125-L132"
+      "path": "packages/functions/src/lib/analytics.example.ts#L128-L133"
+    },
+    "shopRenderedEmail": {
+      "path": "packages/functions/src/lib/email-service.ts#L15-L53"
     },
     "missingServiceError": {
       "path": "packages/functions/src/lib/error.example.ts#L13-L17"
@@ -171,234 +183,258 @@
       "path": "packages/functions/src/lib/error.example.ts#L124-L124"
     },
     "co-func-basic": {
-      "path": "packages/functions/src/lib/examples/core.example.ts#L42-L56"
+      "path": "packages/functions/src/lib/examples/core.example.ts#L48-L62"
     },
     "co-func-services": {
-      "path": "packages/functions/src/lib/examples/core.example.ts#L60-L67"
+      "path": "packages/functions/src/lib/examples/core.example.ts#L66-L73"
     },
     "co-func-wire-http": {
-      "path": "packages/functions/src/lib/examples/core.example.ts#L71-L76"
+      "path": "packages/functions/src/lib/examples/core.example.ts#L77-L82"
     },
     "co-func-typed-input": {
-      "path": "packages/functions/src/lib/examples/core.example.ts#L80-L95"
+      "path": "packages/functions/src/lib/examples/core.example.ts#L86-L101"
     },
     "co-func-session-read": {
-      "path": "packages/functions/src/lib/examples/core.example.ts#L99-L104"
+      "path": "packages/functions/src/lib/examples/core.example.ts#L105-L110"
     },
     "co-func-auth-flow": {
-      "path": "packages/functions/src/lib/examples/core.example.ts#L108-L142"
+      "path": "packages/functions/src/lib/examples/core.example.ts#L114-L148"
     },
     "co-permission-basic": {
-      "path": "packages/functions/src/lib/examples/core.example.ts#L146-L160"
+      "path": "packages/functions/src/lib/examples/core.example.ts#L152-L166"
     },
     "co-permission-on-func": {
-      "path": "packages/functions/src/lib/examples/core.example.ts#L164-L177"
+      "path": "packages/functions/src/lib/examples/core.example.ts#L170-L183"
     },
     "co-permission-quota": {
-      "path": "packages/functions/src/lib/examples/core.example.ts#L181-L204"
+      "path": "packages/functions/src/lib/examples/core.example.ts#L187-L210"
     },
     "co-permission-global": {
-      "path": "packages/functions/src/lib/examples/core.example.ts#L208-L211"
+      "path": "packages/functions/src/lib/examples/core.example.ts#L214-L217"
     },
     "co-permission-throw-vs-false": {
-      "path": "packages/functions/src/lib/examples/core.example.ts#L215-L236"
+      "path": "packages/functions/src/lib/examples/core.example.ts#L221-L242"
     },
     "co-auth-flags": {
-      "path": "packages/functions/src/lib/examples/core.example.ts#L240-L262"
+      "path": "packages/functions/src/lib/examples/core.example.ts#L246-L268"
     },
     "co-auth-with-permissions": {
-      "path": "packages/functions/src/lib/examples/core.example.ts#L266-L276"
+      "path": "packages/functions/src/lib/examples/core.example.ts#L272-L282"
     },
     "co-permission-factory": {
-      "path": "packages/functions/src/lib/examples/core.example.ts#L280-L297"
+      "path": "packages/functions/src/lib/examples/core.example.ts#L286-L303"
     },
     "co-func-errors": {
-      "path": "packages/functions/src/lib/examples/core.example.ts#L301-L319"
+      "path": "packages/functions/src/lib/examples/core.example.ts#L307-L325"
     },
     "co-func-zod": {
-      "path": "packages/functions/src/lib/examples/core.example.ts#L323-L339"
+      "path": "packages/functions/src/lib/examples/core.example.ts#L329-L345"
     },
     "co-func-expose": {
-      "path": "packages/functions/src/lib/examples/core.example.ts#L343-L351"
+      "path": "packages/functions/src/lib/examples/core.example.ts#L349-L357"
     },
     "co-session-update": {
-      "path": "packages/functions/src/lib/examples/core.example.ts#L355-L362"
+      "path": "packages/functions/src/lib/examples/core.example.ts#L361-L368"
     },
     "co-session-optional": {
-      "path": "packages/functions/src/lib/examples/core.example.ts#L366-L379"
+      "path": "packages/functions/src/lib/examples/core.example.ts#L372-L385"
     },
     "co-session-refresh-middleware": {
-      "path": "packages/functions/src/lib/examples/core.example.ts#L383-L389"
+      "path": "packages/functions/src/lib/examples/core.example.ts#L389-L395"
     },
     "co-session-wire-ops": {
-      "path": "packages/functions/src/lib/examples/core.example.ts#L393-L401"
+      "path": "packages/functions/src/lib/examples/core.example.ts#L399-L407"
     },
     "co-wire-http": {
-      "path": "packages/functions/src/lib/examples/core.example.ts#L405-L419"
+      "path": "packages/functions/src/lib/examples/core.example.ts#L411-L425"
     },
     "co-wire-channel": {
-      "path": "packages/functions/src/lib/examples/core.example.ts#L423-L431"
+      "path": "packages/functions/src/lib/examples/core.example.ts#L429-L437"
     },
     "co-wire-trigger": {
-      "path": "packages/functions/src/lib/examples/core.example.ts#L435-L444"
+      "path": "packages/functions/src/lib/examples/core.example.ts#L441-L450"
     },
     "co-wire-rpc-remote": {
-      "path": "packages/functions/src/lib/examples/core.example.ts#L448-L457"
+      "path": "packages/functions/src/lib/examples/core.example.ts#L454-L463"
     },
     "co-service-interface": {
-      "path": "packages/functions/src/lib/examples/core.example.ts#L461-L481"
+      "path": "packages/functions/src/lib/examples/core.example.ts#L467-L487"
     },
     "co-service-use": {
-      "path": "packages/functions/src/lib/examples/core.example.ts#L485-L501"
+      "path": "packages/functions/src/lib/examples/core.example.ts#L491-L507"
     },
     "co-lifecycle-minimal": {
-      "path": "packages/functions/src/lib/examples/core.example.ts#L505-L509"
+      "path": "packages/functions/src/lib/examples/core.example.ts#L511-L515"
     },
     "co-lifecycle": {
-      "path": "packages/functions/src/lib/examples/core.example.ts#L516-L532"
+      "path": "packages/functions/src/lib/examples/core.example.ts#L522-L538"
     },
     "co-feature-flags-define": {
-      "path": "packages/functions/src/lib/examples/core.example.ts#L536-L546"
+      "path": "packages/functions/src/lib/examples/core.example.ts#L542-L552"
     },
     "co-feature-flag-assert": {
-      "path": "packages/functions/src/lib/examples/core.example.ts#L550-L561"
+      "path": "packages/functions/src/lib/examples/core.example.ts#L556-L567"
     },
     "co-feature-flag-resolve": {
-      "path": "packages/functions/src/lib/examples/core.example.ts#L565-L579"
+      "path": "packages/functions/src/lib/examples/core.example.ts#L571-L585"
     },
     "co-scenario-step": {
-      "path": "packages/functions/src/lib/examples/core.example.ts#L583-L598"
+      "path": "packages/functions/src/lib/examples/core.example.ts#L589-L604"
     },
     "co-eventhub-broadcast-all": {
-      "path": "packages/functions/src/lib/examples/core.example.ts#L602-L611"
+      "path": "packages/functions/src/lib/examples/core.example.ts#L608-L617"
     },
     "co-eventhub-exclude-sender": {
-      "path": "packages/functions/src/lib/examples/core.example.ts#L615-L624"
+      "path": "packages/functions/src/lib/examples/core.example.ts#L621-L630"
     },
     "co-eventhub-room": {
-      "path": "packages/functions/src/lib/examples/core.example.ts#L628-L661"
+      "path": "packages/functions/src/lib/examples/core.example.ts#L634-L662"
     },
     "co-eventhub-presence": {
-      "path": "packages/functions/src/lib/examples/core.example.ts#L665-L681"
+      "path": "packages/functions/src/lib/examples/core.example.ts#L666-L680"
     },
     "co-eventhub-notifications": {
-      "path": "packages/functions/src/lib/examples/core.example.ts#L685-L705"
+      "path": "packages/functions/src/lib/examples/core.example.ts#L684-L702"
     },
     "co-exception-usage": {
-      "path": "packages/functions/src/lib/examples/core.example.ts#L709-L752",
+      "path": "packages/functions/src/lib/examples/core.example.ts#L706-L749",
       "trimmed": true
     },
     "co-exception-messages": {
-      "path": "packages/functions/src/lib/examples/core.example.ts#L756-L766"
+      "path": "packages/functions/src/lib/examples/core.example.ts#L753-L763"
     },
     "co-logger-usage": {
-      "path": "packages/functions/src/lib/examples/core.example.ts#L770-L776"
+      "path": "packages/functions/src/lib/examples/core.example.ts#L767-L773"
     },
     "co-audit-function": {
-      "path": "packages/functions/src/lib/examples/core.example.ts#L780-L791"
+      "path": "packages/functions/src/lib/examples/core.example.ts#L777-L788"
     },
     "co-email-send": {
-      "path": "packages/functions/src/lib/examples/core.example.ts#L795-L803"
+      "path": "packages/functions/src/lib/examples/core.example.ts#L792-L800"
     },
     "i18n-session-email": {
-      "path": "packages/functions/src/lib/examples/core.example.ts#L807-L821"
+      "path": "packages/functions/src/lib/examples/core.example.ts#L804-L818"
     },
     "co-jwt-encode-decode": {
-      "path": "packages/functions/src/lib/examples/core.example.ts#L825-L861",
+      "path": "packages/functions/src/lib/examples/core.example.ts#L822-L858",
       "trimmed": true
     },
     "co-scheduler-rpc": {
-      "path": "packages/functions/src/lib/examples/core.example.ts#L865-L870"
+      "path": "packages/functions/src/lib/examples/core.example.ts#L862-L867"
     },
     "co-user-session-service": {
-      "path": "packages/functions/src/lib/examples/core.example.ts#L874-L891"
+      "path": "packages/functions/src/lib/examples/core.example.ts#L871-L888"
     },
     "co-variables-typed": {
-      "path": "packages/functions/src/lib/examples/core.example.ts#L895-L901"
+      "path": "packages/functions/src/lib/examples/core.example.ts#L892-L898"
     },
     "co-variables-service": {
-      "path": "packages/functions/src/lib/examples/core.example.ts#L905-L915"
+      "path": "packages/functions/src/lib/examples/core.example.ts#L902-L912"
     },
     "co-versioning-invoke": {
-      "path": "packages/functions/src/lib/examples/core.example.ts#L919-L928"
+      "path": "packages/functions/src/lib/examples/core.example.ts#L916-L925"
     },
     "co-node-metadata": {
-      "path": "packages/functions/src/lib/examples/core.example.ts#L932-L952"
+      "path": "packages/functions/src/lib/examples/core.example.ts#L929-L949"
     },
     "co-create-api-key": {
-      "path": "packages/functions/src/lib/examples/core.example.ts#L956-L961"
+      "path": "packages/functions/src/lib/examples/core.example.ts#L953-L958"
     },
     "co-cookie-login": {
-      "path": "packages/functions/src/lib/examples/core.example.ts#L965-L982"
+      "path": "packages/functions/src/lib/examples/core.example.ts#L962-L979"
     },
     "co-credential-read": {
-      "path": "packages/functions/src/lib/examples/core.example.ts#L986-L998"
+      "path": "packages/functions/src/lib/examples/core.example.ts#L983-L995"
     },
     "co-credential-service": {
-      "path": "packages/functions/src/lib/examples/core.example.ts#L1002-L1016"
+      "path": "packages/functions/src/lib/examples/core.example.ts#L999-L1013"
     },
     "co-oauth-app-secret": {
-      "path": "packages/functions/src/lib/examples/core.example.ts#L1020-L1031"
+      "path": "packages/functions/src/lib/examples/core.example.ts#L1017-L1028"
     },
     "co-cors-global": {
-      "path": "packages/functions/src/lib/examples/core.example.ts#L1035-L1042"
+      "path": "packages/functions/src/lib/examples/core.example.ts#L1032-L1039"
     },
     "co-http-timeout": {
-      "path": "packages/functions/src/lib/examples/core.example.ts#L1046-L1057"
+      "path": "packages/functions/src/lib/examples/core.example.ts#L1043-L1054"
     },
     "co-telemetry": {
-      "path": "packages/functions/src/lib/examples/core.example.ts#L1061-L1063"
+      "path": "packages/functions/src/lib/examples/core.example.ts#L1058-L1067"
     },
     "co-better-auth-session": {
-      "path": "packages/functions/src/lib/examples/core.example.ts#L1067-L1077"
+      "path": "packages/functions/src/lib/examples/core.example.ts#L1071-L1081"
     },
     "co-better-auth-stateless": {
-      "path": "packages/functions/src/lib/examples/core.example.ts#L1081-L1083"
+      "path": "packages/functions/src/lib/examples/core.example.ts#L1085-L1087"
     },
     "co-arch-func": {
-      "path": "packages/functions/src/lib/examples/core.example.ts#L1087-L1102"
+      "path": "packages/functions/src/lib/examples/core.example.ts#L1091-L1106"
     },
     "co-arch-wire": {
-      "path": "packages/functions/src/lib/examples/core.example.ts#L1106-L1127"
+      "path": "packages/functions/src/lib/examples/core.example.ts#L1110-L1131"
     },
     "co-arch-registration": {
-      "path": "packages/functions/src/lib/examples/core.example.ts#L1131-L1156"
+      "path": "packages/functions/src/lib/examples/core.example.ts#L1135-L1160"
     },
     "co-arch-tags": {
-      "path": "packages/functions/src/lib/examples/core.example.ts#L1160-L1175"
+      "path": "packages/functions/src/lib/examples/core.example.ts#L1164-L1179"
     },
     "co-philosophy-email": {
-      "path": "packages/functions/src/lib/examples/core.example.ts#L1179-L1198"
+      "path": "packages/functions/src/lib/examples/core.example.ts#L1183-L1202"
     },
     "co-philosophy-wire": {
-      "path": "packages/functions/src/lib/examples/core.example.ts#L1202-L1208"
+      "path": "packages/functions/src/lib/examples/core.example.ts#L1206-L1212"
     },
     "co-types-func": {
-      "path": "packages/functions/src/lib/examples/core.example.ts#L1212-L1220"
+      "path": "packages/functions/src/lib/examples/core.example.ts#L1216-L1224"
     },
     "co-comparison-pikku": {
-      "path": "packages/functions/src/lib/examples/core.example.ts#L1224-L1243"
+      "path": "packages/functions/src/lib/examples/core.example.ts#L1228-L1247"
     },
     "co-treeshake-wiring": {
-      "path": "packages/functions/src/lib/examples/core.example.ts#L1247-L1269"
+      "path": "packages/functions/src/lib/examples/core.example.ts#L1251-L1273"
     },
     "co-treeshake-tags": {
-      "path": "packages/functions/src/lib/examples/core.example.ts#L1273-L1276"
+      "path": "packages/functions/src/lib/examples/core.example.ts#L1277-L1280"
     },
     "co-test-direct-call": {
-      "path": "packages/functions/src/lib/examples/core.example.ts#L1280-L1302"
+      "path": "packages/functions/src/lib/examples/core.example.ts#L1284-L1306"
     },
     "co-test-session": {
-      "path": "packages/functions/src/lib/examples/core.example.ts#L1306-L1324"
+      "path": "packages/functions/src/lib/examples/core.example.ts#L1310-L1328"
     },
     "co-test-error": {
-      "path": "packages/functions/src/lib/examples/core.example.ts#L1328-L1343"
+      "path": "packages/functions/src/lib/examples/core.example.ts#L1332-L1347"
     },
     "co-test-mock-helper": {
-      "path": "packages/functions/src/lib/examples/core.example.ts#L1347-L1374"
+      "path": "packages/functions/src/lib/examples/core.example.ts#L1351-L1378"
     },
     "co-secret-client": {
-      "path": "packages/functions/src/lib/examples/core.example.ts#L1378-L1387"
+      "path": "packages/functions/src/lib/examples/core.example.ts#L1382-L1391"
+    },
+    "addGlobalRateLimiter": {
+      "path": "packages/functions/src/lib/examples/core.example.ts#L1395-L1402"
+    },
+    "co-rate-limit-func": {
+      "path": "packages/functions/src/lib/examples/core.example.ts#L1406-L1412"
+    },
+    "co-rate-limit-exempt": {
+      "path": "packages/functions/src/lib/examples/core.example.ts#L1416-L1419"
+    },
+    "co-func-feature-flag": {
+      "path": "packages/functions/src/lib/examples/core.example.ts#L1423-L1427"
+    },
+    "co-func-deploy": {
+      "path": "packages/functions/src/lib/examples/core.example.ts#L1431-L1436"
+    },
+    "co-workflow-queued": {
+      "path": "packages/functions/src/lib/examples/core.example.ts#L1440-L1445"
+    },
+    "co-workflow-compensate": {
+      "path": "packages/functions/src/lib/examples/core.example.ts#L1449-L1467"
+    },
+    "co-wire-service-close": {
+      "path": "packages/functions/src/lib/examples/core.example.ts#L1471-L1480"
     },
     "ea-addon-secret-override": {
       "path": "packages/functions/src/lib/examples/errors-a.example.ts#L21-L26"
@@ -565,6 +601,198 @@
     "eb-wire-graph-addon": {
       "path": "packages/functions/src/lib/examples/errors-b.example.ts#L115-L117"
     },
+    "pa-sign-in": {
+      "path": "packages/functions/src/lib/examples/pages-a.example.ts#L77-L85"
+    },
+    "pa-readonly-session": {
+      "path": "packages/functions/src/lib/examples/pages-a.example.ts#L90-L96"
+    },
+    "pa-sessionless-auth": {
+      "path": "packages/functions/src/lib/examples/pages-a.example.ts#L100-L108"
+    },
+    "pa-cors": {
+      "path": "packages/functions/src/lib/examples/pages-a.example.ts#L113-L116"
+    },
+    "pa-session-store": {
+      "path": "packages/functions/src/lib/examples/pages-a.example.ts#L121-L125"
+    },
+    "pa-scope-service": {
+      "path": "packages/functions/src/lib/examples/pages-a.example.ts#L129-L144"
+    },
+    "pa-has-scopes": {
+      "path": "packages/functions/src/lib/examples/pages-a.example.ts#L148-L152"
+    },
+    "pa-addon-auth-scopes": {
+      "path": "packages/functions/src/lib/examples/pages-a.example.ts#L157-L162"
+    },
+    "pa-key-config": {
+      "path": "packages/functions/src/lib/examples/pages-a.example.ts#L171-L174"
+    },
+    "pa-key-logger": {
+      "path": "packages/functions/src/lib/examples/pages-a.example.ts#L182-L182"
+    },
+    "pa-key-variables": {
+      "path": "packages/functions/src/lib/examples/pages-a.example.ts#L186-L186"
+    },
+    "pa-key-secrets": {
+      "path": "packages/functions/src/lib/examples/pages-a.example.ts#L190-L194"
+    },
+    "pa-key-schema": {
+      "path": "packages/functions/src/lib/examples/pages-a.example.ts#L198-L198"
+    },
+    "pa-key-jwt": {
+      "path": "packages/functions/src/lib/examples/pages-a.example.ts#L202-L206"
+    },
+    "pa-key-session-store": {
+      "path": "packages/functions/src/lib/examples/pages-a.example.ts#L210-L211"
+    },
+    "pa-key-rate-limit": {
+      "path": "packages/functions/src/lib/examples/pages-a.example.ts#L215-L219"
+    },
+    "pa-key-queue": {
+      "path": "packages/functions/src/lib/examples/pages-a.example.ts#L223-L229"
+    },
+    "pa-key-scheduler": {
+      "path": "packages/functions/src/lib/examples/pages-a.example.ts#L233-L233"
+    },
+    "pa-key-workflow": {
+      "path": "packages/functions/src/lib/examples/pages-a.example.ts#L237-L237"
+    },
+    "pa-key-content": {
+      "path": "packages/functions/src/lib/examples/pages-a.example.ts#L241-L250"
+    },
+    "pa-key-email": {
+      "path": "packages/functions/src/lib/examples/pages-a.example.ts#L254-L254"
+    },
+    "pa-key-credentials": {
+      "path": "packages/functions/src/lib/examples/pages-a.example.ts#L258-L258"
+    },
+    "pa-key-webhooks": {
+      "path": "packages/functions/src/lib/examples/pages-a.example.ts#L262-L262"
+    },
+    "pa-key-agent-runner": {
+      "path": "packages/functions/src/lib/examples/pages-a.example.ts#L266-L273"
+    },
+    "pa-key-agent-storage": {
+      "path": "packages/functions/src/lib/examples/pages-a.example.ts#L277-L278"
+    },
+    "pa-key-audit": {
+      "path": "packages/functions/src/lib/examples/pages-a.example.ts#L282-L283"
+    },
+    "pa-key-deployment": {
+      "path": "packages/functions/src/lib/examples/pages-a.example.ts#L287-L288"
+    },
+    "pa-key-tracer": {
+      "path": "packages/functions/src/lib/examples/pages-a.example.ts#L292-L297"
+    },
+    "pa-email-provider": {
+      "path": "packages/functions/src/lib/examples/pages-a.example.ts#L330-L350"
+    },
+    "pa-own-audit": {
+      "path": "packages/functions/src/lib/examples/pages-a.example.ts#L354-L365"
+    },
+    "pa-leave-out": {
+      "path": "packages/functions/src/lib/examples/pages-a.example.ts#L369-L376"
+    },
+    "pa-secret-typed": {
+      "path": "packages/functions/src/lib/examples/pages-a.example.ts#L384-L388"
+    },
+    "pa-secret-store": {
+      "path": "packages/functions/src/lib/examples/pages-a.example.ts#L392-L411"
+    },
+    "pa-secret-wrapped": {
+      "path": "packages/functions/src/lib/examples/pages-a.example.ts#L415-L425"
+    },
+    "pa-secret-middleware": {
+      "path": "packages/functions/src/lib/examples/pages-a.example.ts#L429-L438"
+    },
+    "pa-secret-cache": {
+      "path": "packages/functions/src/lib/examples/pages-a.example.ts#L442-L451"
+    },
+    "pa-secret-optional": {
+      "path": "packages/functions/src/lib/examples/pages-a.example.ts#L456-L464"
+    },
+    "pa-secret-hosts": {
+      "path": "packages/functions/src/lib/examples/pages-a.example.ts#L470-L476"
+    },
+    "pa-secret-host-check": {
+      "path": "packages/functions/src/lib/examples/pages-a.example.ts#L481-L496"
+    },
+    "pa-credential-types": {
+      "path": "packages/functions/src/lib/examples/pages-a.example.ts#L501-L515"
+    },
+    "pa-addon-overrides": {
+      "path": "packages/functions/src/lib/examples/pages-a.example.ts#L525-L530"
+    },
+    "pa-addon-mcp": {
+      "path": "packages/functions/src/lib/examples/pages-a.example.ts#L536-L541"
+    },
+    "pa-addon-tags": {
+      "path": "packages/functions/src/lib/examples/pages-a.example.ts#L547-L551"
+    },
+    "pa-addon-grants": {
+      "path": "packages/functions/src/lib/examples/pages-a.example.ts#L557-L562"
+    },
+    "pa-addon-globals": {
+      "path": "packages/functions/src/lib/examples/pages-a.example.ts#L568-L573"
+    },
+    "pa-addon-content": {
+      "path": "packages/functions/src/lib/examples/pages-a.example.ts#L579-L584"
+    },
+    "pa-addon-remote": {
+      "path": "packages/functions/src/lib/examples/pages-a.example.ts#L590-L602"
+    },
+    "sn-route-params": {
+      "path": "packages/functions/src/lib/examples/pages-b.example.ts#L24-L41"
+    },
+    "sn-permissions-in-body": {
+      "path": "packages/functions/src/lib/examples/pages-b.example.ts#L45-L55"
+    },
+    "sn-disabled": {
+      "path": "packages/functions/src/lib/examples/pages-b.example.ts#L59-L62"
+    },
+    "sn-tables": {
+      "path": "packages/functions/src/lib/examples/pages-b.example.ts#L66-L75"
+    },
+    "vs-override": {
+      "path": "packages/functions/src/lib/examples/pages-b.example.ts#L84-L95"
+    },
+    "vs-client": {
+      "path": "packages/functions/src/lib/examples/pages-b.example.ts#L99-L104"
+    },
+    "vs-graph": {
+      "path": "packages/functions/src/lib/examples/pages-b.example.ts#L108-L123"
+    },
+    "vs-mock": {
+      "path": "packages/functions/src/lib/examples/pages-b.example.ts#L127-L131"
+    },
+    "ts-deploy-server": {
+      "path": "packages/functions/src/lib/examples/pages-b.example.ts#L137-L142"
+    },
+    "ts-lazy-services": {
+      "path": "packages/functions/src/lib/examples/pages-b.example.ts#L146-L156"
+    },
+    "em-send-template": {
+      "path": "packages/functions/src/lib/examples/pages-b.example.ts#L162-L176"
+    },
+    "em-envelope": {
+      "path": "packages/functions/src/lib/examples/pages-b.example.ts#L180-L191"
+    },
+    "em-labels": {
+      "path": "packages/functions/src/lib/examples/pages-b.example.ts#L195-L206"
+    },
+    "em-attachment": {
+      "path": "packages/functions/src/lib/examples/pages-b.example.ts#L210-L230"
+    },
+    "em-provider": {
+      "path": "packages/functions/src/lib/examples/pages-b.example.ts#L234-L254"
+    },
+    "em-provider-swap": {
+      "path": "packages/functions/src/lib/examples/pages-b.example.ts#L258-L269"
+    },
+    "em-queue": {
+      "path": "packages/functions/src/lib/examples/pages-b.example.ts#L273-L290"
+    },
     "rt-wire-addon-local": {
       "path": "packages/functions/src/lib/examples/runtimes.example.ts#L6-L11"
     },
@@ -591,6 +819,42 @@
     },
     "rt-wire-addon-global-credentials": {
       "path": "packages/functions/src/lib/examples/runtimes.example.ts#L97-L104"
+    },
+    "sec-social-provider": {
+      "path": "packages/functions/src/lib/examples/security.example.ts#L17-L26"
+    },
+    "sec-api-keys": {
+      "path": "packages/functions/src/lib/examples/security.example.ts#L31-L43"
+    },
+    "sec-scopes-ttl": {
+      "path": "packages/functions/src/lib/examples/security.example.ts#L49-L51"
+    },
+    "sec-live-scope": {
+      "path": "packages/functions/src/lib/examples/security.example.ts#L56-L63"
+    },
+    "sec-grant-role": {
+      "path": "packages/functions/src/lib/examples/security.example.ts#L67-L73"
+    },
+    "sec-grant-scope": {
+      "path": "packages/functions/src/lib/examples/security.example.ts#L77-L82"
+    },
+    "sec-create-role": {
+      "path": "packages/functions/src/lib/examples/security.example.ts#L86-L94"
+    },
+    "sec-addon-variables": {
+      "path": "packages/functions/src/lib/examples/security.example.ts#L99-L104"
+    },
+    "testing-step-surfaces": {
+      "path": "packages/functions/src/lib/examples/testing.example.ts#L15-L40"
+    },
+    "testing-step-witness": {
+      "path": "packages/functions/src/lib/examples/testing.example.ts#L44-L63"
+    },
+    "testing-virtual-user-dials": {
+      "path": "packages/functions/src/lib/examples/testing.example.ts#L67-L86"
+    },
+    "testing-virtual-user-tick": {
+      "path": "packages/functions/src/lib/examples/testing.example.ts#L90-L96"
     },
     "wa-http-first-function": {
       "path": "packages/functions/src/lib/examples/wiring-a.example.ts#L15-L30"
@@ -869,136 +1133,136 @@
       "path": "packages/functions/src/lib/examples/wiring-a.example.ts#L1798-L1807"
     },
     "wb-queue-worker-config": {
-      "path": "packages/functions/src/lib/examples/wiring-b.example.ts#L38-L64"
+      "path": "packages/functions/src/lib/examples/wiring-b.example.ts#L43-L69"
     },
     "wb-queue-error-handling": {
-      "path": "packages/functions/src/lib/examples/wiring-b.example.ts#L68-L84"
+      "path": "packages/functions/src/lib/examples/wiring-b.example.ts#L73-L89"
     },
     "wb-queue-add-job": {
-      "path": "packages/functions/src/lib/examples/wiring-b.example.ts#L88-L114"
+      "path": "packages/functions/src/lib/examples/wiring-b.example.ts#L93-L119"
     },
     "wb-queue-job-status": {
-      "path": "packages/functions/src/lib/examples/wiring-b.example.ts#L118-L146"
+      "path": "packages/functions/src/lib/examples/wiring-b.example.ts#L123-L151"
     },
     "wb-queue-wait-for-completion": {
-      "path": "packages/functions/src/lib/examples/wiring-b.example.ts#L150-L164"
+      "path": "packages/functions/src/lib/examples/wiring-b.example.ts#L155-L169"
     },
     "wb-queue-lock-duration": {
-      "path": "packages/functions/src/lib/examples/wiring-b.example.ts#L176-L187"
+      "path": "packages/functions/src/lib/examples/wiring-b.example.ts#L181-L192"
     },
     "wb-queue-priority-workers": {
-      "path": "packages/functions/src/lib/examples/wiring-b.example.ts#L191-L208"
+      "path": "packages/functions/src/lib/examples/wiring-b.example.ts#L196-L213"
     },
     "wb-queue-enqueue-by-priority": {
-      "path": "packages/functions/src/lib/examples/wiring-b.example.ts#L212-L225"
+      "path": "packages/functions/src/lib/examples/wiring-b.example.ts#L217-L230"
     },
     "wb-rpc-remote-call": {
-      "path": "packages/functions/src/lib/examples/wiring-b.example.ts#L233-L238"
+      "path": "packages/functions/src/lib/examples/wiring-b.example.ts#L238-L243"
     },
     "wb-rpc-error-handling": {
-      "path": "packages/functions/src/lib/examples/wiring-b.example.ts#L242-L252"
+      "path": "packages/functions/src/lib/examples/wiring-b.example.ts#L247-L257"
     },
     "wb-rpc-exposed-endpoint": {
-      "path": "packages/functions/src/lib/examples/wiring-b.example.ts#L256-L275"
+      "path": "packages/functions/src/lib/examples/wiring-b.example.ts#L261-L280"
     },
     "wb-rpc-deployment-start": {
-      "path": "packages/functions/src/lib/examples/wiring-b.example.ts#L279-L295"
+      "path": "packages/functions/src/lib/examples/wiring-b.example.ts#L284-L300"
     },
     "wb-channel-authenticate": {
-      "path": "packages/functions/src/lib/examples/wiring-b.example.ts#L303-L326"
+      "path": "packages/functions/src/lib/examples/wiring-b.example.ts#L308-L331"
     },
     "wb-channel-authenticate-wiring": {
-      "path": "packages/functions/src/lib/examples/wiring-b.example.ts#L330-L342"
+      "path": "packages/functions/src/lib/examples/wiring-b.example.ts#L335-L347"
     },
     "wb-channel-lifecycle": {
-      "path": "packages/functions/src/lib/examples/wiring-b.example.ts#L346-L368"
+      "path": "packages/functions/src/lib/examples/wiring-b.example.ts#L351-L373"
     },
     "wb-channel-lifecycle-wiring": {
-      "path": "packages/functions/src/lib/examples/wiring-b.example.ts#L372-L387"
+      "path": "packages/functions/src/lib/examples/wiring-b.example.ts#L377-L392"
     },
     "wb-channel-opening-data": {
-      "path": "packages/functions/src/lib/examples/wiring-b.example.ts#L391-L401"
+      "path": "packages/functions/src/lib/examples/wiring-b.example.ts#L396-L406"
     },
     "wb-channel-send": {
-      "path": "packages/functions/src/lib/examples/wiring-b.example.ts#L405-L421"
+      "path": "packages/functions/src/lib/examples/wiring-b.example.ts#L410-L426"
     },
     "wb-channel-room-connect": {
-      "path": "packages/functions/src/lib/examples/wiring-b.example.ts#L425-L440"
+      "path": "packages/functions/src/lib/examples/wiring-b.example.ts#L430-L441"
     },
     "wb-channel-broadcast": {
-      "path": "packages/functions/src/lib/examples/wiring-b.example.ts#L444-L458"
+      "path": "packages/functions/src/lib/examples/wiring-b.example.ts#L445-L459"
     },
     "wb-cron-void-func": {
-      "path": "packages/functions/src/lib/examples/wiring-b.example.ts#L466-L477"
+      "path": "packages/functions/src/lib/examples/wiring-b.example.ts#L467-L478"
     },
     "wb-cron-manual-trigger": {
-      "path": "packages/functions/src/lib/examples/wiring-b.example.ts#L500-L506"
+      "path": "packages/functions/src/lib/examples/wiring-b.example.ts#L501-L507"
     },
     "wb-cron-expressions": {
-      "path": "packages/functions/src/lib/examples/wiring-b.example.ts#L510-L545"
+      "path": "packages/functions/src/lib/examples/wiring-b.example.ts#L511-L546"
     },
     "wb-cron-basic-wiring": {
-      "path": "packages/functions/src/lib/examples/wiring-b.example.ts#L549-L559"
+      "path": "packages/functions/src/lib/examples/wiring-b.example.ts#L550-L560"
     },
     "wb-cron-metrics-middleware": {
-      "path": "packages/functions/src/lib/examples/wiring-b.example.ts#L563-L591"
+      "path": "packages/functions/src/lib/examples/wiring-b.example.ts#L564-L592"
     },
     "wb-cron-middleware-wiring": {
-      "path": "packages/functions/src/lib/examples/wiring-b.example.ts#L595-L606"
+      "path": "packages/functions/src/lib/examples/wiring-b.example.ts#L596-L607"
     },
     "wb-cron-error-handling": {
-      "path": "packages/functions/src/lib/examples/wiring-b.example.ts#L610-L623"
+      "path": "packages/functions/src/lib/examples/wiring-b.example.ts#L611-L624"
     },
     "wb-cron-grouped": {
-      "path": "packages/functions/src/lib/examples/wiring-b.example.ts#L627-L636"
+      "path": "packages/functions/src/lib/examples/wiring-b.example.ts#L628-L637"
     },
     "wb-cron-orchestrate": {
-      "path": "packages/functions/src/lib/examples/wiring-b.example.ts#L640-L651"
+      "path": "packages/functions/src/lib/examples/wiring-b.example.ts#L641-L652"
     },
     "wb-gateway-handler": {
-      "path": "packages/functions/src/lib/examples/wiring-b.example.ts#L664-L674"
+      "path": "packages/functions/src/lib/examples/wiring-b.example.ts#L665-L675"
     },
     "wb-gateway-webhook": {
-      "path": "packages/functions/src/lib/examples/wiring-b.example.ts#L680-L688"
+      "path": "packages/functions/src/lib/examples/wiring-b.example.ts#L681-L689"
     },
     "wb-gateway-listener": {
-      "path": "packages/functions/src/lib/examples/wiring-b.example.ts#L692-L699"
+      "path": "packages/functions/src/lib/examples/wiring-b.example.ts#L693-L700"
     },
     "wb-gateway-adapter-factory": {
-      "path": "packages/functions/src/lib/examples/wiring-b.example.ts#L703-L727"
+      "path": "packages/functions/src/lib/examples/wiring-b.example.ts#L704-L728"
     },
     "wb-gateway-middleware": {
-      "path": "packages/functions/src/lib/examples/wiring-b.example.ts#L731-L757"
+      "path": "packages/functions/src/lib/examples/wiring-b.example.ts#L732-L758"
     },
     "wb-gateway-service": {
-      "path": "packages/functions/src/lib/examples/wiring-b.example.ts#L761-L769"
+      "path": "packages/functions/src/lib/examples/wiring-b.example.ts#L762-L770"
     },
     "wb-gateway-multiple": {
-      "path": "packages/functions/src/lib/examples/wiring-b.example.ts#L773-L795"
+      "path": "packages/functions/src/lib/examples/wiring-b.example.ts#L774-L796"
     },
     "wb-cli-parameters": {
-      "path": "packages/functions/src/lib/examples/wiring-b.example.ts#L803-L818"
+      "path": "packages/functions/src/lib/examples/wiring-b.example.ts#L804-L819"
     },
     "wb-cli-nested": {
-      "path": "packages/functions/src/lib/examples/wiring-b.example.ts#L822-L835"
+      "path": "packages/functions/src/lib/examples/wiring-b.example.ts#L823-L836"
     },
     "wb-cli-progress": {
-      "path": "packages/functions/src/lib/examples/wiring-b.example.ts#L839-L850"
+      "path": "packages/functions/src/lib/examples/wiring-b.example.ts#L840-L851"
     },
     "wb-cli-remote-renderers": {
-      "path": "packages/functions/src/lib/examples/wiring-b.example.ts#L854-L864"
+      "path": "packages/functions/src/lib/examples/wiring-b.example.ts#L855-L865"
     },
     "wb-agent-basic": {
-      "path": "packages/functions/src/lib/examples/wiring-b.example.ts#L872-L880"
+      "path": "packages/functions/src/lib/examples/wiring-b.example.ts#L873-L881"
     },
     "wb-agent-multi": {
-      "path": "packages/functions/src/lib/examples/wiring-b.example.ts#L884-L907"
+      "path": "packages/functions/src/lib/examples/wiring-b.example.ts#L885-L908"
     },
     "wb-agent-model": {
-      "path": "packages/functions/src/lib/examples/wiring-b.example.ts#L911-L918"
+      "path": "packages/functions/src/lib/examples/wiring-b.example.ts#L912-L919"
     },
     "wb-agent-voice": {
-      "path": "packages/functions/src/lib/examples/wiring-b.example.ts#L922-L932"
+      "path": "packages/functions/src/lib/examples/wiring-b.example.ts#L923-L933"
     },
     "firstMiddleware": {
       "path": "packages/functions/src/lib/middleware.example.ts#L27-L39"
@@ -1064,10 +1328,10 @@
       "path": "packages/functions/src/lib/middleware.example.ts#L352-L363"
     },
     "defineRoles": {
-      "path": "packages/functions/src/roles.ts#L18-L50"
+      "path": "packages/functions/src/roles.ts#L18-L46"
     },
     "defineScopes": {
-      "path": "packages/functions/src/scopes.ts#L17-L51"
+      "path": "packages/functions/src/scopes.ts#L17-L52"
     },
     "shopServices": {
       "path": "packages/functions/src/services.ts#L30-L178",
@@ -1090,19 +1354,19 @@
       "path": "packages/functions/src/wirings/checkout.workflow.ts#L125-L148"
     },
     "wireWorkflow": {
-      "path": "packages/functions/src/wirings/checkout.workflow.ts#L153-L193"
+      "path": "packages/functions/src/wirings/checkout.workflow.ts#L153-L202"
     },
     "checkoutWorkflow": {
-      "path": "packages/functions/src/wirings/checkout.workflow.ts#L152-L194"
+      "path": "packages/functions/src/wirings/checkout.workflow.ts#L152-L203"
     },
     "workflowHTTPWiring": {
-      "path": "packages/functions/src/wirings/checkout.workflow.ts#L198-L221"
+      "path": "packages/functions/src/wirings/checkout.workflow.ts#L207-L230"
     },
     "workflowBranching": {
-      "path": "packages/functions/src/wirings/checkout.workflow.ts#L274-L285"
+      "path": "packages/functions/src/wirings/checkout.workflow.ts#L283-L294"
     },
     "workflowPatterns": {
-      "path": "packages/functions/src/wirings/checkout.workflow.ts#L246-L294",
+      "path": "packages/functions/src/wirings/checkout.workflow.ts#L255-L303",
       "trimmed": true
     },
     "aiAgent": {
@@ -1118,19 +1382,19 @@
       "path": "packages/functions/src/wirings/shop.bot.ts#L48-L62"
     },
     "wireChannel": {
-      "path": "packages/functions/src/wirings/shop.channel.ts#L19-L29"
+      "path": "packages/functions/src/wirings/shop.channel.ts#L20-L26"
     },
     "orderStatusChannel": {
-      "path": "packages/functions/src/wirings/shop.channel.ts#L18-L30"
+      "path": "packages/functions/src/wirings/shop.channel.ts#L19-L27"
     },
     "channelWiring": {
-      "path": "packages/functions/src/wirings/shop.channel.ts#L34-L46"
+      "path": "packages/functions/src/wirings/shop.channel.ts#L31-L42"
     },
     "channelPubSub": {
-      "path": "packages/functions/src/wirings/shop.channel.ts#L50-L62"
+      "path": "packages/functions/src/wirings/shop.channel.ts#L46-L58"
     },
     "remoteChannelFunc": {
-      "path": "packages/functions/src/wirings/shop.channel.ts#L66-L76"
+      "path": "packages/functions/src/wirings/shop.channel.ts#L62-L72"
     },
     "wireCli": {
       "path": "packages/functions/src/wirings/shop.cli.ts#L8-L15"
@@ -1174,25 +1438,28 @@
     "gatewayWebsocket": {
       "path": "packages/functions/src/wirings/shop.gateway.ts#L43-L52"
     },
+    "shopCancelRoute": {
+      "path": "packages/functions/src/wirings/shop.http.ts#L49-L49"
+    },
     "wireHttp": {
-      "path": "packages/functions/src/wirings/shop.http.ts#L22-L51",
+      "path": "packages/functions/src/wirings/shop.http.ts#L22-L53",
       "trimmed": true
     },
     "shopRoutes": {
-      "path": "packages/functions/src/wirings/shop.http.ts#L21-L52",
+      "path": "packages/functions/src/wirings/shop.http.ts#L21-L54",
       "trimmed": true
     },
     "httpSingleRoute": {
-      "path": "packages/functions/src/wirings/shop.http.ts#L58-L64"
+      "path": "packages/functions/src/wirings/shop.http.ts#L60-L66"
     },
     "httpAuthRoute": {
-      "path": "packages/functions/src/wirings/shop.http.ts#L68-L72"
+      "path": "packages/functions/src/wirings/shop.http.ts#L70-L74"
     },
     "httpMiddleware": {
-      "path": "packages/functions/src/wirings/shop.http.ts#L76-L91"
+      "path": "packages/functions/src/wirings/shop.http.ts#L78-L93"
     },
     "funcMultiWire": {
-      "path": "packages/functions/src/wirings/shop.http.ts#L95-L97"
+      "path": "packages/functions/src/wirings/shop.http.ts#L97-L99"
     },
     "mcpTools": {
       "path": "packages/functions/src/wirings/shop.mcp.ts#L4-L38",
@@ -1209,6 +1476,12 @@
     },
     "mcpWireObject": {
       "path": "packages/functions/src/wirings/shop.mcp.ts#L95-L119"
+    },
+    "shopStripeWiring": {
+      "path": "packages/functions/src/wirings/shop.payments.ts#L51-L55"
+    },
+    "shopStripeTriggers": {
+      "path": "packages/functions/src/wirings/shop.payments.ts#L70-L72"
     },
     "wireQueue": {
       "path": "packages/functions/src/wirings/shop.queue.ts#L9-L17"
@@ -1291,6 +1564,10 @@
       "path": "packages/functions/src/wirings/shop.variable.ts#L5-L55",
       "trimmed": true
     },
+    "testing-ladder": {
+      "path": "packages/functions/test/scenarios/auth.scenario.ts#L23-L75",
+      "trimmed": true
+    },
     "co-react-provider": {
       "path": "apps/app/src/examples/core.example.tsx#L7-L13"
     },
@@ -1306,8 +1583,565 @@
     "create-locale-store": {
       "path": "apps/app/src/i18n/locale-store.ts#L6-L15"
     },
+    "authClientSignIn": {
+      "path": "apps/app/src/lib/auth.ts#L16-L60",
+      "trimmed": true
+    },
     "paraglide-enums-vite-config": {
       "path": "apps/app/vite.config.ts#L17-L26"
+    },
+    "cmd-addons-search": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-addons-add": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-addon-new": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-auth-install": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-auth-tables": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cfg-auth-client": {
+      "path": "pikku.config.json",
+      "trimmed": true,
+      "lang": "json"
+    },
+    "cmd-grants-audit": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-grants-prune": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cfg-frontend": {
+      "path": "pikku.config.json",
+      "trimmed": true,
+      "lang": "json"
+    },
+    "cfg-frontend-paths": {
+      "path": "pikku.config.json",
+      "trimmed": true,
+      "lang": "json"
+    },
+    "cfg-frontend-kind": {
+      "path": "pikku.config.json",
+      "trimmed": true,
+      "lang": "json"
+    },
+    "cfg-frontend-dev": {
+      "path": "pikku.config.json",
+      "trimmed": true,
+      "lang": "json"
+    },
+    "cfg-frontend-serve": {
+      "path": "pikku.config.json",
+      "trimmed": true,
+      "lang": "json"
+    },
+    "cfg-frontend-api-only": {
+      "path": "pikku.example.config.json",
+      "trimmed": true,
+      "lang": "json"
+    },
+    "cfg-frontend-deploy": {
+      "path": "pikku.config.json",
+      "trimmed": true,
+      "lang": "json"
+    },
+    "cfg-native": {
+      "path": "pikku.config.json",
+      "trimmed": true,
+      "lang": "json"
+    },
+    "cfg-native-platforms": {
+      "path": "pikku.config.json",
+      "trimmed": true,
+      "lang": "json"
+    },
+    "cfg-native-identifier": {
+      "path": "pikku.config.json",
+      "trimmed": true,
+      "lang": "json"
+    },
+    "cfg-native-plugins": {
+      "path": "pikku.config.json",
+      "trimmed": true,
+      "lang": "json"
+    },
+    "cfg-client-types": {
+      "path": "pikku.config.json",
+      "trimmed": true,
+      "lang": "json"
+    },
+    "cfg-client-router": {
+      "path": "pikku.config.json",
+      "trimmed": true,
+      "lang": "json"
+    },
+    "cmd-sdk": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-dev": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-app-new": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-native-init": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-binary": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-native-url": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-native-server": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-binary-data": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-binary-db": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cfg-shadowed-services": {
+      "path": "pikku.config.json",
+      "trimmed": true,
+      "lang": "json"
+    },
+    "cfg-lint-destructure": {
+      "path": "pikku.config.json",
+      "trimmed": true,
+      "lang": "json"
+    },
+    "cmd-fail-on-error": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-fail-on-warn": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-security": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-strict-meta": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-validate": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-validate-migrations": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-versions-start": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-versions-init": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-versions-update": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-versions-check": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-db-generate": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-db-generate-drops": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-db-migrate": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-db-migrate-local": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-db-migrate-drops": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-db-check": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-db-baseline": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-build-backend": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-deploy-plan": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-emails-init": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-emails-catalog": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-emails-add": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-emails-generate": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-emails-list": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cfg-allow-in-body": {
+      "path": "pikku.example.config.json",
+      "trimmed": true,
+      "lang": "json"
+    },
+    "cfg-backends": {
+      "path": "pikku.config.json",
+      "trimmed": true,
+      "lang": "json"
+    },
+    "cfg-filter-tags": {
+      "path": "pikku.example.config.json",
+      "trimmed": true,
+      "lang": "json"
+    },
+    "cfg-filter-routes": {
+      "path": "pikku.example.config.json",
+      "trimmed": true,
+      "lang": "json"
+    },
+    "cfg-filter-kinds": {
+      "path": "pikku.example.config.json",
+      "trimmed": true,
+      "lang": "json"
+    },
+    "cfg-filter-target": {
+      "path": "pikku.example.config.json",
+      "trimmed": true,
+      "lang": "json"
+    },
+    "cfg-deploy-incompatible": {
+      "path": "pikku.example.config.json",
+      "trimmed": true,
+      "lang": "json"
+    },
+    "cfg-deploy-target": {
+      "path": "pikku.example.config.json",
+      "trimmed": true,
+      "lang": "json"
+    },
+    "cfg-grouping-strategy": {
+      "path": "pikku.example.config.json",
+      "trimmed": true,
+      "lang": "json"
+    },
+    "cfg-grouping-rules": {
+      "path": "pikku.example.config.json",
+      "trimmed": true,
+      "lang": "json"
+    },
+    "cfg-email-dir": {
+      "path": "pikku.config.json",
+      "trimmed": true,
+      "lang": "json"
+    },
+    "cfg-email-locale": {
+      "path": "emails/locales/en.json",
+      "trimmed": true,
+      "lang": "json"
+    },
+    "cfg-email-theme": {
+      "path": "emails/theme.json",
+      "trimmed": true,
+      "lang": "json"
+    },
+    "tpl-email-html": {
+      "path": "emails/templates/reset-password.html",
+      "lang": "text"
+    },
+    "tpl-email-subject": {
+      "path": "emails/templates/reset-password.subject.txt",
+      "lang": "text"
+    },
+    "tpl-email-footer": {
+      "path": "emails/partials/footer.html",
+      "lang": "text"
+    },
+    "api-logger": {
+      "path": "node_modules/@pikku/core/dist/services/logger.d.ts",
+      "external": true
+    },
+    "api-variables": {
+      "path": "node_modules/@pikku/core/dist/services/variables-service.d.ts",
+      "external": true
+    },
+    "api-secrets": {
+      "path": "node_modules/@pikku/core/dist/services/secret-service.d.ts",
+      "external": true
+    },
+    "api-schema": {
+      "path": "node_modules/@pikku/core/dist/services/schema-service.d.ts",
+      "external": true
+    },
+    "api-jwt": {
+      "path": "node_modules/@pikku/core/dist/services/jwt-service.d.ts",
+      "external": true
+    },
+    "api-session-store": {
+      "path": "node_modules/@pikku/core/dist/services/session-store.d.ts",
+      "external": true
+    },
+    "api-rate-limit": {
+      "path": "node_modules/@pikku/core/dist/services/rate-limit-service.d.ts",
+      "external": true
+    },
+    "api-queue": {
+      "path": "node_modules/@pikku/core/dist/wirings/queue/queue.types.d.ts",
+      "external": true
+    },
+    "api-scheduler": {
+      "path": "node_modules/@pikku/core/dist/services/scheduler-service.d.ts",
+      "external": true
+    },
+    "api-workflow": {
+      "path": "node_modules/@pikku/core/dist/services/workflow-service.d.ts",
+      "external": true,
+      "trimmed": true
+    },
+    "api-content": {
+      "path": "node_modules/@pikku/core/dist/services/content-service.d.ts",
+      "external": true
+    },
+    "api-email": {
+      "path": "node_modules/@pikku/core/dist/services/email-service.d.ts",
+      "external": true
+    },
+    "api-credentials": {
+      "path": "node_modules/@pikku/core/dist/services/credential-service.d.ts",
+      "external": true
+    },
+    "api-webhooks": {
+      "path": "node_modules/@pikku/core/dist/services/webhook-service.d.ts",
+      "external": true
+    },
+    "api-agent-runner": {
+      "path": "node_modules/@pikku/core/dist/services/agent-runner-service.d.ts",
+      "external": true
+    },
+    "api-agent-storage": {
+      "path": "node_modules/@pikku/core/dist/services/agent-storage-service.d.ts",
+      "external": true
+    },
+    "api-audit": {
+      "path": "node_modules/@pikku/core/dist/services/audit-service.d.ts",
+      "external": true
+    },
+    "api-deployment": {
+      "path": "node_modules/@pikku/core/dist/services/deployment-service.d.ts",
+      "external": true
+    },
+    "api-config": {
+      "path": "node_modules/@pikku/core/dist/types/core.types.d.ts",
+      "external": true
+    },
+    "api-tracer": {
+      "path": "node_modules/@pikku/core/dist/tracer.d.ts",
+      "external": true
+    },
+    "cmd-test-db-reset": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-test-sc-list": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-test-sc-api": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-test-sc-browser": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-test-sc-cli": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-test-sc-strict": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-test-sc-tags": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-test-sc-exclude": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-test-sc-url": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-test-sc-video": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-test-sc-coverage": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-test-vu-list": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-test-vu-sync": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-test-vu-rpc": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-test-vu-run": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-test-vu-disposition": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-test-vu-budget": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-test-vu-start": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-test-vu-runs": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-test-vu-schedule": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cfg-test-environments": {
+      "path": "pikku.config.json",
+      "trimmed": true,
+      "lang": "json"
+    },
+    "cfg-test-email-domain": {
+      "path": "pikku.config.json",
+      "trimmed": true,
+      "lang": "json"
+    },
+    "cfg-test-scaffold": {
+      "path": "pikku.config.json",
+      "trimmed": true,
+      "lang": "json"
     }
   }
 }

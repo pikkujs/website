@@ -153,7 +153,7 @@ export default function Browse({ addons }: { addons: AddonEntry[] }): React.Reac
               <div className={wall.empty}>
                 <p className={wall.emptyTitle}>Nothing matches “{query}”.</p>
                 <p className={wall.emptyBody}>
-                  Addons are published from the Fabric registry — if what you need isn’t
+                  Addons are published from the Pikku Studio registry — if what you need isn’t
                   here yet, you can write it and publish it yourself.
                 </p>
                 <button

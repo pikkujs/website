@@ -165,6 +165,12 @@ A permission that runs on every request can cache an expensive lookup. Keep a ma
 
 Always return `false` for "not allowed". Throwing an error for an unauthenticated user surfaces as a 500, not a 403.
 
+## Known limits
+
+- HTTP routes have no `permissions` setting. Permissions live on the function, and run wherever it is called from.
+- A sessionless function cannot list `scopes`.
+- Rate limits cover HTTP and MCP calls only, and need a `rateLimitService`.
+
 ## Next Steps
 
 - [Functions](/docs/core-features/functions) - Understanding Pikku functions

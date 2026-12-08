@@ -19,7 +19,7 @@ Pikku provides two Express packages:
 Add Pikku to an existing Express app. Your non-Pikku routes and middleware work alongside it.
 
 ```bash
-npm install @pikku/express-middleware
+bun add @pikku/express-middleware
 ```
 
 Create an Express app, import the generated bootstrap, and build your config and singleton services. Then mount Pikku with `app.use(pikkuExpressMiddleware({ ... }))`, imported from `@pikku/express-middleware`. The options used here are `logger` (from the singleton services), `respondWith404: false` (so Express handles unmatched routes), `logRoutes: true` and `loadSchemas: true`. Your own Express routes keep working beside it, and you finish with `app.listen(3000)`.
@@ -38,7 +38,7 @@ Create an Express app, import the generated bootstrap, and build your config and
 For projects where Pikku handles everything, the full server provides a batteries-included setup:
 
 ```bash
-npm install @pikku/express
+bun add @pikku/express
 ```
 
 Import the generated bootstrap and `PikkuExpressServer` from `@pikku/express`. After creating the config and singleton services, construct `new PikkuExpressServer(config, singletonServices.logger)`. The underlying Express app is on `server.app` if you need to add your own middleware. Await `server.init()`, register a `SIGINT` handler that awaits `server.stop()` and exits, and then await `server.start()`.

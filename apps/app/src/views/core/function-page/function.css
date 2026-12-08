@@ -1,0 +1,41 @@
+/* /core/function only: the page reads as a run of full sections rather than a stack of cards. Tokens only. */
+
+/* the ways in: a name and a line out to the function, no boxes */
+.sh.fn-page .sh-way {
+  display: grid; grid-template-columns: auto minmax(24px, 1fr); grid-template-rows: auto auto; column-gap: 14px; align-content: center;
+  padding: 0 4px; background: transparent; border: 0; border-radius: 0;
+  transition: color .2s;
+}
+.sh.fn-page .sh-way strong { grid-column: 1; font-family: var(--font-display); font-size: 1.25rem; font-weight: 600; line-height: 1.15; }
+.sh.fn-page .sh-way span { grid-column: 1; }
+.sh.fn-page .sh-way::after { content: ''; grid-column: 2; grid-row: 1 / span 2; align-self: center; border-top: 2px dotted color-mix(in srgb, var(--color-clay) 70%, transparent); transition: border-color .2s; }
+.sh.fn-page .sh-side-right .sh-way { grid-template-columns: minmax(24px, 1fr) auto; text-align: end; }
+.sh.fn-page .sh-side-right .sh-way :is(strong, span) { grid-column: 2; }
+.sh.fn-page .sh-side-right .sh-way::after { grid-column: 1; }
+.sh.fn-page .sh-way:hover { background: transparent; transform: none; color: var(--color-claydeep); }
+.sh.fn-page .sh-way:hover::after { border-top-style: solid; border-color: var(--color-clay); }
+.sh.fn-page .sh-way:hover strong { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+
+/* the function at the centre: a wash, not a card */
+.sh.fn-page .sh-core { padding: 36px 24px 32px; background: color-mix(in srgb, var(--color-clay) 14%, transparent); border: 0; border-radius: var(--radius-organic); box-shadow: none; }
+.sh.fn-page .sh-core strong { font-size: 1.75rem; }
+
+@media (max-width: 899px) {
+  .sh.fn-page .sh-way { grid-template-columns: minmax(0, 1fr); padding: 8px 0; border-bottom: 1px solid var(--paper-border); }
+  .sh.fn-page .sh-way::after { display: none; }
+  .sh.fn-page .sh-side-right .sh-way { grid-template-columns: minmax(0, 1fr); text-align: start; }
+  .sh.fn-page .sh-side-right .sh-way :is(strong, span) { grid-column: 1; }
+  .sh.fn-page .sh-way strong { font-size: 1.125rem; }
+}
+
+/* the limits: a section of its own, set as sentences */
+.sh.fn-page .sh-limits { padding: 0; background: none; border: 0; border-radius: 0; }
+.sh.fn-page .sh-limits h2 { font-size: 2.25rem; line-height: 1.1; }
+.sh.fn-page .sh-limits ul { margin-top: 32px; gap: 0; max-width: 52rem; }
+.sh.fn-page .sh-limits li { padding: 18px 0 18px 30px; font-size: 1.125rem; line-height: 1.6; color: var(--color-ink); text-wrap: pretty; border-top: 1px solid var(--paper-border); }
+.sh.fn-page .sh-limits li:last-child { border-bottom: 1px solid var(--paper-border); }
+.sh.fn-page .sh-limits li::before { top: calc(18px + .6em); inset-inline-start: 4px; width: 10px; height: 10px; }
+.sh.fn-page .sh-limits p { margin-top: 20px; }
+@media (min-width: 960px) {
+  .sh.fn-page .sh-limits h2 { font-size: 3rem; }
+}

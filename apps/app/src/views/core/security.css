@@ -1,0 +1,7 @@
+/* /core/security only: on a phone, seven nested rings leave too little room in the middle, so each ring indents less. */
+@media (max-width: 639px) {
+  .sh .sh-sec-nest .sh-nest-ring { padding: 12px 6px 6px; }
+  .sh .sh-sec-nest .sh-nest-label { padding-inline-start: 6px; }
+  .sh .sh-sec-nest .sh-nest-core { padding: 14px 10px; }
+  .sh .sh-sec-nest .sh-nest-core strong { font-size: 1.15rem; }
+}

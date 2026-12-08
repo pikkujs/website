@@ -38,9 +38,9 @@ give up by leaving it out.
 | `featureFlags` | `FeatureFlagSource` | Declared feature flags resolve as open |
 | `audit` | [`AuditService`](/docs/api/audit-service) | Audit events are dropped |
 | `auditLog` | `AuditLog` | The request-scoped buffer that writes into `audit` — see below |
-| `analyticsService` | `AnalyticsService` | Analytics events are logged instead of stored |
+| `analyticsSinks` | `AnalyticsSinkRegistry` | Analytics events are logged instead of stored |
 | `analyticsIdentity` | `AnalyticsIdentityResolver` | Analytics events carry only what the session holds |
-| `analytics` | `AnalyticsLog` | The request-scoped buffer that writes into `analyticsService` — see below |
+| `analytics` | `AnalyticsLog` | The request-scoped buffer that writes into `analyticsSinks` — see below |
 | `queueService` | [`QueueService`](/docs/api/queue-service) | No queue workers |
 | `schedulerService` | [`SchedulerService`](/docs/api/scheduler-service) | No cron or delayed RPCs |
 | `eventHub` | [`EventHubService`](/docs/api/event-hub) | No cross-process channel broadcast |
@@ -92,10 +92,10 @@ by accident.
 
 ### `analytics` — `AnalyticsLog`
 
-The request-scoped buffer that writes into `analyticsService`, installed by the
+The request-scoped buffer that writes into the `analyticsSinks` registry, installed by the
 function runner for every invocation whether or not a sink is registered.
 Exposes `record(event, client?)`, `flush()` and `close()`. When
-`analyticsService` is unset the runner falls back to a logger-backed sink, so a
+no sink is registered the runner falls back to a logger-backed sink, so a
 validated event with nowhere to go is still visible at `debug` rather than
 silently dropped. `analyticsIdentity` is the optional resolver for the
 browser-originated half of an event's identity (`vendorIds`, `consent`,
@@ -134,3 +134,9 @@ and [`SessionService`](/docs/api/user-session-service) have pages here because t
 contracts you implement, but they are not `CoreSingletonServices` keys. You
 register them like any other service of your own and reach them by whatever name
 you gave them.
+
+## Known limits
+
+- Pikku ships no email provider. The local email service only logs; sending real mail means putting your provider behind the interface.
+- The in-memory queue, scheduler, workflow and credential services lose everything on restart and are not shared between processes. Use them for development.
+- Each backend has its own limits. Swapping one changes what the feature can do, not the code that calls it. `SQSQueueService`, for example, cannot report a job’s status or result, and delays a job by 15 minutes at most.

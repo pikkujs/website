@@ -126,7 +126,7 @@ Here's a simple order follow-up workflow:
 ```typescript @snippet wa-wf-quick-example
 ```
 
-That's it — there is no separate wiring call. Any `pikkuWorkflowFunc` exported from a `*.workflow.ts` file in your source directories is discovered and registered by the CLI; the workflow name is derived from the exported function. Run `npx pikku` to (re)generate the workflow types and registration.
+That's it — there is no separate wiring call. Any `pikkuWorkflowFunc` exported from a `*.workflow.ts` file in your source directories is discovered and registered by the CLI; the workflow name is derived from the exported function. Run `bunx pikku` to (re)generate the workflow types and registration.
 
 Note: Execution mode (inline vs remote) is determined automatically based on whether a queue service is configured.
 
@@ -137,7 +137,7 @@ Start a workflow via `rpc.startWorkflow` (available on the wire object). It reso
 
 ## Real-World Example: Checkout Workflow
 
-From the [online shop template](https://github.com/pikkujs/fabric/tree/main/templates/online-shop-template) — a 4-step checkout workflow that validates the basket, creates an order, processes payment, and finalises everything atomically.
+From the [online shop template](https://github.com/pikkujs/template-online-shop) — a 4-step checkout workflow that validates the basket, creates an order, processes payment, and finalises everything atomically.
 
 ```typescript @snippet checkoutWorkflow
 ```

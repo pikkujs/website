@@ -37,7 +37,7 @@ Or, better, write two scenarios — one story per flow reads better than one flo
 - Treat the step target as part of the scenario's structure, not its data; structure is static, data varies.
 - Loop over data sets to cover variations; branch only when the *shape* of the flow genuinely differs.
 - Keep the computed part in the step name so the report still reads specifically ("adds espresso", not "adds item").
-- Re-run `npx pikku prebuild` after adding steps — targets are resolved at generation time.
+- Re-run `bunx pikku all` after adding steps — targets are resolved at generation time.
 
 ## Common Mistakes
 

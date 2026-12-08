@@ -21,7 +21,7 @@ interface OpenApiEntry {
   /** Security schemes the spec declares: 'oauth2', 'bearer', 'apiKey:header'… */
   auth?: string[];
   version?: string;
-  /* ── from fabric's enricher, absent on specs it has not read yet ──────── */
+  /* ── from Studio's enricher, absent on specs it has not read yet ──────── */
   /** 'oauth2' | 'api_key' | 'bearer' | 'basic' | 'none' | 'custom' */
   authType?: string;
   /** 'active' | 'beta' | 'deprecated' | 'sunset' */

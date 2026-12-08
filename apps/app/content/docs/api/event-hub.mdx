@@ -6,62 +6,27 @@ description: Pub/sub service for real-time messaging
 
 # EventHub API
 
-The EventHub service provides topic-based pub/sub messaging for real-time communication across channels, Server-Sent Events, and custom transports.
+The EventHub delivers topic-based messages to channels and Server-Sent Events. Your code publishes. Clients subscribe by calling a subscribe function, and that function decides the topic.
 
-## Overview
+## Subscribing
 
-EventHub enables:
-- Topic-based message routing
-- Broadcasting to multiple subscribers
-- Selective exclusion (send to all except one)
-- Stateless and stateful operation modes
-- Cross-transport compatibility (WebSockets, SSE, etc.)
+A client never names a topic. It calls a function made with `pikkuSubscribeFunc`, which returns the topic after the normal session, scope and permission checks. Wire it as an action on a channel. The channel leaves its topics when it disconnects.
 
-## Methods
+Open subscriptions are re-checked periodically by running the function again, so it should only work out a topic and never write.
 
-### subscribe()
+## Publishing
 
-Subscribe a channel/connection to a topic.
+`services.eventHub` has one method.
 
-Signature: `subscribe(topic: string, channelId: string): Promise<void>`.
+Signature: `publish(topic: string, data: unknown, options?: { except?: string; isBinary?: boolean }): Promise<void>`.
 
 **Parameters:**
-- `topic` - Topic name (e.g., `'room:lobby'`, `'user:123'`)
-- `channelId` - Unique identifier for the subscriber (typically `channel.channelId`)
+- `topic` - A topic that some subscribe function can return; any other is refused
+- `data` - Message payload, serialised as JSON
+- `options.except` - A channel id to skip, usually the sender's own
+- `options.isBinary` - The payload is binary and is sent as it is
 
-**Example:**
-Subscribe to a topic made from a prefix and an id (such as `room:` plus the room id), passing `channel.channelId` as the subscriber.
-
-### unsubscribe()
-
-Unsubscribe a channel/connection from a topic.
-
-Signature: `unsubscribe(topic: string, channelId: string): Promise<void>`.
-
-**Parameters:**
-- `topic` - Topic name to unsubscribe from
-- `channelId` - Subscriber identifier to remove
-
-**Example:**
-Call it with the same topic and `channel.channelId` when the user leaves a room.
-
-:::note[Automatic Cleanup]
-Pikku automatically unsubscribes all topics when a channel disconnects. You only need to manually unsubscribe when changing subscriptions during an active connection.
-:::
-
-### publish()
-
-Publish a message to all subscribers of a topic.
-
-Signature: `publish(topic: string, channelId: string | null, data: any, isBinary?: boolean): Promise<void>`.
-
-**Parameters:**
-- `topic` - Topic to publish to
-- `channelId` - Subscriber ID to exclude (set to `null` to broadcast to all)
-- `data` - Message payload (must be JSON-serializable)
-- `isBinary` - Optional flag for binary payloads
-
-**Examples:**
+There is no `subscribe` or `unsubscribe` on the service. Lambda and Cloudflare deploys have no `services.eventHub` yet.
 
 Broadcast to all subscribers:
 ```typescript @snippet co-eventhub-broadcast-all

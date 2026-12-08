@@ -11,7 +11,7 @@ A [scenario](/docs/core-features/scenarios) is a script: you decide the steps, a
 
 Two things drive it. An LLM chooses what to do *within* a goal, and the engine decides *which* goal is live and when to get distracted. Because the second part is seeded, a run replays: the same seed schedules the same run.
 
-You write almost nothing for this. The function meta becomes the catalogue of things it can call, the scenarios become the things it wants to do, and the `defineVirtualUsers` declarations become who it is.
+You write almost nothing for this. The function meta becomes the catalogue of things it can call, and the `defineVirtualUsers` declarations become who it is and what it wants.
 
 ## The declaration is the identity
 
@@ -57,11 +57,11 @@ The built-in profiles are starting points, and your product is allowed to know b
 
 ### The production disposition
 
-`accountable` is the only disposition a production environment accepts (`PRODUCTION_DISPOSITION`). Every other one exists to find out what your product does wrong, which isn't something to do to real customers' data. It's enforced in three places:
+`accountable` is the only disposition the CLI and sign-in accept for a production environment (`PRODUCTION_DISPOSITION`). Runs started from inside the app are refused on production whatever the disposition. Every other one exists to find out what your product does wrong, which isn't something to do to real customers' data. It's enforced in three places:
 
 - The inspector rejects a virtual user that lists a `production: true` environment in `environments` unless its `disposition` is `accountable`.
 - Sign-in re-checks the same rule before a virtual user gets a session against a production environment.
-- Starting a run checks the *effective* disposition (so a per-run override can't smuggle another one in). Which environment counts as production comes from `PIKKU_ENV` against your configured `environments`. An unresolved environment is treated as production. A project that configures no environments falls back to `config.nodeEnv === 'production'`.
+- `pikku virtual-user run` checks the *effective* disposition, so a per-run override can't smuggle another one in. `runVirtualUser` and enabled schedules refuse production outright. Which environment counts as production comes from `PIKKU_ENV` against your configured `environments`. An unresolved environment is treated as production. A project that configures no environments falls back to `config.nodeEnv === 'production'`.
 
 `accountable` also differs in intent: it's good faith where `adversarial` is bad faith. Its instructions tell it to hand work to a specialist agent where one exists, to stop and say what it would do when unsure, and never to guess an identifier, amount or recipient.
 
@@ -69,9 +69,9 @@ The built-in profiles are starting points, and your product is allowed to know b
 
 Each run derives its inputs from what the project already generates (`prepareVirtualUserRun`):
 
-- **Catalogue**: every RPC with `expose: true`, rendered compactly (name, input keys, output keys, description) and put whole into the prompt, not retrieved against. Scenario functions and the generated `virtualUser:*` RPCs themselves are left out, so a virtual user can't start runs, read other runs' findings or schedule itself. It's narrowed to what the virtual user's scopes entitle it to reach. Approval-gated functions are dropped unless the run opts in (`--allow-approval`), and mutations are dropped for a read-only disposition.
+- **Catalogue**: every RPC with `expose: true`, rendered compactly (name, input keys, output keys, description) and put whole into the prompt, not retrieved against. Scenario functions and the generated `virtualUser:*` RPCs themselves are left out, so a virtual user can't start runs, read other runs' findings or schedule itself. It's narrowed to what the virtual user's scopes entitle it to reach. Approval-gated functions are offered like any other, mutations are dropped for a read-only disposition, and an `adversarial` run is offered the whole catalogue whatever its scopes.
 - **Read or write?** An explicit `readonly` annotation wins. If nobody annotated it, the engine falls back to a name heuristic (`get`, `list`, `find`, `search`, `check`, `count`...) and reports how much of the catalogue rests on that guess (`catalogueClassification`). Annotate your read-only functions and the guess goes away.
-- **Intents**: the things it wants to do, derived from your scenarios (`deriveIntents`). Only the *prose* survives: titles, descriptions and step sentences. The user never sees rpc names or the step graph, because finding the API is the behaviour under test. Steps with no sentence are dropped rather than described by function name.
+- **Intents**: the things it wants to do. These are its declared `goals` plus any added for the run, in your words. It is never told which endpoints achieve them, because finding the API is the behaviour under test.
 - **Agents**: AI agents it can talk to. A virtual user doesn't declare an agent; it *reaches* one, by the same scope rule as an RPC. An agent with no scopes is offered to everyone.
 - **Memory**: ids and slugs it has seen, which a later `stale` run can be seeded with.
 
@@ -89,13 +89,12 @@ Findings have a `kind`: `server-error`, `transport-error`, `schema-violation` (t
 
 ### From the CLI
 
-```bash
-VIRTUAL_USER_SIGNING_KEY=… npx pikku virtual-user run staging sam
-npx pikku virtual-user run staging sam --disposition adversarial --steps 80
-npx pikku virtual-user run staging sam --goals "find a cheaper plan" --seed 1337 --out run.json
+```bash @snippet cmd-test-vu-run
 ```
 
-`pikku virtual-user run <environment> <virtualUserId>` signs in as that virtual user and runs it against an environment from `pikku.config.json`. Options: `--disposition` (`-d`), `--goals` (comma-separated), `--steps` (default 40), `--mutations`, `--duration` (e.g. `30m`), `--seed`, `--model` (defaults to `scenarios.model` in `pikku.config.json`), `--allow-approval`, `--skip-role-check`, `--api-url` and `--out` (the whole run, step by step, as JSON). It signs in with the key `pikku dev` created, or `VIRTUAL_USER_SIGNING_KEY` for a deployed stage. See [`pikku virtual-user`](/docs/pikku-cli#pikku-virtual-user) for the rest of the command family: `list`, `sync` and `rpc`.
+The run needs a model (`--model` or `scenarios.model`) and a provider in `OPENAI_BASE_URL` and `OPENAI_API_KEY`, or `LITELLM_PROXY_URL` and `LITELLM_API_KEY`. Before the first step it checks the roles the stage reports (a `getMyScopes` RPC, or `role` on the session) against the declared ones.
+
+`pikku virtual-user run <environment> <virtualUserId>` signs in as that virtual user and runs it against an environment from `pikku.config.json`. Options: `--disposition` (`-d`), `--goals` (comma-separated), `--steps` (default 40), `--mutations`, `--duration` (e.g. `30m`), `--seed`, `--model` (defaults to `scenarios.model` in `pikku.config.json`), `--skip-role-check`, `--backend`, `--api-url` and `--out` (the whole run, step by step, as JSON). It signs in with the key `pikku dev` created, or `VIRTUAL_USER_SIGNING_KEY` for a deployed stage. See [`pikku virtual-user`](/docs/pikku-cli#pikku-virtual-user) for the rest of the command family: `list`, `sync` and `rpc`.
 
 ### From inside the app
 
@@ -163,6 +162,16 @@ Wire the tick as a scheduler task named `virtualUsers` on the schedule `0 * * * 
 | Repeatable | Deterministic | Seeded, so a seed replays |
 | Identity | A declared virtual user, acting out your steps | The same declaration |
 
-They share the `defineVirtualUsers` declaration, the sign-in path (the virtual user signs in over your app's real auth and calls through the real transport) and the `environments` in `pikku.config.json`. Your scenarios also feed a virtual user its intents, in prose. A virtual user acts through a `VirtualUserTarget` with `call`, optional `talkTo` and optional `upload`. In practice that's `virtualUserTarget(virtualUser, { model, agents })` over a signed-in virtual user, which reports a 403 as data rather than throwing, since to a virtual user a "no" is information to act on.
+They share the `defineVirtualUsers` declaration, the sign-in path (the virtual user signs in over your app's real auth and calls through the real transport) and the `environments` in `pikku.config.json`. A virtual user acts through a `VirtualUserTarget` with `call`, optional `talkTo` and optional `upload`. In practice that's `virtualUserTarget(virtualUser, { model, agents })` over a signed-in virtual user, which reports a 403 as data rather than throwing, since to a virtual user a "no" is information to act on.
 
-To run the engine yourself, `runVirtualUser` from `@pikku/core/virtual-user` takes `virtualUser`, `virtualUserId`, `disposition`, `tuning`, `catalogue`, `intents`, `goals`, `target`, `llm`, `model`, `budget`, `stop`, `seed`, `validateOutput`, `classify`, `fixtures`, `agents`, `memory`, `scopes` and `allowApprovalRequired`. `stop(tally)` is your own stopping rule: Pikku counts steps, calls and tokens, but what they cost is yours to decide, so no price appears in core. The default budget is 40 steps.
+To run the engine yourself, `runVirtualUser` from `@pikku/core/virtual-user` takes `virtualUser`, `virtualUserId`, `disposition`, `tuning`, `catalogue`, `goals`, `target`, `llm`, `model`, `budget`, `stop`, `seed`, `validateOutput`, `classify`, `fixtures`, `agents`, `memory` and `scopes`. `stop(tally)` is your own stopping rule: Pikku counts steps, calls and tokens, but what they cost is yours to decide, so no price appears in core. The default budget is 40 steps.
+
+## Known limits
+
+- A seed repeats the schedule, not the model: what the LLM chooses on each turn can differ.
+- Findings from `pikku virtual-user run` are `server-error`, `transport-error` and `unexpected-success`. `schema-violation` needs a `validateOutput` function, and `custom` a `classify` one; only your own call to `runVirtualUser` can pass them.
+- Runs started from inside the app (`runVirtualUser`, schedules) pass no scopes, tuning or fixtures to the engine. They offer the whole exposed catalogue and never report `unexpected-success`.
+- Scenarios do not feed a virtual user its goals.
+- `pikku virtual-user run` passes no memory in, so a `stale` run from the command line starts with none.
+- Nothing runs a schedule until you wire `tickVirtualUserSchedules`.
+

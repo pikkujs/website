@@ -1,0 +1,26 @@
+/* /wires/mcp only: the menu figure. Each kind of MCP target gets its own pigment. */
+.sh .sh-menu { display: grid; justify-items: center; }
+.sh .sh-menu-kinds { display: grid; gap: 16px; width: 100%; }
+.sh .sh-menu-kind { --pig: var(--color-slate); display: grid; gap: 6px; align-content: start; padding: 18px 20px 20px; background: var(--color-card); border: 2px solid var(--color-ink); border-radius: var(--radius-hand-a); }
+.sh .sh-menu-kind:nth-child(2) { --pig: var(--color-moss); border-radius: var(--radius-hand-b); }
+.sh .sh-menu-kind:nth-child(3) { --pig: var(--color-rose); }
+.sh .sh-menu-kind h3 { font-size: 1.5rem; line-height: 1.15; }
+.sh .sh-menu-kind h3::before { content: ''; display: inline-block; width: .5em; height: .5em; margin-inline-end: .4em; background: var(--pig); border-radius: var(--radius-organic); vertical-align: .08em; }
+.sh .sh-menu-kind p { font-size: 15.5px; line-height: 1.5; color: var(--color-soft); }
+.sh .sh-menu-kind code { justify-self: start; max-width: 100%; margin: 4px 0; padding: 3px 10px; font: 600 13.5px/1.4 var(--font-mono); color: var(--color-ink); background: color-mix(in srgb, var(--pig) 14%, var(--color-card)); border: 1.5px solid color-mix(in srgb, var(--pig) 60%, var(--color-card)); border-radius: 10px; overflow-wrap: anywhere; }
+.sh .sh-menu-kind .sh-menu-how { padding-top: 8px; font-size: 14px; color: var(--color-ink); border-top: 1.5px dashed var(--paper-border-strong); }
+.sh .sh-menu-run { position: relative; display: grid; justify-items: center; width: 100%; padding: 18px 0 30px; }
+.sh .sh-menu-run::before { content: ''; position: absolute; top: 0; height: 16px; inset-inline-start: 50%; border-inline-start: 2px dashed var(--color-clay); }
+.sh .sh-menu-run::after { content: ''; position: absolute; bottom: 8px; inset-inline-start: calc(50% - 4px); width: 8px; height: 8px; border-right: 2px solid var(--color-clay); border-bottom: 2px solid var(--color-clay); transform: rotate(45deg); }
+.sh .sh-menu-run .note { position: relative; max-width: 22rem; padding: 4px 10px; text-align: center; }
+.sh .sh-menu-run .note::after { content: ''; position: absolute; top: 100%; height: 20px; inset-inline-start: 50%; border-inline-start: 2px dashed var(--color-clay); }
+.sh .sh-menu-core { display: flex; align-items: center; gap: 12px; padding: 16px 28px; background: var(--color-cloudwash); border: 3px solid var(--color-clay); border-radius: var(--radius-hand-b); box-shadow: 4px 5px 0 var(--color-clay); }
+.sh .sh-menu-core strong { font-size: 1.35rem; }
+.sh .sh-menu .sh-hosts { display: grid; justify-items: center; gap: 10px; margin-top: 40px; text-align: center; }
+.sh .sh-menu .sh-hosts .sh-chips { justify-content: center; margin-top: 0; }
+@media (min-width: 900px) {
+  .sh .sh-menu-kinds { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  .sh .sh-menu-kind:nth-child(2) { transform: translateY(14px); }
+  .sh .sh-menu-run { padding-top: 32px; }
+  .sh .sh-menu-run::before { height: 30px; }
+}

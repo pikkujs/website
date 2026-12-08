@@ -20,7 +20,7 @@ tooling that stops you shipping an untranslated string.
 | **Locale selection** | Which locale is active, how it's remembered, which way text flows | `createLocaleStore` from `@pikku/react` |
 | **Enum labels** | Human labels for closed sets (statuses, roles, kinds) | `enum__*` message keys + `@pikku/paraglide` |
 | **Email** | Per-locale strings for email templates | `locales/<locale>.json` inside `emailTemplatesDir` |
-| **Checks** | Catching hardcoded copy and bad config | TypeScript, the i18n-debug mask locale, `pikku` config validation, the Fabric validator |
+| **Checks** | Catching hardcoded copy and bad config | TypeScript, the i18n-debug mask locale, `pikku` config validation, `pikku validate` |
 
 "The whole product is German" is a statement about the product, not the
 codebase. You can run a fully German app with English identifiers, English
@@ -109,17 +109,16 @@ Paraglide reads `project.inlang/settings.json`:
 
 `baseLocale` is not the language your app speaks. Pointing it at `de` because
 the product is German leaves you with no English catalogue to add another
-language from, and repointing it later means re-keying everything. The Fabric
-validator warns when an app's `baseLocale` isn't `en`. Set the language the app
+language from, and repointing it later means re-keying everything.
+`pikku validate` warns when an app's `baseLocale` isn't `en`. Set the language the app
 opens in via `defaultLocale` instead (next section).
 
 In the online-shop template, a Vite plugin (`paraglideVitePlugin`) compiles
 `messages/*.json` into `src/paraglide` with HMR, and the app keeps an
-`src/i18n/active.json` holding its `defaultLocale`. Fabric projects can change
-it with the Fabric tool's `fabric i18n` command (it ships with Fabric, not
-with the `pikku` CLI): `fabric i18n --default-locale <lang>` writes
-`active.json`, and `fabric i18n --add-locale <lang>` adds the language to
-`locales` and seeds `messages/<lang>.json` from `en.json`.
+`src/i18n/active.json` holding its `defaultLocale`. `pikku i18n default <lang>`
+writes it, and `pikku i18n add <lang>` adds the language to `locales` and seeds
+`messages/<lang>.json` from the base locale, with every value marked to
+translate. With several frontends, pass `--app`.
 
 ## Adding a language
 
@@ -367,7 +366,7 @@ See [Email service](/docs/api/email-service) for sending.
 | TypeScript | A missing or renamed message key; a dropped enum member; a bare string on an `I18nNode` prop |
 | `pikku` config loading | A malformed `metaLocale`; the old `locale` key |
 | Mask locale | Hardcoded copy in plain JSX, `aria-label`, `alt`, `document.title` |
-| Fabric validator | An app whose `baseLocale` isn't `en`; browser-test steps that locate elements by literal copy that also exists in the base catalogue, since a copy edit then breaks the test as a timeout rather than a clear failure |
+| `pikku validate` | An app whose `baseLocale` isn't `en`; browser-test steps that locate elements by literal copy that also exists in the base catalogue, since a copy edit then breaks the test as a timeout rather than a clear failure |
 
 For scenario steps, locate by the message key's value from the catalogue rather
 than a copied literal.

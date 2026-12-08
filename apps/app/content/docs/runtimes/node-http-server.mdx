@@ -62,7 +62,7 @@ See [WS Handler](/docs/runtimes/ws-handler) for the full WebSocket setup.
 
 ### Dispatch routes
 
-When a container target has no platform queue or cron binding of its own, a trusted dispatcher (e.g. Pikku Fabric) can deliver jobs over HTTP. Always set a secret — without one every dispatch request is rejected and a warning is logged at startup:
+When a container target has no platform queue or cron binding of its own, a trusted dispatcher (e.g. Pikku Studio) can deliver jobs over HTTP. Always set a secret — without one every dispatch request is rejected and a warning is logged at startup:
 
 Pass `dispatchJobs: true` and a `dispatchSecret` in the third constructor argument. Read the secret with `(await singletonServices.secrets.getSecret('PIKKU_DISPATCH_SECRET')).reveal()`.
 

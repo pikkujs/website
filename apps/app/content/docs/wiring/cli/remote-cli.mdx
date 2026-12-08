@@ -30,7 +30,7 @@ Add a channel entrypoint to `pikku.config.json`:
 }
 ```
 
-Run `npx pikku` to generate:
+Run `bunx pikku` to generate:
 - `src/wirings/cli-channel.gen.ts` - Server-side channel handler (must live in a source directory so the inspector can discover the `wireChannel()` call)
 - `.pikku/cli-remote.gen.ts` - Client executable
 
@@ -39,8 +39,8 @@ Run `npx pikku` to generate:
 The channel wiring is generated into a source directory, so the generated bootstrap imports it — starting a Pikku server is enough to serve it. The bundled dev server serves HTTP and WebSocket channels when `@pikku/ws` and `ws` are installed:
 
 ```bash
-npx pikku dev            # port 3000
-# or: npx pikku serve    # no watch, no codegen
+bunx pikku dev            # port 3000
+# or: bunx pikku serve    # no watch, no codegen
 ```
 
 The channel is then available at `ws://localhost:3000/cli`.
@@ -60,8 +60,8 @@ export PIKKU_WS_URL=ws://localhost:3000/cli
 Run commands:
 
 ```bash
-npx tsx .pikku/cli-remote.gen.ts greet Alice
-npx tsx .pikku/cli-remote.gen.ts user create alice@example.com
+bunx tsx .pikku/cli-remote.gen.ts greet Alice
+bunx tsx .pikku/cli-remote.gen.ts user create alice@example.com
 ```
 
 Or add to `package.json`:

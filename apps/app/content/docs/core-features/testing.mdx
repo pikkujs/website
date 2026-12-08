@@ -50,6 +50,11 @@ This means:
 
 Use any test framework you want (Node.js test runner, Jest, Vitest) - Pikku doesn't care.
 
+## Known limits
+
+- A direct call to `.func()` runs none of what Pikku does around a function: no auth, middleware, permissions or input validation.
+- Pikku has no unit-test runner or mock library of its own. The mocks are yours to keep in step with the services they stand in for.
+
 ## Next Steps
 
 - [Functions](/docs/core-features/functions) - Understanding Pikku functions

@@ -10,28 +10,30 @@ Pikku can generate a typed HTTP client for your `wireHTTP` routes. It is a thin 
 
 ## Generating the client
 
-Point `clientFiles.fetchFile` at the file you want generated, then run the CLI:
+There is nothing to configure. Run the CLI:
 
-```json title="pikku.config.json"
+```bash
+bunx pikku
+```
+
+For a backend named `api`, the client is written to `.pikku/sdk/api/exposed/pikku-fetch.gen.ts`. Point an alias at that folder in your frontend's `tsconfig.json` (and in your bundler):
+
+```json title="apps/app/tsconfig.json"
 {
-  "clientFiles": {
-    "fetchFile": ".pikku/pikku-fetch.gen.ts"
+  "compilerOptions": {
+    "paths": {
+      "@sdk/api/*": ["../../.pikku/sdk/api/exposed/*"]
+    }
   }
 }
 ```
-
-```bash
-npx pikku fetch
-```
-
-The route types the wrapper imports come from the HTTP map, so run `npx pikku` (the default `all` command) to generate both together; `npx pikku fetch` regenerates just the wrapper.
 
 The generated file exports two things:
 
 - `PikkuFetch` — a class extending `CorePikkuFetch` (`@pikku/fetch`) with a typed method per HTTP verb
 - `pikkuFetch` — a ready-made instance of it
 
-With the `fetchFile` above, the generated file is importable as `#pikku/pikku-fetch.gen.js`.
+With the alias above, the generated file is importable as `@sdk/api/pikku-fetch.gen`.
 
 ## Using it directly
 
@@ -58,7 +60,7 @@ Non-2xx responses throw a `PikkuFetchError` (from `@pikku/fetch`) carrying the s
 
 ## Using it with React
 
-In a React app, pass the class to `createPikku` from `@pikku/react` so the fetch instance is shared by the RPC and realtime clients. Pass `PikkuFetch` (from `#pikku/pikku-fetch.gen.js`) and `PikkuRPC` (from `#pikku/pikku-rpc.gen.js`) to `createPikku` from `@pikku/react`, together with your `serverUrl`. The returned object is what you hand to `PikkuProvider`.
+In a React app, pass the class to `createPikku` from `@pikku/react` so the fetch instance is shared by the RPC and realtime clients. Pass `PikkuFetch` (from `@sdk/api/pikku-fetch.gen`) and `PikkuRPC` (from `@sdk/api/pikku-rpc.gen`) to `createPikku` from `@pikku/react`, together with your `serverUrl`. The returned object is what you hand to `PikkuProvider`.
 
 `createPikku` accepts the same options as `PikkuFetch` (`transformDate`, `credentials`, `mode`, `cache`, `authHeaders`) plus `serverUrl`. Inside components, `usePikkuFetch()` returns the instance.
 

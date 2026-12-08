@@ -19,7 +19,7 @@ ai: true
 Add Pikku handlers to an existing uWS app:
 
 ```bash
-npm install @pikku/uws-handler
+bun add @pikku/uws-handler
 ```
 
 `pikkuHTTPHandler` and `pikkuWebsocketHandler` each return a uWS handler that you
@@ -34,7 +34,7 @@ Import `uWebSockets.js` and the generated bootstrap, create the config and singl
 For projects where Pikku handles everything:
 
 ```bash
-npm install @pikku/uws
+bun add @pikku/uws
 ```
 
 Import the generated bootstrap and `PikkuUWSServer` from `@pikku/uws`. After creating the config and singleton services, construct `new PikkuUWSServer(config, singletonServices.logger)`. The underlying uWS app is on `server.app` if you need to add your own routes. Await `server.init()`, register a `SIGINT` handler that awaits `server.stop()` and exits, and then await `server.start()`.
@@ -54,7 +54,7 @@ The underlying uWS `app` is exposed as `server.app` if you need to add custom ro
 The `@pikku/ws` package provides a WebSocket handler using the [`ws`](https://github.com/websockets/ws) library — attach it to your own Node HTTP server so channel upgrades work alongside your existing HTTP handling:
 
 ```bash
-npm install @pikku/ws ws
+bun add @pikku/ws ws
 ```
 
 Create a plain `http` `Server` and a `WebSocketServer` from `ws` with `{ noServer: true }`. Call `pikkuWebsocketHandler({ server, wss, logger })` from `@pikku/ws`, then `server.listen(4002, 'localhost')`.

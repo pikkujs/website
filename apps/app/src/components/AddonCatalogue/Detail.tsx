@@ -146,7 +146,7 @@ export default function Detail({ addon }: { addon: Addon }): React.ReactNode {
               <li className={styles.step}>
                 <span className={styles.stepN}>Step 1</span>
                 <h2 className={styles.stepTitle}>Install</h2>
-                <code className={styles.stepCode}>npm install {addon.name}</code>
+                <code className={styles.stepCode}>bun add {addon.name}</code>
                 <p className={styles.stepBody}>
                   A published package — it stays a dependency you upgrade, not code
                   you own.

@@ -59,7 +59,7 @@ export function Navbar() {
               <button type="button" className="nav-search sheet-search" onClick={() => { setMenu(false); setSearch(true) }}><Search size={16} aria-hidden /> Search the docs</button>
               <ul className="sheet-list">
                 {primaryLinks.map((l) => <li key={l.to}><RLink to={l.to as any}>{l.label}</RLink></li>)}
-                <li><a href="https://pikkufabric.com" target="_blank" rel="noopener noreferrer">Fabric ↗</a></li>
+                <li><a href="https://pikkustudio.app" target="_blank" rel="noopener noreferrer">Pikku Studio ↗</a></li>
               </ul>
               {menuColumns.map((c) => (
                 <details key={c.label} className="sheet-group">

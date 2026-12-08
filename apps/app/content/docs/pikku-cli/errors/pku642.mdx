@@ -31,8 +31,6 @@ yarn add @pikku/addon-graph
 ```json title="pikku.config.json"
 {
   "tsconfig": "./tsconfig.json",
-  "srcDirectories": ["src"],
-  "outDir": ".pikku",
   "scaffold": {
     "graph": true
   }
@@ -42,7 +40,7 @@ yarn add @pikku/addon-graph
 Then regenerate:
 
 ```bash
-npx pikku prebuild
+bunx pikku all
 ```
 
 ### Or wire it by hand
@@ -62,7 +60,7 @@ Names without the prefix resolve against your own functions: `graph:editFields` 
 - Wire `@pikku/addon-graph` once, in a dedicated wirings file, before importing graphs from elsewhere.
 - Remember that a lone pure transform belongs as a `graph:*` builtin rather than as its own single-function addon.
 - Build the addon before running codegen in a monorepo — an unbuilt addon contributes no function metadata.
-- Re-run `npx pikku prebuild` after adding the wiring; the graph's node references are resolved at generation time.
+- Re-run `bunx pikku all` after adding the wiring; the graph's node references are resolved at generation time.
 
 ## Common Mistakes
 

@@ -17,7 +17,14 @@
  * and silence a short one the same way with
  *   // @snippet skip
  *
+ * JSON has no comments, so config snippets are named by key instead, in
+ * scripts/config-snippets.json: `{ "file": "pikku.config.json", "keys": ["a.b"] }`
+ * prints those parts of the real file. A missing file or key fails the sync.
+ * `"as": "terminal"` takes package.json scripts and shows them as typed commands.
+ * `"as": "interface"` prints one interface from an installed package's .d.ts (`file`, `name`, and optionally `members` to keep only those), so a service's API is the published one. The template needs its dependencies installed.
+ *
  * Run via:  npm run sync-snippets
+ * `TEMPLATE_ROOT=/path/to/checkout` reads another checkout, to preview template changes before they are pushed.
  *
  * The template source lives in the .template-online-shop git submodule.
  * Update it with:  git submodule update --remote .template-online-shop
@@ -41,7 +48,7 @@ function formatSnippet(code) {
   }
 }
 
-const SUBMODULE_SRC = path.resolve(__dirname, '../../../.template-online-shop/packages/functions/src')
+const SUBMODULE_SRC = path.join(process.env.TEMPLATE_ROOT || path.resolve(__dirname, '../../../.template-online-shop'), 'packages/functions/src')
 const OUTPUT_FILE      = path.resolve(__dirname, '../src/data/snippets.json')
 const OUTPUT_META_FILE = path.resolve(__dirname, '../src/data/snippets-meta.json')
 
@@ -188,8 +195,11 @@ function extractSnippets(content, rel, problems) {
 
 // ── Main ───────────────────────────────────────────────────
 
-const TEMPLATE_ROOT = path.resolve(__dirname, '../../../.template-online-shop')
+const TEMPLATE_ROOT = path.resolve(process.env.TEMPLATE_ROOT || path.join(__dirname, '../../../.template-online-shop'))
 const files   = findTsFiles(SUBMODULE_SRC)
+// Scenarios live beside src/, in packages/functions/test.
+const SCENARIO_DIR = path.join(TEMPLATE_ROOT, 'packages/functions/test')
+if (fs.existsSync(SCENARIO_DIR)) findTsFiles(SCENARIO_DIR, files)
 // Frontend snippets: every app's src/ plus its vite.config.ts.
 const APPS_DIR = path.join(TEMPLATE_ROOT, 'apps')
 if (fs.existsSync(APPS_DIR)) {
@@ -223,6 +233,103 @@ for (const file of files) {
     origins[name] = rel
     sources[name] = { path: `${path.relative(TEMPLATE_ROOT, file)}#${lines}`, ...(trimmed ? { trimmed } : {}) }
   }
+}
+
+// ── Config snippets, picked out of JSON by key ──────────────
+const CONFIG_SNIPPETS = require('./config-snippets.json')
+/** Keeps only the named members of a printed interface, in the order asked for. */
+function pickMembers(code, wanted) {
+  const open = code.indexOf('{')
+  const body = code.slice(open + 1, code.lastIndexOf('}'))
+  const members = []
+  let depth = 0
+  let start = 0
+  for (let i = 0; i < body.length; i++) {
+    if ('{(['.includes(body[i])) depth++
+    else if ('})]'.includes(body[i])) depth--
+    else if (body[i] === ';' && depth === 0) {
+      members.push(body.slice(start, i + 1).replace(/^\n+/, ''))
+      start = i + 1
+    }
+  }
+  const memberName = (m) => /^\s*(?:readonly |abstract )?([A-Za-z0-9_]+)/.exec(m)?.[1]
+  const missing = wanted.filter((w) => !members.some((m) => memberName(m) === w))
+  if (missing.length) return { error: `no member ${missing.join(', ')}` }
+  const kept = wanted.map((w) => members.find((m) => memberName(m) === w))
+  return { code: `${code.slice(0, open + 1)}\n${kept.join('\n')}\n}` }
+}
+
+/** Cuts one declaration out of a .d.ts: comments dropped, then braces counted. (TypeScript 7 has no JS parser API.) */
+function printInterface(full, typeName) {
+  const text = fs.readFileSync(full, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '')
+  const head = new RegExp(`^export (?:declare )?(?:abstract )?(?:interface|class|type) ${typeName}\\b`, 'm').exec(text)
+  if (!head) return { error: `no ${typeName}` }
+  let depth = 0
+  for (let i = text.indexOf('{', head.index); i < text.length; i++) {
+    if (text[i] === '{') depth++
+    else if (text[i] === '}' && --depth === 0) {
+      const code = text.slice(head.index, i + 1)
+        .replace(/^export (declare )?/, '')
+        .split('\n').filter((line) => line.trim() && !/^\s*private /.test(line)).join('\n')
+      return { code }
+    }
+  }
+  return { error: `${typeName} is not closed` }
+}
+
+for (const [name, { file, keys, as, name: typeName, members }] of Object.entries(CONFIG_SNIPPETS)) {
+  if (origins[name]) {
+    problems.push(`Duplicate snippet "${name}" in config-snippets.json (already from ${origins[name]})`)
+    continue
+  }
+  const full = path.join(TEMPLATE_ROOT, file)
+  if (!fs.existsSync(full)) {
+    problems.push(`"${name}": no ${file} in the template`)
+    continue
+  }
+  // `"as": "file"` shows a whole non-TypeScript file, such as an email template.
+  if (as === 'file') {
+    all[name] = fs.readFileSync(full, 'utf8').trimEnd()
+    origins[name] = file
+    // plain text: Prism's markup tokens use class names the site already styles (`tag`)
+    sources[name] = { path: file, lang: 'text' }
+    continue
+  }
+  if (as === 'interface') {
+    let { code, error } = printInterface(full, typeName)
+    if (!error && members) ({ code, error } = pickMembers(code, members))
+    if (error) problems.push(`"${name}": ${error} in ${file}`)
+    else {
+      all[name] = formatSnippet(code)
+      origins[name] = file
+      sources[name] = { path: file, external: true, ...(members ? { trimmed: true } : {}) }
+    }
+    continue
+  }
+  const json = JSON.parse(fs.readFileSync(full, 'utf8'))
+  const picked = {}
+  const values = []
+  for (const key of keys) {
+    const parts = key.split('.')
+    let from = json
+    let into = picked
+    for (const [i, part] of parts.entries()) {
+      if (from?.[part] === undefined) {
+        problems.push(`"${name}": ${file} has no key ${key}`)
+        break
+      }
+      from = from[part]
+      if (i === parts.length - 1) values.push(from)
+      if (i === parts.length - 1) into[part] = from
+      else into = into[part] ??= {}
+    }
+  }
+  // a script calls the local `pikku`; typed by hand it needs bunx
+  all[name] = as === 'terminal'
+    ? values.map((v) => String(v).replace(/^pikku\b/, 'bunx pikku')).join('\n')
+    : JSON.stringify(picked, null, 2)
+  origins[name] = file
+  sources[name] = { path: file, trimmed: true, lang: as === 'terminal' ? 'shell' : 'json' }
 }
 
 if (problems.length > 0) {

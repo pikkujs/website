@@ -16,15 +16,15 @@ This guide will walk you through setting up workflows in your Pikku project.
 
 ```bash
 # For PostgreSQL state storage
-npm install @pikku/kysely-postgres
+bun add @pikku/kysely-postgres
 
 # For Redis state storage
-npm install @pikku/redis
+bun add @pikku/redis
 
 # Queue service (if not already installed)
-npm install @pikku/queue-bullmq
+bun add @pikku/queue-bullmq
 # or
-npm install @pikku/queue-pg-boss
+bun add @pikku/queue-pg-boss
 ```
 
 ## Configuration
@@ -68,7 +68,7 @@ For Redis, install `@pikku/redis` and construct the two services from the same c
 ### 3. Generate workflow types
 
 ```bash
-npx pikku
+bunx pikku
 ```
 
 ## Example: Order Follow-Up Workflow
@@ -78,14 +78,14 @@ Here's a workflow showing all three step types (RPC, inline and sleep):
 ```typescript @snippet wa-wf-quick-example
 ```
 
-Each `pikkuWorkflowFunc` exported from a `*.workflow.ts` / functions file is discovered and registered automatically by `npx pikku` — there is no separate wiring call. The execution mode (inline vs remote) is determined automatically based on whether a queue service is configured in your singleton services.
+Each `pikkuWorkflowFunc` exported from a `*.workflow.ts` / functions file is discovered and registered automatically by `bunx pikku` — there is no separate wiring call. The execution mode (inline vs remote) is determined automatically based on whether a queue service is configured in your singleton services.
 
 ## Running Workflows
 
 ### Start workflow workers
 
 ```bash
-npm run workers
+bun run workers
 ```
 
 The CLI generates queue workers for:

@@ -50,7 +50,7 @@ export function Tabs({ children, groupId, defaultValue }: { children: ReactNode;
   )
 }
 
-const PMS = ['npm', 'yarn', 'pnpm', 'bun'] as const
+const PMS = ['bun', 'npm', 'yarn', 'pnpm'] as const
 /** ```bash npm2yarn  -> one command per package manager; the choice is shared across the site. */
 export function PkgTabs(props: Record<(typeof PMS)[number], string>) {
   return (

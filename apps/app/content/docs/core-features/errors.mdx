@@ -75,7 +75,7 @@ A few errors aren't yours to throw, they come from Pikku itself when something i
 | Error Class | Status Code | When you'll see it |
 |------------|-------------|--------------------|
 | `MissingServiceError` | 500 | A service the code needs isn't in your singleton services. The message names it, so register it in your services factory. |
-| `PikkuMissingMetaError` | 500 | A queue worker, trigger source or workflow is running but its generated metadata isn't there. Re-run `npx pikku all` and make sure the generated `.pikku` output is the one you're deploying. |
+| `PikkuMissingMetaError` | 500 | A queue worker, trigger source or workflow is running but its generated metadata isn't there. Re-run `bunx pikku all` and make sure the generated `.pikku` output is the one you're deploying. |
 | `LocalEnvironmentOnlyError` | 403 | A function that only makes sense in local development (it edits your source, for example) was called somewhere it isn't enabled. |
 
 You can throw `MissingServiceError` and `LocalEnvironmentOnlyError` yourself when a function depends on an optional service:

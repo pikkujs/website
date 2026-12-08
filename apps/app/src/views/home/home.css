@@ -1,0 +1,40 @@
+/* Homepage-only pieces. Scoped under .sh; colours are tokens only. */
+.sh .hm-also { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 18px; margin-top: 18px; font-size: 15px; color: var(--color-soft); }
+.sh .hm-also > span { font-family: var(--font-hand); font-size: 1.25rem; color: var(--color-claydeep); }
+.sh .hm-also a { display: inline-flex; align-items: center; min-height: 44px; color: var(--color-ink); font-weight: 500; text-decoration: underline; text-decoration-color: var(--paper-border-strong); text-underline-offset: 4px; }
+.sh .hm-also a:hover { color: var(--color-claydeep); text-decoration-color: currentColor; }
+.sh .hm-also-plain { display: block; margin-top: 24px; }
+.sh .hm-more { margin-top: 28px; text-align: center; }
+.sh .hm-more a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 600; color: var(--color-claydeep); text-decoration: underline; text-underline-offset: 4px; }
+
+/* three layers */
+.sh .hm-layers { margin-top: 48px; display: grid; gap: 40px; align-items: center; }
+@media (min-width: 960px) { .sh .hm-layers { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; } }
+.sh .hm-stack { display: grid; gap: 0; }
+.sh .hm-layer { position: relative; display: flex; align-items: center; gap: 14px; padding: 22px 20px; background: var(--color-card); border: 2px solid var(--color-ink); border-radius: var(--radius-hand-a); }
+.sh .hm-layer + .hm-layer { margin-top: 28px; }
+.sh .hm-layer + .hm-layer::before { content: ''; position: absolute; inset-inline-start: 50%; top: -30px; height: 28px; border-inline-start: 2px dashed var(--color-clay); }
+.sh .hm-layer.is-mid { padding: 28px 20px; border: 3px solid var(--color-clay); background: var(--color-cloudwash); box-shadow: 4px 5px 0 var(--color-clay); }
+.sh .hm-layer ul { display: flex; flex-wrap: wrap; gap: 8px; }
+.sh .hm-layer ul li { padding: 4px 12px; font-size: 14.5px; font-weight: 500; background: var(--color-paper); border: 1.5px solid var(--paper-border-strong); border-radius: 999px; }
+.sh .hm-layer.is-mid ul li { font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; background: var(--color-card); border-color: var(--color-clay); }
+.sh .hm-points { display: grid; gap: 28px; }
+.sh .hm-points > li { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 16px; }
+.sh .hm-num { display: grid; place-items: center; width: 44px; height: 44px; font-size: 1.4rem; color: var(--color-card); background: var(--color-clay); border-radius: var(--radius-organic); }
+.sh .hm-points h3 { font-size: 1.4rem; line-height: 1.25; }
+.sh .hm-points p { margin-top: 6px; font-size: 1.0625rem; line-height: 1.65; color: var(--color-soft); max-width: 36rem; }
+
+/* built on */
+.sh .hm-built { margin-top: 40px; display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); }
+.sh .hm-built a { display: flex; align-items: center; gap: 14px; height: 100%; min-height: 64px; padding: 10px 14px; color: var(--color-ink); text-decoration: none; background: var(--color-card); border: 2px solid var(--color-ink); border-radius: var(--radius-hand-b); transition: transform .15s, box-shadow .15s; }
+.sh .hm-built li:nth-child(even) a { border-radius: var(--radius-hand-a); }
+.sh .hm-built a:hover { transform: translate(-1px, -2px); box-shadow: 3px 4px 0 var(--color-clay); }
+.sh .hm-mark { display: grid; place-items: center; flex: none; width: 44px; height: 44px; color: var(--color-ink); background: var(--color-cloudwash); border-radius: var(--radius-organic); }
+.sh .hm-logo { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.1px; stroke-linejoin: round; stroke-linecap: round; }
+.sh .hm-logo path { vector-effect: non-scaling-stroke; stroke-width: 1.4px; }
+.sh .hm-initial { font-size: 1.3rem; color: var(--color-claydeep); }
+.sh .hm-built-words { display: grid; gap: 1px; min-width: 0; }
+.sh .hm-built-words strong { font-size: 15.5px; font-weight: 600; }
+.sh .hm-built-words span { font-size: 13.5px; line-height: 1.35; color: var(--color-soft); }
+
+@media (prefers-reduced-motion: reduce) { .sh .hm-built a { transition: none; } }

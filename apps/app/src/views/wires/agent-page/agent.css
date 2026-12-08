@@ -1,0 +1,6 @@
+/* /wires/agent only */
+.sh .sh-agent-mcp { margin-top: 32px; max-width: 42rem; font-size: 1.0625rem; line-height: 1.6; color: var(--color-soft); }
+.sh .sh-agent-mcp a { color: var(--color-claydeep); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+/* lands the nav's "Scorers & Judges" link with the Scoring step in focus */
+.sh #scoring { scroll-margin-top: 28vh; }
+.sh .sh-page-limits .sh-limits { margin-top: 0; }

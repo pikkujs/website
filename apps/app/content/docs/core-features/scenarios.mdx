@@ -26,8 +26,8 @@ Every `scenario.do` in a scenario must carry `{ virtualUser }`. Steps without on
 A scenario body runs against a live target, so it may only destructure `logger` and `config` from its services — anything else is a [PKU673](/docs/pikku-cli/errors/pku673) codegen error. Reach the app through virtual users instead. Every scenario must also assert: a flow of only `given`/`when` steps that never reaches a `then` (or an `expectEventually`/`expectError`/`expectService`/`expectScore` helper) is a [PKU680](/docs/pikku-cli/errors/pku680) error.
 :::
 
-:::warning[No state reset]
-Scenarios run against live environments — including production. Nothing resets state afterwards, so scope what you create (unique titles, dedicated virtual user accounts) and clean up inside the scenario if it matters.
+:::warning[No state reset by default]
+Scenarios run against live environments — including production. Nothing resets state afterwards, so scope what you create (unique titles, dedicated virtual user accounts) and clean up inside the scenario if it matters. A local server can opt into `scenarios.reset` in `pikku.config.json`, which restores the database before each scenario; it is refused for a production or non-local target.
 :::
 
 ## Conversing with AI Agents
@@ -56,7 +56,12 @@ When one intent spans several RPCs, or you want the same behaviour driven throug
 ```typescript @snippet co-scenario-step
 ```
 
-`pikkuFeature({ name, scenarios: [...] })` groups scenarios the way Gherkin's `Feature:` groups `Scenario:`. Browser bindings need `@pikku/playwright` installed; running with `--run default` (the default) skips scenarios containing browser steps rather than failing them.
+`pikkuFeature({ name, scenarios: [...] })` groups scenarios the way Gherkin's `Feature:` groups `Scenario:`. Browser bindings need `@pikku/playwright` installed. Under `--run default` (the default) a step with a `default` binding uses it; a scenario containing a step that has only a browser binding is held back, and the command exits non-zero naming it.
+
+For `given` and `when`, one binding runs: the one for the run's surface, else `default`. For `then`, the surface binding and `default` both run and must return the same thing:
+
+```typescript @snippet testing-step-witness
+```
 
 ## Steps for Addons and the Platform
 
@@ -127,23 +132,10 @@ A virtual user is a declared person — a normal user row in your system, flagge
 
 Target environments are top-level in `pikku.config.json`, and each virtual user's address is derived from its id and `scenarios.emailDomain`:
 
-```json title="pikku.config.json"
-{
-  "environments": {
-    "staging": { "apiUrl": "https://staging.example.com/api" },
-    "production": {
-      "apiUrl": "https://app.example.com/api",
-      "appUrl": "https://app.example.com",
-      "signInPath": "/api/auth/sign-in/virtual-user",
-      "rpcPath": "/rpc",
-      "production": true
-    }
-  },
-  "scenarios": {
-    "emailDomain": "virtual-users.example.com"
-  }
-}
+```json title="pikku.config.json" @snippet cfg-test-environments
 ```
+
+Each environment names its `backends` (with a `url`, `signInPath`, `rpcPath`) and its `frontends`. A local backend with no `url` is reached on the `pikku dev` port. Mark a live environment `production: true`.
 
 The CLI generates a typed registry from `defineVirtualUsers`, and scenarios receive it as `virtualUsers` on the scenario wire. `signInPath` defaults to `/auth/sign-in/virtual-user` and `rpcPath` to `/rpc`; no signing key appears here. Sign-in is **lazy**: the first `invoke` signs the virtual user in (via the `pikkuVirtualUser` [Better Auth plugin](/docs/middleware/better-auth#virtual-users-synthetic-test-users)) and the session is cached for the rest of the run. `personality` and `jobTitle` shape the virtual user in `converse`.
 
@@ -151,14 +143,14 @@ The CLI generates a typed registry from `defineVirtualUsers`, and scenarios rece
 
 ```bash
 # List all pikkuScenario exports with names and descriptions
-npx pikku scenario list
+bunx pikku scenario list
 
 # Run all scenarios against an environment from pikku.config.json
-VIRTUAL_USER_SIGNING_KEY=… npx pikku scenario run staging
+VIRTUAL_USER_SIGNING_KEY=… bunx pikku scenario run staging
 
 # Filter by name or tag
-npx pikku scenario run staging --flows shopperBuysAnItem
-npx pikku scenario run production --tags checkout
+bunx pikku scenario run staging --flows shopperBuysAnItem
+bunx pikku scenario run production --tags checkout
 ```
 
 | Option | Short | Description |
@@ -169,20 +161,27 @@ npx pikku scenario run production --tags checkout
 | `--exclude-tags` | | Comma-separated tags to hold back — scenarios matching any are skipped, unless named directly with `--flows` |
 | `--coverage` | | Reset/snapshot server coverage per scenario (the target must run with `--coverage`); writes `coverage/scenario-coverage.json` |
 | `--run` | | Which surface every virtual user drives the system through: `browser`, `cli`, or `default` (server-side, the fast path). Defaults to `default` |
-| `--strict` | | Fail rather than pass a `then` that has no witness for `--run` |
-| `--spawn` | | Start `pikku dev` on the environment's `apiUrl` for the run and stop it afterwards |
+| `--strict` | | Every step must run on `--run`: no falling back to `default`, and no `then` checked only elsewhere |
+| `--spawn` | | Start `pikku dev` on the environment's backend URL for the run and stop it afterwards |
 | `--keep-alive` | | With `--spawn`, leave the server running after the run (dev loop) |
 | `--trace` | | Keep every stack frame on a failure. Without it, only the project's own frames are shown |
 | `--screenshots` | | Write the screenshots scenarios ask for to disk, under `.pikku/scenario-runs/<run>/<scenario>` |
 | `--video` | | Which scenarios keep their recording: `failed` (the default), `all`, or `off` |
-| `--api-url` | | Override the environment's `apiUrl` for this run |
-| `--app-url` | | Override the environment's `appUrl` for this run — one url, or `<app>=<url>` pairs, comma-separated |
+| `--api-url` | | Override the selected backend's URL for this run |
+| `--app-url` | | Override the environment's frontend URL for this run — one url, or `<app>=<url>` pairs, comma-separated |
 
 Scenarios run sequentially (they're stories; parallel virtual users would share cookie jars) and report `PASS`/`FAIL` per scenario with durations. A non-zero exit code on any failure makes them CI-friendly.
 
 :::warning[Signing keys]
 Virtual users sign in with a short-lived, single-use statement signed with an Ed25519 private key. For a local server, `pikku dev` creates the key pair and `scenario run` picks up the private half. For a deployed stage, set `VIRTUAL_USER_SIGNING_KEY` in the environment running the command — never put it in `pikku.config.json`. With neither, `scenario run` refuses to start. The stage holds only the public half, `VIRTUAL_USER_VERIFY_KEY`.
 :::
+
+## Known limits
+
+- The surfaces are `default`, `browser` and `cli`. There is no `--api` or `--browser` flag; use `--run`.
+- A `cli` binding gets nothing extra from the runner. What it drives is code you write.
+- `--spawn` waits for the API to be ready, not for the frontend, so a browser run can reach a web app that is not listening yet. Start `pikku dev` yourself for browser runs.
+- `converse` needs an LLM provider where the command runs (`OPENAI_BASE_URL` and `OPENAI_API_KEY`, or `LITELLM_PROXY_URL` and `LITELLM_API_KEY`).
 
 ## Related
 

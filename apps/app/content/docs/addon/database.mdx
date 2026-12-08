@@ -31,7 +31,7 @@ An addon that supports only one dialect is fine, and it fails loudly rather than
 
 ### 2. Publish it from the build
 
-`pikku all` already does this. On every build it reads both migration directories and writes `<outDir>/db/pikku-db-meta.gen.json` — for each dialect, the SQL verbatim plus a table-and-column map used to work out what a consumer is already carrying.
+`pikku all` already does this. On every build it reads both migration directories and writes `.pikku/addon/db/pikku-db-meta.gen.json` — for each dialect, the SQL verbatim plus a table-and-column map used to work out what a consumer is already carrying.
 
 If neither directory exists the artifact is written **empty**, and that is deliberate: an addon with no tables has to say so in a file that ships, because a consumer reads an absent file as a package that cannot answer the question at all.
 

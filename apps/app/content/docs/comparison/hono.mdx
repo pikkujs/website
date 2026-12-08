@@ -28,7 +28,7 @@ Below is a **side-by-side comparison** to help you decide which one fits your us
 | **Permissions**           | External libraries needed              | First-class permission system |
 | **Schema Validation**     | External libraries (`zod`, etc.)       | **Automatic schema validation from TypeScript types** |
 | **Testing**               | Requires HTTP request mocking   | **Per-function testing, independent of transport** |
-| **Scaffolding**           | `npm create hono` for minimal setup    | `npm create pikku@latest` for full project |
+| **Scaffolding**           | `npm create hono` for minimal setup    | `bun create pikku@latest` for full project |
 | **WebSockets**            | Has support, but not a first class citizen     | **Native support with a built-in WebSocket wrapper** |
 | **API Fetch Wrapper**     | Requires manual work                  | **Built-in fetch wrapper for easy frontend calls** |
 | **Next.js Integration**   | Works as an API layer                  | **Built-in Next.js API wrapper** |
@@ -75,7 +75,7 @@ Pikku **ships with a full project template**, while Hono provides a **basic star
 
 | Aspect                 | **Hono** 🎯                      | **Pikku** 🛠️                     |
 |------------------------|---------------------------------|---------------------------------|
-| **Project Setup**      | `npm create hono`               | `npm create pikku@latest` |
+| **Project Setup**      | `npm create hono`               | `bun create pikku@latest` |
 | **Built-in Features**  | Just routing & middleware       | Auth, permissions, real-time, background jobs |
 | **Ease of Use**        | Simple & lightweight           | More features, slightly more to learn |
 

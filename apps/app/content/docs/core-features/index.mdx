@@ -16,7 +16,7 @@ Ensure that [Node.js](https://nodejs.org) (version >= 24) is installed on your o
 
 ## Installation
 
-Begin by creating a new Pikku project using **npm create**:
+Begin by creating a new Pikku project using **bun create**:
 
 ```bash npm2yarn
 npm create pikku@latest
@@ -67,13 +67,13 @@ That's it! The same functions are also wired to MCP, CLI, and WebSocket in the s
 Pikku includes a CLI that generates code as you work. It runs automatically after install (`postinstall: pikku all`), and you can rerun it any time:
 
 ```bash
-npx pikku all
+bunx pikku all
 ```
 
 Or keep it running alongside your server during development:
 
 ```bash
-npx pikku dev
+bunx pikku dev
 ```
 
 The CLI:
@@ -108,7 +108,7 @@ When you add wirings under `src/wirings/`, the Pikku CLI automatically includes 
 
 ### The Config File
 
-The `pikku.config.json` file configures the Pikku CLI. It tells the CLI where to find your functions (`srcDirectories`), where to generate output files, and which clients to produce.
+The `pikku.config.json` file configures the Pikku CLI. It tells the CLI which backends and frontends the project builds. Generated files go to `.pikku/` beside it.
 
 ```json reference
 https://github.com/pikkujs/pikku/blob/main/templates/functions/pikku.config.json

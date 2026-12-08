@@ -1,0 +1,36 @@
+/* /wires/cron only: the five-field figure. */
+.sh-cronpage .sh-cron { display: grid; gap: 40px; }
+.sh-cronpage .sh-cron-row { display: grid; gap: 0; }
+.sh-cronpage .sh-cron-fields { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.sh-cronpage .sh-cron-fields li { display: grid; justify-items: center; align-content: start; gap: 6px; padding: 14px 6px 12px; text-align: center; background: var(--color-card); border: 2px solid var(--color-ink); border-radius: var(--radius-hand-a); }
+.sh-cronpage .sh-cron-fields li:nth-child(even) { border-radius: var(--radius-hand-b); }
+.sh-cronpage .sh-cron-fields li:nth-child(-n + 2) { border-color: var(--color-clay); background: color-mix(in srgb, var(--color-clay) 8%, var(--color-card)); }
+.sh-cronpage .sh-cron-fields code { font: 600 clamp(1.75rem, 6vw, 2.75rem)/1 var(--font-mono); color: var(--color-ink); }
+.sh-cronpage .sh-cron-fields strong { font-size: 13px; font-weight: 600; line-height: 1.2; color: var(--color-soft); }
+.sh-cronpage .sh-cron-fields .note { font-size: 1.1rem; }
+
+.sh-cronpage .sh-cron-arrow { position: relative; display: flex; align-items: center; justify-content: center; min-height: 56px; }
+.sh-cronpage .sh-cron-arrow::before { content: ''; position: absolute; inset-block: 4px; inset-inline-start: 50%; border-inline-start: 2px dashed var(--color-clay); }
+.sh-cronpage .sh-cron-arrow::after { content: ''; position: absolute; bottom: 2px; inset-inline-start: calc(50% - 4px); width: 8px; height: 8px; border-right: 2px solid var(--color-clay); border-bottom: 2px solid var(--color-clay); transform: rotate(45deg); }
+.sh-cronpage .sh-cron-arrow .note { position: relative; z-index: 1; padding: 2px 8px; font-size: 1.15rem; background: var(--color-paper2); }
+
+.sh-cronpage .sh-cron-fn { display: grid; gap: 6px; justify-items: center; align-content: center; padding: 18px 20px; text-align: center; background: var(--color-card); border: 3px solid var(--color-clay); border-radius: var(--radius-hand-b); box-shadow: 4px 5px 0 var(--color-clay); }
+.sh-cronpage .sh-cron-fn strong { font-size: 1.3rem; line-height: 1.2; overflow-wrap: anywhere; }
+.sh-cronpage .sh-cron-fn span { font-size: 15px; line-height: 1.45; color: var(--color-soft); }
+
+.sh-cronpage .sh-cron-clocks { display: grid; justify-items: center; gap: 10px; text-align: center; }
+.sh-cronpage .sh-cron-clocks .sh-chips { justify-content: center; max-width: 46rem; margin-top: 0; }
+
+@media (max-width: 479px) {
+  .sh-cronpage .sh-cron-fields { gap: 5px; }
+  .sh-cronpage .sh-cron-fields li { padding-inline: 2px; }
+  .sh-cronpage .sh-cron-fields strong { font-size: 11.5px; }
+  .sh-cronpage .sh-cron-fields .note { font-size: 1rem; }
+}
+@media (min-width: 960px) {
+  .sh-cronpage .sh-cron-row { grid-template-columns: minmax(0, 2.4fr) 120px minmax(0, 1fr); align-items: stretch; }
+  .sh-cronpage .sh-cron-arrow { min-height: 0; }
+  .sh-cronpage .sh-cron-arrow::before { inset-block: auto; top: 50%; inset-inline: 8px; border-inline-start: 0; border-top: 2px dashed var(--color-clay); }
+  .sh-cronpage .sh-cron-arrow::after { bottom: auto; top: calc(50% - 4px); inset-inline-start: auto; inset-inline-end: 8px; transform: rotate(-45deg); }
+  .sh-cronpage .sh-cron-arrow .note { position: absolute; top: calc(50% - 38px); white-space: nowrap; background: transparent; }
+}

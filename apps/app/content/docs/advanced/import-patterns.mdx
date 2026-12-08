@@ -28,7 +28,7 @@ There is **no bare `#pikku`**. `import { pikkuFunc } from '#pikku'` does not
 resolve — the alias only ever matches a subpath.
 
 The [SDK explorer](/api) lists every door and everything it
-exports, and `npx pikku doc` prints the same thing for the version you have
+exports, and `bunx pikku doc` prints the same thing for the version you have
 installed.
 
 ## Why a door and not `@pikku/core`
@@ -60,7 +60,7 @@ so it works at runtime and under modern TypeScript resolution without a bundler:
 ```
 
 The first entry lets a `.js` specifier resolve to the `.ts` source, which is what
-`NodeNext` emits — that is how `#pikku/pikku-fetch.gen.js` reaches a generated
+`NodeNext` emits — that is how `#pikku/pikku-bootstrap.gen.js` reaches a generated
 artifact that is not a door. The second resolves `#pikku/http` to the door barrel
 `.pikku/http/index.ts`, with the bare `./.pikku/*` as a fallback for specifiers
 that name a generated file rather than a door.
@@ -125,9 +125,10 @@ One directory per door, plus a handful of generated files that are not doors:
 - `pikku-bootstrap.gen.ts` — imports every wiring; your server entry point
   imports this once so the registrations happen
 - `pikku-services.gen.ts` — the service dependency map
-- `pikku-fetch.gen.ts`, `pikku-rpc.gen.ts` — the typed clients for consumers.
-  The route maps they are typed against live inside the door directories, as
-  `http/pikku-http-wirings-map.gen.d.ts` and `rpc/pikku-rpc-wirings-map.gen.d.ts`
+- `sdk/<backend>/exposed/` — the typed clients for consumers, such as
+  `pikku-fetch.gen.ts` and `pikku-rpc.gen.ts`, with the maps they are typed
+  against under `contract/`
+- `backends/<backend>/` — the filtered build of each backend
 - `schemas/` — the validation schemas derived from your input and output types
 
 These are regenerated on every `pikku all`, or continuously under `pikku dev`.

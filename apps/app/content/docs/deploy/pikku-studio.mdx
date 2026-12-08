@@ -1,0 +1,150 @@
+---
+title: Pikku Studio
+description: Deploy and operate apps on the Pikku Studio serverless platform
+---
+
+# Pikku Studio
+
+Pikku Studio is the hosted serverless platform for Pikku apps. Every Studio app
+runs on Cloudflare Workers with a SQLite database (libSQL/Turso), and the
+`pikku cloud` command group is the control surface: authenticate, link a
+project, deploy, and read back what a stage is doing.
+
+For self-managed deployments (your own Cloudflare, AWS, Azure or standalone
+targets), see the [deploy overview](/docs/deploy) instead — the two paths share
+config concepts but not commands.
+
+## Getting started
+
+```bash
+pikku cloud login     # authenticate against the cloud API
+pikku cloud link      # register this repo as a project and queue a first deploy
+```
+
+`link` needs a committed, clean working tree. It writes the project id to
+`cloud.projectId` in `pikku.config.json` and leaves that change uncommitted. To
+adopt a repo by URL instead, use `pikku cloud init <repo>`.
+
+By default `login` prints a code that you type into the page it opens in your
+browser; `--api-key` saves a static API key instead. For CI, set
+`PIKKUSTUDIO_API_KEY` and `PIKKUSTUDIO_PROJECT_ID`.
+
+## Validate before you deploy
+
+```bash
+pikku validate --json
+```
+
+Validation checks the project structurally — missing files, misconfigured
+fields, dependency gaps — runs the type-checks, and prints each finding with a
+fix hint. It exits non-zero on any error. `warn` and `info` findings do not fail
+the run. `--skip-typecheck` runs the structural checks only.
+
+## Deploy
+
+```bash
+pikku cloud deploy apply          # build and deploy the current branch
+pikku cloud deploy list           # list deployments
+pikku cloud deploy units          # show the deployed worker units
+pikku cloud rollback main         # list what production can roll back to
+```
+
+`deploy apply` also takes a branch name or `--production`. It asks for
+confirmation unless you pass `--auto-approve` (`-y`), and refuses to deploy while
+the migration history is broken. `pikku cloud rollback main <target>` rolls
+production back to one of the listed deployments straight away, without asking.
+
+Studio apps use SQLite via libSQL, accessed with Kysely and the libSQL adapter.
+Migrations are plain `.sql` files at the project root under `db/sqlite/` — never
+`db/migrations/`. Locally, `pikku db migrate` runs them against a local SQLite
+database; Studio injects `DATABASE_URL` when a stage runs.
+
+## Operate
+
+| Command                | What it reads                                      |
+| ---------------------- | -------------------------------------------------- |
+| `pikku cloud status`   | The active deployment, and any in flight           |
+| `pikku cloud logs`     | Stage logs (`--branch` is required)                |
+| `pikku cloud metrics`  | Request, error and latency figures for a `--branch` |
+| `pikku cloud trace`    | Every event for one trace id on a `--branch`       |
+| `pikku cloud errors`   | Recent error-level events                          |
+| `pikku cloud projects` | Projects in your organization                      |
+
+This is the subset you will reach for day to day. The
+[CLI reference](/docs/pikku-cli#pikku-cloud) lists more.
+
+## The changes queue
+
+`pikku changes` is the project's todo list. In a checkout that is not linked to
+a Studio project, it is a local queue kept inside git's common directory, so
+every worktree shares it. In a linked checkout (`cloud.projectId` or
+`PIKKUSTUDIO_PROJECT_ID`), the items live in Pikku Studio, including those filed
+by someone reviewing a deployed stage, and you need to be logged in. Items are
+numbered `#1`, `#2`, …, and can be named by number (`7`, `#7`) or by uuid.
+
+```bash
+pikku changes wait --claim --claimed-by claude-code   # wait for work, claim it
+pikku changes show 7                                  # read an item and its thread
+pikku changes done --change-id 7 --note "…"           # close it, recording branch and commit
+```
+
+`wait` blocks until there is something to do, prints it and exits, so a harness
+can run it in the background and be woken on exit. It checks every `--interval`
+seconds (default 15), or sooner when a held item is about to become claimable.
+A just-filed item can be held for a short while, and `list` and `show` print
+when it becomes claimable (`claimable at 14:05`). `--claim` requires
+`--claimed-by`.
+
+| exit code | meaning                                                             |
+| --------- | ------------------------------------------------------------------- |
+| `0`       | work printed — claimed items, and/or answers to questions you asked |
+| `2`       | `--timeout` or `--once` found nothing                               |
+| `3`       | the session was refused; run `pikku cloud login`                    |
+| `1`       | anything else, such as the backend failing repeatedly               |
+
+`done` expects a commit on the branch that names the item in a `Change-Id:`
+trailer, and applies the project's checks before closing it.
+
+There are three ways to speak on an item's thread, and they differ in what they
+do to its status:
+
+| command                               | status afterwards                               | use it for                                               |
+| ------------------------------------- | ----------------------------------------------- | -------------------------------------------------------- |
+| `ask --change-id <id> --question "…"` | `needs_answer` — parked until the filer answers | a decision only they can make; `--option` offers choices |
+| `reply <id> --message "…"`            | unchanged                                       | "not doing this, because…", "blocked on X"               |
+| `done --change-id <id> --note "…"`    | `done`                                          | what was changed                                         |
+
+`reply --image path` attaches a screenshot as evidence, for instance of what you
+saw when an issue would not reproduce; `shot` attaches rendered options for the
+filer to pick between.
+
+## Secrets, variables and data
+
+```bash
+pikku cloud secrets set|list|delete|rotate
+pikku cloud variables set|get
+pikku cloud db schema
+pikku cloud domains list|add|remove
+```
+
+Secrets and variables mirror the app's `defineSecret` / `defineVariable`
+declarations: provision the same names the app already reads. `db schema` lists
+the attached database's tables and their column counts, without you connecting
+with credentials.
+
+## Addons
+
+```bash
+pikku cloud addon verify [dir]
+pikku cloud addon publish [dir]
+pikku cloud addon add <id>
+```
+
+`verify` and `publish` take the addon package directory (defaulting to the
+current one); `publish` runs the same checks as `verify` first. `add` takes a
+registry id and copies that published addon's source into the current project.
+
+## Next Steps
+
+- **[Deploy overview](/docs/deploy)** — providers, grouping and the deployment manifest
+- **[Storage](/docs/storage)** — database backends, including libSQL/SQLite

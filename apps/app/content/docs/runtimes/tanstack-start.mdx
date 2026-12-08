@@ -28,14 +28,16 @@ Point the CLI at a shim output file in your Start app via `pikku.config.json`:
 
 ```json title="pikku.config.json"
 {
+  "backends": {
+    "api": { "filter": {} }
+  },
   "clientFiles": {
-    "rpcWiringsFile": "web/src/pikku-rpc.gen.ts",
     "tanstackStartFile": "web/src/pikku-start.gen.ts"
   }
 }
 ```
 
-Running `npx pikku tanstack-start` (or the full `npx pikku` codegen) generates a `makeApi()` shim that wraps the typed `PikkuRPC` client:
+Running `bunx pikku tanstack-start` (or the full `bunx pikku` codegen) generates a `makeApi()` shim that wraps the typed `PikkuRPC` client from `.pikku/sdk/api/exposed/`. The shim needs exactly one backend:
 
 In a route file such as `routes/cards.tsx`, import `makeApi` from `../pikku-start.gen.js` and call it in the route's loader: `createFileRoute('/cards')({ loader: () => makeApi().invoke('listCards', {}) })`.
 

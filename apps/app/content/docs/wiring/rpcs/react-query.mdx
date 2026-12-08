@@ -11,43 +11,41 @@ Pikku generates fully typed [TanStack React Query](https://tanstack.com/query) h
 
 ## Setup
 
-### 1. Enable generation
+### 1. Generate hooks
 
-Add `reactQueryFile` to your `pikku.config.json`:
+```bash
+bunx pikku
+```
 
-```json
+For a backend named `api`, the hooks are written to `.pikku/sdk/api/exposed/pikku-react-query.gen.ts`, typed from your generated RPC map. There is nothing to add to `pikku.config.json`, but the file is only written when the two packages below resolve from the directory holding that file.
+
+### 2. Add an alias
+
+The examples below import the file as `@sdk/api/pikku-react-query.gen`. Point that alias at the SDK folder in your frontend's `tsconfig.json` (and in your bundler):
+
+```json title="apps/app/tsconfig.json"
 {
-  "clientFiles": {
-    "reactQueryFile": ".pikku/pikku-react-query.gen.ts"
+  "compilerOptions": {
+    "paths": {
+      "@sdk/api/*": ["../../.pikku/sdk/api/exposed/*"]
+    }
   }
 }
 ```
-
-### 2. Generate hooks
-
-```bash
-npx pikku all
-# or just the hooks:
-npx pikku react-query
-```
-
-This generates a file with typed hooks that import from your generated RPC map.
-
-The examples below import it as `#pikku/pikku-react-query.gen.js`, which is what the `reactQueryFile` path above resolves to. If your React app is a separate package from the one Pikku generates into, point `reactQueryFile` at that package instead and import by its own path — the `#pikku/*` alias only reaches inside the package that declares it.
 
 ### 3. Install dependencies
 
 The generated hooks need `@tanstack/react-query` and `@pikku/react`:
 
 ```bash
-npm install @tanstack/react-query @pikku/react
+bun add @tanstack/react-query @pikku/react
 ```
 
 ### 4. Wire up the provider
 
 Wrap your app with both the React Query and Pikku providers:
 
-Wrap the app in a React Query `QueryClientProvider` (with a `QueryClient`) and, inside it, a `PikkuProvider`. Build the `pikku` object you hand to `PikkuProvider` with `createPikku(PikkuFetch, PikkuRPC, { serverUrl })`, importing `PikkuFetch` from `#pikku/pikku-fetch.gen.js` and `PikkuRPC` from `#pikku/pikku-rpc.gen.js`. `createPikku`, `PikkuProvider` come from `@pikku/react`.
+Wrap the app in a React Query `QueryClientProvider` (with a `QueryClient`) and, inside it, a `PikkuProvider`. Build the `pikku` object you hand to `PikkuProvider` with `createPikku(PikkuFetch, PikkuRPC, { serverUrl })`, importing `PikkuFetch` from `@sdk/api/pikku-fetch.gen` and `PikkuRPC` from `@sdk/api/pikku-rpc.gen`. `createPikku`, `PikkuProvider` come from `@pikku/react`.
 
 ## Hooks
 

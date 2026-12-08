@@ -5,7 +5,7 @@ import SurfaceExplorer from '@/components/Surface';
 
 /* The explorer owns the viewport and carries its state in the location hash,
    so there is nothing for the server to render that the client would not
-   immediately replace. `npx pikku doc` prints the same surface in a terminal,
+   immediately replace. `bunx pikku doc` prints the same surface in a terminal,
    for whichever version a project actually has installed. */
 export default function ApiSurfacePage() {
   return (

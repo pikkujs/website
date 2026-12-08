@@ -10,21 +10,21 @@ Once an addon is published, any Pikku application can consume it with minimal co
 
 There are two ways to get an addon into your project:
 
-1. **npm** — install a published package (`npm install @pikku/addon-postgres`) and wire it by package name
-2. **Community registry** — copy the addon's source into your repo with `pikku fabric addon add` (shadcn-style)
+1. **npm** — install a published package (`bun add @pikku/addon-postgres`) and wire it by package name
+2. **Community registry** — copy the addon's source into your repo with `pikku cloud addon add` (shadcn-style)
 
 ## Installing from the Community Registry
 
-`pikku fabric addon add` installs an addon from the Fabric community registry by **copying its source** into your project — like shadcn/ui components, the code lands in your repo where you can read, audit, and fork it:
+`pikku cloud addon add` installs an addon from the Pikku Studio community registry by **copying its source** into your project — like shadcn/ui components, the code lands in your repo where you can read, audit, and fork it:
 
 ```bash
-npx pikku fabric addon add <id>
+bunx pikku cloud addon add <id>
 yarn install
 ```
 
 What it does:
 
-- Downloads the addon artifact and extracts it into `<addonDir>/<name>/` (default `addons/`, override with `--dir` or `addons.addonDir` in `pikku.config.json`)
+- Downloads the addon artifact and extracts it into `<addonDir>/<name>/` (default `addons/`, override with `--dir`)
 - Registers `<addonDir>/*` as a workspace glob in your root `package.json`, so `yarn install` symlinks the addon into `node_modules` — `wireAddon({ package })` then resolves it by package name, unchanged
 - Records provenance (registry id + version) in a CLI-owned `pikku-addons.json`, so the origin is known even after you edit or fork the copied source
 
@@ -35,11 +35,11 @@ After installing, wire it exactly like an npm addon:
 
 | Option | Description |
 |--------|-------------|
-| `--dir` | Addon directory (overrides `pikku.config.json` `addons.addonDir`, default `addons/`) |
-| `--apiUrl` | Override the fabric-api URL for this call |
+| `--dir` | Addon directory (default `addons/`) |
+| `--api-url` | Override the cloud API URL for this call |
 
 :::tip[Publishing your own]
-The other side of the registry is `pikku fabric addon verify` (check an addon directory is correctly built) and `pikku fabric addon publish` (pack and upload it). See [Creating Addons](/docs/addon/creating).
+The other side of the registry is `pikku cloud addon verify` (check an addon directory is correctly built) and `pikku cloud addon publish` (pack and upload it). See [Creating Addons](/docs/addon/creating).
 :::
 
 ## Configuration
@@ -167,3 +167,11 @@ When the addon calls `(await secrets.getSecret('SENDGRID_API_KEY')).reveal()`, P
 **Provide secrets**: Addons declare what secrets they need via `defineSecret`. Make sure you've configured those secrets in your secret store before calling addon functions.
 
 **Trigger configuration**: When wiring trigger sources, the `input` parameter controls what the trigger listens for. Check the addon documentation for available options.
+
+## Known limits
+
+- Scopes on a wiring apply to every function in the addon alike. The shop template’s `payments:charge` covers Stripe refunds as well as charges, so treat that scope as a real boundary.
+- An addon function is only exposed when the addon declares it `expose: true` and your wiring opts in. MCP differs: `mcp: true` offers what the addon declared, but a list offers the functions you name whether or not it declared them.
+- A remote addon’s package must be pinned to a version range or installed as a devDependency; `pikku validate` checks which.
+- An addon runs inside your app with the services you hand it. Granting it the whole secret or credential store is your decision, and it is written into the deploy manifest.
+- Variables are not narrowed. Secrets, credentials and content are limited to what the addon declared or you granted, but an addon can read any of your variables; `variableOverrides` only renames. If your secrets are environment variables, as they are locally by default, an addon can read them that way too, so only wire addons you trust. Other services, such as your database and queue, are handed over as they are.

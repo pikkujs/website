@@ -11,10 +11,10 @@ The Pikku CLI scans your codebase, analyzes your functions and wirings, and gene
 ## Quick Start
 
 ```bash
-npx pikku
+bunx pikku
 ```
 
-This reads your `pikku.config.json`, scans the configured source directories, and generates everything into your `.pikku/` output directory — types, schemas, wiring metadata, RPC maps, and more.
+This reads your `pikku.config.json`, scans your project, and generates everything into the `.pikku/` directory — types, schemas, wiring metadata, RPC maps, and more.
 
 ## Commands
 
@@ -23,34 +23,22 @@ This reads your `pikku.config.json`, scans the configured source directories, an
 Generate all Pikku files (types, schemas, wirings, etc.). This is the default command.
 
 ```bash
-npx pikku
-npx pikku all
+bunx pikku
+bunx pikku all
 ```
 
-**Filtering flags** (apply to `all`):
+Flags for `all`:
 
-| Flag                                          | Description                                                                                                                                           |
-| --------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `--filter`                                    | Named filter preset(s) from the `namedFilters` map in `pikku.config.json` (comma-separated)                                                           |
-| `--tags, -t` / `--exclude-tags`               | Include/exclude functions by tags (comma-separated)                                                                                                   |
-| `--wires` / `--exclude-wires`                 | Include/exclude wirings by category (comma-separated): `http`, `scheduler`, `trigger`, `channel`, `rpc`, `queue`, `mcp`, `cli`, `workflow`, `agent`, `gateway` |
-| `--directories, -d` / `--exclude-directories` | Include/exclude functions by directories (comma-separated)                                                                                            |
-| `--http-methods` / `--exclude-http-methods`   | Include/exclude HTTP routes by methods (comma-separated)                                                                                              |
-| `--http-routes` / `--exclude-http-routes`     | Include/exclude HTTP routes by route patterns (comma-separated)                                                                                       |
-| `--names, -n` / `--exclude-names`             | Include/exclude functions by name patterns (supports wildcards)                                                                                       |
-| `--target` / `--exclude-target`               | Include/exclude by deploy target (`serverless`, `server`)                                                                                             |
-| `--diff`                                      | On success, emit a structural diff of the generated `.pikku` meta as a `PIKKU_DIFF <json>` line on stdout. Only emitted on exit 0                       |
-| `--force-relative-imports`                    | Emit relative imports even when `packageMappings` would apply (used by per-unit deploy codegen)                                                       |
+| Flag                       | Description                                                                                                                       |
+| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| `--backend`                | Build only this backend (a key of `backends` in `pikku.config.json`). Default: every declared backend                             |
+| `--diff`                   | On success, emit a structural diff of the generated `.pikku` meta as a `PIKKU_DIFF <json>` line on stdout. Only emitted on exit 0 |
+| `--force-relative-imports` | Emit relative imports even when `packageMappings` would apply (used by per-unit deploy codegen)                                   |
+
+There are no filter flags. What a build carries is declared in [`backends.<name>.filter`](/docs/pikku-cli/configuration#filtering):
 
 ```bash
-# Public HTTP API only
-npx pikku --tags public --wires http
-
-# Background workers only
-npx pikku --wires queue,scheduler
-
-# Specific routes
-npx pikku --http-routes /api/admin
+bunx pikku all --backend public
 ```
 
 ### `pikku bootstrap`
@@ -58,7 +46,7 @@ npx pikku --http-routes /api/admin
 Generate only type files (setup phase). Useful when you need types before a full generation pass — for example, on first clone or in CI before the main build.
 
 ```bash
-npx pikku bootstrap
+bunx pikku bootstrap
 ```
 
 ### `pikku dev`
@@ -66,13 +54,13 @@ npx pikku bootstrap
 Start a local development server with all services wired. Watch mode and hot module reload are on by default.
 
 ```bash
-npx pikku dev
-npx pikku dev --port 8080        # Custom port (default: 3000)
-npx pikku dev --no-watch         # Disable file watching
-npx pikku dev --no-hmr           # Disable hot module reload
-npx pikku dev --coverage         # Collect V8 precise coverage in-process
-npx pikku dev --test             # Test mode: record service calls for scenario assertions
-npx pikku dev --model cheap:openai/gpt-5-nano   # Repoint model aliases for this run
+bunx pikku dev
+bunx pikku dev --port 8080        # Custom port (default: 3000)
+bunx pikku dev --no-watch         # Disable file watching
+bunx pikku dev --no-hmr           # Disable hot module reload
+bunx pikku dev --coverage         # Collect V8 precise coverage in-process
+bunx pikku dev --test             # Test mode: record service calls for scenario assertions
+bunx pikku dev --model cheap:openai/gpt-5-nano   # Repoint model aliases for this run
 ```
 
 ### `pikku serve`
@@ -80,9 +68,9 @@ npx pikku dev --model cheap:openai/gpt-5-nano   # Repoint model aliases for this
 Start a server using the bundled bun or node runner — no watch, no codegen. For running a built project.
 
 ```bash
-npx pikku serve
-npx pikku serve --port 8080
-npx pikku serve --model cheap:openai/gpt-5-nano
+bunx pikku serve
+bunx pikku serve --port 8080
+bunx pikku serve --model cheap:openai/gpt-5-nano
 ```
 
 Both commands own the full server lifecycle — creating services, starting, and shutting down. Hook into it with [lifecycle hooks](/docs/core-features/server-lifecycle) rather than writing your own entrypoint.
@@ -92,8 +80,8 @@ Both commands own the full server lifecycle — creating services, starting, and
 Watch for file changes and regenerate automatically. Your generated types stay in sync as you write code.
 
 ```bash
-npx pikku watch
-npx pikku watch --hmr   # Enable hot module reload for registered functions
+bunx pikku watch
+bunx pikku watch --hmr   # Enable hot module reload for registered functions
 ```
 
 ### `pikku schemas`
@@ -101,26 +89,21 @@ npx pikku watch --hmr   # Enable hot module reload for registered functions
 Generate JSON schemas for function input/output types.
 
 ```bash
-npx pikku schemas
+bunx pikku schemas
 ```
 
 ### Client Generation
 
-Generate type-safe clients for specific protocols:
+`pikku all` writes each backend's [clients](/docs/pikku-cli/configuration#client-generation) to `.pikku/sdk/<backend>/exposed/`. A few commands regenerate a single output:
 
 ```bash
-npx pikku fetch          # HTTP fetch client
-npx pikku websocket      # WebSocket client
-npx pikku rpc            # RPC client wrappers
-npx pikku react-query    # TanStack React Query hooks from the RPC map
-npx pikku tanstack-start # TanStack Start server-function shim (makeApi)
-npx pikku realtime       # Typed realtime client (WebSocket + SSE helper)
-npx pikku queue-service  # Queue service wrapper
-npx pikku openapi        # OpenAPI specification from HTTP routes
-npx pikku nextjs         # Next.js backend and HTTP wrappers
+bunx pikku rpc            # Frontend glue named in clientFiles (rpcFile, authClientFile, ...)
+bunx pikku tanstack-start # TanStack Start server-function shim (makeApi)
+bunx pikku openapi        # OpenAPI specification from HTTP routes
+bunx pikku nextjs         # Next.js backend and HTTP wrappers
 ```
 
-Most of these require the corresponding output path to be set in `pikku.config.json` under `clientFiles` (e.g., `fetchFile`, `websocketFile`, `reactQueryFile`, `realtimeFile`, `tanstackStartFile`), and they skip silently when it isn't. `openapi` writes to `openAPI.outputFile` instead, and `tanstack-start` needs `rpcWiringsFile` because the shim imports the generated `PikkuRPC` class.
+`openapi` writes to `openAPI.outputFile`; the others write the paths set in [`clientFiles`](/docs/pikku-cli/configuration#frontend-glue) and skip when there are none.
 
 ### `pikku new`
 
@@ -128,35 +111,35 @@ Scaffold new files from templates:
 
 ```bash
 # Functions
-npx pikku new function myFunc                    # Default: sessionless
-npx pikku new function myFunc --type func        # Requires session
-npx pikku new function myFunc --type void        # No return value
+bunx pikku new function myFunc                    # Default: sessionless
+bunx pikku new function myFunc --type func        # Requires session
+bunx pikku new function myFunc --type void        # No return value
 
 # Wirings
-npx pikku new wiring myRoute                     # Default: http
-npx pikku new wiring myRoute --type channel      # WebSocket channel
-npx pikku new wiring myRoute --type scheduler    # Cron job
-npx pikku new wiring myRoute --type queue        # Queue worker
-npx pikku new wiring myRoute --type mcp          # MCP resource
-npx pikku new wiring myRoute --type cli          # CLI command
-npx pikku new wiring myRoute --type trigger      # Event trigger
+bunx pikku new wiring myRoute                     # Default: http
+bunx pikku new wiring myRoute --type channel      # WebSocket channel
+bunx pikku new wiring myRoute --type scheduler    # Cron job
+bunx pikku new wiring myRoute --type queue        # Queue worker
+bunx pikku new wiring myRoute --type mcp          # MCP resource
+bunx pikku new wiring myRoute --type cli          # CLI command
+bunx pikku new wiring myRoute --type trigger      # Event trigger
 
 # Middleware & Permissions
-npx pikku new middleware myAuth                   # Default: simple
-npx pikku new middleware myAuth --type factory    # Factory pattern
-npx pikku new permission myGuard                  # Default: simple
-npx pikku new permission myGuard --type factory   # Factory pattern
+bunx pikku new middleware myAuth                   # Default: simple
+bunx pikku new middleware myAuth --type factory    # Factory pattern
+bunx pikku new permission myGuard                  # Default: simple
+bunx pikku new permission myGuard --type factory   # Factory pattern
 
 # Addons
-npx pikku new addon my-integration
-npx pikku new addon my-integration --secret       # Include secret schema
-npx pikku new addon my-integration --variable     # Include variable definition
-npx pikku new addon my-integration --oauth        # OAuth2 credential + API service
-npx pikku new addon my-integration --credential apikey  # Per-user credential (apikey, bearer, or oauth2)
-npx pikku new addon my-integration --openapi ./spec.yaml  # Generate from OpenAPI spec
-npx pikku new addon my-integration --auth-config auth.json  # Override the spec's auth
-npx pikku new addon my-integration --mcp          # Expose functions as MCP tools
-npx pikku new addon my-integration --camel-case   # Convert snake_case to camelCase in schemas
+bunx pikku new addon my-integration
+bunx pikku new addon my-integration --secret       # Include secret schema
+bunx pikku new addon my-integration --variable     # Include variable definition
+bunx pikku new addon my-integration --oauth        # OAuth2 credential + API service
+bunx pikku new addon my-integration --credential apikey  # Per-user credential (apikey, bearer, or oauth2)
+bunx pikku new addon my-integration --openapi ./spec.yaml  # Generate from OpenAPI spec
+bunx pikku new addon my-integration --auth-config auth.json  # Override the spec's auth
+bunx pikku new addon my-integration --mcp          # Expose functions as MCP tools
+bunx pikku new addon my-integration --camel-case   # Convert snake_case to camelCase in schemas
 ```
 
 `new addon` also takes `--display-name`, `--description`, `--category` (default `General`), `--dir/-d` to choose where the package lands, `--no-test` to skip the test harness, and `--no-build` to skip install + build. The package is created at `<scaffold.addonDir>/addon-<name>` (default: the current working directory).
@@ -166,14 +149,14 @@ npx pikku new addon my-integration --camel-case   # Convert snake_case to camelC
 Every app command lives here. An app is an entry in [`frontends`](/docs/pikku-cli/configuration#frontends).
 
 ```bash
-npx pikku app new admin --serves staff --virtual-users manager   # a second frontend, from the starter template
-npx pikku app list                                          # every app, where it lives, how it ships
+bunx pikku app new admin --serves staff --virtual-users manager   # a second frontend, from the starter template
+bunx pikku app list                                          # every app, where it lives, how it ships
 
-npx pikku app native init admin                  # package it as a desktop/mobile app
-npx pikku app native init admin --android --plugins store,biometric
-npx pikku app native add admin haptics           # add native plugins
-npx pikku app native upgrade admin               # re-apply the config to the project
-npx pikku app native check [name]                # compare native projects with the config, and apps with each other
+bunx pikku app native init admin                  # package it as a desktop/mobile app
+bunx pikku app native init admin --android --plugins store,biometric
+bunx pikku app native add admin haptics           # add native plugins
+bunx pikku app native upgrade admin               # re-apply the config to the project
+bunx pikku app native check [name]                # compare native projects with the config, and apps with each other
 ```
 
 `app new <slug>` requires `--serves <group>` and `--virtual-users <ids>`, and takes `--template`, `--primary` and `--install` (default on). `app list` shows each app's directory, kind, who it serves, and for native apps the identifier, platforms, mode (`bundle`, `url`, `sidecar`) and plugins.
@@ -185,14 +168,14 @@ npx pikku app native check [name]                # compare native projects with 
 Enable Pikku features by setting `scaffold.<feature> = true` in `pikku.config.json`:
 
 ```bash
-npx pikku enable rpc          # Enable public RPC endpoint
-npx pikku enable scenarios    # Enable scenario instrumentation functions
-npx pikku enable agent        # Enable public agent endpoints
-npx pikku enable workflow     # Enable workflow workers
-npx pikku enable events       # Enable the realtime events channel + SSE stream
-npx pikku enable mesh-rpc     # Enable the mesh RPC queue worker + HTTP endpoint
-npx pikku enable remote-jobs  # Enable the remote job inbox routes
-npx pikku enable webhook      # Enable the outgoing webhook delivery queue worker
+bunx pikku enable rpc          # Enable public RPC endpoint
+bunx pikku enable scenarios    # Enable scenario instrumentation functions
+bunx pikku enable agent        # Enable public agent endpoints
+bunx pikku enable workflow     # Enable workflow workers
+bunx pikku enable events       # Enable the realtime events channel + SSE stream
+bunx pikku enable mesh-rpc     # Enable the mesh RPC queue worker + HTTP endpoint
+bunx pikku enable remote-jobs  # Enable the remote job inbox routes
+bunx pikku enable webhook      # Enable the outgoing webhook delivery queue worker
 ```
 
 Authentication is not part of the scaffold flag: it is declared on the function, its wiring, its scopes and its addon, and enforced there on every call.
@@ -202,10 +185,10 @@ Authentication is not part of the scaffold flag: it is declared on the function,
 Manage function contract versioning. Tracks input/output schema hashes to detect breaking changes.
 
 ```bash
-npx pikku versions init      # Initialize version manifest (versions.pikku.json)
-npx pikku versions init --force  # Overwrite existing manifest
-npx pikku versions check     # Validate contracts against manifest
-npx pikku versions update    # Update manifest with current hashes
+bunx pikku versions init      # Initialize version manifest (versions.pikku.json)
+bunx pikku versions init --force  # Overwrite existing manifest
+bunx pikku versions check     # Validate contracts against manifest
+bunx pikku versions update    # Update manifest with current hashes
 ```
 
 ### `pikku deploy`
@@ -213,16 +196,16 @@ npx pikku versions update    # Update manifest with current hashes
 Deploy your Pikku project to cloud infrastructure.
 
 ```bash
-npx pikku deploy plan                    # Show what will be created/updated/deleted
-npx pikku deploy plan --provider serverless  # Use a configured provider (default: cloudflare)
-npx pikku deploy apply                   # Execute the deployment
-npx pikku deploy apply --from-plan       # Deploy from existing plan output
-npx pikku deploy info                    # Show current deployment state
+bunx pikku deploy plan                    # Show what will be created/updated/deleted
+bunx pikku deploy plan --provider serverless  # Use a configured provider (default: standalone)
+bunx pikku deploy apply                   # Execute the deployment
+bunx pikku deploy apply --from-plan       # Deploy from existing plan output
+bunx pikku deploy info                    # Show current deployment state
 ```
 
-`plan` and `apply` accept `--provider/-p` (default: `cloudflare`), `--runtime node|bun` for the standalone provider (bundle.js vs compiled executable, default `node`), and `--result-file <path>` to write a structured JSON result. A standalone `--runtime bun` apply also installs the compiled binary into every native app with `native.bundleServer` set, as `src-tauri/binaries/<name>-<target triple>`. The trigger is the config, not a flag; there is no `--desktop` option. `info` takes `--provider`.
+`plan` and `apply` accept `--provider/-p` (default: `deploy.provider`, else `standalone`), `--backend <name>`, `--runtime bun` for the standalone provider (which compiles an executable; any other value is refused), and `--result-file <path>` to write a structured JSON result. A standalone apply also installs the compiled binary into every native app with `native.bundleServer` set, as `src-tauri/binaries/<name>-<target triple>`. The trigger is the config, not a flag; there is no `--desktop` option. `info` takes `--provider`.
 
-**Providers:** `cloudflare` (default), `serverless`, `azure`, `standalone` — extendable via the `deploy.providers` map in `pikku.config.json`
+**Providers:** `standalone` (default), `cloudflare`, `serverless`, `azure` — extendable via the `deploy.providers` map in `pikku.config.json`
 
 The deploy pipeline builds your project, tree-shakes per deployment unit, and provisions infrastructure (workers, queues, cron triggers, secrets) through the provider API.
 
@@ -231,13 +214,13 @@ The deploy pipeline builds your project, tree-shakes per deployment unit, and pr
 Inspect your Pikku project (for a person to read; use `pikku meta` when tooling consumes the output):
 
 ```bash
-npx pikku info                           # List all functions (default)
-npx pikku info functions                 # List all registered functions
-npx pikku info functions --verbose       # Include type, middleware, and file
-npx pikku info tags                      # List all tags with associated functions, middleware, and permissions
-npx pikku info middleware                # List all middleware definitions
-npx pikku info permissions               # List all permission definitions
-npx pikku info --limit 100               # Show more rows (default: 50)
+bunx pikku info                           # List all functions (default)
+bunx pikku info functions                 # List all registered functions
+bunx pikku info functions --verbose       # Include type, middleware, and file
+bunx pikku info tags                      # List all tags with associated functions, middleware, and permissions
+bunx pikku info middleware                # List all middleware definitions
+bunx pikku info permissions               # List all permission definitions
+bunx pikku info --limit 100               # Show more rows (default: 50)
 ```
 
 `--limit` and `--verbose` work on the subcommands too.
@@ -250,12 +233,12 @@ the CLI is built and shipped inside it, so what you get back is the version you
 actually have rather than whatever the docs last said.
 
 ```bash
-npx pikku doc              # the index: every door, grouped by build step
-npx pikku doc http         # one door: what it exports, and how
-npx pikku doc wireHTTP     # one export: signature, config keys, examples
-npx pikku doc http queue   # several at once, in one call
-npx pikku doc --ai         # the same, plus the skill to load for each door
-npx pikku doc --addon      # the addon surface instead of the application one
+bunx pikku doc              # the index: every door, grouped by build step
+bunx pikku doc http         # one door: what it exports, and how
+bunx pikku doc wireHTTP     # one export: signature, config keys, examples
+bunx pikku doc http queue   # several at once, in one call
+bunx pikku doc --ai         # the same, plus the skill to load for each door
+bunx pikku doc --addon      # the addon surface instead of the application one
 ```
 
 `--ai` is the one to point a coding agent at: it names the skill that teaches each
@@ -269,15 +252,15 @@ The same content is published as the [SDK explorer](/api).
 Local development database commands.
 
 ```bash
-npx pikku db migrate    # Apply pending SQL migrations and regenerate db/schema.gen.ts
-npx pikku db generate   # Generate SQL migrations from detected schema changes
-npx pikku db check      # Report how the configured database differs from the schema its migrations define
-npx pikku db baseline   # Record pending migrations as applied, for a database that already has what they describe
-npx pikku db codegen    # Regenerate db/schema.gen.ts and db/zod.gen.ts, without connecting to a database
-npx pikku db export     # Publish this package's schema for addon consumers
-npx pikku db reset      # Wipe and recreate the dev database (migrate + seed)
-npx pikku db reset --no-seed  # Migrate only, leaving the database empty
-npx pikku db audit      # Report column classifications and flag columns with no anonymize strategy
+bunx pikku db migrate    # Apply pending SQL migrations and regenerate db/schema.gen.ts
+bunx pikku db generate   # Generate SQL migrations from detected schema changes
+bunx pikku db check      # Report how the configured database differs from the schema its migrations define
+bunx pikku db baseline   # Record pending migrations as applied, for a database that already has what they describe
+bunx pikku db codegen    # Regenerate db/schema.gen.ts and db/zod.gen.ts, without connecting to a database
+bunx pikku db export     # Publish this package's schema for addon consumers
+bunx pikku db reset      # Wipe and recreate the dev database (migrate + seed)
+bunx pikku db reset --no-seed  # Migrate only, leaving the database empty
+bunx pikku db audit      # Report column classifications and flag columns with no anonymize strategy
 ```
 
 `db export` is run from an addon's build, not an application's — see [Shipping Database Tables](/docs/addon/database).
@@ -287,8 +270,8 @@ npx pikku db audit      # Report column classifications and flag columns with no
 Compile a TypeScript entrypoint to a self-contained native binary via `bun build --compile`. Configure `binary.entrypoint`, `binary.output`, and `binary.targets` in `pikku.config.json`.
 
 ```bash
-npx pikku binary
-npx pikku binary --compile-target bun-linux-x64
+bunx pikku binary
+bunx pikku binary --compile-target bun-linux-x64
 ```
 
 ### `pikku skills`
@@ -296,14 +279,13 @@ npx pikku binary --compile-target bun-linux-x64
 Install bundled agent skills (Claude Code, opencode, pi; Codex/Gemini coming soon).
 
 ```bash
-npx pikku skills list                 # List bundled skills and which are installed
-npx pikku skills install              # Copy bundled skills into the project
-npx pikku skills install --agent opencode  # Target an agent (default: claude)
-npx pikku skills install --only pikku-wiring,pikku-http
-npx pikku skills install --core       # Only skills tagged installGroups: [core]
-npx pikku skills install --fabric     # Only skills tagged installGroups: [fabric]
-npx pikku skills install --client     # Only skills tagged installGroups: [client]
-npx pikku skills install --update     # Overwrite existing skills
+bunx pikku skills list                 # List bundled skills and which are installed
+bunx pikku skills install              # Copy bundled skills into the project
+bunx pikku skills install --agent opencode  # Target an agent (default: claude)
+bunx pikku skills install --only pikku-wiring,pikku-http
+bunx pikku skills install --core       # Only skills tagged installGroups: [core]
+bunx pikku skills install --client     # Only skills tagged installGroups: [client]
+bunx pikku skills install --update     # Overwrite existing skills
 ```
 
 When the target agent dispatches subagents, `--agent pi` also projects one agent
@@ -313,9 +295,9 @@ post-condition to judge, and an agent whose acceptance is nothing is a subagent
 sent to read what its caller could have read itself.
 
 ```bash
-npx pikku skills install --agent pi --agent-dir ~/.pi/agents
-npx pikku skills install --agent pi --agent-skill-dir .agents/skills
-npx pikku skills install --agent pi --agent-extensions guard,model-router
+bunx pikku skills install --agent pi --agent-dir ~/.pi/agents
+bunx pikku skills install --agent pi --agent-skill-dir .agents/skills
+bunx pikku skills install --agent pi --agent-extensions guard,model-router
 ```
 
 `--agent-dir` writes the projected agents somewhere other than beside the skills,
@@ -333,23 +315,23 @@ checkout needs neither.
 Inspect project metadata in machine-readable form (for planners and tooling).
 
 ```bash
-npx pikku meta context     # Bulk project context in one call
-npx pikku meta clients     # Frontend-targeted metadata (exposed RPCs, workflows, channels)
-npx pikku meta apply ops.json  # Apply a batch of edits to your own source, all-or-nothing (or via stdin)
+bunx pikku meta context     # Bulk project context in one call
+bunx pikku meta clients     # Frontend-targeted metadata (exposed RPCs, workflows, channels)
+bunx pikku meta apply ops.json  # Apply a batch of edits to your own source, all-or-nothing (or via stdin)
 
-npx pikku meta functions list
-npx pikku meta functions get myFunction
-npx pikku meta schemas list
-npx pikku meta schemas get mySchema
-npx pikku meta workflows list
-npx pikku meta workflows get myWorkflow
-npx pikku meta middleware list
-npx pikku meta middleware get myMiddleware
-npx pikku meta permissions list
-npx pikku meta permissions get myPermission
-npx pikku meta wires list
-npx pikku meta wires http        # also: scheduler, queue, channel, trigger
-npx pikku meta wires get http
+bunx pikku meta functions list
+bunx pikku meta functions get myFunction
+bunx pikku meta schemas list
+bunx pikku meta schemas get mySchema
+bunx pikku meta workflows list
+bunx pikku meta workflows get myWorkflow
+bunx pikku meta middleware list
+bunx pikku meta middleware get myMiddleware
+bunx pikku meta permissions list
+bunx pikku meta permissions get myPermission
+bunx pikku meta wires list
+bunx pikku meta wires http        # also: scheduler, queue, channel, trigger
+bunx pikku meta wires get http
 ```
 
 ### `pikku emails`
@@ -357,9 +339,9 @@ npx pikku meta wires get http
 Typed email template generation.
 
 ```bash
-npx pikku emails init       # Scaffold emailTemplatesDir with starter locales, theme, partials
-npx pikku emails init --force  # Overwrite an existing email scaffold
-npx pikku emails generate   # Generate typed email renderers and metadata
+bunx pikku emails init       # Scaffold emailTemplatesDir with starter locales, theme, partials
+bunx pikku emails init --force  # Overwrite an existing email scaffold
+bunx pikku emails generate   # Generate typed email renderers and metadata
 ```
 
 Requires `emailTemplatesDir` in `pikku.config.json` (`emails init` writes it for you).
@@ -369,18 +351,18 @@ Requires `emailTemplatesDir` in `pikku.config.json` (`emails init` writes it for
 Run and inspect scenarios (`pikkuScenario`) against a configured environment. Environments live under `environments` in `pikku.config.json`; virtual users sign in with a statement signed by the key `pikku dev` created, or by `VIRTUAL_USER_SIGNING_KEY` for a deployed stage.
 
 ```bash
-npx pikku scenario list                    # List scenarios with names and descriptions
-npx pikku scenario run staging             # Run all scenarios against the staging environment
-npx pikku scenario run staging --flows onboarding,checkout
-npx pikku scenario run staging --features checkout
-npx pikku scenario run staging --tags smoke
-npx pikku scenario run staging --exclude-tags slow
-npx pikku scenario run staging --run browser   # Drive each virtual user through 'browser', 'cli', or 'default'
-npx pikku scenario run staging --strict        # Fail a `then` with no witness for --run
-npx pikku scenario run local --spawn --keep-alive  # Start `pikku dev` for the run
-npx pikku scenario run local --coverage        # Per-scenario server coverage (target must run with --coverage)
-npx pikku scenario run staging --trace --screenshots --video all
-npx pikku scenario run staging --api-url https://sandbox.example.com --app-url https://app.example.com
+bunx pikku scenario list                    # List scenarios with names and descriptions
+bunx pikku scenario run staging             # Run all scenarios against the staging environment
+bunx pikku scenario run staging --flows onboarding,checkout
+bunx pikku scenario run staging --features checkout
+bunx pikku scenario run staging --tags smoke
+bunx pikku scenario run staging --exclude-tags slow
+bunx pikku scenario run staging --run browser   # Drive each virtual user through 'browser', 'cli', or 'default'
+bunx pikku scenario run staging --strict        # Fail a `then` with no witness for --run
+bunx pikku scenario run local --spawn --keep-alive  # Start `pikku dev` for the run
+bunx pikku scenario run local --coverage        # Per-scenario server coverage (target must run with --coverage)
+bunx pikku scenario run staging --trace --screenshots --video all
+bunx pikku scenario run staging --api-url https://sandbox.example.com --app-url https://app.example.com
 ```
 
 `--video` takes `failed` (the default), `all`, or `off`. `--api-url` and `--app-url` override the environment for one run; `--app-url` also accepts `<app>=<url>` pairs for products whose virtual users sign into different frontends.
@@ -388,11 +370,11 @@ npx pikku scenario run staging --api-url https://sandbox.example.com --app-url h
 `pikku scenario guide` writes the user guide your suite already contains, as markdown: each page's editorial prose merged with the steps and screenshots the latest run recorded.
 
 ```bash
-npx pikku scenario guide
-npx pikku scenario guide --docs docs --output out/guide   # defaults: docs, <outDir>/guide
-npx pikku scenario guide --run-id <id>                    # build from a specific run
-npx pikku scenario guide --allow-undocumented             # report undocumented features instead of failing
-npx pikku scenario guide --artifact-base /docs/_media/    # prefix for figure paths
+bunx pikku scenario guide
+bunx pikku scenario guide --docs docs --output out/guide   # defaults: docs, .pikku/guide
+bunx pikku scenario guide --run-id <id>                    # build from a specific run
+bunx pikku scenario guide --allow-undocumented             # report undocumented features instead of failing
+bunx pikku scenario guide --artifact-base /docs/_media/    # prefix for figure paths
 ```
 
 ### `pikku examples`
@@ -400,11 +382,11 @@ npx pikku scenario guide --artifact-base /docs/_media/    # prefix for figure pa
 Worked examples of the things that are easy to get wrong and hard to discover. Read one, or write it into your project already renamed onto your own entity.
 
 ```bash
-npx pikku examples list                    # Every example, with what it's for
-npx pikku examples list --group scenario   # Only names starting with this (-g)
-npx pikku examples show <name> --entity Order   # Print one, renamed onto your entity (-n, -e)
-npx pikku examples add --name <name> --entity Order   # Write it into this project
-npx pikku examples add --name <name> --app web        # --app / -a: which frontend a screen belongs to
+bunx pikku examples list                    # Every example, with what it's for
+bunx pikku examples list --group scenario   # Only names starting with this (-g)
+bunx pikku examples show <name> --entity Order   # Print one, renamed onto your entity (-n, -e)
+bunx pikku examples add --name <name> --entity Order   # Write it into this project
+bunx pikku examples add --name <name> --app web        # --app / -a: which frontend a screen belongs to
 ```
 
 ### `pikku virtual-user`
@@ -412,23 +394,23 @@ npx pikku examples add --name <name> --app web        # --app / -a: which fronte
 The people this app is for, and running one against a real stage. Virtual users are declared in code with `defineVirtualUsers`; `run` and `rpc` sign in with the key `pikku dev` created, or `VIRTUAL_USER_SIGNING_KEY` for a deployed stage.
 
 ```bash
-npx pikku virtual-user list
-npx pikku virtual-user run staging susan            # Sign in as a virtual user and work the API in character
-npx pikku virtual-user run staging susan --disposition careless --goals "find a cheaper plan"
-npx pikku virtual-user run staging susan --model openai/gpt-5-mini --out run.json
-npx pikku virtual-user sync staging                 # Report which virtual users an environment will provision
-npx pikku virtual-user rpc getOrder --as susan      # Call one RPC as a virtual user (--data, --environment, --api-url)
+bunx pikku virtual-user list
+bunx pikku virtual-user run staging susan            # Sign in as a virtual user and work the API in character
+bunx pikku virtual-user run staging susan --disposition careless --goals "find a cheaper plan"
+bunx pikku virtual-user run staging susan --model openai/gpt-5-mini --out run.json
+bunx pikku virtual-user sync staging                 # Report which virtual users an environment will provision
+bunx pikku virtual-user rpc getOrder --as susan      # Call one RPC as a virtual user (--data, --environment, --api-url)
 ```
 
-`virtual-user run` also takes `--steps` (default 40), `--mutations`, `--duration 30m`, `--seed`, `--allow-approval`, `--skip-role-check`, and `--api-url`.
+`virtual-user run` also takes `--steps` (default 40), `--mutations`, `--duration 30m`, `--seed`, `--skip-role-check`, and `--api-url`.
 
 ### `pikku audit`
 
 Audit dependencies for security advisories (always) and available updates (`--outdated`); writes `.pikku/audit.json`.
 
 ```bash
-npx pikku audit
-npx pikku audit --outdated
+bunx pikku audit
+bunx pikku audit --outdated
 ```
 
 ### `pikku validate`
@@ -436,7 +418,7 @@ npx pikku audit --outdated
 Run every check that applies to this project — app structure, and the published file set of any addon it contains.
 
 ```bash
-npx pikku validate
+bunx pikku validate
 ```
 
 ### `pikku dist`
@@ -444,8 +426,8 @@ npx pikku validate
 Copy the generated files `tsc` cannot emit — the `.gen.json` meta and hand-authored `.d.ts` — into the build output. Run it after `tsc`, as a package's build script.
 
 ```bash
-npx pikku dist
-npx pikku dist --dist-dir dist/server  # Defaults to the tsconfig's compilerOptions.outDir
+bunx pikku dist
+bunx pikku dist --dist-dir dist/server  # Defaults to the tsconfig's compilerOptions.outDir
 ```
 
 ### `pikku update`
@@ -453,21 +435,23 @@ npx pikku dist --dist-dir dist/server  # Defaults to the tsconfig's compilerOpti
 Report which `@pikku/*` dependencies can be updated, and the peers those updates need. Reports only, until you pass `--update`.
 
 ```bash
-npx pikku update            # report only
-npx pikku update --update   # actually write the new versions
+bunx pikku update            # report only
+bunx pikku update --update   # actually write the new versions
 ```
 
 `--update-peers` also writes the ranges unsatisfied peers require (implies `--update`), `--no-install` leaves `node_modules` alone, `--tag` picks a dist-tag (default `latest`), and `--registry` overrides the registry to read versions from.
 
-### `pikku semver`
+### `pikku release`
 
-Derive a release's semver by comparing this build's surface against a deployed one, and write `.pikku/changes.gen.json`. Pass `--emit` to produce this build's snapshot instead of comparing it — publish that to serve as the next baseline.
+Derive a release's semver from your API surface. `release diff` compares this build against the last release and writes `.pikku/changes.gen.json`.
 
 ```bash
-npx pikku semver                      # compare against the deployed baseline
-npx pikku semver --against ./old-pikku  # baseline: a .pikku dir, a snapshot file, or a URL
-npx pikku semver --fail-on minor      # exit non-zero at or above this level
-npx pikku semver --emit --out surface.json   # publish a new baseline
+bunx pikku release init                           # write pikku.surface.json and CHANGELOG.md, the first baseline
+bunx pikku release diff                           # compare against pikku.surface.json
+bunx pikku release diff --against ./old-pikku     # baseline: a .pikku dir, a snapshot file, or a URL
+bunx pikku release diff --fail-on minor           # exit non-zero at or above this level
+bunx pikku release snapshot --out surface.json    # write this build's snapshot
+bunx pikku release prepare                        # bump package.json and write the changelog and snapshot
 ```
 
 ### `pikku scopes` / `pikku roles`
@@ -475,10 +459,10 @@ npx pikku semver --emit --out surface.json   # publish a new baseline
 Inspect and maintain the authorization scopes declared with `defineScope` and the roles declared with `defineSystemRole`.
 
 ```bash
-npx pikku scopes audit    # Report scopes in the database no longer declared in code, and the roles holding them
-npx pikku scopes prune    # Remove them — reports first, deletes with --yes
-npx pikku roles audit     # Report system roles in the database no longer declared in code, and how many people hold them
-npx pikku roles prune --yes
+bunx pikku scopes audit    # Report scopes in the database no longer declared in code, and the roles holding them
+bunx pikku scopes prune    # Remove them — reports first, deletes with --yes
+bunx pikku roles audit     # Report system roles in the database no longer declared in code, and how many people hold them
+bunx pikku roles prune --yes
 ```
 
 ### `pikku examples`
@@ -486,10 +470,10 @@ npx pikku roles prune --yes
 Worked examples of the things that are easy to get wrong and hard to discover. Read one, or write it straight into your project, already named for your own entity.
 
 ```bash
-npx pikku examples list                       # Every example, with what each one is for
-npx pikku examples list --group scenario      # Only the examples whose name starts with "scenario"
-npx pikku examples show -n <name> -e <entity> # Print one example, renamed onto your entity
-npx pikku examples add -n <name> -e <entity>  # Write it into this project
+bunx pikku examples list                       # Every example, with what each one is for
+bunx pikku examples list --group scenario      # Only the examples whose name starts with "scenario"
+bunx pikku examples show -n <name> -e <entity> # Print one example, renamed onto your entity
+bunx pikku examples add -n <name> -e <entity>  # Write it into this project
 ```
 
 `--entity` (`-e`) is the domain symbol the example's own entity is renamed onto, so a recipe written about an `order` comes out about your `invoice`. `show` prints it along with everything the recipe says about itself. `add` writes it into the project, or says what is in the way and writes nothing. In a project with more than one frontend, `--app` (`-a`) picks which one a screen belongs to.
@@ -501,11 +485,11 @@ Inspect and maintain the knowledge base — what this app is, in the language it
 The knowledge base is the `knowledge/` folder at your repo root: markdown notes (slices, entities, decisions, questions...) about what the app *means*, for whoever picks the project up next, human or agent. Pikku already knows every function, route and table from the generated meta, so the notes cover what a generator can't derive: why a rule was chosen, what it rules out, what's still unanswered. A note's `resource:` frontmatter (`func:revokeGrant, table:grant`) points at the code it's about, and each section keeps an `index.md` listing its notes. These commands keep all that honest. The layout, note fields and section meanings are in [Knowledge Base](/docs/core-features/knowledge).
 
 ```bash
-npx pikku knowledge validate        # Check the knowledge base against the app-project profile
-npx pikku knowledge index           # Refresh every index.md to list the notes actually in it
-npx pikku knowledge index --check   # Report stale indexes without writing — a CI gate
-npx pikku knowledge gaps            # List notes no change builds yet
-npx pikku knowledge plan <...>      # A changeset's technical plan (below)
+bunx pikku knowledge validate        # Check the knowledge base against the app-project profile
+bunx pikku knowledge index           # Refresh every index.md to list the notes actually in it
+bunx pikku knowledge index --check   # Report stale indexes without writing — a CI gate
+bunx pikku knowledge gaps            # List notes no change builds yet
+bunx pikku knowledge plan <...>      # A changeset's technical plan (below)
 ```
 
 | Subcommand | What it does | Options |
@@ -519,7 +503,7 @@ All of them also take the global options (`--config/-c`, `--log-level/-l`, `--ou
 
 **Exit codes.**
 
-- `validate` exits `1` when it finds an error (the base contradicts itself). Warnings alone don't fail it. The orphans are reported as a single `PKU960` warning ("N things in the code that no note describes"), so `npx pikku knowledge validate --fail-on-warn` is how you make missing coverage fail a pipeline. Without it, orphans are just printed (the first ten, then "and N more").
+- `validate` exits `1` when it finds an error (the base contradicts itself). Warnings alone don't fail it. The orphans are reported as a single `PKU960` warning ("N things in the code that no note describes"), so `bunx pikku knowledge validate --fail-on-warn` is how you make missing coverage fail a pipeline. Without it, orphans are just printed (the first ten, then "and N more").
 - `index --check` exits `1` if any index is stale and prints which files; plain `index` writes them and exits `0`.
 - `gaps` only reports. It reads the project's changes (the same store `pikku changes` uses), so it needs a project context to run.
 
@@ -528,12 +512,12 @@ All of them also take the global options (`--config/-c`, `--log-level/-l`, `--ou
 A changeset's technical plan — the shape of the work, checked before it is built rather than after.
 
 ```bash
-npx pikku knowledge plan schema                          # Print the plan schema
-npx pikku knowledge plan show <changeset>                # Print a changeset's plan
-npx pikku knowledge plan show <changeset> --for-build    # Render it as the ordered list of work
-npx pikku knowledge plan progress <changeset>            # What the changeset still owes its plan
-npx pikku knowledge plan set <changeset> <file>          # Validate a plan and write it
-npx pikku knowledge plan defer <changeset> <item> --reason "..."  # Move an item to the next pass
+bunx pikku knowledge plan schema                          # Print the plan schema
+bunx pikku knowledge plan show <changeset>                # Print a changeset's plan
+bunx pikku knowledge plan show <changeset> --for-build    # Render it as the ordered list of work
+bunx pikku knowledge plan progress <changeset>            # What the changeset still owes its plan
+bunx pikku knowledge plan set <changeset> <file>          # Validate a plan and write it
+bunx pikku knowledge plan defer <changeset> <item> --reason "..."  # Move an item to the next pass
 ```
 
 | Subcommand | Arguments | Options | What it does |
@@ -551,8 +535,8 @@ Exit codes: `progress` exits `1` until the plan's first pass is built, which is 
 Import workflows from other systems.
 
 ```bash
-npx pikku import n8n <file>          # A single export, an export array, or a directory of exports
-npx pikku import n8n workflow.json --out src/workflows
+bunx pikku import n8n <file>          # A single export, an export array, or a directory of exports
+bunx pikku import n8n workflow.json --out src/workflows
 ```
 
 ### `pikku login` / `pikku logout` / `pikku whoami`
@@ -560,71 +544,78 @@ npx pikku import n8n workflow.json --out src/workflows
 Authenticate the CLI against a Pikku server (device-authorization flow). Used by commands that talk to a running server.
 
 ```bash
-npx pikku login                          # Default: http://localhost:3000
-npx pikku login --url https://api.example.com
-npx pikku login --client-id my-agent --scope "openid profile" --auth-path /auth
-npx pikku login --no-open                # Don't open the verification URL in a browser
-npx pikku whoami                         # Show the current CLI session
-npx pikku whoami --url https://api.example.com
-npx pikku logout                         # Remove a stored CLI session
-npx pikku logout --url https://api.example.com
+bunx pikku login                          # Default: http://localhost:3000
+bunx pikku login --url https://api.example.com
+bunx pikku login --client-id my-agent --scope "openid profile" --auth-path /auth
+bunx pikku login --no-open                # Don't open the verification URL in a browser
+bunx pikku whoami                         # Show the current CLI session
+bunx pikku whoami --url https://api.example.com
+bunx pikku logout                         # Remove a stored CLI session
+bunx pikku logout --url https://api.example.com
 ```
 
-### `pikku fabric`
+### `pikku cloud`
 
-The PikkuFabric command group. Most commands take `--branch/-b` to pick the stage and `--api-url` to override the fabric-api URL for one call; `--json` gives machine-readable output where noted. [Deploying with Fabric](/docs/deploy/fabric) covers the workflow; this is the command map.
+The Pikku Studio Cloud command group. [Deploying with Pikku Studio](/docs/deploy/pikku-studio) covers the workflow; this is a map of the main commands. Stage commands pick the stage with `--branch/-b`. `PIKKUSTUDIO_API_URL` overrides the cloud API URL (`login`, `init`, `link`, `domains` and `addon add`/`publish` also take `--api-url`).
 
 | Command | What it does |
 |---|---|
-| `fabric login` | Authenticate against fabric-api. `--api-key`, `--token`, `--api-url`, `--console-url`, `--no-browser` (just print the link) |
-| `fabric init <repo>` | Adopt an existing git repo as a fabric project. `--name`, `--branch` (default `main`), `--organization`, `--force` (replace `fabric.config.json`), `--api-url` |
-| `fabric link` | Register the current repo as a project and queue an initial deploy. `--github`, `--gitea` (host it on fabric's git server), `--repo-name`, `--organization`, `--api-url` |
-| `fabric validate` | Check the project structure for fabric compatibility, with fix hints. `--skip-typecheck` |
-| `fabric smoke` | Clean-room smoke test in a temp worktree: install, codegen, migrate, check `pikku dev` starts. `--keep-temp`, `--timeout-seconds`, `--startup-timeout-seconds`, `--port` |
-| `fabric status` | Linked project status (active and in-flight deploy) |
-| `fabric projects` | Projects in your organization, with ids (works unlinked) |
-| `fabric deploy apply [branch]` | Build and deploy a branch or production. `--production`, `--ref`, `--deployment-id`, `--detach`, `--auto-approve/-y`, `--allow-destructive`, `--timeout` (seconds, default 900), `--json` |
-| `fabric deploy list` / `units` | Recent deployments / deployed worker units for a branch (`-b`) |
-| `fabric rollback <branch> [target]` | Roll live back to a previous artifact. `--list`, `--dry-run`, `--yes/-y` |
-| `fabric secrets set\|list\|delete\|rotate` | Stage-scoped secrets. `set <name>` takes `--value` (else prompts or reads stdin) and `--force`; `list` takes `--json`; `delete <name>` and `rotate` take `--force` |
-| `fabric variables set\|get <name>` | Stage-scoped variables. `set --value` is read as JSON when it parses; `get --json` |
-| `fabric domains list\|add\|remove` | Custom domains for production. `add <hostname> --target api\|app` (default `api`) |
-| `fabric db schema` | Live stage database schema (`-b`) |
-| `fabric logs` | Stream or fetch logs. `-b`, `--deployment`, `--level`, `--since` (e.g. `15m`), `--follow/-f`, `--json` |
-| `fabric metrics` | Request rate, error rate and latency. `-b`, `--hours` (default 24), `--function`, `--json` |
-| `fabric trace <traceId>` | Every event for one trace. `-b`, `--json` |
-| `fabric errors` | Recent error-level events with trace ids. `-b`, `--function` |
-| `fabric addon verify\|publish [dir]` | Check an addon directory is ready, then publish it to the community registry |
-| `fabric addon add <id>` | Install a registry addon into `addons/` (`--dir` overrides `addons.addonDir`) |
-| `fabric llm key` | Mint or reuse a developer-scoped Fabric AI gateway key. `--shell`, `--env`, `--json` |
-| `fabric report [title]` | Report a finding (something about pikku that cost you time). Takes `--kind product\|harness`, `--expected`, `--actual`, `--repro`, `--workaround`, `--proposal`, `--unresolved`, `--stdin` and more; see `pikku fabric report --help` |
-| `fabric findings list\|flush\|clear` | Findings held locally because they couldn't be sent: list, send, or discard them |
+| `cloud login` | Authenticate against the cloud API. `--api-key`, `--token`, `--api-url`, `--console-url`, `--no-browser` (print the address and code only) |
+| `cloud init <repo>` | Adopt an existing git repo as a cloud project. `--name`, `--branch` (the default branch), `--organization`, `--force` (link even though `pikku.config.json` or the environment already names a project), `--api-url` |
+| `cloud link` | Register the current repo as a project and queue an initial deploy. Writes `cloud.projectId` to `pikku.config.json`. `--github`, `--gitea` (host it on the cloud git server), `--repo-name`, `--organization`, `--api-url` |
+| `cloud status` | Linked project status (active and in-flight deploy) |
+| `cloud projects` | Projects in your organization, with ids (works unlinked) |
+| `cloud deploy apply [branch]` | Build and deploy a branch (default: the current one) or production. `--production`, `--ref`, `--deployment-id`, `--detach`, `--auto-approve/-y`, `--allow-destructive`, `--reset`, `--timeout` (seconds, default 900), `--migrations-base`, `--json`. Exits `2` if the deploy fails, `3` if it is blocked, `4` on timeout |
+| `cloud deploy list` / `units` | Recent deployments / deployed worker units for a branch (`-b`) |
+| `cloud rollback <branch> [target]` | Roll live production back to a previous artifact. Without a target, or with `--list`, it lists the candidates; `--dry-run` only prints what it would do. It does not ask for confirmation |
+| `cloud secrets set\|list\|delete\|rotate` | Stage-scoped secrets. `set <name>` takes `--value` (else prompts or reads stdin); `list` takes `--json`; `delete <name>` asks first unless `--force`; `rotate` requires `--force` |
+| `cloud variables set\|get <name>` | Stage-scoped variables. `set --value` is read as JSON when it parses; `get --json` |
+| `cloud domains list\|add\|remove` | Custom domains for production. `add <hostname> --target api\|app` (default `api`) |
+| `cloud db schema` | Live stage database schema (`-b`) |
+| `cloud logs` | Fetch or follow logs. `-b` (required), `--level`, `--follow/-f`, `--json` |
+| `cloud metrics` | Request, error and latency figures. `-b`, `--hours` (default 24), `--function`, `--json` |
+| `cloud trace <traceId>` | Every event for one trace. `-b`, `--json` |
+| `cloud errors` | Recent error-level events with trace ids. `-b`, `--function` |
+| `cloud addon verify\|publish [dir]` | Check an addon directory is ready / publish it to the community registry (`publish` verifies first) |
+| `cloud addon add <id>` | Copy a registry addon's source into `addons/` (`--dir` picks another directory) |
+| `cloud llm key` | Mint or reuse a developer-scoped AI gateway key. `--shell`, `--env` or `--json` |
 
-#### `pikku fabric changes`
+### `pikku report`
 
-The todo list filed from inside a deployed stage. Read what's open, file what was decided elsewhere, claim a batch, ask what you need to know, and tick items off.
+File a finding: something about Pikku that cost you time. It is kept in `.pikku/findings` and is only sent once you are logged in with `pikku cloud login` and say yes.
+
+A finding needs a title, `--kind product\|harness`, `--model`, `--expected` and `--actual`, plus `--workaround` or `--proposal`, or `--unresolved` with `--tried`. A `harness` finding also needs `--skill`. `--stdin` reads the whole finding as JSON.
+
+With no finding, `pikku report` asks about the ones held from this build; `--consent yes\|no\|always\|never` answers without a prompt.
+
+### `pikku changes`
+
+The project's todo list. Read what's open, file what was decided, claim a batch, ask what you need to know, and tick items off. It is a local queue unless the checkout is linked to a Pikku Studio project; see [the changes queue](/docs/deploy/pikku-studio#the-changes-queue).
 
 ```bash
-npx pikku fabric changes list                         # Open changes, grouped the way they'll be worked
-npx pikku fabric changes show --change-id <id>        # One change with its thread and circled elements
-npx pikku fabric changes file --title "Group totals" --route /checkout
-npx pikku fabric changes claim --change-ids a,b --title "Checkout polish"
-npx pikku fabric changes ask --change-id <id> --question "Reprice them?" --option "Reprice" --option "Leave"
-npx pikku fabric changes shot --change-id <id> --label "Grouped totals" --image shot.png
-npx pikku fabric changes done --change-id <id> --note "Fixed in the totals row"
+bunx pikku changes list                         # Open changes, grouped the way they'll be worked
+bunx pikku changes wait --once                  # Print claimable work, or exit 2 if there is none
+bunx pikku changes show --change-id <id>        # One change with its thread and circled elements
+bunx pikku changes file --title "Group totals" --route /checkout
+bunx pikku changes claim --change-ids a,b --title "Checkout polish"
+bunx pikku changes ask --change-id <id> --question "Reprice them?" --option "Reprice" --option "Leave"
+bunx pikku changes shot --change-id <id> --label "Grouped totals" --image shot.png
+bunx pikku changes done --change-id <id> --note "Fixed in the totals row"
 ```
 
 | Subcommand | Options |
 |---|---|
-| `list` | `--project-id/-p`, `--stage-id`, `--route`, `--group-id`, `--pickup-only`, `--include-done`, `--limit` (default 50, max 200) |
-| `show` | `--change-id` |
-| `file` | `--project-id/-p`, `--stage-id`, `--branch`, `--title/-t`, `--body`, `--body-file`, `--route`, `--locale` |
-| `claim` | `--project-id/-p`, `--group-id`, `--change-ids`, `--title`, `--claimed-by`, `--lease-minutes` (default 30) |
-| `ask` | `--change-id`, `--question/-q`, `--option` (repeatable), `--author-name` |
-| `shot` | `--change-id`, `--label`, `--image` or `--image-base64`, `--content-type`, `--kind option\|evidence` (default `option`), `--author-name` |
-| `done` | `--change-id`, `--branch`, `--head-commit`, `--note`, `--author-name` |
+| `list` | `--project-id/-p`, `--stage-id`, `--route`, `--group-id`, `--pickup-only`, `--include-done`, `--limit` (per column, default 50) |
+| `wait` | `--project-id/-p`, `--route`, `--claim`, `--claimed-by`, `--title`, `--lease-minutes` (default 30), `--interval` (seconds, default 15), `--timeout`, `--once` |
+| `show` | `[changeId]` or `--change-id` |
+| `file` | `--project-id/-p`, `--stage-id`, `--title/-t`, `--plan`, `--body`, `--body-file`, `--route`, `--locale`, `--specialist`, `--depends-on`, `--backlog` (local queue only), `--pages` |
+| `claim` | `--project-id/-p`, `--group-id`, `--change-ids`, `--title`, `--claimed-by`, `--lease-minutes` (default 30), `--creates`, `--alters`, `--reads`, `--needs-plan`, `--worktree` |
+| `ask` | `[changeId]` or `--change-id`, `--question/-q`, `--option` (repeatable), `--author-name` |
+| `reply` | `[changeId]` or `--change-id`, `--message/-m`, `--image`, `--image-label`, `--content-type`, `--author-name`, `--person` (local queue only) |
+| `shot` | `[changeId]` or `--change-id`, `--label`, `--image` or `--image-base64`, `--content-type`, `--kind option\|evidence` (default `option`), `--author-name` |
+| `done` | `[changeId]` or `--change-id`, `--branch`, `--head-commit`, `--note`, `--author-name` |
 
-Every `changes` subcommand also accepts `--api-url`.
+There are also `start`, `backlog`, `ready`, `release`, `merge`, `run` and `next` (which decides what should run next; to wait for work, use `wait`).
 
 ## Global Options
 
@@ -656,51 +647,44 @@ These flags work with any command:
 
 ```bash
 # Run the whole platform locally
-npx pikku dev
+bunx pikku dev
 
 # Or just watch mode with hot reload, no server
-npx pikku watch --hmr
+bunx pikku watch --hmr
 ```
 
 ### CI / Production Build
 
 ```bash
-npx pikku
+bunx pikku
 ```
 
 ### Deploy
 
 ```bash
 # Preview what will change
-npx pikku deploy plan
+bunx pikku deploy plan
 
 # Ship it
-npx pikku deploy apply
+bunx pikku deploy apply
 ```
 
-### Filter by Environment
+### Build One Backend
 
 ```bash
-# Public API only
-npx pikku --tags public --wires http
-
-# Admin service
-npx pikku --tags admin --http-routes /admin
-
-# Background workers
-npx pikku --wires queue,scheduler
+# Declared under "backends" in pikku.config.json, each with its own filter
+bunx pikku all --backend public
+bunx pikku all --backend workers
 ```
 
 ### Monorepo with Shared SDK
 
+Clients are generated at `.pikku/sdk/<backend>/exposed/`. Point an alias at that folder from each frontend, and use `packageMappings` so generated imports use package names:
+
 ```json
 {
-  "clientFiles": {
-    "fetchFile": "packages/sdk/pikku-fetch.gen.ts",
-    "websocketFile": "packages/sdk/pikku-websocket.gen.ts"
-  },
   "packageMappings": {
-    "packages/sdk": "@my-app/sdk"
+    "packages/functions": "@my-app/functions"
   }
 }
 ```

@@ -16,7 +16,7 @@ Source: [`channel.functions.ts`](https://github.com/pikkujs/pikku/blob/main/temp
 
 Source: [`channel.wiring.ts`](https://github.com/pikkujs/pikku/blob/main/templates/functions/src/wirings/channel.wiring.ts)
 
-Clients send action-based messages like `{ action: 'subscribe', topic: 'todo-created' }` to interact with the channel. Pikku automatically:
+Clients send action-based messages to interact with the channel. Pikku automatically:
 - Upgrades HTTP connections to WebSocket
 - Routes messages to your function
 - Validates message data against your types
@@ -131,7 +131,7 @@ The `description` is what a person is shown when asked to approve the call, so w
 
 ## Real-time Pub/Sub with EventHub
 
-The `eventHub` service provides transport-agnostic pub/sub, allowing you to broadcast messages to multiple channels, Server-Sent Events, or any other subscriber. This is especially useful in stateless/serverless environments where you need to coordinate between connections.
+The `eventHub` service broadcasts messages to every channel or Server-Sent Events stream subscribed to a topic.
 
 ### Broadcasting Messages
 
@@ -140,30 +140,14 @@ The `eventHub` service provides transport-agnostic pub/sub, allowing you to broa
 
 ### Subscribing to Topics
 
-Subscribe channels to topics when they connect:
+A client subscribes by calling a `pikkuSubscribeFunc`, which returns the topic to follow after the usual session and permission checks:
 
 ```typescript @snippet wb-channel-room-connect
 ```
 
-### Unsubscribing
+There is nothing to clean up: a channel leaves its topics when it disconnects. A new connection has a new ID, so a client that reconnects subscribes again.
 
-Clean up subscriptions when clients disconnect. The `leaveRoom` function in the snippet above is the disconnect side of the same pair.
-
-:::note
-Pikku automatically unsubscribes all topics when a channel disconnects (since a new channel would have a new ID). This means your application needs to resubscribe when connections are reestablished.
-:::
-
-### EventHub API
-
-The `eventHub` service provides these methods:
-
-- `subscribe(topic, subscriberId)` - Subscribe to a topic
-- `unsubscribe(topic, subscriberId)` - Unsubscribe from a topic
-- `publish(topic, excludeId, payload)` - Publish to all subscribers (optionally exclude one)
-
-EventHub works across all transports - WebSocket channels, Server-Sent Events, and even custom implementations. In stateless environments, it offloads subscription management to a shared service, allowing messages to route correctly even when connections are handled by different function instances.
-
-See the [EventHub API documentation](/docs/api/event-hub) for more details.
+See the [EventHub API documentation](/docs/api/event-hub) for the publish signature and limits.
 
 ## Stateful vs Stateless
 
@@ -183,16 +167,16 @@ Event-driven connections via serverless platforms (AWS API Gateway, Azure Functi
 - Auto-scaling
 - Reduced operational overhead
 
-Use `eventHub` to handle pub/sub in stateless environments - it offloads subscription management to a separate service.
+Lambda and Cloudflare deploys have no `eventHub` yet, so pub/sub needs a server runtime.
 
 ## Real-World Example: Order Status Channel
 
-From the [online shop template](https://github.com/pikkujs/fabric/tree/main/templates/online-shop-template) — a WebSocket channel that streams live order status updates to the browser after checkout.
+From the [online shop template](https://github.com/pikkujs/template-online-shop) — a WebSocket channel that streams live order status updates to the browser after checkout.
 
 ```typescript @snippet orderStatusChannel
 ```
 
-Each function takes an `orderId` and uses the `eventHub` to subscribe (or unsubscribe) the connection's `channel.channelId` to the `order:<orderId>` topic. The client tells the server which order to watch by sending that `orderId`, and anything published to the topic is pushed down the connection. Wire both as actions on a channel with `auth: true` so only logged-in users can subscribe.
+`subscribeToOrder` takes an `orderId` and returns the `order:<orderId>` topic, and anything published to that topic is pushed down the connection. Wire it as an action on a channel with `auth: true` so only logged-in users can subscribe. The `owner` permission means a caller can only follow their own order.
 
 ## Next Steps
 

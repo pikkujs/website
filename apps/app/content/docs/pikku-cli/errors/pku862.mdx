@@ -18,7 +18,7 @@ description: "PKU862: the manifest names a latest version that has no recorded h
   Output schema hash: unknown → e5f6a7b8
 
   Set `version: 3` on the function, then run:
-  npx pikku versions update
+  bunx pikku versions update
 ```
 
 ## What Went Wrong
@@ -36,10 +36,10 @@ Do not raise `version`, whatever the message suggests. Repair the manifest:
 3. Check the result:
 
 ```bash
-npx pikku versions check
+bunx pikku versions check
 ```
 
-If the version was never committed, run `npx pikku versions update` to record it. This records the schemas as your code has them now, so first make sure they are the ones callers use.
+If the version was never committed, run `bunx pikku versions update` to record it. This records the schemas as your code has them now, so first make sure they are the ones callers use.
 
 ## Related
 

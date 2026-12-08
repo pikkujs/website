@@ -16,13 +16,16 @@ Pikku integrates with Next.js App Router, letting you call Pikku functions from 
 Install the runtime package:
 
 ```bash
-npm install @pikku/next @pikku/core
+bun add @pikku/next @pikku/core
 ```
 
 Configure the CLI to generate the Next.js integration files in `pikku.config.json`:
 
 ```json
 {
+  "backends": {
+    "api": { "filter": {} }
+  },
   "clientFiles": {
     "nextBackendFile": "./pikku-next.gen.ts",
     "nextHTTPFile": "./pikku-next-http.gen.ts"
@@ -33,12 +36,12 @@ Configure the CLI to generate the Next.js integration files in `pikku.config.jso
 Then run the CLI:
 
 ```bash
-npx pikku nextjs
+bunx pikku nextjs
 ```
 
 This generates:
 - **`pikku-next.gen.ts`** — a `pikku()` helper for calling functions from server components and server actions, plus `pikkuAPIRequest` for mounting Pikku as an API route
-- **`pikku-next-http.gen.ts`** — a fetch-backed wrapper with the same typed `pikku()` surface (requires `fetchFile` to also be configured)
+- **`pikku-next-http.gen.ts`** — a fetch-backed wrapper with the same typed `pikku()` surface
 
 ## Server-Side Usage
 

@@ -1,0 +1,66 @@
+import type { StoryItem } from '@/components/Story/ScrollStory'
+import type { Limit } from '@/components/Story/Limits'
+
+const SESSIONS = { to: '/docs/core-features/user-sessions', label: 'Read more about auth and sessions' }
+const PERMISSIONS = { to: '/docs/core-features/permission-guards', label: 'Read more about permissions' }
+const SSE = { to: '/docs/wiring/http/server-sent-events', label: 'Read more about server-sent events' }
+const ERRORS = { to: '/docs/core-features/errors', label: 'Read more about errors' }
+const MIDDLEWARE = { to: '/docs/core-features/middleware', label: 'Read more about middleware' }
+
+/** A request, in the order @pikku/core handles it (http-runner fetchData, executeRoute, then function-runner). */
+export const STORY: StoryItem[] = [
+  { name: 'Host', gist: 'Your server hands it over', title: 'Your server hands Pikku the request', text: 'Fetch-style hosts such as Bun, Cloudflare and Next.js pass a web Request. Express, Fastify and uWebSockets pass their own request and response. A trace id is set for the request.', more: { to: '/docs/runtimes', label: 'See the runtimes' } },
+  { name: 'Route match', gist: 'Method and path pick one wiring', title: 'The route is found', text: 'The method and path pick one wiring: POST /orders/o_1/cancel lands on /orders/:orderId/cancel, which the shop wires to cancelOrder. Exact paths are checked before paths with :params. No match is a 404. An OPTIONS request with no route runs your * middleware and gets a 204.', snippet: 'wa-http-route-params', more: { to: '/docs/wiring/http/router', label: 'Read more about routing' } },
+  { name: 'Rate limit', gist: '429 with Retry-After', title: 'Too many requests are turned away', text: 'Requests are counted per route, and per client address when you name the header that carries it. Over the limit, the caller gets a 429 with a Retry-After header. A route can set its own limit, or turn it off.' },
+  { name: 'Headers', gist: 'Checked before anything else runs', title: 'Required headers are checked', text: 'If the route declares a headers schema, the request headers are validated against it first. A missing or malformed header is a 422.' },
+  { name: 'Stream', gist: 'Only for sse: true', title: 'A streaming route opens its stream', text: 'On a GET route with sse: true, the response becomes text/event-stream. Your function gets a channel to send events on, and comment frames keep a quiet stream from timing out.', snippet: 'wa-sse-wiring', more: SSE },
+  { name: 'Middleware and auth', gist: 'Pattern, then route, then function', title: 'Middleware and auth run', text: 'Middleware added for * or a matching route pattern runs first, then the route’s own, then the function’s. A route needs a signed-in user unless it says auth: false, and then it can only point at a sessionless function. The cancel route says auth: true, so a request with no session stops here.', snippet: 'wa-http-global-pattern-middleware', more: SESSIONS },
+  { name: 'Input', gist: 'Params, query and body become one', title: 'Path, query and body become one input', text: 'The body is read by its content type: JSON, text, a form or raw bytes. Path params, query and body are merged into one object, so the orderId from the path arrives as input.orderId. If two of them disagree on a key, the request is a 422. Strings from the path and query are converted to the types your schema expects.', snippet: 'wa-http-data-flow-get' },
+  { name: 'Checks', gist: 'Validation and permissions', title: 'Then it is checked like any call', text: 'From here it is the same pipeline as every other way in. For cancelOrder, the orders:cancel scope is checked, the merged input is validated against its schema, and isOrderOwner runs with the validated orderId in hand.', more: PERMISSIONS },
+  { name: 'Your function', gist: 'With the request and response in reach', title: 'Your function runs', text: 'cancelOrder never touches the request: it reads orderId from its input like it would from a queue or an agent. A function that does need HTTP gets the request and response too, to read headers and cookies or set a status, a header or a cookie.', snippet: 'co-wire-http', main: true },
+  { name: 'Response', gist: 'JSON by default', title: 'The result is sent back', text: 'An object is sent as JSON with a 200, unless your function set another status. A returned web Response is passed through with its status, headers and cookies. A route with returnsJSON: false sends the value as it is.' },
+  { name: 'Errors', gist: 'Thrown errors become status codes', title: 'Errors become status codes', text: 'A thrown error registered with a status becomes that status, with its name, message and an errorId. Anything unregistered is a 500, and in production a 500 hides its message. cancelOrder throws a plain Error for a missing order, so as written that is a 500; register an error class to make it a 404. A stream that fails after it started ends with an error frame instead.', snippet: 'wa-http-custom-error', more: ERRORS },
+]
+
+const ROUTE = 'the route'
+const WHO = 'who gets in'
+const BACK = 'what comes back'
+const GROUP = 'groups of routes'
+const APP = 'app-wide'
+const HOST = 'on the host'
+
+/** wireHTTP and its neighbours (wirings/http/http.types.ts, http-routes.ts, middleware/cors.ts, require-origin.ts). */
+export const PROPERTIES: StoryItem[] = [
+  { group: ROUTE, name: 'method', title: 'Pick the verb', text: 'get, post, put, patch, delete, head or options. A method and a route together address one wiring.', snippet: 'httpSingleRoute' },
+  { group: ROUTE, name: 'route', title: 'Give it a path', text: 'The path it answers on. :name marks a parameter, and every parameter must be a key of the function’s input, or it fails to compile.', snippet: 'wa-http-route-params' },
+  { group: ROUTE, name: 'func', title: 'Point it at a function', text: 'The function to run. On an open route it must be a sessionless function.', snippet: 'wa-http-wiring-config' },
+  { group: ROUTE, name: 'query', title: 'Take some input from the query', text: 'For POST routes. Names the input keys that arrive in the query string instead of the body.' },
+  { group: ROUTE, name: 'sse', title: 'Stream instead of answering once', text: 'GET only. The route always streams server-sent events. To also answer once, wire the same function on a second route.', snippet: 'wa-sse-dual-wiring', more: SSE },
+  { group: ROUTE, name: 'streamProtocol', title: 'Speak the client’s stream format', text: 'pikku by default, or agui for AG-UI clients. It decides how a failed stream reports its error.', snippet: 'wa-sse-stream-protocol' },
+  { group: WHO, name: 'auth', title: 'Open or closed', text: 'Defaults to true: a route needs a session unless it says auth: false.', snippet: 'httpAuthRoute', more: SESSIONS },
+  { group: WHO, name: 'middleware', title: 'Wrap this one route', text: 'Runs after app-wide and pattern middleware, and before the function’s own middleware and permissions.', snippet: 'wa-http-wire-middleware', more: MIDDLEWARE },
+  { group: WHO, name: 'headers', title: 'Require certain headers', text: 'A schema the request headers must pass before anything else runs. A failure is a 422.' },
+  { group: WHO, name: 'rateLimit', title: 'Its own rate limit', text: 'Replaces the function’s limit and the global one for this route. Set it to false to exempt the route.' },
+  { group: BACK, name: 'returnsJSON', title: 'Send it as it is', text: 'Set it to false to send the returned value without JSON-encoding it, for binary or already-encoded bodies.' },
+  { group: BACK, name: 'addError', title: 'Choose your status codes', text: 'Register your own error classes to choose the status and message each one sends.', snippet: 'wa-http-custom-error', more: ERRORS },
+  { group: GROUP, name: 'defineHTTPRoutes', title: 'Declare a group', text: 'Groups routes under a shared basePath, auth, tags and middleware. Nested groups join their base paths and middleware.', snippet: 'wa-http-define-routes', more: { to: '/docs/wiring/http/route-groups', label: 'Read more about route groups' } },
+  { group: GROUP, name: 'wireHTTPRoutes', title: 'Wire them in one call', text: 'Registers a map or array of routes and groups. A route’s own auth wins over its group’s.', snippet: 'wa-http-wire-route-groups' },
+  { group: GROUP, name: 'tags', title: 'Choose what goes in a build', text: 'Filters routes in or out of a build, and shows up in the OpenAPI document. It has no effect at runtime.', snippet: 'ea-http-tags' },
+  { group: APP, name: 'addHTTPMiddleware', title: 'Middleware by pattern', text: '* covers every route and unmatched OPTIONS requests. A pattern such as /admin/* covers what it matches. A path without * matches only that exact path.', snippet: 'wa-http-global-pattern-middleware', more: MIDDLEWARE },
+  { group: APP, name: 'cors', title: 'Cross-origin requests', text: 'Sets CORS headers and answers preflight requests with a 204. It refuses a wildcard origin together with credentials.', snippet: 'co-cors-global', more: { to: '/docs/wiring/http/cors', label: 'Read more about CORS' } },
+  { group: APP, name: 'requireOrigin', title: 'Only from your own site', text: 'Rejects with a 403 unless the Origin header is the app’s own host or one you list.', snippet: 'requireOrigin' },
+  { group: HOST, name: 'maxBodySize', title: 'Cap the body', text: '10 MiB by default when Pikku reads a web Request. A larger body is a 413.' },
+  { group: HOST, name: 'exposeErrors', title: 'See 500 errors in development', text: 'Includes the message and stack of a 500 outside production. In production it is always off.' },
+  { group: HOST, name: 'respondWith404', title: 'Let the host handle the rest', text: 'Set it to false and an unmatched route falls through to your server’s own handlers.' },
+  { group: HOST, name: 'coerceDataFromSchema', title: 'Convert query strings', text: 'On by default. Turns query and path strings into the numbers and booleans your schema asks for.' },
+  { group: HOST, name: 'trustInboundTraceparent', title: 'Continue a caller’s trace', text: 'Off by default, because a client can set the traceparent header.' },
+]
+
+/** Known limits, stated plainly. */
+export const LIMITS: Limit[] = [
+  { text: 'A route with sse: true always streams. To answer the same function once as plain JSON, wire it on a second route.', to: '/docs/wiring/http/server-sent-events' },
+  { text: 'Routes have no permissions setting. Permissions live on the function, so they run however it is called.', to: '/docs/core-features/permission-guards' },
+  { text: 'The built-in sign-in middleware reads HTTP requests only. That suits routes, but other ways in need the caller from somewhere else.', to: '/docs/core-features/user-sessions' },
+  { text: 'Rate limits count per route. To count per client, name the header that carries the client address; there is no default.' },
+  { text: 'The route options timeout and contentType are in the types but nothing reads them at runtime yet.' },
+]

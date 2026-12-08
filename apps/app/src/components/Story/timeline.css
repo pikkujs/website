@@ -1,0 +1,48 @@
+/* The timeline (Timeline): every step on one vertical rail. Scoped under .sh .tl. Tokens only. */
+
+.sh .tl-list { position: relative; margin: 48px 0 0; padding: 0; list-style: none; }
+/* the rail */
+.sh .tl-list::before { content: ''; position: absolute; top: 20px; bottom: 20px; left: 21px; width: 0; border-left: 3px dashed var(--color-clay); opacity: .55; }
+
+.sh .tl-step { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 0 0 56px 64px; scroll-margin-top: calc(var(--nav-h, 64px) + 24px); }
+.sh .tl-step:last-child { padding-bottom: 0; }
+
+.sh .tl-node { position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 44px; height: 44px; font: 600 .95rem var(--font-mono); color: var(--color-claydeep); background: var(--color-card); border: 3px solid var(--color-clay); border-radius: var(--radius-organic); }
+.sh .tl-step.is-fn .tl-node { color: var(--color-card); background: var(--color-clay); box-shadow: 3px 4px 0 var(--color-ink); }
+
+.sh .tl-name { margin: 4px 0 0; font-size: 1.3rem; line-height: 1.1; color: var(--color-claydeep); }
+.sh .tl-title { margin-top: 4px; font-size: 1.875rem; line-height: 1.1; letter-spacing: -0.02em; max-width: 22ch; text-wrap: balance; }
+.sh .tl-text { margin-top: 14px; max-width: 36rem; font-size: 1.0625rem; line-height: 1.65; color: var(--color-ink); text-wrap: pretty; }
+.sh .tl-step.is-fn .tl-title { font-size: 2.25rem; }
+.sh .tl-step > .dk-sheet { min-width: 0; }
+
+@media (min-width: 900px) {
+  .sh .tl-list::before { left: 25px; }
+  .sh .tl-node { width: 52px; height: 52px; }
+  .sh .tl-step { padding-left: 88px; padding-bottom: 72px; }
+  .sh .tl-step.has-code { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; align-items: start; }
+  .sh .tl-step.has-code > .dk-sheet { margin-top: 6px; }
+}
+
+/* a step that holds several things: its heading, then each one in turn */
+.sh .tl-group-h { font-size: 1.875rem; line-height: 1.1; letter-spacing: -0.02em; padding-top: 6px; }
+.sh .tl-parts { display: grid; gap: 36px; margin: 0; padding: 0; list-style: none; }
+.sh .tl-part { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; padding-top: 28px; border-top: 1px solid var(--paper-border); scroll-margin-top: calc(var(--nav-h, 64px) + 24px); }
+.sh .tl-part:first-child { padding-top: 0; border-top: 0; }
+.sh .tl-key { align-self: start; justify-self: start; padding: 3px 10px; font: 600 1rem var(--font-mono); color: var(--color-claydeep); background: var(--color-cloudwash); border-radius: var(--radius-control); }
+.sh .tl-part .tl-title { margin-top: 10px; font-size: 1.5rem; }
+.sh .tl-part > .dk-sheet { min-width: 0; }
+@media (min-width: 900px) {
+  .sh .tl-part.has-code { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; align-items: start; }
+}
+
+/* grouped, not sequenced: no rail, no numbers; each group is a heading with its settings under it */
+.sh .tl-grouped .tl-list::before { display: none; }
+.sh .tl-grouped .tl-step { padding-left: 0; padding-bottom: 64px; gap: 24px; }
+.sh .tl-grouped .tl-group-h { padding: 0 0 10px; border-bottom: 2px dashed var(--paper-border-strong); font-size: 2rem; }
+
+/* a group whose settings carry no code reads as two columns, not one long thin one */
+@media (min-width: 900px) {
+  .sh .tl-grouped .tl-parts:not(:has(.has-code)) { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 48px; }
+  .sh .tl-grouped .tl-parts:not(:has(.has-code)) .tl-part:nth-child(2) { padding-top: 0; border-top: 0; }
+}

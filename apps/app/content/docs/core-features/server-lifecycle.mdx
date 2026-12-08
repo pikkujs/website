@@ -12,7 +12,7 @@ Lifecycle hooks are where that work goes. They run around your server starting a
 
 ## Your First Lifecycle Hook
 
-Export a `pikkuServerLifecycle` from anywhere in your `srcDirectories`:
+Export a `pikkuServerLifecycle` from anywhere in your project:
 
 ```typescript @snippet co-lifecycle-minimal
 ```
@@ -84,7 +84,7 @@ The CLI reads your source with the TypeScript AST and never executes it, so the 
 
 - It must be an exported `const` initialised with a **direct call** to `pikkuServerLifecycle`. A re-export, a conditional, or a factory that returns the object is invisible.
 - **Export exactly one** per project. The filename is free — `src/lifecycle.ts` is the convention.
-- The file must live under a directory listed in `srcDirectories` in your `pikku.config.json`.
+- The file must be one the CLI scans: inside your project and not matched by `ignoreFiles` in `pikku.config.json`.
 
 :::tip[Checking your setup]
 `pikku validate` warns when your `start`/`dev` script boots a server by hand _and_ no Pikku runtime adapter is installed — the combination that means lifecycle hooks were available and went unused. Silence it with `"lint": { "customServerBootstrap": "off" }` in `pikku.config.json`, or set `"error"` to enforce it.

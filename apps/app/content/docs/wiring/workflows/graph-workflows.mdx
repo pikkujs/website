@@ -125,7 +125,7 @@ Functions running in a graph workflow receive a `graph` object on the **wire** (
 ## Starting a Graph Workflow
 
 A `pikkuWorkflowGraph` exported from a `*.graph.ts` file is discovered and
-registered automatically by `npx pikku` — the CLI generates a `graphStarter`
+registered automatically by `bunx pikku` — the CLI generates a `graphStarter`
 function and the route to start it. Start a run the same way as any workflow,
 via `rpc.startWorkflow(name, input)` (on the wire object), which resolves to
 `{ runId }`.

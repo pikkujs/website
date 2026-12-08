@@ -19,7 +19,7 @@ Pikku provides two Fastify packages:
 Add Pikku to an existing Fastify app. Your non-Pikku routes and plugins work alongside it.
 
 ```bash
-npm install @pikku/fastify-plugin
+bun add @pikku/fastify-plugin
 ```
 
 Create a Fastify instance, import the generated bootstrap, and build your config and singleton services. Register the plugin with `app.register(pikkuFastifyPlugin, { pikku: { ... } })`, where `pikkuFastifyPlugin` is the default export of `@pikku/fastify-plugin`. The `pikku` options are `logger`, `respondWith404: true`, `logRoutes: true` and `loadSchemas: true`. Your own Fastify routes keep working beside it, and you finish with `await app.listen({ port: 3000 })`.
@@ -41,7 +41,7 @@ the plugin only needs a `logger`.
 For projects where Pikku handles everything:
 
 ```bash
-npm install @pikku/fastify
+bun add @pikku/fastify
 ```
 
 Import the generated bootstrap and `PikkuFastifyServer` from `@pikku/fastify`. After creating the config and singleton services, construct `new PikkuFastifyServer(config, singletonServices.logger)`. The underlying Fastify app is on `server.app` if you need to register your own plugins. Await `server.init()`, register a `SIGINT` handler that awaits `server.stop()` and exits, and then await `server.start()`.

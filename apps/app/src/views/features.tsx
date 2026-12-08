@@ -7,9 +7,10 @@ import { PaperPage, CodeCard } from '@/components/PaperLayout';
 import { collapseFunc } from '@/components/FeaturePage';
 import snippets from '@/data/snippets.json';
 import { wireTypes, wireCategories, type WireCategory } from '@/data/wireTypes';
+import { categoryExtras, securityEntries } from '@/components/site/nav-data';
 import {
-  GitBranch, Wrench, Shield, Copy, Check, Scissors,
-  Package, Puzzle, Key, ArrowRight, Gauge,
+  GitBranch, Wrench, Copy, Check, Scissors,
+  Package, Puzzle, ArrowRight,
 } from 'lucide-react';
 import styles from './features.module.css';
 
@@ -32,22 +33,10 @@ const frameworkCards: FeatureCard[] = [
     icon: Wrench,
   },
   {
-    title: 'Security',
-    url: '/core/security',
-    description: 'Sessions, permissions, and auth middleware — one API across every transport.',
-    icon: Shield,
-  },
-  {
     title: 'Versioning',
     url: '/core/versioning',
     description: 'Evolve functions, keep workflows running. Contract hashing and CI enforcement.',
     icon: GitBranch,
-  },
-  {
-    title: 'Secrets & Variables',
-    url: '/core/secrets',
-    description: 'Type-safe config with Zod schemas — validated at startup, managed from code.',
-    icon: Key,
   },
   {
     title: 'Tree-Shaking',
@@ -62,18 +51,14 @@ const frameworkCards: FeatureCard[] = [
     icon: Package,
   },
   {
-    title: 'Scorers & Judges',
-    url: '/wires/agent#scoring',
-    description: 'Grade what an agent actually did — in code or with a second model, in tests and on live traffic.',
-    icon: Gauge,
-  },
-  {
     title: 'Addons',
     url: '/core/addons',
     description: 'Bundle functions, services, and secrets into npm packages. Install once, wire once.',
     icon: Puzzle,
   },
 ];
+
+const securityCards: FeatureCard[] = securityEntries.map((e) => ({ title: e.label, url: e.url, description: e.description, icon: e.icon as FeatureCard['icon'] }));
 
 /* The wiring half of the concepts band: the same getItem, wired to a transport by one call (template snippet). */
 const WIRING_CODE = snippets.funcMultiWire;
@@ -185,9 +170,25 @@ function WiresSection() {
             <h3 className={styles.groupHead}>{cat}</h3>
             <div className={styles.wireGrid}>
               {grouped[cat].map((wire) => <WireCard key={wire.id} wire={wire} />)}
+              {categoryExtras[cat]?.map((e) => <ConceptCard key={e.id} card={{ title: e.label, url: e.url, description: e.description, icon: e.icon as FeatureCard['icon'] }} />)}
             </div>
           </div>
         ))}
+      </div>
+    </section>
+  );
+}
+
+function SecuritySection() {
+  return (
+    <section className={styles.section}>
+      <div className={styles.wrap}>
+        <div className={styles.sectionHead}>
+          <h2 className={styles.h2}>Security</h2>
+        </div>
+        <div className={styles.wireGrid}>
+          {securityCards.map((card) => <ConceptCard key={card.title} card={card} />)}
+        </div>
       </div>
     </section>
   );
@@ -209,7 +210,7 @@ function FrameworkSection() {
 }
 
 function CTASection() {
-  const cmd = 'npm create pikku@latest';
+  const cmd = 'bun create pikku@latest';
   const [copied, setCopied] = React.useState(false);
   const copy = () => {
     navigator.clipboard.writeText(cmd);
@@ -260,6 +261,7 @@ export default function FeaturesPage(): React.ReactNode {
         <Hero />
         <ConceptsSection />
         <WiresSection />
+        <SecuritySection />
         <FrameworkSection />
         <CTASection />
       </PaperPage>

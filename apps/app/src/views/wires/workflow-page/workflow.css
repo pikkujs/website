@@ -1,0 +1,32 @@
+/* /wires/workflow only: the run log figure. Status colours are pigments, one per status. */
+.sh .sh-ledger { display: grid; gap: 20px; }
+.sh .sh-ledger .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.sh .sh-ledger-cap { margin-bottom: 10px; font-size: .75rem; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: var(--color-claydeep); }
+.sh .sh-ledger-cap-2 { margin-top: 24px; }
+.sh .sh-ledger-body, .sh .sh-ledger-log { min-width: 0; padding: 20px; background: var(--color-card); border: 2px solid var(--color-ink); border-radius: var(--radius-hand-a); }
+.sh .sh-ledger-log { border-radius: var(--radius-hand-b); }
+.sh .sh-ledger-body ol { display: grid; gap: 10px; counter-reset: step; }
+.sh .sh-ledger-body li { display: flex; gap: 10px; align-items: baseline; }
+.sh .sh-ledger-body li::before { counter-increment: step; content: counter(step); flex: none; width: 1.5em; font: 600 13px var(--font-mono); color: var(--color-soft); }
+.sh .sh-ledger code { font: 13.5px/1.5 var(--font-mono); color: var(--color-ink); overflow-wrap: anywhere; }
+.sh .sh-ledger-crash { display: flex; align-items: center; justify-content: center; }
+.sh .sh-ledger-crash .note { position: relative; padding: 8px 12px; text-align: center; }
+.sh .sh-ledger table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.sh .sh-ledger th { padding: 0 0 8px; text-align: start; font-size: 13px; font-weight: 500; color: var(--color-soft); border-bottom: 2px solid var(--color-ink); }
+.sh .sh-ledger td { padding: 10px 8px 10px 0; vertical-align: top; border-bottom: 1.5px dashed var(--paper-border-strong); }
+.sh .sh-ledger td:last-child { width: 1%; padding-inline-end: 0; text-align: end; white-space: nowrap; }
+.sh .sh-ledger-note, .sh .sh-ledger-cached { display: block; margin-top: 2px; font-size: 13px; color: var(--color-soft); }
+.sh .sh-ledger-cached { font-family: var(--font-hand); font-size: 1.1rem; color: var(--color-claydeep); }
+.sh .sh-status { --st: var(--color-moss); display: inline-block; padding: 2px 10px; font: 600 12.5px var(--font-mono); color: var(--color-ink); background: color-mix(in srgb, var(--st) 18%, var(--color-card)); border: 1.5px solid var(--st); border-radius: 999px; }
+.sh .sh-status.is-failed { --st: var(--color-rose); }
+.sh .sh-status.is-running { --st: var(--color-ochre); }
+.sh .sh-status.is-compensated { --st: var(--color-slate); }
+.sh .sh-ledger > figcaption { grid-column: 1 / -1; }
+@media (min-width: 960px) {
+  .sh .sh-ledger { grid-template-columns: minmax(0, 1fr) 140px minmax(0, 1.1fr); gap: 0; align-items: center; }
+  .sh .sh-ledger-crash { align-self: stretch; }
+  .sh .sh-ledger-crash .note { padding: 0 14px; transform: rotate(-4deg); }
+  .sh .sh-ledger-crash { background: no-repeat center / 100% 2px linear-gradient(var(--color-clay), var(--color-clay)); }
+  .sh .sh-ledger-crash .note { background: var(--color-paper2); }
+}
+.sh .sh-page-limits .sh-limits { margin-top: 0; }

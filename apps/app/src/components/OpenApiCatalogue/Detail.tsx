@@ -17,8 +17,8 @@ type Operation = {
 };
 
 /**
- * What `pikku new addon --openapi` would produce, as fabric's meta extraction
- * recorded it. Not a mock-up of the CLI's output: fabric runs the same
+ * What `pikku new addon --openapi` would produce, as Pikku Studio's meta extraction
+ * recorded it. Not a mock-up of the CLI's output: Studio runs the same
  * generator package the CLI does, over the same document, so a name here is the
  * name the file would be given.
  */
@@ -49,7 +49,7 @@ export type Spec = {
   tags?: string[];
   auth?: string[];
   generated?: Generated;
-  /* ── fabric's enricher ─────────────────────────────────────────────── */
+  /* ── Studio's enricher ─────────────────────────────────────────────── */
   authType?: string;
   authLocation?: string;
   authParamName?: string;
@@ -227,7 +227,7 @@ export default function Detail({ spec }: { spec: Spec }): React.ReactNode {
      way anyone would type it — one clipped line reads as a broken page. */
   const snippet = gen
     ? `${gen.command.replace(/ --/g, ' \\\n  --')}\n\n# then, in your app\nwireAddon({ name: '${ns}' })`
-    : `# download the spec, then let the generator read it\nnpx pikku new addon <name> \\\n  --openapi ./spec.json`;
+    : `# download the spec, then let the generator read it\nbunx pikku new addon <name> \\\n  --openapi ./spec.json`;
 
   return (
     <Layout
@@ -297,7 +297,7 @@ export default function Detail({ spec }: { spec: Spec }): React.ReactNode {
                 <span className={addons.stepN}>Step 1</span>
                 <h2 className={addons.stepTitle}>Generate</h2>
                 <code className={addons.stepCode}>
-                  {gen?.command ?? 'npx pikku new addon <name> --openapi ./spec.json'}
+                  {gen?.command ?? 'bunx pikku new addon <name> --openapi ./spec.json'}
                 </code>
                 <p className={addons.stepBody}>
                   {spec.specUrl ? (
@@ -410,7 +410,7 @@ export default function Detail({ spec }: { spec: Spec }): React.ReactNode {
               <div className={addons.blockHead}>
                 <h2 className={addons.blockTitle}>The API itself</h2>
                 <span className={addons.blockNote}>
-                  {spec.enriched ? 'classified by fabric' : 'read from the specification'}
+                  {spec.enriched ? 'classified by Pikku Studio' : 'read from the specification'}
                 </span>
               </div>
               <dl className={styles.facts}>

@@ -20,8 +20,8 @@ You need this once something you don't deploy in the same release calls your fun
 Create the manifest and record your current functions:
 
 ```bash
-npx pikku versions init
-npx pikku versions update
+bunx pikku versions init
+bunx pikku versions update
 ```
 
 `init` writes an empty manifest. `update` fills it with the schema hashes of every function you have now. Run both: with an empty manifest, the check has nothing to compare against and always passes. Until `init` has run, `update` only prints a warning and versioning stays off.
@@ -53,7 +53,7 @@ If an export name can't end in `V<n>` (for example `legacyGetItem`), set both `o
 Then record the new version:
 
 ```bash
-npx pikku versions update
+bunx pikku versions update
 ```
 
 `pikku all` also runs this step at the end of every build, so a normal build records it too.
@@ -93,7 +93,7 @@ The two hashes are of the input schema only. If you changed only the output, the
 You have two choices:
 
 - **The change was a mistake.** Revert it. Look for a shared type or schema that several functions use: changing it changes all of them.
-- **The change is intended.** Restore the old schemas and keep that definition as version 1. Put the change in a new definition with the next version, as in [Make a breaking change](#make-a-breaking-change). Then run `npx pikku versions update`.
+- **The change is intended.** Restore the old schemas and keep that definition as version 1. Put the change in a new definition with the next version, as in [Make a breaking change](#make-a-breaking-change). Then run `bunx pikku versions update`.
 
 While a recorded schema has changed, `versions update` saves nothing at all, not even new functions. It prints the error and exits normally. `pikku all` does the same and keeps building. Add `--fail-on-error` to `pikku all` to make it fail.
 
@@ -132,8 +132,10 @@ Run the check on every pull request:
 
 ```yaml
 # GitHub Actions example
+- uses: oven-sh/setup-bun@v2
+- run: bun install
 - name: Check API contracts
-  run: npx pikku versions check
+  run: bunx pikku versions check
 ```
 
 Put this step before any step that runs `pikku all`, because a build can add to the manifest before the check reads it. The check works on a fresh checkout, with nothing generated yet, and does not change the manifest.
@@ -146,9 +148,9 @@ The check compares the code against the committed `versions.pikku.json`. If a re
 
 | Command | What it does |
 |---------|--------------|
-| `npx pikku versions init` | Creates an empty `versions.pikku.json` in the project root. Fails if one exists; add `--force` to overwrite it. |
-| `npx pikku versions update` | Records the current schema hashes. Adds new functions and new versions. Saves nothing if a recorded version changed. |
-| `npx pikku versions check` | Inspects the project and compares it against the manifest. Exits with an error if any rule below is broken. |
+| `bunx pikku versions init` | Creates an empty `versions.pikku.json` in the project root. Fails if one exists; add `--force` to overwrite it. |
+| `bunx pikku versions update` | Records the current schema hashes. Adds new functions and new versions. Saves nothing if a recorded version changed. |
+| `bunx pikku versions check` | Inspects the project and compares it against the manifest. Exits with an error if any rule below is broken. |
 
 ### The manifest
 
@@ -176,6 +178,13 @@ Each hash is the first 8 hex characters of a SHA-256 of the function's base name
 - A recorded version's schemas never change.
 - A new version of a recorded function is exactly `latest + 1`. No numbers are skipped.
 - Each entry's `latest` is its highest recorded version.
+
+## Known limits
+
+- The hashes cover the input and output schemas. Change what a function does without changing its shape and nothing is reported.
+- Keeping an old version means keeping its code. Pikku does not translate a version 1 call into a version 2 one.
+- A run of a [workflow](/docs/wiring/workflows) with inline steps (`pikkuWorkflowComplexFunc`) that started before a change fails with a version conflict. Graph workflows resume on the graph they started with.
+- `pikku all` reports a changed published contract and keeps building. Only `pikku versions check`, or `--fail-on-error`, makes it fail.
 
 ## Next steps
 

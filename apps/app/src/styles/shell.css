@@ -23,13 +23,16 @@
 .mega-trigger .rot { transform: rotate(180deg); }
 .mega-panel { position: fixed; left: 0; right: 0; top: var(--nav-h); background: var(--paper-bg-alt); border-bottom: 1px solid var(--paper-border); box-shadow: 0 24px 48px -24px var(--paper-shadow-md); padding: 22px 28px 14px; opacity: 0; transform: translateY(-8px); pointer-events: none; visibility: hidden; transition: opacity .2s, transform .2s, visibility .2s; z-index: 60; }
 .mega-panel.is-open { opacity: 1; transform: none; pointer-events: auto; visibility: visible; }
-.mega-grid { max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 18px; }
+.mega-grid { max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 10px; }
 .mega-label { font: 700 .66rem var(--font-body); letter-spacing: .14em; text-transform: uppercase; color: var(--paper-accent-dark); margin: 0 0 8px 4px; }
 .mega-item { display: flex; gap: 10px; padding: 7px; border-radius: 12px; color: inherit; }
 .mega-item:hover { background: var(--paper-accent-bg); }
 .mega-icon { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 9px; border: 1px solid var(--paper-border); background: var(--paper-bg); color: var(--paper-text-muted); }
 .mega-item-label { display: block; font: 600 .84rem/1.2 var(--font-body); color: var(--paper-text); }
 .mega-item-desc { display: block; font: 400 .72rem/1.35 var(--font-body); color: var(--paper-text-muted); margin-top: 2px; }
+.mega-panel { max-height: calc(100vh - var(--nav-h)); overflow-y: auto; }
+/* Eight columns need room: below this they wrap into two rows, without the descriptions so both fit. */
+@media (max-width: 1439px) { .mega-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: 16px; } .mega-item-desc { display: none; } .mega-item { align-items: center; padding: 4px 7px; } }
 .mega-foot { max-width: 1400px; margin: 12px auto 0; padding-top: 10px; border-top: 1px dashed var(--paper-border-strong); text-align: right; font: 600 .82rem var(--font-body); color: var(--paper-accent-dark); }
 
 /* sheets and palette */

@@ -98,6 +98,11 @@ You can create custom [middleware](/docs/core-features/middleware) to extend ses
 ```typescript @snippet co-session-refresh-middleware
 ```
 
+## Known limits
+
+- The built-in sign-in middleware, `authBearer`, `authCookie` and `authAPIKey`, reads HTTP requests only. Other ways in bring the caller another way, such as the user id carried by a queue job or workflow step.
+- A queue job or workflow step only gets its session back when a session store is set up.
+
 ## Summary
 
 Pikku's session system provides:

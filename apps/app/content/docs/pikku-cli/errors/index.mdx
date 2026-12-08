@@ -187,6 +187,18 @@ Errors from `pikku versions` contract checking.
 | PKU910 | PII in Output (data classification)           | [View](/docs/pikku-cli/errors/pku910) |
 | PKU940 | RPC Invocation Type Cast                      | [View](/docs/pikku-cli/errors/pku940) |
 
+## Known limits
+
+What the build checks do not catch:
+
+- Many findings are warnings or errors that do not stop the build. Only critical ones fail `pikku all`, unless you add `--fail-on-error` or `--fail-on-warn`.
+- The route parameter check ([PKU571](/docs/pikku-cli/errors/pku571)) reads inputs written as TypeScript types. It does not report a mismatch when the input is a Zod schema.
+- A drop in a hand-written SQL migration is caught only if you mark it `-- pikku:destructive`. Unmarked, the migrator applies it like any other.
+- `pikku db generate` does not write a migration for a type or constraint change: it refuses and leaves it to you. Drops never cascade.
+- `pikku ci` lets destructive migrations through on its own only when the run is in a worktree with its own SQLite or embedded database, which is treated as disposable.
+- The leak scan (`--security`) is opt-in and slow. The scope check is a TypeScript check, so it runs only where you type-check.
+- Contract hashes cover input and output schemas, not what the function does inside. See [Versioning](/docs/core-features/versioning).
+
 ## How to Use This Documentation
 
 When you encounter an error:

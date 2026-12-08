@@ -1,152 +1,80 @@
-import React from 'react';
-import Link from '@/components/site/Link';
-import Layout from '@/components/site/Layout';
-import {
-  KeyRound, UserCheck, ListTodo, GitMerge,
-  Brain, HardDrive, Radio, FileText,
-  Shield, Settings, Clock, Rocket,
-  Copy, Check,
-} from 'lucide-react';
-import { PaperPage } from '@/components/PaperLayout';
-import styles from './built-in-services.module.css';
+import React from 'react'
+import Link from '@/components/site/Link'
+import Layout from '@/components/site/Layout'
+import { Close, Hero } from '@/components/Story/Hero'
+import { CodeFlipProvider } from '@/components/Story/ScrollStory'
+import { Timeline } from '@/components/Story/Timeline'
+import { SERVICE_GROUPS } from './built-in-services-page/content'
+import './built-in-services-page/built-in-services.css'
 
-interface ServiceEntry {
-  name: string;
-  description: string;
-  icon: React.FC<{ size?: number; style?: React.CSSProperties }>;
-  providers: string[];
-  docUrl?: string;
-}
-
-interface ServiceGroup {
-  title: string;
-  services: ServiceEntry[];
-}
-
-const serviceGroups: ServiceGroup[] = [
-  {
-    title: 'Auth & Identity',
-    services: [
-      { name: 'JWT', description: 'Token signing & verification for stateless auth.', icon: KeyRound, providers: ['@pikku/jose'], docUrl: '/docs/core-features/user-sessions' },
-      { name: 'Sessions', description: 'User session management across all wire types.', icon: UserCheck, providers: ['built-in'], docUrl: '/docs/core-features/user-sessions' },
-    ],
-  },
-  {
-    title: 'Data & Storage',
-    services: [
-      { name: 'Queues', description: 'Background job processing with retries and scheduling.', icon: ListTodo, providers: ['@pikku/bullmq', '@pikku/pg-boss', '@pikku/sqs'], docUrl: '/docs/wiring/queue' },
-      { name: 'Workflows', description: 'Multi-step stateful processes with persistence.', icon: GitMerge, providers: ['@pikku/pg', '@pikku/redis', '@pikku/kysely'], docUrl: '/docs/wiring/workflows' },
-      { name: 'AI Storage', description: 'Conversation and context persistence for AI agents.', icon: Brain, providers: ['@pikku/pg', '@pikku/kysely'] },
-      { name: 'Content', description: 'File storage and retrieval with pluggable backends.', icon: HardDrive, providers: ['local', '@pikku/s3'] },
-      { name: 'Channels', description: 'Pub/sub messaging for real-time communication.', icon: Radio, providers: ['@pikku/pg', '@pikku/redis', '@pikku/kysely'] },
-    ],
-  },
-  {
-    title: 'Infrastructure',
-    services: [
-      { name: 'Logger', description: 'Structured logging across all wire types.', icon: FileText, providers: ['console', '@pikku/pino'] },
-      { name: 'Schema Validation', description: 'Input and output validation at wire boundaries.', icon: Shield, providers: ['@pikku/ajv', '@pikku/cfworker'] },
-      { name: 'Secrets', description: 'Secure secret resolution from external stores.', icon: KeyRound, providers: ['local', '@pikku/gopass', '@pikku/aws-secrets'], docUrl: '/docs/addon/secrets' },
-      { name: 'Variables', description: 'Runtime configuration variables.', icon: Settings, providers: ['built-in'] },
-      { name: 'Scheduler', description: 'Cron and delayed job scheduling.', icon: Clock, providers: ['@pikku/bullmq', '@pikku/pg-boss'], docUrl: '/docs/wiring/scheduled-tasks' },
-      { name: 'Deployment', description: 'Registry and metadata for deployed functions.', icon: Rocket, providers: ['@pikku/pg', '@pikku/redis', '@pikku/kysely'] },
-    ],
-  },
-];
-
-function Hero() {
+/** A cabinet of labelled drawers, some filled, one pulled open and empty. */
+function DrawersArt() {
+  const drawers = [
+    { x: 64, y: 92, label: 'logger', full: true },
+    { x: 200, y: 92, label: 'secrets', full: true },
+    { x: 64, y: 168, label: 'queueService', full: true },
+    { x: 200, y: 168, label: 'emailService', full: true },
+    { x: 64, y: 244, label: 'content', full: true },
+  ]
   return (
-    <div className={styles.hero}>
-      <div className={styles.heroInner}>
-        <span className={styles.badge}>Deployment</span>
-        <h1 className={styles.h1}>Built-in <em>services.</em></h1>
-        <p className={styles.lead} style={{ maxWidth: '54ch' }}>
-          Every interface Pikku ships, with the providers you can plug in. One import away.
-        </p>
-      </div>
-    </div>
-  );
-}
-
-function ServiceGridSection() {
-  return (
-    <section className={styles.section}>
-      <div className={styles.wrap}>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 56 }}>
-          {serviceGroups.map((group) => (
-            <div key={group.title}>
-              <div className={styles.groupLabel}>{group.title}</div>
-              <div className={styles.serviceGrid}>
-                {group.services.map((service) => {
-                  const Icon = service.icon;
-                  const card = (
-                    <div className={styles.serviceCard}>
-                      <div className={styles.serviceIcon}><Icon size={18} /></div>
-                      <div className={styles.cardTitle} style={{ marginBottom: 6 }}>{service.name}</div>
-                      <p className={styles.cardBody} style={{ marginBottom: 12 }}>{service.description}</p>
-                      <div style={{ display: 'flex', flexWrap: 'wrap' }}>
-                        {service.providers.map((p) => (
-                          <span key={p} className={styles.providerBadge}>{p}</span>
-                        ))}
-                      </div>
-                    </div>
-                  );
-                  return service.docUrl ? (
-                    <Link key={service.name} to={service.docUrl} style={{ textDecoration: 'none' }}>{card}</Link>
-                  ) : (
-                    <div key={service.name}>{card}</div>
-                  );
-                })}
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function CTASection() {
-  const [copied, setCopied] = React.useState(false);
-  const copy = () => { navigator.clipboard.writeText('npm create pikku@latest'); setCopied(true); setTimeout(() => setCopied(false), 2000); };
-
-  return (
-    <section className={styles.sectionDark}>
-      <div className={styles.wrap}>
-        <h2 className={styles.h2}>Ready to build?</h2>
-        <p className={styles.lead} style={{ marginBottom: 28 }}>
-          All services are included in the scaffold. Pick your providers and start shipping.
-        </p>
-
-        <div className={styles.cmdBlock} onClick={copy}>
-          <span className={styles.cmdPrompt}>$ </span>npm create pikku@latest
-          <button className={styles.copyBtn} onClick={(e) => { e.stopPropagation(); copy(); }} title="Copy">
-            {copied ? <Check size={13} /> : <Copy size={13} />}
-          </button>
-        </div>
-
-        <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap' }}>
-          <Link to="/docs/core-features/services" className={styles.btnPrimary}>Services Docs</Link>
-          <Link to="/features" className={styles.btnGhost}>All Features</Link>
-        </div>
-      </div>
-    </section>
-  );
+    <svg className="sh-art" viewBox="0 0 480 400" role="img" aria-labelledby="drawT">
+      <title id="drawT">A cabinet of drawers labelled logger, secrets, queueService, emailService and content. One drawer, schedulerService, is pulled out and empty.</title>
+      <ellipse className="wash" cx="230" cy="210" rx="214" ry="140" />
+      <path className="ink ink-fill" d="M48 74 L352 70 L356 340 L52 344 Z" />
+      {drawers.map((d) => (
+        <g key={d.label}>
+          <path className="ink ink-fill" d={`M${d.x} ${d.y} L${d.x + 124} ${d.y - 1} L${d.x + 125} ${d.y + 62} L${d.x + 1} ${d.y + 63} Z`} />
+          <path className="ink ink-thin" d={`M${d.x + 10} ${d.y + 12} L${d.x + 114} ${d.y + 11} L${d.x + 114} ${d.y + 32} L${d.x + 10} ${d.y + 33} Z`} />
+          <text className="mono bis-label" x={d.x + 62} y={d.y + 26} textAnchor="middle">{d.label}</text>
+          <path className={`ink${d.full ? ' ink-clay' : ''}`} d={`M${d.x + 50} ${d.y + 46} C ${d.x + 56} ${d.y + 52}, ${d.x + 70} ${d.y + 52}, ${d.x + 76} ${d.y + 46}`} />
+        </g>
+      ))}
+      {/* the drawer pulled out, empty */}
+      <path className="ink ink-thin" d="M200 244 L324 243 L325 306 L201 307 Z" />
+      <path className="ink ink-fill" d="M236 262 L452 266 L446 330 L232 326 Z" />
+      <path className="ink ink-dash" d="M250 274 L432 278 L428 316 L248 313 Z" />
+      <path className="ink ink-thin" d="M236 262 L210 248 M232 326 L206 306" />
+      <text className="mono bis-label" x="340" y="300" textAnchor="middle">schedulerService</text>
+      <text className="hand" x="384" y="360" textAnchor="middle">empty: that feature is off</text>
+    </svg>
+  )
 }
 
 export default function BuiltInServicesPage() {
   return (
-    <Layout
-      title="Built-in Services — Every Interface & Provider"
-      description="Every service interface Pikku ships — JWT, sessions, queues, workflows, AI storage, content, channels, logger, secrets, and more — with pluggable providers."
-    >
-      <PaperPage>
-        <Hero />
-        <main>
-          <ServiceGridSection />
-          <CTASection />
-        </main>
-      </PaperPage>
+    <Layout>
+      <CodeFlipProvider>
+        <div className="sh">
+          <Hero
+            title="Built-in services"
+            tagline="The services Pikku looks up by name, and what each one lets you call."
+            art={<DrawersArt />}
+            note="same key, any backend"
+          >
+            <Link to="/docs/api" className="btn-ink">Every interface</Link>
+            <a href="#services" className="btn-line">See them all</a>
+          </Hero>
+
+          <Timeline
+            id="services"
+            alt
+            grouped
+            title="Already there, ready to call."
+            lede="Name a service in your function and call it. Most are provided by pikku dev; the few that are not say so."
+            note="no constructors"
+            items={SERVICE_GROUPS}
+          />
+
+          <Close
+            mascot={false}
+            title="Need something these don’t cover? There may be an addon for it."
+            back={{ to: '/core/services', label: 'Services' }}
+            next={{ to: '/addons', label: 'Addon catalogue' }}
+          >
+            <Link to="/docs/api" className="btn-line">Service interfaces in the docs</Link>
+          </Close>
+        </div>
+      </CodeFlipProvider>
     </Layout>
-  );
+  )
 }

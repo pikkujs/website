@@ -112,7 +112,7 @@ For workflows that use both queues and triggers, initialize the trigger service 
 
 ## Real-World Example: Low-Stock Alert
 
-From the [online shop template](https://github.com/pikkujs/fabric/tree/main/templates/online-shop-template) — the `updateItem` function fires a low-stock trigger when item stock drops below a threshold, and this handler reacts to it.
+From the [online shop template](https://github.com/pikkujs/template-online-shop) — a scheduled task looks for items whose stock has run low and calls this handler, which is also wired as the `low-stock` trigger.
 
 ```typescript @snippet lowStockTrigger
 ```

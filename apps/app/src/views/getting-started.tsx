@@ -60,7 +60,7 @@ function StepCreate() {
           functions, wirings, and a local database schema to start from.
         </p>
         <Cmd lines={[
-          <><span className={styles.prompt}>$</span> npm create pikku@latest</>,
+          <><span className={styles.prompt}>$</span> bun create pikku@latest</>,
           <span className={styles.dim}>✔ template downloaded · dependencies installed</span>,
           <span className={styles.dim}>→ cd my-app</span>,
         ]} />
@@ -150,27 +150,27 @@ function StepShip() {
         <StepHead n={4} title="Ship it" />
         <p className={styles.stepBody}>
           The same application deploys three ways — a standalone binary you run anywhere,
-          your own cloud, or fully managed on Fabric.
+          your own cloud, or fully managed on Pikku Studio.
         </p>
         <div className={styles.shipGrid}>
           <div className={styles.shipCard}>
             <h3>Standalone</h3>
             <p>One self-contained server you run on infrastructure you control.</p>
-            <code>npx pikku deploy apply -p standalone</code>
+            <code>bunx pikku deploy apply -p standalone</code>
           </div>
           <div className={styles.shipCard}>
             <h3>Your cloud</h3>
             <p>Deploy to Cloudflare or AWS. Your account, your bill, no lock-in.</p>
-            <code>npx pikku deploy apply -p cloudflare</code>
+            <code>bunx pikku deploy apply -p cloudflare</code>
           </div>
           <div className={styles.shipCard}>
-            <h3>Fabric</h3>
+            <h3>Pikku Studio</h3>
             <p>Managed hosting with observability and an assistant that knows your system.</p>
-            <code>npx pikku fabric deploy apply</code>
+            <code>bunx pikku cloud deploy apply</code>
           </div>
         </div>
         <p className={styles.shipNote}>
-          Run <code>npx pikku deploy plan</code> first to see exactly what will be created.
+          Run <code>bunx pikku deploy plan</code> first to see exactly what will be created.
         </p>
       </Wrap>
     </Section>
@@ -222,7 +222,7 @@ export default function GettingStartedPage() {
   return (
     <Layout
       title="Getting Started"
-      description="From an empty folder to a running platform — create a project, run npx pikku dev, and get a complete backend with database, auth, email and workflows."
+      description="From an empty folder to a running platform — create a project, run bunx pikku dev, and get a complete backend with database, auth, email and workflows."
     >
       <PaperPage>
         <Hero />

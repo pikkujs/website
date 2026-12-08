@@ -27,7 +27,7 @@ Below is a **side-by-side comparison** to help you decide which might fit your r
 | **Permissions**          | Custom guards or external libs           | First-class permission system                 |
 | **Schema Validation**    | Usually manual (`class-validator`, pipes) | **Automatic from TypeScript types**           |
 | **Testing**              | Integration tests with controllers, e2e test harness | **Per-function testing, no transport mocking** |
-| **Scaffolding**          | `nest new <app-name>` (CLI)              | `npm create pikku@latest` for a full project     |
+| **Scaffolding**          | `nest new <app-name>` (CLI)              | `bun create pikku@latest` for a full project     |
 | **WebSockets**           | Official Gateway support                 | **Native built-in WebSocket wrapper**         |
 | **API Fetch Wrapper**    | No built-in (manual client generation)    | **Auto-generated fetch & client libraries**   |
 | **Next.js Integration**  | Works as a standalone API, some bridging needed | **Native Next.js API layer**                  |
@@ -74,7 +74,7 @@ Both frameworks are TypeScript-based and can be fast, but NestJS typically suits
 
 | Aspect              | **NestJS** 🏗️                               | **Pikku** 🛠️                               |
 |---------------------|---------------------------------------------|--------------------------------------------|
-| **Project Setup**   | `nest new app` (CLI)                        | `npm create pikku@latest` (full-stack template) |
+| **Project Setup**   | `nest new app` (CLI)                        | `bun create pikku@latest` (full-stack template) |
 | **Built-in Features** | Controllers, providers, microservices, etc.  | Auth, permissions, real-time, docs, tests    |
 | **Ease of Use**     | Excellent docs but steeper learning curve    | Very low boilerplate, simpler mental model  |
 

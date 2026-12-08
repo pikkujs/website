@@ -11,7 +11,7 @@ ai: true
 
 AWS Lambda is a serverless compute platform by Amazon Web Services. Pikku supports Lambda through two paths:
 
-1. **`pikku deploy --provider aws`** — automated deployment via the Serverless Framework (recommended)
+1. **`pikku deploy apply --provider aws`** — automated deployment via the Serverless Framework (recommended)
 2. **`@pikku/lambda`** — handler adapters for manual Lambda integration with your own IaC
 
 ## Recommended: Pikku Deploy
@@ -23,7 +23,7 @@ The deploy pipeline analyzes your project, generates Lambda entry points and `se
 Install the deploy adapter:
 
 ```bash
-npm install @pikku/deploy-serverless
+bun add @pikku/deploy-serverless
 ```
 
 Add to your `pikku.config.json`:
@@ -34,7 +34,7 @@ Add to your `pikku.config.json`:
     "providers": {
       "aws": "@pikku/deploy-serverless"
     },
-    "defaultProvider": "aws"
+    "provider": "aws"
   }
 }
 ```
@@ -43,13 +43,13 @@ Add to your `pikku.config.json`:
 
 ```bash
 # Preview what will be created
-npx pikku deploy plan --provider aws
+bunx pikku deploy plan --provider aws
 
 # Deploy
-npx pikku deploy apply --provider aws
+bunx pikku deploy apply --provider aws
 
 # Check current state
-npx pikku deploy info --provider aws
+bunx pikku deploy info --provider aws
 ```
 
 The pipeline generates one Lambda per deployment unit with:
@@ -71,7 +71,7 @@ If you're using CDK, Terraform, SST, or any other IaC tool, you can use the `@pi
 ### Installation
 
 ```bash
-npm install @pikku/lambda
+bun add @pikku/lambda
 ```
 
 ### Sub-path Exports

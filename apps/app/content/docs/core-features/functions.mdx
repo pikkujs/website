@@ -190,6 +190,17 @@ This is intentional: Pikku is just the glue between your logic and the outside w
 This structure isn't required - you can organize your code however you want. This is just what's most tested and tree-shakable.
 :::
 
+## Known Limits
+
+A few things work differently from what you might assume:
+
+- **Rate limits** count HTTP and MCP calls only, and need a rate limit service. Calls between your own functions are not counted.
+- **Permissions** live on the function. HTTP routes have no permissions setting of their own; they add middleware and decide whether a session is needed. See [Permission guards](/docs/core-features/permission-guards).
+- **Telemetry** is exported over OTLP from `pikku serve` and standalone builds, not yet from serverless deploys.
+- **Inside a workflow**, retries and timeouts are set on each step. The function's own `workflowRetries` and `workflowTimeout` are not read by the workflow engine. See [Workflows](/docs/wiring/workflows).
+
+Every known limit is listed on the [limitations page](/docs/philosophy/limitations).
+
 ## Next Steps
 
 Now that you understand how functions work, learn how to connect them to the outside world:

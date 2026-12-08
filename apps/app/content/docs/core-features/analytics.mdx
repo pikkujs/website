@@ -9,7 +9,7 @@ ai: true
 
 Analytics in Pikku is for product events: `page_viewed`, `signed_up`, `checkout_completed`. Things you'd normally send to a product-analytics tool or an ad platform. It isn't logging and it isn't an audit trail.
 
-Pikku's job is to validate those events, work out who they belong to, and batch them. It does **not** store them. Where they end up is an `AnalyticsService` you put on your singleton services.
+Pikku's job is to validate those events, work out who they belong to, and batch them. It does **not** store them. Where they end up is up to the sinks you register, each one an `AnalyticsService`.
 
 ```typescript @snippet analyticsService
 ```
@@ -37,7 +37,7 @@ Every function gets `services.analytics`. You don't wire it up. Call `record` wi
 ```typescript @snippet recordAnalyticsEvent
 ```
 
-Events are buffered for the invocation and flushed to your `AnalyticsService` when the function finishes. It's best-effort: if the flush fails, Pikku logs a warning and your function carries on. You can call `flush()` yourself if you want events written earlier.
+Events are buffered for the invocation and flushed to your sinks when the function finishes. It's best-effort: if the flush fails, Pikku logs a warning and your function carries on. You can call `flush()` yourself if you want events written earlier.
 
 Because this lives on the services every function gets, events fire the same way from an HTTP route, a queue worker, a cron task, an RPC call or anything else you've wired. Each record is stamped with the `traceId`, `functionId` and `wireType` of the invocation that recorded it, and `source: 'server'`.
 
@@ -125,27 +125,27 @@ Consent is not enforced by Pikku itself. It's recorded on the identity, and the 
 
 ## Where events go
 
-If you don't set `analyticsService`, events go to `LoggerAnalyticsService`: it writes each record to your logger at `debug`. There's deliberately no no-op default, since a validated pipeline with nowhere to send events looks exactly like a broken one. It logs at `debug` so that attaching a real store doesn't report every event twice.
+Pikku creates an `analyticsSinks` registry before your services factory runs, under `pikku dev`, `pikku serve` and a standalone build. With no sink registered, events go to `LoggerAnalyticsService`, which writes each record to your logger at `debug`. There's deliberately no no-op default, since a validated pipeline with nowhere to send events looks exactly like a broken one.
 
 ### Wiring a real provider
 
-An `AnalyticsService` is anything with a `write(batch)`. Write one for your provider (or use one from an addon), and put it, plus your identity resolver, on the singleton services. Return them from your services factory next to `logger` and the rest:
+An `AnalyticsService` is anything with a `write(batch)`. Write one for your provider (or use one from an addon) and register it with `analyticsSinks.add(sink, map)`. Your identity resolver goes on the singleton services:
 
 ```typescript @snippet analyticsServices
 ```
 
 `AdPlatformAnalyticsService` here is your own class implementing `AnalyticsService`. Pikku doesn't ship vendor sinks in core.
 
-### Several destinations with fanOutAnalytics
+### Choosing events per destination
 
-`fanOutAnalytics` takes a list of sinks and gives you back one `AnalyticsService`. Each entry is either a plain `AnalyticsService` or an `AnalyticsSink`, which adds an `accepts` filter:
+The map is required, and its keys are the event names that sink receives. An event not in the map never reaches it. A product-analytics tool might name every event, and an ad platform just three conversions.
+
+Register as many sinks as you like. Where you need the registry as a single `AnalyticsService`, `fanOutAnalytics(registry, fallback)` gives you one:
 
 ```typescript @snippet fanOutAnalytics
 ```
 
-`accepts` is your policy about which events a destination should get. A product-analytics tool might want everything, and an ad platform just three conversions. What an event looks like once it arrives is the sink's own business.
-
-Sinks are written concurrently (settled, not awaited in turn), so a slow vendor doesn't add its latency to the others and a vendor that's down doesn't cost the rest their events. If any destinations fail, `write` throws an `AggregateError` after all of them have been tried, and Pikku's flush guard logs it as a warning. A throwing `accepts` is handled the same way.
+Sinks are written concurrently (settled, not awaited in turn), so a slow vendor doesn't add its latency to the others and a vendor that's down doesn't cost the rest their events. A failed destination is logged as a warning.
 
 ## Related
 

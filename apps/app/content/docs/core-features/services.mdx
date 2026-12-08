@@ -162,7 +162,7 @@ Pikku defines service interfaces for its core features. You provide implementati
 | `scopeService`             | `ScopeService`               | Scopes and roles                                | `@pikku/kysely` (`KyselyScopeService`)                                                                        |
 | `featureFlags`             | `FeatureFlagSource`          | Feature flags                                   | `@pikku/kysely` (`KyselyFeatureFlagStore`)                                                                    |
 | `audit`                    | `AuditService`               | Audit log                                       | `@pikku/kysely` (`KyselyAuditService`)                                                                        |
-| `analyticsService`         | `AnalyticsService`           | Product analytics                               | `@pikku/kysely` (`KyselyAnalyticsService`), built-in (logger)                                                 |
+| `analyticsSinks`           | `AnalyticsSinkRegistry`      | Product analytics destinations                  | `@pikku/kysely` (`KyselyAnalyticsService`), built-in (logger)                                                 |
 | `analyticsIdentity`        | `AnalyticsIdentityResolver`  | Browser-originated analytics identity           | Your own                                                                                                      |
 | `coverageService`          | `CoverageService`            | Live coverage (`pikku dev --coverage`)          | Built-in (dev only)                                                                                           |
 | `virtualUserRunStore`      | `VirtualUserRunStore`        | Virtual-user runs                               | `@pikku/kysely` (`KyselyVirtualUserRunStore`)                                                                 |
@@ -172,7 +172,7 @@ Pikku defines service interfaces for its core features. You provide implementati
 | `gatewayService`           | `GatewayService`             | [Gateway](/docs/wiring/gateway)                | Built-in (`LocalGatewayService`)                                                                              |
 | `metaService`              | `MetaService`                | Deploy / introspection                          | Generated (`PikkuMetaService`)                                                                                |
 
-Some services are built per invocation rather than once at startup: `auditLog` (an `AuditLog` buffer that flushes into `audit`) and `analytics` (an `AnalyticsLog` buffer that writes into `analyticsService`). You do not construct them - Pikku installs them on the services object when the function is invoked. `auth` is likewise injected by whichever auth package registered a factory, and your `createSingletonServices` must not return it itself.
+Some services are built per invocation rather than once at startup: `auditLog` (an `AuditLog` buffer that flushes into `audit`) and `analytics` (an `AnalyticsLog` buffer that writes into the `analyticsSinks` registry). You do not construct them - Pikku installs them on the services object when the function is invoked. `auth` is likewise injected by whichever auth package registered a factory, and your `createSingletonServices` must not return it itself.
 
 You only need to provide the services your project uses. The CLI detects which services your functions reference and generates a `RequiredSingletonServices` type that makes unused services optional.
 
@@ -207,6 +207,13 @@ Pikku services are:
 - **Automatically merged** – Pikku combines singleton and session services for you
 
 The key insight: **your services don't know about Pikku**. They're just classes that your functions happen to use via the services parameter. This keeps your business logic portable and easy to test.
+
+## Known limits
+
+- **There is no injection container.** Your factory builds everything. Pikku only hands services out by name and closes per-call ones.
+- **The services map does not stop construction.** It says what a build needs, but your factory can still build the rest. Guard heavy clients with the map and `import()` them inside the branch. See [tree-shaking](/core/treeshaking).
+- **Shared services are shared by every call**, so they must not hold anything about one request.
+- **A WebSocket connection held by a server keeps its per-call services** for the life of the connection instead of building them per message. Serverless channel runners build and close them for each connect, message and disconnect.
 
 ## Next Steps
 

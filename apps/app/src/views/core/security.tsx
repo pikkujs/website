@@ -1,246 +1,103 @@
-import React from 'react';
-import Link from '@/components/site/Link';
-import Layout from '@/components/site/Layout';
-import CodeBlock from '@/components/site/CodeBlock';
-import { Shield, Lock, KeyRound, UserCheck, Layers, Copy, Check, ShieldCheck, Cookie, Key, Scan } from 'lucide-react';
-import { PaperPage, CodeCard } from '@/components/PaperLayout';
-import styles from './security.module.css';
-import snippets from '@/data/snippets.json';
+import React from 'react'
+import Link from '@/components/site/Link'
+import Layout from '@/components/site/Layout'
+import { Close, Hero } from '@/components/Story/Hero'
+import { HowItWorks, Nest } from '@/components/Story/Figure'
+import { CodeFlipProvider } from '@/components/Story/ScrollStory'
+import { Timeline } from '@/components/Story/Timeline'
+import { PIPELINE, PROPERTY_GROUPS } from './security-page/content'
+import './security.css'
 
-const authConfigCode = snippets.betterAuthConfig;
-const getProfileCode = snippets.shopGetProfile;
-const sessionFuncCode = snippets.sessionFunction;
-const authCode = snippets.shopIsAuthenticated;
-const permissionCode = snippets.shopIsOrderOwner;
-const usageCode = snippets.scopedFunction;
-const middlewareCode = snippets.betterAuthConfig;
-const scopeCode = snippets.shopAuthScope;
-
-function Hero() {
+/** Calls from several ways in queue at one gate. */
+function GateArt() {
+  const callers = [
+    { y: 112, label: 'HTTP' },
+    { y: 186, label: 'MCP' },
+    { y: 260, label: 'queue' },
+  ]
   return (
-    <div className={styles.hero}>
-      <div className={styles.heroInner}>
-        <div>
-          <span className={styles.badge}>Core Concept</span>
-          <h1 className={styles.h1}>One session API.<br /><em>Every transport.</em></h1>
-          <p className={styles.lead}>
-            Sessions, permissions, and auth middleware work the same across HTTP, WebSocket, CLI, MCP, and every other wire. Write your security logic once.
-          </p>
-          <div className={styles.heroActions}>
-            <Link to="/docs/core-features/user-sessions" className={styles.btnPrimary}>Read the Docs</Link>
-            <a href="#sessions" className={styles.btnGhost}>See How It Works</a>
-          </div>
-        </div>
-
-        <div className={styles.heroCode}>
-          <span className={styles.hcComment}>Session access is the same everywhere</span><span style={{ display: 'block', marginTop: 6 }}><span className={styles.hcComment}>same API</span> HTTP cookie, WebSocket token, CLI auth, MCP: it does not matter</span>
-        </div>
-      </div>
-    </div>
-  );
+    <svg className="sh-art" viewBox="0 0 480 400" role="img" aria-labelledby="gateT">
+      <title id="gateT">Calls from HTTP, MCP and a queue walk up to one gate with a keyhole. A box marked fn waits behind it.</title>
+      <ellipse className="wash" cx="250" cy="200" rx="200" ry="150" />
+      {callers.map((c) => (
+        <g key={c.label}>
+          <path className="ink ink-fill" d={`M20 ${c.y - 22} L104 ${c.y - 24} L106 ${c.y + 22} L22 ${c.y + 24} Z`} />
+          <text className="hand" x="63" y={c.y + 8} textAnchor="middle">{c.label}</text>
+          <path className="ink ink-clay" d={`M112 ${c.y} C 146 ${c.y}, 150 210, 184 212`} />
+        </g>
+      ))}
+      <path className="ink ink-clay" d="M172 204 L186 212 L172 221" />
+      <path className="ink ink-fill" d="M196 330 L196 150 C 196 96, 300 96, 300 150 L300 330 Z" />
+      <path className="ink" d="M214 330 L214 156 C 214 118, 282 118, 282 156 L282 330" />
+      <circle className="ink ink-clay" cx="248" cy="214" r="12" />
+      <path className="ink ink-clay" d="M244 224 L240 252 L257 252 L252 224" />
+      <path className="ink" d="M170 330 C 260 326, 360 334, 460 328" />
+      <path className="ink ink-fill" d="M346 176 L440 174 L442 252 L348 254 Z" />
+      <text className="fn" x="394" y="226" textAnchor="middle">fn</text>
+      <path className="ink ink-dash" d="M306 214 C 320 214, 330 214, 340 213" />
+    </svg>
+  )
 }
 
-function SessionSection() {
-  const lifecycle = [
-    { step: 'Middleware loads', desc: 'Session populated from cookie, bearer token, or connection state' },
-    { step: 'Function reads', desc: 'Access session via the wire parameter — userId, role, etc.' },
-    { step: 'Function modifies', desc: 'Call setSession() or clearSession() to update' },
-    { step: 'Middleware persists', desc: 'Changes saved back to the transport — cookie, store, etc.' },
-  ];
-
-  return (
-    <section id="sessions" className={styles.section}>
-      <div className={styles.wrap}>
-        <div className={styles.sectionHead}>
-          <div className={styles.eyebrow}>Sessions</div>
-          <h2 className={styles.h2}>Read, write, clear. <em>That's the API.</em></h2>
-          <p className={styles.lead}>Whether the request arrives over HTTP, WebSocket, or CLI — your function reads and writes the session the same way.</p>
-        </div>
-
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 16, marginBottom: 40 }}>
-          {lifecycle.map((item, i) => (
-            <div key={i} className={styles.card} style={{ position: 'relative' }}>
-              <span className={styles.stepBadge} style={{ marginBottom: 12 }}>{i + 1}</span>
-              <div className={styles.cardTitle}>{item.step}</div>
-              <p className={styles.cardBody}>{item.desc}</p>
-              {i < lifecycle.length - 1 && (
-                <div style={{ display: 'none' }}>→</div>
-              )}
-            </div>
-          ))}
-        </div>
-
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 20 }}>
-          <CodeCard snippet="betterAuthConfig" filename="auth.ts" badge="pikkuBetterAuth" icon={<Lock size={13} style={{ color: '#c2410c' }} />}>
-            <CodeBlock language="typescript">{authConfigCode}</CodeBlock>
-          </CodeCard>
-          <CodeCard snippet="shopGetProfile" filename="getProfile.func.ts" badge="session" icon={<UserCheck size={13} style={{ color: '#c2410c' }} />}>
-            <CodeBlock language="typescript">{getProfileCode}</CodeBlock>
-          </CodeCard>
-          <CodeCard snippet="sessionFunction" filename="get-session.function.ts" badge="session" icon={<KeyRound size={13} style={{ color: '#c2410c' }} />}>
-            <CodeBlock language="typescript">{sessionFuncCode}</CodeBlock>
-          </CodeCard>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function PermissionsSection() {
-  const explainers = [
-    { icon: <ShieldCheck size={16} style={{ color: '#c2410c', flexShrink: 0 }} />, title: 'pikkuAuth', desc: 'Session-only — receives (services, session). Use for authentication gates, role checks, MCP tools, and AI agents.' },
-    { icon: <Shield size={16} style={{ color: '#c2410c', flexShrink: 0 }} />, title: 'pikkuPermission', desc: 'Data-aware — receives (services, data, wire). Use when authorization depends on request data, e.g. ownership or access checks.' },
-    { icon: <Layers size={16} style={{ color: '#c2410c', flexShrink: 0 }} />, title: 'OR / AND composition', desc: 'Each key in the permissions object is an OR group. Wrap in an array for AND logic. If any group passes, the request proceeds.' },
-  ];
-
-  return (
-    <section className={styles.sectionAlt}>
-      <div className={styles.wrap}>
-        <div className={styles.sectionHead}>
-          <div className={styles.eyebrow}>Permissions</div>
-          <h2 className={styles.h2}>Boolean checks. <em>Composable logic.</em></h2>
-          <p className={styles.lead}>
-            Permissions run before your function. Return <code style={{ fontFamily: 'var(--font-mono)', color: '#c2410c', fontSize: '0.9em' }}>true</code> to allow,{' '}
-            <code style={{ fontFamily: 'var(--font-mono)', color: '#c2410c', fontSize: '0.9em' }}>false</code> to reject. Group them with OR/AND logic.
-          </p>
-        </div>
-
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 40, alignItems: 'start' }}>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
-            <CodeCard snippet="shopIsAuthenticated" filename="auth.ts" badge="pikkuAuth" icon={<ShieldCheck size={13} style={{ color: '#c2410c' }} />}>
-              <CodeBlock language="typescript">{authCode}</CodeBlock>
-            </CodeCard>
-            <CodeCard snippet="shopIsOrderOwner" filename="permissions.ts" badge="pikkuPermission" icon={<Shield size={13} style={{ color: '#c2410c' }} />}>
-              <CodeBlock language="typescript">{permissionCode}</CodeBlock>
-            </CodeCard>
-          </div>
-
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
-            <CodeCard snippet="scopedFunction" filename="delete-order.function.ts" badge="func.ts" icon={<Lock size={13} style={{ color: '#c2410c' }} />}>
-              <CodeBlock language="typescript">{usageCode}</CodeBlock>
-            </CodeCard>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-              {explainers.map((e, i) => (
-                <div key={i} className={styles.card}>
-                  <div style={{ display: 'flex', gap: 12, alignItems: 'flex-start' }}>
-                    {e.icon}
-                    <div>
-                      <div className={styles.cardTitle}>{e.title}</div>
-                      <p className={styles.cardBody}>{e.desc}</p>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function MiddlewareSection() {
-  const strategies = [
-    { icon: <Key size={16} style={{ color: '#c2410c', flexShrink: 0 }} />, title: 'authBearer', desc: 'JWT from the Authorization header. Decodes and sets session automatically.' },
-    { icon: <Cookie size={16} style={{ color: '#c2410c', flexShrink: 0 }} />, title: 'authCookie', desc: 'JWT-encoded cookie. Auto-refreshes on session change. Configurable expiry and options.' },
-    { icon: <Scan size={16} style={{ color: '#c2410c', flexShrink: 0 }} />, title: 'authAPIKey', desc: 'Reads x-api-key header or apiKey query param. Decodes as JWT to set session.' },
-  ];
-
-  const scopes = [
-    { label: 'Global', desc: 'Applies to all wirings of a type' },
-    { label: 'Prefix', desc: 'Route-pattern matching like /admin/*' },
-    { label: 'Tag', desc: 'Any wiring tagged with a keyword' },
-    { label: 'Inline', desc: 'Directly on a single wiring' },
-  ];
-
-  return (
-    <section className={styles.section}>
-      <div className={styles.wrap}>
-        <div className={styles.sectionHead}>
-          <div className={styles.eyebrow}>Auth Middleware</div>
-          <h2 className={styles.h2}>Built-in strategies. <em>Four scopes.</em></h2>
-          <p className={styles.lead}>Bearer tokens, cookies, and API keys ship out of the box. Apply middleware globally, by route prefix, by tag, or per-wiring.</p>
-        </div>
-
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 16, marginBottom: 40 }}>
-          {strategies.map((s, i) => (
-            <div key={i} className={styles.card} style={{ borderTopWidth: 3, borderTopColor: '#2f6f4e' }}>
-              <div style={{ display: 'flex', gap: 10, alignItems: 'flex-start', marginBottom: 10 }}>
-                {s.icon}
-                <div className={styles.cardTitle} style={{ margin: 0 }}>{s.title}</div>
-              </div>
-              <p className={styles.cardBody}>{s.desc}</p>
-            </div>
-          ))}
-        </div>
-
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 20, marginBottom: 32 }}>
-          <CodeCard snippet="betterAuthConfig" filename="middleware.ts" badge="built-in" icon={<Shield size={13} style={{ color: '#c2410c' }} />}>
-            <CodeBlock language="typescript">{middlewareCode}</CodeBlock>
-          </CodeCard>
-          <CodeCard snippet="shopAuthScope" filename="scopes.ts" badge="4 levels" icon={<Layers size={13} style={{ color: '#c2410c' }} />}>
-            <CodeBlock language="typescript">{scopeCode}</CodeBlock>
-          </CodeCard>
-        </div>
-
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 16 }}>
-          {scopes.map((s, i) => (
-            <div key={i} style={{ display: 'flex', gap: 10, alignItems: 'flex-start' }}>
-              <span style={{ flexShrink: 0, width: 22, height: 22, borderRadius: '50%', background: '#f4e6dd', border: '1px solid #e8cfc3', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#c2410c', fontSize: 10, fontWeight: 700, fontFamily: 'var(--font-mono)' }}>{i + 1}</span>
-              <div>
-                <div style={{ fontSize: 13, fontWeight: 700, color: '#1a1814', marginBottom: 2 }}>{s.label}</div>
-                <div style={{ fontSize: 12, color: '#9a9387' }}>{s.desc}</div>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function CTASection() {
-  const [copied, setCopied] = React.useState(false);
-  const copy = () => { navigator.clipboard.writeText('npm create pikku@latest'); setCopied(true); setTimeout(() => setCopied(false), 2000); };
-
-  return (
-    <section className={styles.sectionDark}>
-      <div className={styles.wrap}>
-        <h2 className={styles.h2}>Secure by default.</h2>
-        <p className={styles.lead} style={{ marginBottom: 28 }}>
-          Scaffold a project with auth middleware pre-configured. Sessions work across every protocol from day one.
-        </p>
-        <div className={styles.cmdBlock} onClick={copy}>
-          <span className={styles.cmdPrompt}>$ </span>npm create pikku@latest
-          <button className={styles.copyBtn} onClick={(e) => { e.stopPropagation(); copy(); }} title="Copy">
-            {copied ? <Check size={13} /> : <Copy size={13} />}
-          </button>
-        </div>
-        <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap' }}>
-          <Link to="/docs/core-features/user-sessions" className={styles.btnPrimary}>Session Docs</Link>
-          <Link to="/docs/core-features/permission-guards" className={styles.btnGhost}>Permission Docs</Link>
-        </div>
-        <p style={{ marginTop: 24, fontSize: 13, color: '#9a9387' }}>MIT Licensed · Works with Express, Fastify, Lambda &amp; Cloudflare</p>
-      </div>
-    </section>
-  );
-}
+const RINGS = [
+  { title: 'Rate limit', tag: 'HTTP and MCP · 429', text: 'Counted before anything else runs.' },
+  { title: 'Middleware', tag: 'global → route → wiring → function', text: 'Sign-in middleware turns a token, key or cookie into a session here.' },
+  { title: 'Session', tag: '401', text: 'Who is calling. A function that needs one and has none stops here.' },
+  { title: 'Read-only and scopes', tag: '403', text: 'What the session holds: every listed scope, and writes only if it may write.' },
+  { title: 'Feature flag', tag: '503', text: 'Whether the feature is on at all. Availability, not permission.' },
+  { title: 'Validation', text: 'The input is checked against its schema, so the next ring only sees good input.' },
+  { title: 'Permissions', tag: '403', text: 'This caller, on this data. They see the session and the validated input, but not secrets.' },
+]
 
 export default function SecurityPage() {
   return (
-    <Layout
-      title="Sessions & Permissions — One Security API, Every Transport"
-      description="Pikku sessions, permissions, and auth middleware work the same across HTTP, WebSocket, CLI, MCP, and every protocol. Write your security logic once."
-    >
-      <PaperPage>
-        <Hero />
-        <main>
-          <SessionSection />
-          <PermissionsSection />
-          <MiddlewareSection />
-          <CTASection />
-        </main>
-      </PaperPage>
+    <Layout>
+      <CodeFlipProvider>
+        <div className="sh">
+          <Hero
+            title="Permissions"
+            tagline="Checked at the door, whichever door it came in by."
+            art={<GateArt />}
+            note="who you are, what you hold, what you may touch"
+          >
+            <Link to="/core/better-auth" className="btn-ink">First, set up sign-in</Link>
+            <Link to="/docs/core-features/permission-guards" className="btn-line">Read the docs</Link>
+          </Hero>
+          <HowItWorks
+            title="A call to cancelOrder meets these rings first."
+            lede={<>These checks need to know who is calling, so set that up first: <Link to="/core/better-auth">Better Auth</Link>, which the shop uses, or your own session middleware. Without one, nobody has a session and every function that needs one answers 401. In the shop, cancelOrder asks for the orders:cancel scope and an owner check, isOrderOwner. Rate limits are for HTTP and MCP, but the inner rings live in the function runner, so a queue job or an agent’s tool call gets the same session, scope and permission checks as a web request.</>}
+            note="each ring has its own refusal"
+          >
+            <div className="sh-sec-nest">
+              <Nest mascot={false} title="The checks around a function, outermost first" rings={RINGS} centre="cancelOrder" />
+            </div>
+          </HowItWorks>
+          <Timeline
+            id="what-it-does"
+            title="Then it goes in, one ring at a time."
+            lede="Follow a call in, step by step, in the order the runner does it, mostly with the shop’s cancelOrder. Checks you have not set up are skipped."
+            note="follow the call down"
+            items={PIPELINE}
+          />
+          <Timeline
+            id="properties"
+            alt
+            grouped
+            title="Each ring is a line of settings."
+            lede={<>On the function, on the wiring, across the app, and the helpers for signing in and writing checks. <Link to="/core/scopes">Scopes and roles</Link> have a page of their own, and so does <Link to="/core/addons#security">gating an addon</Link>.</>}
+            note="most are one line"
+            items={PROPERTY_GROUPS}
+          />
+          <Close
+            mascot={false}
+            title="The checks are in place. Next, who holds orders:cancel?"
+            back={{ to: '/core/better-auth', label: 'Better Auth' }}
+            next={{ to: '/core/scopes', label: 'Scopes and roles' }}
+          >
+            <Link to="/docs/core-features/user-sessions" className="btn-line">Sessions in the docs</Link>
+          </Close>
+        </div>
+      </CodeFlipProvider>
     </Layout>
-  );
+  )
 }

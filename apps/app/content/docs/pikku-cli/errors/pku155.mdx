@@ -46,12 +46,12 @@ Or, for a quality code can't check, use a judge:
 Then regenerate so the scorer name lands in the generated union:
 
 ```bash
-npx pikku prebuild
+bunx pikku all
 ```
 
-After that, `scorers` is typed against the declared names — a bad name is a TypeScript error at the agent, not just a build critical. If `scorers` type-checks but PKU155 still fires, your `.pikku` output is stale; run `prebuild` again.
+After that, `scorers` is typed against the declared names — a bad name is a TypeScript error at the agent, not just a build critical. If `scorers` type-checks but PKU155 still fires, your `.pikku` output is stale; run `bunx pikku all` again.
 
-If the scorer is declared but still isn't listed, check that its file matches `*.scorer.ts` or `*.scorers.ts`, sits under a directory in `srcDirectories`, and exports the declaration.
+If the scorer is declared but still isn't listed, check that its file matches `*.scorer.ts` or `*.scorers.ts`, is in a scanned part of the project, and exports the declaration.
 
 ## Agent Scorer Best Practices
 

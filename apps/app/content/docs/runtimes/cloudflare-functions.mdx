@@ -18,14 +18,14 @@ Pikku supports Cloudflare through two paths:
 
 ## Recommended: Pikku Deploy
 
-The deploy pipeline is Cloudflare-first — it's the default provider and the most mature.
+The deploy pipeline is Cloudflare-first — it's the most mature provider.
 
 ### Setup
 
 Install the deploy adapter:
 
 ```bash
-npm install @pikku/deploy-cloudflare
+bun add @pikku/deploy-cloudflare
 ```
 
 Add to your `pikku.config.json`:
@@ -36,7 +36,7 @@ Add to your `pikku.config.json`:
     "providers": {
       "cloudflare": "@pikku/deploy-cloudflare"
     },
-    "defaultProvider": "cloudflare"
+    "provider": "cloudflare"
   }
 }
 ```
@@ -52,13 +52,13 @@ export CLOUDFLARE_ACCOUNT_ID=your-account-id
 
 ```bash
 # Preview what will be created
-npx pikku deploy plan
+bunx pikku deploy plan
 
 # Deploy
-npx pikku deploy apply
+bunx pikku deploy apply
 
 # Check current state
-npx pikku deploy info
+bunx pikku deploy info
 ```
 
 The pipeline generates one Worker per deployment unit with:
@@ -78,7 +78,7 @@ If you manage your own `wrangler.toml` and want fine-grained control, use the `@
 ### Installation
 
 ```bash
-npm install @pikku/cloudflare
+bun add @pikku/cloudflare
 ```
 
 ### Sub-path Exports

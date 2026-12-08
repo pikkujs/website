@@ -1,0 +1,3 @@
+/* /core/services only: the pegboard in the hero. */
+.sh svg .svc-peg { fill: var(--paper-border-strong); }
+.sh svg .svc-fn { font-size: 24px; }

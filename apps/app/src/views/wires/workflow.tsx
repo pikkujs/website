@@ -1,170 +1,155 @@
-import { FeaturePage } from '@/components/FeaturePage';
-import type { PageData } from '@/components/FeaturePage/types';
-import snippets from '@/data/snippets.json';
+import React from 'react'
+import { Pk } from '@pikku/theme-brand'
+import Link from '@/components/site/Link'
+import Layout from '@/components/site/Layout'
+import { Close, Hero } from '@/components/Story/Hero'
+import { HowItWorks } from '@/components/Story/Figure'
+import { CodeFlipProvider, ScrollStory } from '@/components/Story/ScrollStory'
+import { Limits } from '@/components/Story/Limits'
+import { LIMITS, PROPERTIES, RUN } from './workflow-page/content'
+import './workflow-page/workflow.css'
 
-const basicsCode = snippets.checkoutWorkflow;
+/** A run log with ticks, a lightning strike, and an arrow back to the top: replay. */
+function LedgerArt() {
+  const rows = [
+    { y: 92, word: 'basket', done: true },
+    { y: 150, word: 'order', done: true },
+    { y: 208, word: 'payment', done: true },
+    { y: 266, word: 'finalise', done: false },
+  ]
+  return (
+    <svg className="sh-art" viewBox="0 0 480 400" role="img" aria-labelledby="ledgerT">
+      <title id="ledgerT">A run log with four steps, basket, order and payment ticked and finalise still open. A lightning bolt strikes beside it and an arrow loops back to the top, labelled replay. The Pikku chameleon sits at the bottom.</title>
+      <ellipse className="wash" cx="230" cy="190" rx="190" ry="150" />
+      <path className="ink ink-fill" d="M90 40 L330 36 L334 316 L92 320 Z" />
+      <path className="ink" d="M90 66 C 170 63, 250 66, 331 62" />
+      <text className="hand" x="210" y="58" textAnchor="middle">run log</text>
+      {rows.map((r) => (
+        <g key={r.word}>
+          <path className="ink" d={`M112 ${r.y} L136 ${r.y + 1} L135 ${r.y + 24} L113 ${r.y + 23} Z`} />
+          {r.done && <path className="ink ink-clay" d={`M116 ${r.y + 12} L123 ${r.y + 19} L134 ${r.y + 4}`} />}
+          <text className="hand" x="150" y={r.y + 20}>{r.word}</text>
+          <path className="ink ink-thin" d={`M240 ${r.y + 16} C 260 ${r.y + 14}, 290 ${r.y + 17}, 312 ${r.y + 15}`} />
+        </g>
+      ))}
+      <path className="ink ink-fill ink-clay" d="M380 120 L356 186 L376 186 L360 246 L404 168 L382 168 L400 120 Z" />
+      <path className="ink ink-clay" d="M372 266 C 420 240, 440 120, 400 70 C 380 46, 356 40, 340 44 M352 34 L338 44 L352 54" />
+      <text className="hand" x="436" y="300" textAnchor="middle">replay</text>
+      <Pk x={2} y={300} width={84} height={84} color="var(--color-clay)" />
+      <path className="ink ink-thin" d="M140 360 C 240 354, 360 364, 460 356" />
+    </svg>
+  )
+}
 
-const patternsCode = snippets.workflowPatterns;
+type Row = { step: string; status: 'succeeded' | 'failed' | 'running' | 'compensated'; note?: string; cached?: boolean }
+const LOG: Row[] = [
+  { step: 'Validate basket', status: 'succeeded', cached: true },
+  { step: 'Create order', status: 'succeeded', cached: true },
+  { step: 'Process payment', status: 'failed', note: 'attempt 1: the provider timed out' },
+  { step: 'Process payment', status: 'succeeded', note: 'attempt 2' },
+  { step: 'Finalize', status: 'running' },
+]
+const UNWIND: Row[] = [{ step: 'Create order:compensate', status: 'compensated' }]
 
-const graphCode = snippets.workflowPatterns;
+function Ledger() {
+  return (
+    <HowItWorks
+      title="Take checkout."
+      lede="The online-shop template’s checkout is a workflow of four steps: check the basket, create the order, take payment, finalise. Each step’s result goes into a run log in your database. If the process dies, the function runs again from the top, and steps already in the log hand back their stored result instead of running twice."
+      note="the log is the workflow’s memory"
+    >
+      <figure className="sh-figure sh-ledger">
+        <div className="sh-ledger-body">
+          <p className="sh-ledger-cap">The function</p>
+          <ol>
+            <li><code>workflow.do('Validate basket', 'validateBasket')</code></li>
+            <li><code>workflow.do('Create order', 'createOrderRecord')</code></li>
+            <li><code>workflow.do('Process payment', 'chargeCard')</code></li>
+            <li><code>workflow.do('Finalize', 'finalizeOrder')</code></li>
+          </ol>
+        </div>
+        <div className="sh-ledger-crash" aria-hidden="true">
+          <span className="note">process dies, then replays from the top</span>
+        </div>
+        <div className="sh-ledger-log">
+          <p className="sh-ledger-cap">The run log</p>
+          <table>
+            <caption className="sr-only">Steps recorded for one run, with their status</caption>
+            <thead><tr><th scope="col">Step</th><th scope="col">Status</th></tr></thead>
+            <tbody>
+              {LOG.map((r, i) => (
+                <tr key={i}>
+                  <td>
+                    {r.step}
+                    {r.note && <span className="sh-ledger-note">{r.note}</span>}
+                    {r.cached && <span className="sh-ledger-cached">stored, not run again</span>}
+                  </td>
+                  <td><span className={`sh-status is-${r.status}`}>{r.status}</span></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p className="sh-ledger-cap sh-ledger-cap-2">Give createOrderRecord a compensate, and a run that fails for good unwinds</p>
+          <table>
+            <caption className="sr-only">Undo steps recorded when a run fails</caption>
+            <tbody>
+              {UNWIND.map((r) => (
+                <tr key={r.step}>
+                  <td><code>{r.step}</code></td>
+                  <td><span className={`sh-status is-${r.status}`}>{r.status}</span></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <figcaption className="note">needs a workflow store and a lease service; the in-memory one forgets on restart</figcaption>
+      </figure>
+    </HowItWorks>
+  )
+}
 
-const httpCode = snippets.workflowHTTPWiring;
-
-const page: PageData = {
-  meta: {
-    title: 'Workflow Wire — Pikku',
-    description: 'TypeScript durable workflows with no separate infrastructure. Pikku provides durable execution, retries, sleep, fan-out, and DAG-based graph workflows — using your existing functions and database.',
-  },
-  sections: [
-    {
-      component: 'hero',
-      badge: 'Wire Type: Workflow',
-      h1: 'Durable workflows,\n_plain TypeScript._',
-      lead: 'wireWorkflow orchestrates multi-step processes with durable execution, retries, sleep, and deterministic replay — all in plain TypeScript.',
-      cta: [
-        { label: 'Get Started', to: '/docs/wiring/workflows', primary: true },
-        { label: 'See the Code', to: '#basics', primary: false },
-      ],
-      right: { type: 'wire-icon', name: 'workflow' },
-    },
-
-    {
-      component: 'feature-grid',
-      eyebrow: 'The Problem',
-      h2: 'The problem with workflow engines _today_',
-      lead: 'Existing tools solve durable execution well — but they come with trade-offs that compound as your system grows.',
-      variant: 'default',
-      columns: 3,
-      cards: [
-        { icon: 'server', title: 'Separate infrastructure', body: 'Temporal requires a cluster. Inngest needs their cloud or a self-hosted server. You\'re adding another service to manage, monitor, and pay for — before you write a single workflow.' },
-        { icon: 'book-open', title: 'New programming model', body: 'Temporal has activities, workflows, signals, and queries. Inngest has step.run, step.sleep, step.sendEvent. Each comes with its own SDK, its own patterns, its own testing story.' },
-        { icon: 'lock', title: 'Vendor lock-in', body: 'Your workflow logic is coupled to the engine. Switching from Inngest to Temporal means rewriting everything. Your business logic lives inside their SDK.' },
-      ],
-      below: {
-        type: 'note',
-        icon: 'zap',
-        title: 'Pikku takes a different approach.',
-        body: 'Your workflows use the same functions you already have, run on your existing infrastructure, and persist state to any storage backend. No new service. No new SDK. No lock-in.',
-      },
-    },
-
-    {
-      component: 'feature-grid',
-      eyebrow: 'How It Compares',
-      h2: 'Pikku vs the _alternatives_',
-      lead: 'Temporal, Inngest, and Mastra are excellent tools. Pikku\'s advantage is that workflows use the same functions and infrastructure you already have, with no separate service.',
-      variant: 'alt',
-      columns: 3,
-      cards: [
-        { title: 'Setup', body: 'Pikku: your existing app. Temporal: separate cluster + workers. Inngest: cloud service or self-host. Mastra: your existing app.' },
-        { title: 'Function reuse', body: 'Pikku: same Pikku functions. Temporal: wrap in activities. Inngest: inline or import. Mastra: inline or import.' },
-        { title: 'State persistence', body: 'Pikku: any storage backend. Temporal: Temporal server. Inngest: Inngest cloud. Mastra: in-memory or custom.' },
-        { title: 'TypeScript-native', body: 'Pikku: yes, plain TypeScript. Temporal: SDK with decorators. Inngest: yes. Mastra: yes.' },
-        { title: 'Graph workflows', body: 'Pikku: built-in DAGs. Temporal: manual orchestration. Inngest: fan-out only. Mastra: built-in step graphs.' },
-        { title: 'AI agent integration', body: 'Pikku: same framework. Temporal: separate concern. Inngest: separate concern. Mastra: same framework.' },
-      ],
-    },
-
-    {
-      component: 'feature-grid',
-      eyebrow: 'Use Cases',
-      h2: 'What you can _build_',
-      lead: 'Each step is a regular Pikku function — the same ones you use for HTTP, queues, and everything else.',
-      variant: 'default',
-      columns: 2,
-      cards: [
-        { icon: 'user-plus', title: 'User onboarding', body: 'createProfile → addToCRM → sleep(5min) → sendWelcomeEmail' },
-        { icon: 'credit-card', title: 'Payment processing', body: 'createCharge → waitForWebhook → generateInvoice → sendReceipt' },
-        { icon: 'file-text', title: 'Content pipeline', body: 'generateDraft → humanReview → publishPost → notifySubscribers' },
-        { icon: 'database', title: 'Data migration', body: 'exportFromSource → transformRecords → importToTarget → verifyIntegrity' },
-      ],
-    },
-
-    {
-      component: 'wide-code',
-      id: 'basics',
-      eyebrow: 'The Basics',
-      h2: 'Define steps with _defineWorkflow_',
-      lead: 'Each step in a defineWorkflow is a durable unit. Steps can read prior results via ctx.steps. All results are cached for deterministic replay.',
-      variant: 'default',
-      code: { filename: 'checkout.workflow.ts', icon: 'workflow', code: basicsCode, snippetKey: 'checkoutWorkflow' },
-      below: {
-        type: 'check-list',
-        items: [
-          { title: 'Deterministic replay', body: 'Completed steps are never re-executed. Results are cached and replayed on recovery.' },
-          { title: 'Step context', body: 'Each step receives ctx.steps with the results of all previous steps — fully typed.' },
-          { title: 'Typed I/O', body: 'Workflow input and output are fully typed via Zod schemas on input and output fields.' },
-        ],
-      },
-    },
-
-    {
-      component: 'feature-grid',
-      eyebrow: 'Step Types',
-      h2: 'Four step _primitives_',
-      lead: 'Every workflow is built from these four building blocks.',
-      variant: 'alt',
-      columns: 2,
-      cards: [
-        { icon: 'zap', title: 'workflow.do(name, rpcName, data, options?)', body: 'Execute a Pikku function as a queue job. Supports retries and retry delay.', mono: true },
-        { icon: 'layers', title: 'workflow.do(name, inlineStep)', body: 'Inline step — runs immediately, result cached for replay. Great for transformations.', mono: true },
-        { icon: 'clock', title: 'workflow.sleep(name, duration)', body: 'Durable sleep. Survives restarts — the workflow resumes after the duration.', mono: true },
-        { icon: 'pause', title: 'workflow.suspend(reason)', body: 'Pause the workflow until explicitly resumed. For human-in-the-loop approval flows.', mono: true },
-      ],
-    },
-
-    {
-      component: 'wide-code',
-      eyebrow: 'Patterns',
-      h2: 'Fan-out, retry, _branch_',
-      lead: 'Use standard TypeScript for control flow. Promise.all for parallelism. if/else for branching. Retries via step options.',
-      variant: 'default',
-      code: { filename: 'workflow-patterns.ts', icon: 'workflow', code: patternsCode, snippetKey: 'workflowPatterns' },
-    },
-
-    {
-      component: 'two-col',
-      eyebrow: 'Graph Workflows',
-      h2: 'Declarative _DAGs_',
-      lead: 'For node-based workflows, use pikkuWorkflowGraph. Define nodes, edges, and input mappings — Pikku handles execution order and parallelism.',
-      variant: 'alt',
-      columns: '3fr 2fr',
-      left: {
-        type: 'code',
-        code: { filename: 'onboarding.graph.ts', badge: 'graph', icon: 'workflow', code: graphCode, snippetKey: 'workflowPatterns' },
-      },
-      right: {
-        type: 'cards',
-        cards: [
-          { icon: 'git-branch', title: 'Branching', body: 'Use graph.branch(\'key\') inside a node to select which edge to follow. Record-based next config maps keys to nodes.' },
-          { icon: 'refresh-cw', title: 'ref() for data flow', body: 'Use ref(\'nodeId\', \'path\') to reference output from previous nodes — resolved at runtime.' },
-        ],
-      },
-    },
-
-    {
-      component: 'wide-code',
-      eyebrow: 'HTTP Wiring',
-      h2: 'Start, poll, _resume_',
-      lead: 'Pikku provides helper functions to wire workflows to HTTP endpoints — start, run to completion, or poll status.',
-      variant: 'default',
-      code: { filename: 'workflow.wiring.ts', icon: 'workflow', code: httpCode, snippetKey: 'workflowHTTPWiring' },
-    },
-
-    {
-      component: 'cta',
-      h2: 'Start wiring workflows in 5 minutes',
-      lead: 'One command to scaffold a project with workflow wiring already configured.',
-      cmd: 'npm create pikku@latest',
-      buttons: [
-        { label: 'Read the Workflow Docs', to: '/docs/wiring/workflows', primary: true },
-        { label: 'View on GitHub', to: 'https://github.com/pikkujs/pikku', primary: false },
-      ],
-      footnote: 'MIT Licensed · DSL & graph workflows',
-    },
-  ],
-};
-
-export default function WorkflowWirePage() {
-  return <FeaturePage data={page} />;
+export default function WorkflowPage() {
+  return (
+    <Layout>
+      <CodeFlipProvider>
+        <div className="sh">
+          <Hero
+            title="Workflows"
+            tagline="Crash halfway, carry on halfway."
+            art={<LedgerArt />}
+            note="steps that remember"
+          >
+            <Link to="/docs/wiring/workflows" className="btn-ink">Read the docs</Link>
+            <a href="#how-it-works" className="btn-line">How it works</a>
+          </Hero>
+          <Ledger />
+          <ScrollStory
+            id="what-it-does"
+            title="Start one, and this happens."
+            lede="From the first call to the last step, in the order the engine does it. Waiting, approvals and undo only apply once you use them."
+            note="scroll, and follow the run"
+            items={RUN}
+          />
+          <ScrollStory
+            id="properties"
+            alt
+            variant="list"
+            title="And you tune it with these."
+            lede="Settings on the workflow, on each step, on approval gates and graph nodes, and the services it runs on."
+            note="most of it is optional"
+            items={PROPERTIES}
+          />
+          <section className="sh-band sh-page-limits" aria-label="Limits">
+            <div className="sh-wrap">
+              <Limits items={LIMITS} more={{ to: '/docs/wiring/workflows/configuration', label: 'Storage and queues in the docs' }} />
+            </div>
+          </section>
+          <Close title="Then put an app in front of it.">
+            <Link to="/core/apps" className="btn-ink">Web, desktop and mobile apps</Link>
+            <Link to="/docs/wiring/workflows" className="btn-line">Workflows in the docs</Link>
+          </Close>
+        </div>
+      </CodeFlipProvider>
+    </Layout>
+  )
 }

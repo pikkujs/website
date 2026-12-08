@@ -3,6 +3,6 @@ import Page from '@/views/core/services'
 import { pageHead } from '@/lib/seo'
 
 export const Route = createFileRoute('/core/services')({
-  head: () => pageHead({ title: "Services in Pikku", description: "How Pikku services work: shared and per-call factories in plain TypeScript, and what the generated service map does and does not skip.", path: '/core/services' }),
+  head: () => pageHead({ title: "Services in Pikku: you build them, functions name them", description: "Two factories you write build Pikku services: shared ones once at start, per-call ones only when a function needs them. Functions destructure what they use, never see the secret store, and per-call services are closed after each call.", path: '/core/services' }),
   component: Page,
 })

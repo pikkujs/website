@@ -12,7 +12,7 @@ Addons are reusable Pikku packages — they contain functions, services, secrets
 The fastest way to create an addon:
 
 ```bash
-npx pikku new addon my-integration
+bunx pikku new addon my-integration
 ```
 
 This generates a complete addon project with package.json, tsconfig, pikku.config.json, service factory, API service class, types, and a test harness.
@@ -42,22 +42,22 @@ This generates a complete addon project with package.json, tsconfig, pikku.confi
 
 ```bash
 # Simple addon with a secret
-npx pikku new addon sendgrid --secret
+bunx pikku new addon sendgrid --secret
 
 # OAuth2 integration (Google Sheets, Slack, etc.)
-npx pikku new addon google-sheets --oauth
+bunx pikku new addon google-sheets --oauth
 
 # Per-user API key credential
-npx pikku new addon stripe --credential apikey
+bunx pikku new addon stripe --credential apikey
 
 # Generate from an OpenAPI spec
-npx pikku new addon github --openapi ./github-api.yaml --credential bearer
+bunx pikku new addon github --openapi ./github-api.yaml --credential bearer
 
 # Enterprise API with a custom auth header and delegated login
-npx pikku new addon acme --openapi ./acme-api.yaml --auth-config ./acme-auth.json
+bunx pikku new addon acme --openapi ./acme-api.yaml --auth-config ./acme-auth.json
 
 # Full options
-npx pikku new addon hubspot \
+bunx pikku new addon hubspot \
   --oauth \
   --variable \
   --mcp \
@@ -112,8 +112,6 @@ In `pikku.config.json`:
 ```json
 {
   "tsconfig": "./tsconfig.json",
-  "srcDirectories": ["src", "types"],
-  "outDir": "./.pikku",
   "addon": true
 }
 ```
@@ -240,7 +238,7 @@ When you pass `--openapi`, the CLI parses the spec and generates:
 - MCP tool metadata (with `--mcp`)
 
 ```bash
-npx pikku new addon github --openapi ./github-openapi.yaml --camelCase --mcp
+bunx pikku new addon github --openapi ./github-openapi.yaml --camelCase --mcp
 ```
 
 The `--camelCase` flag converts `snake_case` property names from the spec to `camelCase` in the generated Zod schemas. The generated contract hash is stored in `pikku.config.json` so you can detect when the upstream API changes.
@@ -326,7 +324,7 @@ Your `package.json` must export the `.pikku/` directory:
 Build and publish:
 
 ```bash
-npx pikku all && tsc && npx pikku dist && npm publish
+bunx pikku all && tsc && bunx pikku dist && bun publish
 ```
 
 ## Contract Versioning
@@ -334,8 +332,8 @@ npx pikku all && tsc && npx pikku dist && npm publish
 The scaffold generates a `versions.pikku.json` manifest. Use [version commands](/docs/pikku-cli#pikku-versions) to track breaking changes:
 
 ```bash
-npx pikku versions check    # Validate contracts against manifest
-npx pikku versions update   # Update manifest with current hashes
+bunx pikku versions check    # Validate contracts against manifest
+bunx pikku versions update   # Update manifest with current hashes
 ```
 
 ## Trigger Sources

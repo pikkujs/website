@@ -24,22 +24,22 @@ All packages export the same service interfaces — choose the one matching your
 
 **PostgreSQL:**
 ```bash
-npm install @pikku/kysely @pikku/kysely-postgres kysely kysely-postgres-js postgres
+bun add @pikku/kysely @pikku/kysely-postgres kysely kysely-postgres-js postgres
 ```
 
 **MySQL:**
 ```bash
-npm install @pikku/kysely-mysql kysely mysql2
+bun add @pikku/kysely-mysql kysely mysql2
 ```
 
 **SQLite:**
 ```bash
-npm install @pikku/kysely-sqlite kysely better-sqlite3
+bun add @pikku/kysely-sqlite kysely better-sqlite3
 ```
 
 **SQLite without native modules (Node / Bun built-ins):**
 ```bash
-npm install @pikku/kysely-sqlite @pikku/kysely-node-sqlite kysely
+bun add @pikku/kysely-sqlite @pikku/kysely-node-sqlite kysely
 # or on Bun
 bun add @pikku/kysely-sqlite @pikku/kysely-bun-sqlite kysely
 ```

@@ -49,14 +49,14 @@ Restore the old schemas and keep that definition as version 1. Put the change in
 Then record it:
 
 ```bash
-npx pikku versions update
+bunx pikku versions update
 ```
 
 Do not only raise `version` on the existing function. That passes the check and removes the old version from your code.
 
 ### If nothing depends on the old schemas yet
 
-`versions update` will not overwrite a recorded version. Before anything is published against it, delete that function's entry from `versions.pikku.json`, run `npx pikku versions update` to record it again, and have the manifest change reviewed. Never do this for a version that callers use, and never edit hashes by hand to make the check pass.
+`versions update` will not overwrite a recorded version. Before anything is published against it, delete that function's entry from `versions.pikku.json`, run `bunx pikku versions update` to record it again, and have the manifest change reviewed. Never do this for a version that callers use, and never edit hashes by hand to make the check pass.
 
 ## Related
 

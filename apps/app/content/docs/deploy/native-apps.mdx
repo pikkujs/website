@@ -22,7 +22,7 @@ apps/customer/            ← frontends.customer.cwd
 ## Creating one
 
 ```bash
-npx pikku app native init customer
+bunx pikku app native init customer
 ```
 
 `init` saves a `native` entry on the frontend and writes `src-tauri/` from it:
@@ -66,10 +66,10 @@ one you mean.
 The flags only seed the config. Every later command reads `pikku.config.json`:
 
 ```bash
-npx pikku app native add customer haptics   # add plugins
-npx pikku app native upgrade customer       # re-apply the config after editing it by hand
-npx pikku app native check                  # compare every native project with the config
-npx pikku app list                          # every app and how it ships
+bunx pikku app native add customer haptics   # add plugins
+bunx pikku app native upgrade customer       # re-apply the config after editing it by hand
+bunx pikku app native check                  # compare every native project with the config
+bunx pikku app list                          # every app and how it ships
 ```
 
 `app list` prints each app's directory, kind, who it serves, where it is served,
@@ -305,3 +305,13 @@ Builds are unsigned and there is no auto-update. On first launch, macOS needs
 right-click → Open, Windows shows SmartScreen, and an Android debug APK can be
 sideloaded. A signed release needs keys, held by your CI as secrets. A shipped
 build stays the version it was, since no updater is wired in.
+
+## Known limits
+
+- Native builds are not signed or notarised, do not update themselves and are not uploaded to app stores.
+- CI builds Linux, macOS, an Android debug build and an iOS simulator build. Windows packages, but is not tested in CI.
+- Only desktop apps can carry the server inside. Mobile apps bundle the UI and call a deployed API.
+- The standalone build is Bun only, and serves exactly one frontend, as a single-page or static site. See [Deploying](/docs/deploy).
+- Cloudflare, AWS and Azure deploy the API only, without a frontend.
+- The frontend is Vite and React. There are no Vue or Svelte bindings, and the router glue is for TanStack only.
+- Pikku never builds your frontend. It runs your build script and ships what lands in `dist`.

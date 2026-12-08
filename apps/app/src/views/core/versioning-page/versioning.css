@@ -1,0 +1,34 @@
+/* /core/versioning only: callers on the left, the two versions of getItem on the right, threads between them. */
+.sh .vr-fig { margin-top: 56px; display: grid; gap: 28px; }
+.sh .vr-col { display: grid; gap: 14px; align-content: start; }
+.sh .vr-col-note { margin-bottom: 2px; }
+.sh .vr-caller { display: grid; gap: 4px; align-content: center; padding: 12px 18px; background: var(--color-card); border: 2px solid var(--color-ink); border-radius: var(--radius-hand-a); }
+.sh .vr-caller:nth-child(odd) { border-radius: var(--radius-hand-b); }
+.sh .vr-caller strong { font-size: 16px; font-weight: 600; line-height: 1.25; }
+.sh .vr-caller span { font-size: 14px; line-height: 1.4; color: var(--color-soft); }
+.sh .vr-caller code { font: 600 14px var(--font-mono); color: var(--color-claydeep); }
+.sh .vr-version { display: grid; gap: 8px; align-content: start; padding: 16px 20px; background: var(--color-card); border: 2px solid var(--color-ink); border-radius: var(--radius-hand-b); }
+.sh .vr-version.is-latest { border: 3px solid var(--color-clay); box-shadow: 4px 5px 0 var(--color-clay); }
+.sh .vr-version-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; }
+.sh .vr-version-head code { font: 600 16px var(--font-mono); color: var(--color-ink); }
+.sh .vr-version-head .note { font-size: 1.2rem; }
+.sh .vr-fields { display: flex; flex-wrap: wrap; gap: 6px; }
+.sh .vr-fields li { padding: 2px 9px; font: 13px/1.4 var(--font-mono); color: var(--color-ink); background: var(--color-paper); border: 1.5px solid var(--paper-border-strong); border-radius: 999px; }
+.sh .vr-fields li.is-new { border-color: var(--color-clay); background: var(--color-cloudwash); }
+.sh .vr-hash { font-size: 13.5px; line-height: 1.4; color: var(--color-soft); }
+.sh .vr-wires { display: none; }
+.sh .vr-wires path { fill: none; stroke: var(--color-clay); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 2 7; animation: sh-march 1.6s linear infinite; }
+.sh .vr-ledger { margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 14px; text-align: center; }
+.sh .vr-ledger code { padding: 4px 12px; font: 600 14px var(--font-mono); background: var(--color-card); border: 2px dashed var(--paper-border-strong); border-radius: 10px; }
+.sh .vr-ledger span { font-size: 15px; color: var(--color-soft); }
+
+@media (min-width: 900px) {
+  .sh .vr-fig { grid-template-columns: minmax(0, 1fr) 120px minmax(0, 1fr); gap: 0; align-items: start; }
+  .sh .vr-col { gap: 18px; }
+  .sh .vr-caller { height: 88px; }
+  .sh .vr-version { height: 120px; }
+  .sh .vr-version + .vr-version { margin-top: 12px; }
+  .sh .vr-wires { display: block; width: 120px; height: 300px; margin-top: 44px; overflow: visible; }
+}
+@media (prefers-reduced-motion: reduce) { .sh .vr-wires path { animation: none; } }
+.sh svg .vr-new { fill: var(--color-claydeep); font-weight: 600; }

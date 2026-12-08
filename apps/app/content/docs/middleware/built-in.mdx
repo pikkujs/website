@@ -1,15 +1,15 @@
 ---
 sidebar_position: 5
 title: Built-in Middleware
-description: CORS, telemetry, and mesh RPC auth shipped with @pikku/core
+description: CORS and mesh RPC auth middleware, plus where telemetry goes
 ai: true
 ---
 
 # Built-in Middleware
 
-Beyond the auth middleware, Pikku ships a small set of general-purpose middleware: CORS handling, telemetry logging, and mesh RPC authentication. `cors` is on your app's `#pikku/middleware` door alongside `addHTTPMiddleware`; the telemetry pair isn't re-exported, so it comes straight from `@pikku/core/middleware`.
+Beyond the auth middleware, Pikku ships a small set of general-purpose middleware: CORS handling and mesh RPC authentication. Telemetry needs no middleware at all; the runtime records it.
 
-Import `cors` and `addHTTPMiddleware` from `#pikku/middleware`, and `telemetryOuter` and `telemetryInner` from `@pikku/core/middleware`.
+Import `cors` and `addHTTPMiddleware` from `#pikku/middleware`.
 
 ## CORS
 
@@ -46,15 +46,12 @@ It's a per-route number, not a chain wrapper, so there's no ordering to get righ
 
 ## Telemetry
 
-Two middleware that emit structured JSON log entries (via `services.logger`) with durations and outcomes, designed to be parsed by log-based monitoring:
-
-- **`telemetryOuter()`** — runs at `highest` priority (outermost). Captures **total** request duration including all middleware, the outcome (`ok`/`error`), and HTTP method/path/status when applicable.
-- **`telemetryInner()`** — runs at `lowest` priority (innermost, right next to the function). Captures the **function-only** duration and the authenticated `pikkuUserId`.
+There is no telemetry middleware. The runtime records spans, logs and metrics itself, and you choose where they go by registering a sink on `otlpSinks`. Pikku creates that registry before your services factory runs, under `pikku dev`, `pikku serve` and a standalone build.
 
 ```typescript @snippet co-telemetry
 ```
 
-Every entry carries the wire metadata (`traceId`, `wireType`, `wireId`) and is tagged `__pikku_telemetry: 'end'` with a `__pikku_layer` of `outer` or `inner`. Comparing the two durations tells you how much time middleware (auth, session lookup) costs per request. Both accept optional `{ environmentId, orgId }` to stamp entries in multi-tenant deployments.
+A sink implements `exportSpans`, `exportLogs`, `exportMetrics`, `flush` and `close`. Set `PIKKU_OTLP_ENDPOINT` to register the built-in HTTP exporter, and `PIKKU_TELEMETRY=0` to turn telemetry off. With no sink registered nothing is recorded. Cloudflare deploys have no runtime telemetry yet.
 
 ## Mesh RPC auth
 

@@ -11,7 +11,7 @@
  * CI has.
  *
  *   addons   ← the addons monorepo's per-package .pikku artifacts (local)
- *   openapis ← registry:listOpenApis on the fabric API (network)
+ *   openapis ← registry:listOpenApis on the Pikku Studio API (network)
  *
  * The pages themselves are React routes created by plugins/addon-catalogue.js
  * and plugins/openapi-catalogue.js from the vendored data — nothing here writes
@@ -38,7 +38,7 @@ const VENDORED_ADDONS = resolve(root, 'src/data/addons.json')
 const VENDORED_OPENAPIS = resolve(root, 'public/registry/openapis.json')
 const LOGO_DIR = resolve(root, 'public/addon-icons')
 
-const FABRIC = process.env.PIKKU_FABRIC_URL ?? 'https://api.pikkufabric.com'
+const STUDIO = process.env.PIKKU_STUDIO_URL ?? 'https://api.pikkustudio.app'
 
 /** Category dir name -> how it reads as a sidebar label. */
 const CATEGORY_LABELS = {
@@ -212,13 +212,13 @@ const collectAddons = (packagesDir) => {
 // ── the OpenAPI catalogue ──────────────────────────────────
 
 const get = async (path) => {
-  const response = await fetch(`${FABRIC}${path}`)
+  const response = await fetch(`${STUDIO}${path}`)
   if (!response.ok) throw new Error(`GET ${path} -> HTTP ${response.status}`)
   return response.json()
 }
 
 const rpc = async (name) => {
-  const response = await fetch(`${FABRIC}/rpc/${name}`, {
+  const response = await fetch(`${STUDIO}/rpc/${name}`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: '{}',

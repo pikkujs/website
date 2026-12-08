@@ -17,19 +17,19 @@ The Pikku deploy pipeline analyzes your project, splits it into deployment units
 4. **Bundle** — each unit is bundled and tree-shaken independently
 5. **Deploy** — the provider adapter provisions infrastructure (workers, queues, cron triggers, secrets) and uploads the bundles
 
-The core principle: **a unit holds only what its functions reach**. Each unit is bundled from its own imports, so it scales, fails and cold-starts on its own — and `deploy.grouping` decides how finely the app is cut, down to one function per unit.
+The core principle: **a unit holds only what its functions reach**. Each unit is bundled from its own imports, so it scales, fails and cold-starts on its own — and `backends.<name>.deploy.grouping` decides how finely the app is cut, down to one function per unit.
 
 ## Quick Start
 
 ```bash
 # See what will be deployed
-npx pikku deploy plan
+bunx pikku deploy plan
 
 # Deploy it
-npx pikku deploy apply
+bunx pikku deploy apply
 
 # Check current state
-npx pikku deploy info
+bunx pikku deploy info
 ```
 
 ## Configuration
@@ -42,7 +42,7 @@ Add a `deploy` section to your `pikku.config.json`:
     "providers": {
       "cloudflare": "@pikku/deploy-cloudflare"
     },
-    "defaultProvider": "cloudflare"
+    "provider": "cloudflare"
   }
 }
 ```
@@ -50,10 +50,11 @@ Add a `deploy` section to your `pikku.config.json`:
 | Option | Type | Description |
 |--------|------|-------------|
 | `providers` | `Record<string, string>` | Map of provider names to adapter packages. The keys are the names you pass to `--provider`; without a config the built-ins are `cloudflare`, `serverless`, `azure` and `standalone` |
-| `defaultProvider` | `string` | Which provider to use when `--provider` isn't passed |
+| `provider` | `string` | Which provider to use when `--provider` isn't passed (default: `standalone`) |
 | `serverlessIncompatible` | `string[]` | Service names that can't run serverless (any function reaching one is routed to a server target) |
-| `defaultTarget` | `"serverless"` \| `"server"` | Target for functions with no explicit `deploy` flag and no serverless-incompatible service (default: `serverless`) |
-| `grouping` | `object` | How many deployment units the app's functions collapse into — see below |
+| `target` | `"serverless"` \| `"server"` | Target for functions with no explicit `deploy` flag and no serverless-incompatible service (default: `serverless` when a provider is named, otherwise `server`) |
+
+A backend or frontend can override `provider` and `target` in its own `deploy` block. How many units a backend splits into is set there too, in `grouping` — see below.
 
 ## Deployment unit grouping
 
@@ -64,20 +65,27 @@ but it is not always the right shape: a large app then reaches a hundred workers
 whose bundles are mostly the same framework and third-party code repeated, and
 every one of them is a build and an upload.
 
-`deploy.grouping` decides how many units you actually deploy.
+`backends.<name>.deploy.grouping` decides how many units a backend actually deploys.
 
 ```json
 {
   "deploy": {
-    "defaultTarget": "serverless",
-    "serverlessIncompatible": ["pdfService"],
-    "grouping": {
-      "strategy": "single",
-      "rules": [
-        { "unit": "admin", "addon": "admin" },
-        { "unit": "pdf", "tags": ["pdf"] },
-        { "unit": "webhooks", "routes": ["/api/webhooks/*"] }
-      ]
+    "target": "serverless",
+    "serverlessIncompatible": ["pdfService"]
+  },
+  "backends": {
+    "api": {
+      "filter": {},
+      "deploy": {
+        "grouping": {
+          "strategy": "single",
+          "rules": [
+            { "unit": "admin", "addon": "admin" },
+            { "unit": "pdf", "tags": ["pdf"] },
+            { "unit": "webhooks", "routes": ["/api/webhooks/*"] }
+          ]
+        }
+      }
     }
   }
 }
@@ -224,7 +232,7 @@ Their absence carries the same weight as their presence. A unit with no
 `strategy: "services"`, one unit per function under `"function"`, or the shared
 `app` unit under `"single"`. A unit with no `targetForcedBy` is on the
 target it was *asked* for, through a function's own `deploy` flag or through
-`defaultTarget`, rather than one it was pushed onto.
+`deploy.target`, rather than one it was pushed onto.
 
 That is what makes the refusal above diagnosable: read `targetForcedBy` on the
 server-target unit to see which service crossed it, and `groupedBy` to see which
@@ -255,9 +263,9 @@ group has no business reading.
 Preview what will be created, updated, or deleted — without touching anything.
 
 ```bash
-npx pikku deploy plan
-npx pikku deploy plan --provider aws
-npx pikku deploy plan --result-file plan.json   # Save structured output
+bunx pikku deploy plan
+bunx pikku deploy plan --provider aws
+bunx pikku deploy plan --result-file plan.json   # Save structured output
 ```
 
 ### `pikku deploy apply`
@@ -265,10 +273,10 @@ npx pikku deploy plan --result-file plan.json   # Save structured output
 Execute the deployment.
 
 ```bash
-npx pikku deploy apply
-npx pikku deploy apply --provider aws
-npx pikku deploy apply --from-plan              # Skip rebuild, use existing plan
-npx pikku deploy apply --result-file result.json
+bunx pikku deploy apply
+bunx pikku deploy apply --provider aws
+bunx pikku deploy apply --from-plan              # Skip rebuild, use existing plan
+bunx pikku deploy apply --result-file result.json
 ```
 
 ### `pikku deploy info`
@@ -276,7 +284,7 @@ npx pikku deploy apply --result-file result.json
 Show your project's deployment structure — units, routes, queues, scheduled tasks, channels, agents, secrets, and variables.
 
 ```bash
-npx pikku deploy info
+bunx pikku deploy info
 ```
 
 Example output:
@@ -336,10 +344,10 @@ Any function whose body reaches one of those services is routed to a server-base
 
 ### Cloudflare Workers
 
-The default and most mature provider. Deploys each unit as a Cloudflare Worker with automatic queue, cron, and D1/R2 provisioning.
+The most mature provider. Deploys each unit as a Cloudflare Worker with automatic queue, cron, and D1/R2 provisioning.
 
 ```bash
-npm install @pikku/deploy-cloudflare
+bun add @pikku/deploy-cloudflare
 ```
 
 ```json
@@ -348,7 +356,7 @@ npm install @pikku/deploy-cloudflare
     "providers": {
       "cloudflare": "@pikku/deploy-cloudflare"
     },
-    "defaultProvider": "cloudflare"
+    "provider": "cloudflare"
   }
 }
 ```
@@ -376,7 +384,7 @@ The Serverless Framework provider is in beta. The core deployment flow works, bu
 Deploys via the Serverless Framework, generating `serverless.yml` and Lambda entry points.
 
 ```bash
-npm install @pikku/deploy-serverless
+bun add @pikku/deploy-serverless
 ```
 
 ```json
@@ -407,7 +415,7 @@ The Azure Functions provider is in beta.
 Generates Azure Functions v4 entry points with code-based trigger registration.
 
 ```bash
-npm install @pikku/deploy-azure
+bun add @pikku/deploy-azure
 ```
 
 ```json
@@ -431,17 +439,14 @@ npm install @pikku/deploy-azure
 Collapses the entire project into a single artifact — HTTP server, in-process scheduler and queue workers, database migrations and, optionally, your built frontend. No cloud provider needed.
 
 ```bash
-npm install -D @pikku/deploy-standalone
+bun add -d @pikku/deploy-standalone
 ```
 
-Two runtimes, chosen with `--runtime`:
-
-- `node` (default) — a `bundle.js` served by `@pikku/node-http-server`, the same server `pikku dev` runs. Start it with `node bundle.js`.
-- `bun` — compiled into a self-contained executable with `bun build --compile`, served by `@pikku/bun-server`. Nothing needs installing on the target host.
+The build is compiled into a self-contained executable with `bun build --compile`, served by `@pikku/bun-server`, so `bun` must be installed where you build. Nothing needs installing on the target host. `--runtime bun` pins this; any other value is refused.
 
 ```bash
-npx pikku deploy apply --provider standalone
-npx pikku deploy apply --provider standalone --runtime bun
+bunx pikku deploy apply --provider standalone
+bunx pikku deploy apply --provider standalone --runtime bun
 ```
 
 The artifact answers `--version` and `--help` without opening a database, and runs its own migrations with `./my-app db migrate`. Point `PIKKU_DATA_DIR` at a directory that outlives a release so a SQLite database is not replaced along with the bundle.
@@ -455,13 +460,12 @@ both is refused rather than guessed at.
 Only the engine carries into the artifact. A SQLite build names its file through
 `PIKKU_DATA_DIR` (or `PIKKU_DATABASE_FILE`), never the path your config used
 locally; a Postgres build reads `DATABASE_URL` and fails by name if it is unset.
-Install the dialect the build needs — `@pikku/kysely-node-sqlite` for a node
-bundle, `@pikku/kysely-bun-sqlite` for a compiled bun binary, or
+Install the dialect the build needs — `@pikku/kysely-bun-sqlite` or
 `@pikku/kysely-postgres` — or the bundle cannot resolve it.
 
 The frontend it embeds is the one in `frontends` that sets `serve` — see [Frontends](/docs/pikku-cli/configuration#frontends). Build it first; the deploy reads `dist` and never builds it.
 
-A `--runtime bun` build also installs the compiled binary into every native app whose `native.bundleServer` is set, so the desktop app runs its own server as a sidecar. See [Native Apps](/docs/deploy/native-apps).
+A standalone build also installs the compiled binary into every native app whose `native.bundleServer` is set, so the desktop app runs its own server as a sidecar. See [Native Apps](/docs/deploy/native-apps).
 
 Good for self-hosted deployments, on-premise, edge devices, or handing someone an app.
 
@@ -487,6 +491,14 @@ The deploy pipeline writes everything to `.deploy/<provider>/`:
 `pikku deploy plan --result-file plan.json` additionally writes the structured
 plan wherever you ask, and `pikku deploy apply --from-plan` deploys from an
 existing `.deploy/<provider>/` build without rebuilding.
+
+## Known limits
+
+- Grouping reads the services a function's own body destructures. A service used only by its middleware or permissions does not split units, though it is still marked as needed.
+- The generated services map tells your factory what to build; it does not remove your static imports. Only the AI SDKs, `@cloudflare/puppeteer` and the generated meta service are stubbed out for you.
+- Function filtering lives only in `backends.<name>.filter` in `pikku.config.json`; there are no `--tags` or `--http-routes` flags.
+- `pikku deploy plan` does not read your cloud account, so everything is listed as new.
+- Cloudflare, AWS and Azure deploy the API only. A built frontend is served by the standalone build or hosted elsewhere.
 
 ## Next Steps
 

@@ -8,7 +8,7 @@ description: Generate a new Pikku project from the official templates
 runs Pikku setup for you.
 
 ```bash
-npm create pikku@latest
+bun create pikku@latest
 ```
 
 By default this creates `./my-app` from the opinionated **starter-template**,
@@ -21,13 +21,13 @@ Run without arguments for the interactive picker, or with `--variations` to open
 the full template and options menu:
 
 ```bash
-npm create pikku@latest -- --variations
+bun create pikku@latest --variations
 ```
 
 Every option can also be passed up front to skip the prompts entirely:
 
 ```bash
-npm create pikku@latest -- --template express --name my-app --install --package-manager npm
+bun create pikku@latest --template express --name my-app --install --package-manager bun
 ```
 
 | Option | Short | Description |

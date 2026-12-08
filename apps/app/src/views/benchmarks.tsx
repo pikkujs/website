@@ -637,7 +637,7 @@ function CTASection() {
   const [copied, setCopied] = React.useState(false);
 
   const copyToClipboard = () => {
-    navigator.clipboard.writeText('npm create pikku@latest');
+    navigator.clipboard.writeText('bun create pikku@latest');
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
@@ -667,7 +667,7 @@ function CTASection() {
         <div
           className="bg-white/5 border border-white/10 text-cream p-4 rounded-xl font-mono text-base max-w-sm relative group cursor-pointer hover:bg-white/8 hover:border-white/20 transition-all mb-10"
         >
-          <span className="text-cream/55 select-none">$ </span>npm create
+          <span className="text-cream/55 select-none">$ </span>bun create
           pikku@latest
           <button
             type="button"

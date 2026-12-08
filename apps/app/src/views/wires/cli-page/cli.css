@@ -1,0 +1,17 @@
+/* /wires/cli only: the prompt in the hero, and the local-or-remote pair under the flow. */
+.sh.cl-page svg .tm-prompt { fill: var(--color-claydeep); font-weight: 700; }
+.sh.cl-page svg .tm-head { fill: var(--color-soft); }
+
+.sh.cl-page .cl-where { display: grid; gap: 12px; margin-top: 40px; }
+.sh.cl-page .cl-where-box { min-width: 0; padding: 20px 22px; background: var(--color-card); border: 2px solid var(--color-ink); border-radius: var(--radius-hand-a); }
+.sh.cl-page .cl-where-box + .cl-where-or + .cl-where-box { border-radius: var(--radius-hand-b); }
+.sh.cl-page .cl-where-box h3 { font-size: 1.3rem; line-height: 1.25; }
+.sh.cl-page .cl-where-box p { margin-top: 8px; font-size: 1rem; line-height: 1.55; color: var(--color-soft); }
+.sh.cl-page .cl-where-or { text-align: center; }
+.sh.cl-page .cl-where-path { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.sh.cl-page .cl-where-path span { padding: 3px 12px; font: 600 13px var(--font-mono); color: var(--color-ink); background: color-mix(in srgb, var(--color-clay) 12%, var(--color-card)); border: 1.5px solid var(--color-ink); border-radius: 999px; }
+.sh.cl-page .cl-where-path span.is-far { border-style: dashed; background: transparent; }
+@media (min-width: 960px) {
+  .sh.cl-page .cl-where { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 20px; }
+  .sh.cl-page .cl-where-or { transform: rotate(-6deg); }
+}

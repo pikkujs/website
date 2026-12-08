@@ -1,194 +1,98 @@
-import React from 'react';
-import Link from '@/components/site/Link';
-import Layout from '@/components/site/Layout';
-import CodeBlock from '@/components/site/CodeBlock';
-import { Key, Variable, ShieldCheck, RefreshCw, ArrowRight, BookOpen } from 'lucide-react';
-import { PaperPage, CodeCard } from '@/components/PaperLayout';
-import styles from './secrets.module.css';
-import snippets from '@/data/snippets.json';
+import React from 'react'
+import Link from '@/components/site/Link'
+import Layout from '@/components/site/Layout'
+import { Close, Hero } from '@/components/Story/Hero'
+import { Flow, HowItWorks } from '@/components/Story/Figure'
+import { CodeFlipProvider } from '@/components/Story/ScrollStory'
+import { Timeline } from '@/components/Story/Timeline'
+import { FLOW, SETTING_GROUPS, STORY } from './secrets-page/content'
+import './secrets-page/secrets.css'
 
-const secretsCode = snippets.secrets;
-const variablesCode = snippets.variables;
-const oauth2Code = snippets.shopSecretUsage;
-
-function Hero() {
+/** A safe with a tag naming the secret, and a log slip beside it that only ever prints [secret]. */
+function SafeArt() {
   return (
-    <div className={styles.hero}>
-      <div className={styles.heroInner}>
-        <div>
-          <span className={styles.badge}>Core Concept</span>
-          <h1 className={styles.h1}>Type-safe config.<br /><em>Zero guesswork.</em></h1>
-          <p className={styles.lead}>
-            Declare secrets and variables with Zod schemas. Every value is validated, typed, and manageable from code or environment.
-          </p>
-          <div className={styles.heroActions}>
-            <Link to="/docs/core-features/secrets" className={styles.btnPrimary}>Secrets Docs</Link>
-            <Link to="/docs/core-features/variables" className={styles.btnGhost}>Variables Docs</Link>
-          </div>
-        </div>
-
-        <div className={styles.heroCode}>
-          <span className={styles.hcComment}>{'// Declare a typed secret'}</span><br />
-          <span className={styles.hcKw}>wireSecret</span>{'({'}<br />
-          <span style={{ marginLeft: 24 }}>name: <span className={styles.hcStr}>'DATABASE_CONFIG'</span>,</span><br />
-          <span style={{ marginLeft: 24 }}>schema: z.object{'({'}</span><br />
-          <span style={{ marginLeft: 48 }}>host: z.string(),</span><br />
-          <span style={{ marginLeft: 48 }}>port: z.<span className={styles.hcAttr}>number</span>(),</span><br />
-          <span style={{ marginLeft: 48 }}>password: z.string()</span><br />
-          <span style={{ marginLeft: 24 }}>{'})' }</span><br />
-          {'})'}
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function SecretsSection() {
-  const features = [
-    { icon: <Key size={16} style={{ color: '#c2410c', flexShrink: 0 }} />, title: 'Schema-validated secrets', desc: "Every secret is declared with a Zod schema. If a value is missing or the wrong shape, your app fails fast at startup — not at 3 AM." },
-    { icon: <ShieldCheck size={16} style={{ color: '#c2410c', flexShrink: 0 }} />, title: 'TypedSecretService', desc: "The generated service knows every secret name and its shape. getSecretJSON returns the exact type — no casting, no as any." },
-  ];
-
-  return (
-    <section className={styles.section}>
-      <div className={styles.wrap}>
-        <div className={styles.sectionHead}>
-          <div className={styles.eyebrow}>Secrets</div>
-          <h2 className={styles.h2}>Secrets with <em>superpowers.</em></h2>
-          <p className={styles.lead}>Declare once with wireSecret. Read anywhere with full type safety and runtime validation.</p>
-        </div>
-
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 40, alignItems: 'start' }}>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-            {features.map((f, i) => (
-              <div key={i} className={styles.card}>
-                <div style={{ display: 'flex', gap: 12, alignItems: 'flex-start' }}>
-                  {f.icon}
-                  <div>
-                    <div className={styles.cardTitle}>{f.title}</div>
-                    <p className={styles.cardBody}>{f.desc}</p>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-          <CodeCard snippet="secrets" filename="secrets.ts" badge="wireSecret">
-            <CodeBlock language="typescript">{secretsCode}</CodeBlock>
-          </CodeCard>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function VariablesSection() {
-  const comparison = [
-    { label: 'Secrets', icon: <Key size={14} style={{ color: '#c2410c' }} />, points: ['Encrypted at rest', 'Never logged or exposed', 'API keys, passwords, tokens'] },
-    { label: 'Variables', icon: <Variable size={14} style={{ color: '#c2410c' }} />, points: ['Plain-text config', 'Safe to log and inspect', 'Feature flags, limits, URLs'] },
-  ];
-
-  return (
-    <section className={styles.sectionAlt}>
-      <div className={styles.wrap}>
-        <div className={styles.sectionHead}>
-          <div className={styles.eyebrow}>Variables</div>
-          <h2 className={styles.h2}>Config that <em>types itself.</em></h2>
-          <p className={styles.lead}>Same wireVariable pattern, same Zod schemas — but for non-sensitive configuration you can safely log and inspect.</p>
-        </div>
-
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 40, alignItems: 'start' }}>
-          <CodeCard snippet="variables" filename="variables.ts" badge="wireVariable">
-            <CodeBlock language="typescript">{variablesCode}</CodeBlock>
-          </CodeCard>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-            {comparison.map((group, i) => (
-              <div key={i} className={styles.card}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 12 }}>
-                  {group.icon}
-                  <div className={styles.cardTitle} style={{ margin: 0 }}>{group.label}</div>
-                </div>
-                <ul style={{ margin: 0, padding: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 8 }}>
-                  {group.points.map((pt, j) => (
-                    <li key={j} style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                      <span style={{ width: 6, height: 6, borderRadius: '50%', background: '#c2410c', flexShrink: 0 }} />
-                      <span style={{ fontSize: 13, color: '#6b6559' }}>{pt}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function OAuth2Section() {
-  return (
-    <section className={styles.section}>
-      <div className={styles.wrap}>
-        <div className={styles.sectionHead}>
-          <div className={styles.eyebrow}>OAuth2</div>
-          <h2 className={styles.h2}>Managed <em>OAuth2 tokens.</em></h2>
-          <p className={styles.lead}>Declare credentials with defineCredential — app secrets, token storage, authorization and token URLs. The credential service handles refresh, caching, and expiry automatically.</p>
-        </div>
-
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 40, alignItems: 'start' }}>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-            <div className={styles.card}>
-              <div style={{ display: 'flex', gap: 12, alignItems: 'flex-start' }}>
-                <RefreshCw size={16} style={{ color: '#c2410c', flexShrink: 0, marginTop: 2 }} />
-                <div>
-                  <div className={styles.cardTitle}>Two secrets, clear roles</div>
-                  <p className={styles.cardBody}>
-                    <code style={{ fontFamily: 'var(--font-mono)', fontSize: '0.85em', color: '#c2410c' }}>secretId</code> holds your app's <code style={{ fontFamily: 'var(--font-mono)', fontSize: '0.85em', color: '#c2410c' }}>clientId</code> and <code style={{ fontFamily: 'var(--font-mono)', fontSize: '0.85em', color: '#c2410c' }}>clientSecret</code>. <code style={{ fontFamily: 'var(--font-mono)', fontSize: '0.85em', color: '#c2410c' }}>tokenSecretId</code> stores access and refresh tokens — updated automatically whenever a token is refreshed.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-          <CodeCard snippet="shopSecretUsage" filename="oauth2.ts" badge="defineCredential">
-            <CodeBlock language="typescript">{oauth2Code}</CodeBlock>
-          </CodeCard>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function CTASection() {
-  return (
-    <section className={styles.sectionDark}>
-      <div className={styles.wrap}>
-        <h2 className={styles.h2}>Config done right.</h2>
-        <p className={styles.lead} style={{ marginBottom: 32 }}>
-          Type-safe secrets and variables with Zod validation. Manage everything from code.
-        </p>
-        <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap' }}>
-          <Link to="/docs/core-features/secrets" className={styles.btnPrimary}>Secrets Docs <ArrowRight size={15} /></Link>
-          <Link to="/docs/core-features/variables" className={styles.btnGhost}><BookOpen size={15} style={{ marginRight: 6 }} />Variables Docs</Link>
-        </div>
-      </div>
-    </section>
-  );
+    <svg className="sh-art" viewBox="0 0 480 400" role="img" aria-labelledby="safeT">
+      <title id="safeT">A small safe with a dial and a tag reading STRIPE_SECRET_KEY. Beside it a log slip prints charge created and then [secret] where the key would be.</title>
+      <ellipse className="wash" cx="230" cy="210" rx="210" ry="140" />
+      {/* the safe */}
+      <path className="ink ink-fill" d="M60 146 L250 142 L254 336 L64 340 Z" />
+      <path className="ink ink-thin" d="M80 164 L232 161 L235 318 L83 321 Z" />
+      <circle className="ink ink-fill" cx="158" cy="240" r="34" />
+      <circle className="ink ink-clay" cx="158" cy="240" r="8" />
+      <path className="ink ink-thin" d="M158 210 L158 218 M188 240 L180 240 M158 270 L158 262 M128 240 L136 240" />
+      <path className="ink ink-clay" d="M214 226 C 222 228, 222 252, 214 254" />
+      <path className="ink" d="M74 340 L76 356 M238 340 L240 356" />
+      {/* the tag */}
+      <path className="ink ink-thin" d="M216 236 C 260 250, 280 286, 296 300" />
+      <g transform="rotate(14 340 312)">
+        <path className="ink ink-fill" d="M290 294 L452 296 L450 330 L292 332 L280 313 Z" />
+        <circle className="ink ink-thin" cx="298" cy="313" r="4" />
+        <text className="mono" x="312" y="318">STRIPE_SECRET_KEY</text>
+      </g>
+      {/* the log slip */}
+      <g transform="rotate(-4 370 140)">
+        <path className="ink ink-fill" d="M290 60 L452 58 L454 186 L292 188 Z" />
+        <text className="hand" x="306" y="90">log</text>
+        <text className="mono" x="306" y="122">charge created</text>
+        <text className="mono" x="306" y="148">key:</text>
+        <text className="mono sec-redacted" x="350" y="148">[secret]</text>
+        <path className="ink ink-thin" d="M306 168 L420 166" />
+      </g>
+    </svg>
+  )
 }
 
 export default function SecretsPage() {
   return (
-    <Layout
-      title="Secrets & Variables — Typed Config for Pikku"
-      description="Declare secrets and variables with Zod schemas. Every value is validated, typed, and manageable from code or environment."
-    >
-      <PaperPage>
-        <Hero />
-        <main>
-          <SecretsSection />
-          <VariablesSection />
-          <OAuth2Section />
-          <CTASection />
-        </main>
-      </PaperPage>
+    <Layout>
+      <CodeFlipProvider>
+        <div className="sh">
+          <Hero
+            title="Secrets and variables"
+            tagline="Declare what your app needs to be told. Keys stay wrapped, typed and out of your functions."
+            art={<SafeArt />}
+            note="the logs only ever say [secret]"
+          >
+            <Link to="/docs/core-features/secrets" className="btn-ink">Read the docs</Link>
+            <a href="#how-it-works" className="btn-line">How it works</a>
+          </Hero>
+
+          <HowItWorks
+            title="A secret goes in one door and out as a client."
+            lede="You declare a secret in code, keep its value in a secret store, and read it in the factory that builds the client using it. Functions get the client. Settings that are not secret, such as a URL or a threshold, are variables, and functions read those directly."
+            note="the key stays out of it"
+          >
+            <Flow mascot={false} title="From a declared secret to a function" stages={FLOW} />
+          </HowItWorks>
+
+          <Timeline
+            id="what-it-does"
+            title="Here is the shop’s Stripe key, from the declaration to the client."
+            lede="Where the key is declared, where it is kept, who may read it, and what stops it leaking."
+            note="follow the key down"
+            items={STORY}
+          />
+
+          <Timeline
+            id="settings"
+            alt
+            grouped
+            title="Three things you can declare."
+            lede="Secrets for keys only your server holds, variables for plain settings, and credentials for values each user or the deployment connects."
+            note="all of them typed"
+            items={SETTING_GROUPS}
+          />
+
+          <Close
+            mascot={false}
+            title="An addon declares the secrets its secret store will answer for."
+            back={{ to: '/core/scopes', label: 'Scopes and roles' }}
+            next={{ to: '/core/addons', label: 'Addons' }}
+          >
+            <Link to="/docs/core-features/variables" className="btn-line">Variables in the docs</Link>
+          </Close>
+        </div>
+      </CodeFlipProvider>
     </Layout>
-  );
+  )
 }
