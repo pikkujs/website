@@ -217,6 +217,14 @@ if (fs.existsSync(APPS_DIR)) {
     if (fs.existsSync(vite)) files.push(vite)
   }
 }
+// The database folder: the table declaration, and the dev seed (SQL, so its markers are `-- @snippet`).
+// Migrations are frozen once shipped, so one is shown whole through config-snippets.json instead.
+const DB_DIR = path.join(TEMPLATE_ROOT, 'db')
+if (fs.existsSync(DB_DIR)) {
+  for (const name of fs.readdirSync(DB_DIR)) {
+    if (name.endsWith('.ts') || name.endsWith('-dev-seed.sql')) files.push(path.join(DB_DIR, name))
+  }
+}
 /* Every definition problem is collected and reported together, and nothing is
    written while any remain: a stale snippets.json is better than one that
    silently drops a region or shows the wrong code. */
@@ -226,7 +234,9 @@ const origins = {} // snippet name → file path (for collision warnings)
 const sources = {} // snippet name → where it lives in the template, and whether code is hidden
 
 for (const file of files) {
-  const content  = fs.readFileSync(file, 'utf8')
+  const sql      = file.endsWith('.sql')
+  const raw      = fs.readFileSync(file, 'utf8')
+  const content  = sql ? raw.replace(/^--(?=\s*@snippet )/gm, '//') : raw
   const rel      = (file.startsWith(SUBMODULE_SRC + path.sep) ? path.relative(SUBMODULE_SRC, file) : path.relative(TEMPLATE_ROOT, file))
   const snippets = extractSnippets(content, rel, problems)
 
@@ -237,7 +247,7 @@ for (const file of files) {
     }
     all[name]     = code
     origins[name] = rel
-    sources[name] = { path: `${path.relative(TEMPLATE_ROOT, file)}#${lines}`, ...(trimmed ? { trimmed } : {}) }
+    sources[name] = { path: `${path.relative(TEMPLATE_ROOT, file)}#${lines}`, ...(trimmed ? { trimmed } : {}), ...(sql ? { lang: 'sql' } : {}) }
   }
 }
 

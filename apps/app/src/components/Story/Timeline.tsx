@@ -55,8 +55,8 @@ export function Timeline({ id, title, lede, note, items, alt, grouped }: {
     const repeated = names.filter((n) => n === slug(p.name)).length > 1
     return [id, repeated && p.group ? slug(p.group) : '', slug(p.name)].filter(Boolean).join('-')
   }
-  // a terminal wraps, so a long command must not shrink the type of every code sheet
-  const cols = Math.max(40, ...items.flatMap((it) => it.parts ?? [it]).map((it) => (it.snippet && snippetLanguage(it.snippet) !== 'shell' ? Math.max(...snippets[it.snippet].split('\n').map((l) => l.length)) : 0))) + 5
+  // a terminal wraps, as does generated SQL, so a long line of either must not shrink the type of every code sheet
+  const cols = Math.max(40, ...items.flatMap((it) => it.parts ?? [it]).map((it) => (it.snippet && !['shell', 'sql'].includes(snippetLanguage(it.snippet)) ? Math.max(...snippets[it.snippet].split('\n').map((l) => l.length)) : 0))) + 5
   return (
     <section id={id} className={`sh-band tl${grouped ? ' tl-grouped' : ''}${alt ? ' sh-alt' : ''}`} aria-labelledby={`h-${id}`}>
       <div className="sh-wrap">

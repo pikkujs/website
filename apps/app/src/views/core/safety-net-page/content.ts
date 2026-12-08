@@ -26,7 +26,7 @@ const CATCH: DeckItem[] = [
 
 /** Declared tables, in the order a change goes from the declaration to the database. */
 export const TABLES: DeckItem[] = [
-  { name: 'Declare', title: 'You declare the tables', text: 'One file, db/tables.ts, exporting tables built with defineTables. Its presence is the opt-in; without it you keep writing SQL migrations by hand, as the shop template still does.', snippet: 'sn-tables', focus: ['export const tables = defineTables('] },
+  { name: 'Declare', title: 'You declare the tables', text: 'One file, db/tables.ts, exporting tables built with defineTables. Its presence is the opt-in; without it you keep writing SQL migrations by hand.', snippet: 'sn-tables', focus: ['export const tables = defineTables('] },
   { name: 'Generate', title: 'It writes SQL you can read', text: 'The command writes a migration file into db/<engine>/ for you to read, review and commit. Nothing is hidden in a runtime: the SQL file is the migration.', snippet: 'cmd-db-generate' },
   { name: 'Rename', title: 'Additions and renames just happen', text: 'New tables and columns are added. A column declared with renamedFrom is renamed and keeps its rows, instead of being dropped and re-created.', snippet: 'sn-tables', focus: ['renamedFrom'] },
   { name: 'Change a type', title: 'It won’t guess how to change a type', text: 'Turn userId from text into integer and the command refuses, naming the column. A changed constraint is refused the same way. You write that migration yourself, because only you know what the data should become.', snippet: 'sn-tables', focus: ['userId:'] },

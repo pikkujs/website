@@ -240,3 +240,30 @@ export const WorkflowArt = () => (
   </Art>
 )
 
+/** A table sheet, a migration, and the drum it goes into. */
+export const TablesArt = () => (
+  <Art>
+    <path className="ink ink-fill" d={box(12, 20, 74, 90)} />
+    <path className="ink" d="M12 40 H86" />
+    <path className="ink ink-thin" d="M36 20 V110 M12 63 H86 M12 86 H86" />
+    <path className="ink ink-pig" d="M96 64 H134 M124 56 L136 64 L124 72" />
+    <ellipse className="ink ink-fill" cx="186" cy="34" rx="40" ry="12" />
+    <path className="ink ink-fill" d="M146 34 V94 C 146 110, 226 110, 226 94 V34" />
+    <path className="ink ink-thin" d="M146 56 C 146 70, 226 70, 226 56 M146 78 C 146 92, 226 92, 226 78" />
+    <Hand x={50} y={132} size={19}>tables.ts</Hand>
+    <Hand x={186} y={132} size={19}>database</Hand>
+  </Art>
+)
+
+/** A row of columns, the personal one covered and locked. */
+export const PrivateArt = () => (
+  <Art>
+    <path className="ink ink-fill" d={box(14, 32, 212, 46)} />
+    <path className="ink" d="M76 32 V78 M164 32 V78" />
+    <path className="ink ink-thin" d="M26 55 H62 M178 55 H212" />
+    <path className="ink ink-pig" d="M88 62 L100 48 M102 62 L114 48 M116 62 L128 48 M130 62 L142 48 M144 62 L152 52" />
+    <path className="ink ink-fill ink-pig" d={box(103, 104, 34, 28)} />
+    <path className="ink ink-pig" d="M110 104 V97 C 110 85, 130 85, 130 97 V104" />
+    <Hand x={120} y={22} size={19}>email · pii</Hand>
+  </Art>
+)

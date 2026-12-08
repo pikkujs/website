@@ -1,4 +1,4 @@
-import { AppWindow, Lock, LogIn, UserCog, Code2, Mail, ShieldCheck, Wrench, Shield, GitBranch, Scissors, Package, Key, Puzzle, Gauge, Cloud, Server, Globe, Box, Scale, FlaskConical, Users } from 'lucide-react'
+import { AppWindow, Lock, LogIn, UserCog, Code2, Mail, ShieldCheck, Wrench, Shield, GitBranch, Scissors, Package, Key, Puzzle, Gauge, Cloud, Server, Globe, Box, Scale, FlaskConical, Users, Database } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import { wireTypes, wireCategories, type WireCategory } from '@/data/wireTypes'
 
@@ -6,6 +6,7 @@ export type MenuEntry = { id: string; label: string; description: string; url: s
 
 export const coreEntries: MenuEntry[] = [
   { id: 'function', label: 'Functions', description: 'One function, many ways in', url: '/core/function', icon: Code2 },
+  { id: 'database', label: 'Database', description: 'Tables, migrations, typed queries', url: '/core/database', icon: Database },
   { id: 'apps', label: 'Apps', description: 'Web, desktop and mobile, typed end to end', url: '/core/apps', icon: AppWindow },
   { id: 'services', label: 'Services', description: 'Service lookup with tree-shaking', url: '/core/services', icon: Wrench },
   { id: 'safety-net', label: 'Safety net', description: 'What the build catches before anything runs', url: '/core/safety-net', icon: ShieldCheck },

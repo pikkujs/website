@@ -7,6 +7,7 @@ import './page-bar.css'
 
 const ORDER: [path: string, label: string][] = [
   ['/core/function', 'Functions'],
+  ['/core/database', 'Database'],
   ['/core/better-auth', 'Better Auth'],
   ['/core/security', 'Permissions'],
   ['/core/scopes', 'Scopes and roles'],

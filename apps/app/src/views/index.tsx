@@ -41,6 +41,20 @@ const GROUPS: Group[] = [
     ],
   },
   {
+    id: 'data', title: 'Database', pig: 'var(--color-ochre)', layout: 'two',
+    text: 'Declare your tables. The SQL, the types and the privacy marks follow from them.',
+    features: [
+      { title: 'Tables, migrations and types', text: 'Describe a table, and pikku db writes the migration and types your queries.', to: '/core/database', art: Art.TablesArt },
+      { title: 'Personal data and secrets', text: 'Mark a column, and a security build reports it when it reaches a log.', to: '/core/database#settings-security', art: Art.PrivateArt },
+    ],
+    also: [
+      { name: 'pikku db commands', to: '/core/database#commands' },
+      { name: 'SQLite and Postgres', to: '/core/database#settings-sqlite' },
+      { name: 'Audit trail', to: '/docs/api/audit-service' },
+      { name: 'Storage backends', to: '/docs/storage' },
+    ],
+  },
+  {
     id: 'call', title: 'Call it from anywhere', pig: 'var(--color-slate)', layout: 'two',
     text: 'The same function answers each of these, with the same checks.',
     features: [
@@ -217,7 +231,7 @@ type Gets = { title: string; text: string; to: string }
 /** What the backend half gives you. Checked against @pikku/core 0.12.166, @pikku/cli 0.12.221 and the shop template. */
 const BACKEND: Gets[] = [
   { title: 'An API', text: 'Each function can answer an HTTP route, and the OpenAPI spec is written for you.', to: '/wires/http' },
-  { title: 'A database', text: 'SQLite or Postgres, typed queries, and migrations that pikku db generate writes from your changes.', to: '/docs/storage' },
+  { title: 'A database', text: 'SQLite or Postgres, typed queries, and migrations that pikku db generate writes from your changes.', to: '/core/database' },
   { title: 'Sign-in and permissions', text: 'Sessions through Better Auth, and who-may-do-what declared on each function, checked on every call.', to: '/core/security' },
   { title: 'Background work', text: 'Queues, schedules, and workflows whose finished steps are not repeated after a crash.', to: '/wires/queue' },
   { title: 'Email and files', text: 'Email templates with a version per language, and file storage.', to: '/core/email' },
@@ -420,6 +434,7 @@ export default function Home() {
                 <FeatureGroup g={GROUPS[2]} />
                 <FeatureGroup g={GROUPS[3]} />
                 <FeatureGroup g={GROUPS[4]} />
+                <FeatureGroup g={GROUPS[5]} />
                 <Link to="/features" className="sh-tile sh-tile-more">
                   <h4 className="display">
                     And the rest

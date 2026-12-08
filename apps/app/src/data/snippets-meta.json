@@ -1,5 +1,5 @@
 {
-  "base": "https://github.com/pikkujs/template-online-shop/blob/da104f122330ca6f5100ff144cd689e83f74b983/",
+  "base": "https://github.com/pikkujs/template-online-shop/blob/fca3d20b67c4c24882afb5e1e342f9808fd06cb4/",
   "sources": {
     "shopSingletonServicesType": {
       "path": "packages/functions/src/application-types.d.ts#L30-L54"
@@ -124,6 +124,15 @@
     "dailySalesReport": {
       "path": "packages/functions/src/functions/reports/daily-sales-report.function.ts#L4-L60",
       "trimmed": true
+    },
+    "listDueRestockAlerts": {
+      "path": "packages/functions/src/functions/restock/list-due-restock-alerts.function.ts#L4-L21"
+    },
+    "db-zod-import": {
+      "path": "packages/functions/src/functions/restock/request-restock-alert.function.ts#L4-L9"
+    },
+    "requestRestockAlert": {
+      "path": "packages/functions/src/functions/restock/request-restock-alert.function.ts#L13-L26"
     },
     "rpcInternalCall": {
       "path": "packages/functions/src/functions/sweep-low-stock.function.ts#L11-L35"
@@ -432,6 +441,18 @@
     },
     "co-wire-service-close": {
       "path": "packages/functions/src/lib/examples/core.example.ts#L1472-L1481"
+    },
+    "db-log-refused": {
+      "path": "packages/functions/src/lib/examples/database.example.ts#L14-L25"
+    },
+    "db-encrypt-plugin": {
+      "path": "packages/functions/src/lib/examples/database.example.ts#L29-L43"
+    },
+    "db-encrypt-write": {
+      "path": "packages/functions/src/lib/examples/database.example.ts#L47-L58"
+    },
+    "db-postgres": {
+      "path": "packages/functions/src/lib/examples/database.example.ts#L62-L66"
     },
     "ea-addon-secret-override": {
       "path": "packages/functions/src/lib/examples/errors-a.example.ts#L21-L26"
@@ -1746,6 +1767,34 @@
     "paraglide-enums-vite-config": {
       "path": "apps/app/vite.config.ts#L17-L26"
     },
+    "db-seed": {
+      "path": "db/sqlite-dev-seed.sql#L39-L42",
+      "lang": "sql"
+    },
+    "db-col-keys": {
+      "path": "db/tables.ts#L15-L16"
+    },
+    "db-col-email": {
+      "path": "db/tables.ts#L19-L25"
+    },
+    "db-col-values": {
+      "path": "db/tables.ts#L28-L34"
+    },
+    "db-col-secrets": {
+      "path": "db/tables.ts#L37-L44"
+    },
+    "db-col-times": {
+      "path": "db/tables.ts#L47-L55"
+    },
+    "db-col-table": {
+      "path": "db/tables.ts#L59-L60"
+    },
+    "db-tables": {
+      "path": "db/tables.ts#L12-L62"
+    },
+    "db-declare-only": {
+      "path": "db/tables.ts#L66-L71"
+    },
     "cmd-addons-search": {
       "path": "package.json",
       "trimmed": true,
@@ -1955,6 +2004,34 @@
       "path": "package.json",
       "trimmed": true,
       "lang": "shell"
+    },
+    "cmd-db-codegen": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-db-audit": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-db-export": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-db-reset-empty": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "db-migration": {
+      "path": "db/sqlite/0009-app-tables.sql",
+      "lang": "sql"
+    },
+    "db-schema-type": {
+      "path": ".pikku/db/schema.gen.ts",
+      "external": true
     },
     "cmd-db-generate": {
       "path": "package.json",

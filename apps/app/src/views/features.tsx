@@ -10,7 +10,7 @@ import { wireTypes, wireCategories, type WireCategory } from '@/data/wireTypes';
 import { categoryExtras, securityEntries } from '@/components/site/nav-data';
 import {
   GitBranch, Wrench, Copy, Check, Scissors,
-  Package, Puzzle, ArrowRight,
+  Package, Puzzle, ArrowRight, Database,
 } from 'lucide-react';
 import styles from './features.module.css';
 
@@ -26,6 +26,12 @@ interface FeatureCard {
 }
 
 const frameworkCards: FeatureCard[] = [
+  {
+    title: 'Database',
+    url: '/core/database',
+    description: 'Declare tables, generate the migrations, query them typed, and mark which columns are personal.',
+    icon: Database,
+  },
   {
     title: 'Services',
     url: '/core/services',
