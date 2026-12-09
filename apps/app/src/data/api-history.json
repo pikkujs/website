@@ -1,7 +1,7 @@
 {
  "latest": "0.12.221",
  "starts": {"api":"0.12.107","cli":"0.11.2"},
- "versionsRead": {"api":79,"cli":175,"published":222},
+ "versionsRead": {"api":79,"cli":175,"published":177},
  "items": {
   "addon:agent/agent": {"since":"0.12.107"},
   "addon:agent/agentApprove": {"since":"0.12.107"},

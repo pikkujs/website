@@ -143,7 +143,15 @@ const pool = async <T, R>(items: T[], size: number, fn: (item: T) => Promise<R>)
 
 mkdirSync(CACHE, { recursive: true })
 const { stdout } = await run('npm', ['view', '@pikku/cli', 'versions', '--json'])
-const versions = (JSON.parse(stdout) as string[]).filter((v) => !v.includes('-')).sort(cmp)
+const published = (JSON.parse(stdout) as string[]).filter((v) => !v.includes('-')).sort(cmp)
+// Floor: the history starts at the first release of the minor line BEFORE the latest one (latest 0.12.x -> from
+// 0.11.0; once 0.13 ships -> from 0.12.0). Anything older is not shown and not fetched. Items already present at
+// the floor get no "since", like any item present in the first version we read. HISTORY_MINORS_BACK overrides.
+const MINORS_BACK = Number(process.env.HISTORY_MINORS_BACK ?? 1)
+const [maj, min] = published[published.length - 1].split('.').map(Number)
+const floor = `${maj}.${Math.max(0, min - MINORS_BACK)}.0`
+const versions = published.filter((v) => cmp(v, floor) >= 0)
+console.log(`[api-history] floor ${floor}: ${published.length - versions.length} older versions ignored`)
 const cached = versions.filter((v) => existsSync(join(CACHE, v, 'done'))).length
 console.log(`[api-history] ${versions.length} stable versions, ${cached} cached, ${versions.length - cached} to fetch`)
 
