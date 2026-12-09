@@ -4,7 +4,7 @@ import Layout from '@/components/site/Layout';
 import CodeBlock from '@/components/site/CodeBlock';
 import {
   PaperPage, Section, Wrap, Eyebrow, H1, H2, Lead,
-  BtnPrimary, BtnGhost, CodeCard, Terminal, CheckItem, StepBadge,
+  BtnPrimary, CodeCard, Terminal, CheckItem, StepBadge,
 } from '@/components/PaperLayout';
 import { WiringIcon } from '@/components/WiringIcons';
 import { GoodToKnow, type Gotcha } from '@/components/Story/GoodToKnow';
@@ -248,7 +248,6 @@ function NextSteps() {
         </div>
         <div className={styles.nextActions}>
           <BtnPrimary to="/docs">Full documentation</BtnPrimary>
-          <BtnGhost to="/developers">Pikku for developers</BtnGhost>
         </div>
       </Wrap>
     </Section>
