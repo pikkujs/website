@@ -10,8 +10,11 @@ const BY_DOOR: Record<string, string> = {
   setup: '/core/services',
   addon: '/extend',
   analytics: '/core/analytics',
-  error: '/docs/core-features/errors',
-  middleware: '/docs/core-features/middleware',
+  content: '/core/files',
+  email: '/core/email',
+  webhook: '/core/webhooks',
+  error: '/core/errors',
+  middleware: '/core/middleware',
   secrets: '/core/secrets',
   variables: '/core/secrets',
   channel: '/wires/websocket',
@@ -34,7 +37,7 @@ const BY_SKILL: Record<string, string> = {
   'pikku-agent': '/docs/wiring/ai-agents',
   'pikku-auth': '/core/security',
   'pikku-concepts': '/core/function',
-  'pikku-middleware': '/docs/core-features/middleware',
+  'pikku-middleware': '/core/middleware',
   'pikku-scenario': '/core/testing',
   'pikku-services': '/core/services',
   'pikku-wiring': '/features',
@@ -42,6 +45,8 @@ const BY_SKILL: Record<string, string> = {
 };
 
 export const guideFor = (entry: SurfaceEntryPointId, leaf: SurfaceLeaf): string | null => {
+  // These maps name SDK doors; a CLI command or a config section that shares a name is not one.
+  if (entry !== 'app' && entry !== 'addon') return null;
   // Setting up an addon is a different job from setting up an app.
   if (entry === 'addon' && leaf.name === 'setup') return '/docs/addon/creating';
   return BY_DOOR[leaf.name] ?? (leaf.skill ? BY_SKILL[leaf.skill] : undefined) ?? null;

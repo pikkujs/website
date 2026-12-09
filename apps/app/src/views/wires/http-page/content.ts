@@ -4,8 +4,8 @@ import { inGroups } from '@/components/Story/Timeline'
 
 const SESSIONS = { to: '/core/security', label: 'Read more about auth and sessions' }
 const PERMISSIONS = { to: '/core/security', label: 'Read more about permissions' }
-const ERRORS = { to: '/docs/core-features/errors', label: 'Read more about errors' }
-const MIDDLEWARE = { to: '/docs/core-features/middleware', label: 'Read more about middleware' }
+const ERRORS = { to: '/core/errors', label: 'Read more about errors' }
+const MIDDLEWARE = { to: '/core/middleware', label: 'Read more about middleware' }
 
 /** A request, in the order @pikku/core handles it (http-runner fetchData, executeRoute, then function-runner). */
 export const STORY: DeckItem[] = [

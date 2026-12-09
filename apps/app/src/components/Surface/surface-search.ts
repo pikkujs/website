@@ -15,14 +15,16 @@ export const splitName = (name: string): string =>
   name
     .replace(/([a-z0-9])([A-Z])/g, '$1 $2')
     .replace(/([A-Z]+)([A-Z][a-z])/g, '$1 $2')
-    .replace(/[_-]+/g, ' ')
+    .replace(/[_\-.<>[\]$]+/g, ' ')
+    .trim()
     .toLowerCase();
 
 /** Lower is better; null is no match. */
 const rank = ({ symbol, leaf }: Hit, query: string, terms: string[]): number | null => {
-  const name = symbol.name.toLowerCase();
+  // A command is `db migrate` and a key is `scaffold.cors`: matching ignores the separators.
+  const name = symbol.name.toLowerCase().replace(/[\s.]+/g, '');
   const words = splitName(symbol.name);
-  const joined = terms.join('');
+  const joined = terms.join('').replace(/\./g, '');
   if (name === joined) return 0;
   if (symbol.status !== undefined && String(symbol.status) === query) return 1;
   if (name.startsWith(joined)) return 2;
@@ -33,10 +35,20 @@ const rank = ({ symbol, leaf }: Hit, query: string, terms: string[]): number | n
   ) {
     return 3;
   }
+  // Naming a flag exactly finds the commands that take it before prose that merely mentions it.
+  const flagNames = (symbol.members ?? []).flatMap((member) =>
+    member.line.match(/--[\w-]+/g)?.map((flag) => flag.slice(2)) ?? []
+  );
+  if (flagNames.includes(query.replace(/^--/, ''))) return 3.5;
   const summary = (symbol.summary ?? '').toLowerCase();
   if (summary.includes(query)) return 4;
   if (leaf.name === query || leaf.specifier.toLowerCase() === query) return 5;
-  const everything = `${words} ${name} ${summary} ${leaf.name} ${symbol.status ?? ''}`;
+  // A flag is found through the command it belongs to, and a command through its flags.
+  const members = (symbol.members ?? [])
+    .map((member) => `${member.line} ${member.doc ?? ''}`)
+    .join(' ')
+    .toLowerCase();
+  const everything = `${words} ${name} ${summary} ${leaf.name} ${symbol.status ?? ''} ${members}`;
   if (terms.every((term) => everything.includes(term))) return 6;
   return null;
 };
@@ -69,6 +81,8 @@ export interface SurfaceOption extends SurfaceMember {
 
 /** A member is required when its declaration has no `?` after the name. */
 const isRequired = (line: string): boolean => {
+  // A CLI flag is `--name <type>`; whether a flag must be passed is not something the data records.
+  if (line.startsWith('-')) return false;
   const match = /^(?:readonly\s+)?[\w$'"-]+(\?)?\s*[:(<]/.exec(line);
   return match !== null && match[1] === undefined;
 };

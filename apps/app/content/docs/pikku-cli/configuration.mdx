@@ -6,6 +6,10 @@ description: Complete reference for pikku.config.json
 
 # Configuration
 
+:::note[Every key, generated]
+The [Config section of the API reference](/api#config) lists every key `pikku.config.json` accepts, with its type and the description Pikku's own source gives it. This page explains the behaviour behind the keys the source leaves undescribed.
+:::
+
 The `pikku.config.json` file configures how the Pikku CLI scans your codebase and generates files. The CLI looks for it in the current directory and walks up parent directories until it hits the git repository root, so you can run `pikku` from anywhere inside your project. A key the CLI does not know is refused when the config loads.
 
 ## Minimal Configuration

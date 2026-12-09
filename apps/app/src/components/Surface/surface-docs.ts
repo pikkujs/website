@@ -21,8 +21,13 @@ export const docBlocks = (docs: string): SurfaceDocBlock[] => {
       return;
     }
     for (const paragraph of segment.split(/\n\s*\n/)) {
-      const text = paragraph.replace(/\s*\n\s*/g, ' ').trim();
-      if (text) blocks.push({ kind: 'prose', text });
+      // A list item starts a line with a dash and carries on over the lines
+      // that follow it, so each one is its own block rather than part of a run.
+      const items = paragraph.split(/\n(?=\s*(?:[-*]|\d+\.)\s)/);
+      for (const item of items) {
+        const text = item.replace(/\s*\n\s*/g, ' ').trim();
+        if (text) blocks.push({ kind: 'prose', text });
+      }
     }
   });
 
@@ -33,7 +38,8 @@ export const docBlocks = (docs: string): SurfaceDocBlock[] => {
  * Where a symbol was declared, as a sentence rather than a path. A core subpath
  * arrives as `./errors` and is resolved to the specifier you would type.
  */
-export const originText = (origin?: SurfaceOrigin): string => {
+export const originText = (origin?: SurfaceOrigin, provider?: string): string => {
+  if (provider) return `Provided by ${provider}, bundled with @pikku/cli.`;
   if (!origin) return '';
   if (origin.via === 'core') {
     return `Re-exported from @pikku/core${origin.subpath.replace(/^\./, '')}`;
@@ -43,7 +49,8 @@ export const originText = (origin?: SurfaceOrigin): string => {
 };
 
 /** The same fact as a chip rather than a sentence — a list row has no room. */
-export const originChip = (origin?: SurfaceOrigin): string => {
+export const originChip = (origin?: SurfaceOrigin, provider?: string): string => {
+  if (provider) return provider;
   if (!origin) return '';
   if (origin.via === 'core') return `@pikku/core${origin.subpath.replace(/^\./, '')}`;
   if (origin.via === 'package') return origin.packageName;

@@ -9,6 +9,8 @@ const ORDER: [path: string, label: string][] = [
   // Write it once
   ['/core/function', 'Functions'],
   ['/core/services', 'Services'],
+  ['/core/middleware', 'Middleware'],
+  ['/core/errors', 'Errors'],
   ['/core/versioning', 'Versioning'],
   ['/core/coding-agents', 'Coding agents'],
   // Platform
@@ -58,6 +60,7 @@ const ORDER: [path: string, label: string][] = [
   ['/deploy/cloudflare', 'Cloudflare'],
   ['/deploy/serverless', 'AWS Lambda'],
   ['/deploy/azure', 'Azure Functions'],
+  ['/core/feature-flags', 'Feature flags'],
   ['/core/analytics', 'Analytics and telemetry'],
 ]
 

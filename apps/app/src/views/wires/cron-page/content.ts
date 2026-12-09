@@ -2,7 +2,7 @@ import type { DeckItem } from '@/components/Story/Deck'
 import type { Gotcha } from '@/components/Story/GoodToKnow'
 import { inGroups } from '@/components/Story/Timeline'
 
-const MIDDLEWARE = { to: '/docs/core-features/middleware', label: 'Read more about middleware' }
+const MIDDLEWARE = { to: '/core/middleware', label: 'Read more about middleware' }
 
 /** One tick, in the order it happens: wireScheduler, a scheduler service or platform timer, then runScheduledTask (core/wirings/scheduler/scheduler-runner.ts). */
 export const STORY: DeckItem[] = [

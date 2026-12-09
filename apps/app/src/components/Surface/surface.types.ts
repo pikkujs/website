@@ -7,7 +7,11 @@ export type SurfaceKind =
   | 'type'
   | 'const'
   | 'enum'
-  | 'namespace';
+  | 'namespace'
+  /* The CLI and config sections: a command, a flag, a pikku.config.json key. */
+  | 'command'
+  | 'flag'
+  | 'key';
 
 /**
  * The order in which you meet these doors while building a service. It is the
@@ -29,6 +33,8 @@ export type SurfaceOrigin =
 export interface SurfaceMember {
   line: string;
   doc?: string;
+  /** What a CLI flag is set to when it is not passed. */
+  default?: string;
 }
 
 export interface SurfaceSymbol {
@@ -42,6 +48,14 @@ export interface SurfaceSymbol {
   signature?: string;
   examples?: string[];
   members?: SurfaceMember[];
+  /** The mono line under a list row, where an SDK export shows its import. */
+  line?: string;
+  /** The block that tells you how to use it: what to run, what type to write. */
+  usage?: { label: string; text: string };
+  /** For a flag on its own row, what it is when not passed. */
+  defaultValue?: string;
+  /** The package that provides a CLI command, when it is not the CLI itself. */
+  provider?: string;
   /** The HTTP status an error class answers with. */
   status?: number;
   deprecated?: string;
@@ -51,14 +65,14 @@ export interface SurfaceLeaf {
   /** The specifier you import from, e.g. `#pikku/http`. */
   specifier: string;
   name: string;
-  step: SurfaceStep;
+  step: SurfaceStep | string;
   summary: string;
   /** The Pikku agent skill that teaches this door, when the data names one. */
   skill?: string;
   symbols: SurfaceSymbol[];
 }
 
-export type SurfaceEntryPointId = 'app' | 'addon';
+export type SurfaceEntryPointId = 'app' | 'addon' | 'cli' | 'config';
 
 export interface SurfaceEntryPoint {
   id: SurfaceEntryPointId;
@@ -66,6 +80,8 @@ export interface SurfaceEntryPoint {
   job: string;
   specifierBase: string;
   summary: string;
+  /** The navigator's sections, in order, for entry points whose leaves are not the six build steps. */
+  groups?: { name: string }[];
   leaves: SurfaceLeaf[];
 }
 

@@ -1,5 +1,5 @@
 {
-  "base": "https://github.com/pikkujs/template-online-shop/blob/d995d36e18454449c5575449318892ca15d8dbba/",
+  "base": "https://github.com/pikkujs/template-online-shop/blob/567b66184a34ecd0efb9453c5e77a5a4d401e9eb/",
   "sources": {
     "shopUserSession": {
       "path": "packages/functions/src/application-types.d.ts#L14-L24"
@@ -27,6 +27,9 @@
     },
     "aiAgentStreamClient": {
       "path": "packages/functions/src/client-examples.ts#L58-L68"
+    },
+    "ff-define": {
+      "path": "packages/functions/src/flags.ts#L6-L14"
     },
     "writeFunction": {
       "path": "packages/functions/src/functions/basket/add-to-basket.function.ts#L13-L55"
@@ -502,6 +505,27 @@
     "db-postgres": {
       "path": "packages/functions/src/lib/examples/database.example.ts#L62-L66"
     },
+    "er-builtin": {
+      "path": "packages/functions/src/lib/examples/error-handling.example.ts#L19-L31"
+    },
+    "er-define": {
+      "path": "packages/functions/src/lib/examples/error-handling.example.ts#L35-L48"
+    },
+    "er-throw": {
+      "path": "packages/functions/src/lib/examples/error-handling.example.ts#L52-L76"
+    },
+    "er-subclass": {
+      "path": "packages/functions/src/lib/examples/error-handling.example.ts#L80-L81"
+    },
+    "er-upstream": {
+      "path": "packages/functions/src/lib/examples/error-handling.example.ts#L85-L98"
+    },
+    "er-expected": {
+      "path": "packages/functions/src/lib/examples/error-handling.example.ts#L102-L110"
+    },
+    "er-queue": {
+      "path": "packages/functions/src/lib/examples/error-handling.example.ts#L114-L131"
+    },
     "ea-addon-secret-override": {
       "path": "packages/functions/src/lib/examples/errors-a.example.ts#L21-L26"
     },
@@ -673,6 +697,30 @@
     "ea-fastify-options": {
       "path": "packages/functions/src/lib/examples/existing-app.example.ts#L27-L29"
     },
+    "ff-gate": {
+      "path": "packages/functions/src/lib/examples/feature-flags.example.ts#L22-L29"
+    },
+    "ff-background": {
+      "path": "packages/functions/src/lib/examples/feature-flags.example.ts#L33-L40"
+    },
+    "ff-assert": {
+      "path": "packages/functions/src/lib/examples/feature-flags.example.ts#L44-L53"
+    },
+    "ff-resolve": {
+      "path": "packages/functions/src/lib/examples/feature-flags.example.ts#L57-L69"
+    },
+    "ff-operate": {
+      "path": "packages/functions/src/lib/examples/feature-flags.example.ts#L80-L96"
+    },
+    "ff-prune": {
+      "path": "packages/functions/src/lib/examples/feature-flags.example.ts#L100-L109"
+    },
+    "ff-source": {
+      "path": "packages/functions/src/lib/examples/feature-flags.example.ts#L113-L135"
+    },
+    "ff-invalidate": {
+      "path": "packages/functions/src/lib/examples/feature-flags.example.ts#L139-L145"
+    },
     "ft-mcp-checks": {
       "path": "packages/functions/src/lib/examples/features-ai.example.ts#L23-L35"
     },
@@ -828,6 +876,15 @@
     },
     "fi-b2": {
       "path": "packages/functions/src/lib/examples/files.example.ts#L103-L112"
+    },
+    "mw-priority": {
+      "path": "packages/functions/src/lib/examples/middleware-page.example.ts#L12-L21"
+    },
+    "mw-to-conflict": {
+      "path": "packages/functions/src/lib/examples/middleware-page.example.ts#L25-L38"
+    },
+    "mw-agent-tools": {
+      "path": "packages/functions/src/lib/examples/middleware-page.example.ts#L42-L66"
     },
     "pa-sign-in": {
       "path": "packages/functions/src/lib/examples/pages-a.example.ts#L77-L85"
@@ -1879,6 +1936,15 @@
     },
     "ea-start-loader": {
       "path": "apps/app/src/examples/existing-app.example.tsx#L4-L6"
+    },
+    "ff-react-provider": {
+      "path": "apps/app/src/examples/feature-flags.example.tsx#L8-L18"
+    },
+    "ff-react-hook": {
+      "path": "apps/app/src/examples/feature-flags.example.tsx#L22-L31"
+    },
+    "ff-react-refresh": {
+      "path": "apps/app/src/examples/feature-flags.example.tsx#L35-L39"
     },
     "fi-browser-upload": {
       "path": "apps/app/src/examples/files.example.tsx#L4-L17"
@@ -3138,6 +3204,11 @@
     },
     "cfg-ts-paths": {
       "path": "tsconfig.json",
+      "lang": "json"
+    },
+    "cfg-ff-scaffold": {
+      "path": "pikku.example.config.json",
+      "trimmed": true,
       "lang": "json"
     }
   }

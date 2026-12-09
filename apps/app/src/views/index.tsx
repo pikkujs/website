@@ -39,7 +39,8 @@ const GROUPS: Group[] = [
     ],
     also: [
       { name: 'Secrets and variables', to: '/core/secrets' },
-      { name: 'Typed errors', to: '/docs/core-features/errors' },
+      { name: 'Middleware', to: '/core/middleware' },
+      { name: 'Typed errors', to: '/core/errors' },
       { name: 'Coding agents', to: '/core/coding-agents' },
     ],
   },
@@ -146,7 +147,7 @@ const GROUPS: Group[] = [
       { name: 'Add to an existing app', to: '/deploy/existing-app' },
       { name: 'Standalone', to: '/deploy/standalone' },
       { name: 'Runtimes', to: '/deploy/existing-app' },
-      { name: 'Feature flags', to: '/docs/core-features/feature-flags' },
+      { name: 'Feature flags', to: '/core/feature-flags' },
       { name: 'Logging', to: '/core/built-in-services' },
     ],
   },

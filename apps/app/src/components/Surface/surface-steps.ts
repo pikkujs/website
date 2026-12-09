@@ -46,17 +46,24 @@ export const STEPS: StepDefinition[] = [
 ];
 
 export interface StepGroup {
-  step: SurfaceStep;
+  step: string;
   prose: string;
   leaves: SurfaceLeaf[];
 }
 
-export const stepsOf = (entryPoint: SurfaceEntryPoint): StepGroup[] =>
-  STEPS.map(({ step, prose }) => ({
-    step,
-    prose,
-    leaves: entryPoint.leaves.filter((leaf) => leaf.step === step),
-  })).filter((group) => group.leaves.length > 0);
+/** The six build steps for the SDK; the entry point's own groups for the CLI and config. */
+export const stepsOf = (entryPoint: SurfaceEntryPoint): StepGroup[] => {
+  const sections = entryPoint.groups
+    ? entryPoint.groups.map(({ name }) => ({ step: name, prose: '' }))
+    : STEPS;
+  return sections
+    .map(({ step, prose }) => ({
+      step,
+      prose,
+      leaves: entryPoint.leaves.filter((leaf) => leaf.step === step),
+    }))
+    .filter((group) => group.leaves.length > 0);
+};
 
-export const proseFor = (step: SurfaceStep): string =>
+export const proseFor = (step: string): string =>
   STEPS.find((each) => each.step === step)?.prose ?? '';

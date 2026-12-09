@@ -4,7 +4,7 @@ import { inGroups } from '@/components/Story/Timeline'
 
 const SESSIONS = { to: '/core/security', label: 'Read more about auth and sessions' }
 const PERMISSIONS = { to: '/core/security', label: 'Read more about permissions' }
-const MIDDLEWARE = { to: '/docs/core-features/middleware', label: 'Read more about middleware' }
+const MIDDLEWARE = { to: '/core/middleware', label: 'Read more about middleware' }
 
 
 /** A local run, in the order executeCLI and runCLICommand handle it (cli-runner.ts, command-parser.ts). */

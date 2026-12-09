@@ -479,7 +479,8 @@
   letter-spacing: 0.2px;
 }
 
-.function {
+.function,
+.command {
   border-color: var(--ex-accent-line);
   background: var(--ex-accent-tint);
   color: var(--ex-accent);
@@ -493,7 +494,9 @@
 
 .const,
 .enum,
-.namespace {
+.namespace,
+.flag,
+.key {
   border-color: var(--ex-line-hard);
   background: var(--ex-line-soft);
   color: var(--ex-body);
@@ -680,6 +683,18 @@
   border-radius: 20px;
   background: var(--ex-accent-tint);
   color: var(--ex-accent);
+  font-size: 10.5px;
+  line-height: 1.5;
+}
+
+.defaultTag {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 0 6px;
+  border: 1px solid var(--ex-line-hard);
+  border-radius: 20px;
+  background: var(--ex-line-soft);
+  color: var(--ex-body);
   font-size: 10.5px;
   line-height: 1.5;
 }

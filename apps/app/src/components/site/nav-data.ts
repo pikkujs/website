@@ -1,4 +1,4 @@
-import { Activity, AppWindow, Blocks, Bot, Braces, Box, Cloud, Code2, Database, FileUp, FlaskConical, Gauge, GitBranch, Globe, Key, Languages, LayoutGrid, Lock, LogIn, Mail, Package, Plug, Plus, Puzzle, Scale, Scissors, ScrollText, Server, Shield, ShieldCheck, UserCog, Users, Webhook, Wrench } from 'lucide-react'
+import { Activity, AppWindow, Blocks, Bot, Braces, Box, Cloud, Code2, Database, FileUp, FlaskConical, Gauge, GitBranch, Globe, Key, Languages, Layers, LayoutGrid, Lock, LogIn, Mail, Package, Plug, Plus, Puzzle, Scale, Scissors, ScrollText, Server, Shield, ShieldCheck, ToggleRight, TriangleAlert, UserCog, Users, Webhook, Wrench } from 'lucide-react'
 import type { FC } from 'react'
 import { BotIcon, CLIIcon, CronIcon, GatewayIcon, HttpIcon, MCPIcon, QueueIcon, RPCIcon, TriggerIcon, WebSocketIcon, WorkflowIcon } from '@/components/WiringIcons'
 
@@ -32,6 +32,8 @@ export const featureGroups: FeatureGroupData[] = [
     entries: [
       entry('function', 'Functions', '/core/function', Code2, 'Write the logic once, with its input, output and checks, and call it from everything.'),
       entry('services', 'Services', '/core/services', Wrench, 'You build your database, mailer and clients, and each function names the ones it uses.'),
+      entry('middleware', 'Middleware', '/core/middleware', Layers, 'Code around a function on the way in and out, on one function, a route, a tag or every call.'),
+      entry('errors', 'Errors', '/core/errors', TriangleAlert, 'Throw a class and the caller gets its status, over HTTP, sockets, MCP, queues and workflows.'),
       entry('versioning', 'Versioning', '/core/versioning', GitBranch, 'Change what a function takes or returns without breaking callers who rely on the old shape.'),
       entry('coding-agents', 'Coding agents', '/core/coding-agents', Bot, 'Skills, a map of your project and a queue of changes, for the agent that writes your code.'),
     ],
@@ -122,6 +124,7 @@ export const featureGroups: FeatureGroupData[] = [
       entry('deploy-cloudflare', 'Cloudflare Workers', '/deploy/cloudflare', Cloud, 'Your API deployed as Workers, with their queues, cron triggers and databases created for you.'),
       entry('deploy-serverless', 'AWS Serverless', '/deploy/serverless', Server, 'A serverless.yml and a bundle per Lambda, shipped with the Serverless Framework (beta).'),
       entry('deploy-azure', 'Azure Functions', '/deploy/azure', Globe, 'Azure Functions code with HTTP, queue and timer triggers, ready to publish (beta).'),
+      entry('feature-flags', 'Feature flags', '/core/feature-flags', ToggleRight, 'Ship a feature switched off, roll it out to some accounts, and switch it off without a deploy.'),
       entry('analytics', 'Analytics and telemetry', '/core/analytics', Activity, 'Typed events recorded from any function, with consent, and every call exported over OpenTelemetry.'),
       entry('benchmarks', 'Benchmarks', '/benchmarks', Gauge, 'Express, Fastify, uWS and in-process fetch, measured side by side.'),
     ],

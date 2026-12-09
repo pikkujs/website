@@ -6,7 +6,7 @@ const CLIENT = { to: '/clients/sdks', label: 'The typed WebSocket client' }
 const SSE = { to: '/wires/http', label: 'Read more about server-sent events' }
 const SESSIONS = { to: '/core/security', label: 'Read more about auth and sessions' }
 const PERMISSIONS = { to: '/core/security', label: 'Read more about permissions' }
-const MIDDLEWARE = { to: '/docs/core-features/middleware', label: 'Read more about middleware' }
+const MIDDLEWARE = { to: '/core/middleware', label: 'Read more about middleware' }
 
 /**
  * One WebSocket connection, in the order @pikku/core handles it: local-channel-runner (upgrade, openChannel,

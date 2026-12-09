@@ -4,7 +4,7 @@ import { inGroups } from '@/components/Story/Timeline'
 
 const SESSIONS = { to: '/core/security', label: 'Read more about auth and sessions' }
 const PERMISSIONS = { to: '/core/security', label: 'Read more about permissions' }
-const ERRORS = { to: '/docs/core-features/errors', label: 'Read more about errors' }
+const ERRORS = { to: '/core/errors', label: 'Read more about errors' }
 
 /**
  * The web app cancelling an order, in the order it is handled: the generated client (cli serialize-rpc-wrapper.ts),

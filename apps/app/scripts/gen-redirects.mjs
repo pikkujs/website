@@ -98,7 +98,7 @@ for (const [from, to] of [
   ['/docs/api/credential-service', '/core/secrets'],
   ['/docs/api/deployment-service', '/wires/rpc'],
   ['/docs/api/event-hub', '/wires/websocket'],
-  ['/docs/api/exception', '/docs/core-features/errors'],
+  ['/docs/api/exception', '/core/errors'],
   ['/docs/api/gateway-service', '/wires/gateway'],
   ['/docs/api/jwt-service', '/core/security'],
   ['/docs/api/logger', '/core/built-in-services'],
@@ -150,6 +150,9 @@ for (const [from, to] of [
   ['/docs/deploy', '/core/treeshaking'],
   ['/docs/deploy/pikku-studio', 'https://pikkustudio.app'],
   ['/docs/philosophy/limitations', '/getting-started'],
+  ['/docs/core-features/errors', '/core/errors'],
+  ['/docs/core-features/middleware', '/core/middleware'],
+  ['/docs/core-features/feature-flags', '/core/feature-flags'],
 ]) r.set(from, to)
 for (const s of new Set(Object.values(SLUGS))) r.set(`${OLD}/${s}`, '/api')
 for (const leaf of app.leaves) { const s = SLUGS[leaf.step]; if (s) r.set(`${OLD}/${s}/${leaf.name}`, `/api#app/${leaf.name}`) }

@@ -2,8 +2,8 @@ import type { DeckItem } from '@/components/Story/Deck'
 import type { Gotcha } from '@/components/Story/GoodToKnow'
 import { inGroups } from '@/components/Story/Timeline'
 
-const MIDDLEWARE = { to: '/docs/core-features/middleware', label: 'Read more about middleware' }
-const ERRORS = { to: '/docs/core-features/errors', label: 'Read more about errors' }
+const MIDDLEWARE = { to: '/core/middleware', label: 'Read more about middleware' }
+const ERRORS = { to: '/core/errors', label: 'Read more about errors' }
 
 /** One job, in the order it happens: QueueService.add, the backend, then runQueueJob (core/wirings/queue/queue-runner.ts) and the adapter's handling of what it throws. */
 export const STORY: DeckItem[] = [

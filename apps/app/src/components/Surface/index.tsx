@@ -26,10 +26,84 @@ import styles from './surface.module.css';
    data: scripts/generate-api-surface.mjs vendors it from @pikku/cli.
    ════════════════════════════════════════════════════════════════ */
 
-const ENTRY_LABEL: Record<SurfaceEntryPointId, string> = {
-  app: 'Building an app',
-  addon: 'Building an addon',
+/* What each entry point calls its parts. The SDK is exports behind doors; the
+   CLI is commands in groups; the config is keys in sections. */
+const ENTRY_UI: Record<
+  SurfaceEntryPointId,
+  {
+    label: string;
+    item: string;
+    items: string;
+    group: string;
+    groups: string;
+    groupLabel: string;
+    hint: string;
+    search: string;
+    examples: string[];
+  }
+> = {
+  app: {
+    label: 'Building an app',
+    item: 'export',
+    items: 'exports',
+    group: 'door',
+    groups: 'doors',
+    groupLabel: 'Door',
+    hint: 'Pick an export to read its doc comment, its options and its signature.',
+    search: 'Search every export',
+    examples: ['wire', 'func', 'Error'],
+  },
+  addon: {
+    label: 'Building an addon',
+    item: 'export',
+    items: 'exports',
+    group: 'door',
+    groups: 'doors',
+    groupLabel: 'Door',
+    hint: 'Pick an export to read its doc comment, its options and its signature.',
+    search: 'Search every export',
+    examples: ['wire', 'func', 'Error'],
+  },
+  cli: {
+    label: 'CLI',
+    item: 'command',
+    items: 'commands',
+    group: 'command',
+    groups: 'commands',
+    groupLabel: 'Command',
+    hint: 'Pick a command to read what it does and every flag it takes.',
+    search: 'Search every command and flag',
+    examples: ['dev', 'db', '--port'],
+  },
+  config: {
+    label: 'Config',
+    item: 'key',
+    items: 'keys',
+    group: 'section',
+    groups: 'sections',
+    groupLabel: 'Section',
+    hint: 'Pick a key to read its type and what it does.',
+    search: 'Search every key',
+    examples: ['scaffold', 'cors', 'frontends'],
+  },
 };
+/** The tally at the right of the bar: what there is to read in this entry point. */
+const countLine = (
+  entry: SurfaceEntryPoint,
+  ui: (typeof ENTRY_UI)[SurfaceEntryPointId]
+): string => {
+  const symbols = entry.leaves.flatMap((each) => each.symbols);
+  if (entry.id === 'cli') {
+    const commands = symbols.filter((each) => each.kind === 'command').length;
+    const flags =
+      symbols.filter((each) => each.kind === 'flag').length +
+      symbols.reduce((count, each) => count + (each.members?.length ?? 0), 0);
+    return `${commands} commands · ${flags} flags`;
+  }
+  if (entry.id === 'config') return `${symbols.length} keys`;
+  return `${symbols.length} ${ui.items} · ${entry.leaves.length} ${ui.groups}`;
+};
+const ENTRY_IDS = Object.keys(ENTRY_UI) as SurfaceEntryPointId[];
 
 /* ── the hash ──────────────────────────────────────────────────
    #app/http/wireHTTP. A door travels as its name rather than its specifier:
@@ -66,23 +140,33 @@ const parseHash = (hash: string): State => {
   }
   const parts = path.split('/').filter(Boolean);
   const [entry, door, symbol] = parts;
-  if (entry !== undefined && entry !== 'app' && entry !== 'addon') {
+  if (entry !== undefined && !ENTRY_IDS.includes(entry as SurfaceEntryPointId)) {
     return { ...HOME, query, badLink: `#${raw}` };
   }
   if (parts.length > 3) return { ...HOME, query, badLink: `#${raw}` };
   return {
-    entry: entry ?? 'app',
-    door: door ?? null,
-    symbol: symbol ?? null,
+    entry: (entry as SurfaceEntryPointId | undefined) ?? 'app',
+    door: door === undefined ? null : decodeSegment(door),
+    symbol: symbol === undefined ? null : decodeSegment(symbol),
     query,
     badLink: null,
   };
 };
 
+/* A command is `db migrate` and a key is `backends.<name>.deploy`: neither is
+   URL-shaped, so a segment is encoded. An SDK name has nothing to encode. */
+const decodeSegment = (segment: string) => {
+  try {
+    return decodeURIComponent(segment);
+  } catch {
+    return segment;
+  }
+};
+
 const hashFor = (state: State) => {
   const parts: string[] = [state.entry];
-  if (state.door) parts.push(state.door);
-  if (state.symbol) parts.push(state.symbol);
+  if (state.door) parts.push(encodeURIComponent(state.door));
+  if (state.symbol) parts.push(encodeURIComponent(state.symbol));
   return `#${parts.join('/')}${state.query ? `?q=${encodeURIComponent(state.query)}` : ''}`;
 };
 
@@ -135,7 +219,7 @@ function DoorSwitch({
           aria-pressed={each.id === current}
           onClick={() => onPick(each.id)}
         >
-          {ENTRY_LABEL[each.id] ?? each.job}
+          {ENTRY_UI[each.id]?.label ?? each.job}
         </button>
       ))}
     </div>
@@ -179,13 +263,14 @@ function ExportRow({
   onSelect: (hit: Hit) => void;
 }) {
   const { symbol, leaf } = hit;
+  const subject = symbol.line === undefined ? `from ${leaf.specifier}` : leaf.specifier;
   const summaryId = `surface-summary-${leaf.name}-${symbol.name}`;
   const label = [
     symbol.name,
     symbol.kind,
     symbol.status !== undefined && `HTTP ${symbol.status}`,
     symbol.deprecated && 'deprecated',
-    `from ${leaf.specifier}`,
+    subject,
   ]
     .filter(Boolean)
     .join(', ');
@@ -213,13 +298,19 @@ function ExportRow({
           id={summaryId}
           className={`${styles.rowSummary} ${symbol.summary ? '' : styles.undocumented}`}
         >
-          {symbol.summary ? <Prose text={symbol.summary} /> : 'Not documented yet'}
+          {symbol.summary ? (
+            <Prose text={symbol.summary} />
+          ) : symbol.line !== undefined ? (
+            'No description upstream'
+          ) : (
+            'Not documented yet'
+          )}
         </span>
         <span className={styles.rowImport}>
-          import {'{'} {symbol.name} {'}'} from '{leaf.specifier}'
+          {symbol.line ?? `import { ${symbol.name} } from '${leaf.specifier}'`}
         </span>
       </span>
-      <span className={styles.rowOrigin}>{originChip(symbol.origin)}</span>
+      <span className={styles.rowOrigin}>{originChip(symbol.origin, symbol.provider)}</span>
     </button>
   );
 }
@@ -249,8 +340,8 @@ function CopyButton({ text }: { text: string }) {
         {outcome === 'copied' ? 'Copied' : outcome === 'failed' ? 'Copy failed' : 'Copy'}
       </button>
       <span role="status" className="sr-only">
-        {outcome === 'copied' && 'Import line copied'}
-        {outcome === 'failed' && 'Copy failed. Select the import line to copy it by hand.'}
+        {outcome === 'copied' && 'Copied'}
+        {outcome === 'failed' && 'Copy failed. Select the text to copy it by hand.'}
       </span>
     </>
   );
@@ -260,23 +351,25 @@ function CopyButton({ text }: { text: string }) {
 
 function Detail({
   hit,
+  entryId,
   onClose,
   closeRef,
 }: {
   hit: Hit | null;
+  entryId: SurfaceEntryPointId;
   onClose: () => void;
   closeRef: React.Ref<HTMLButtonElement>;
 }) {
   if (!hit) {
     return (
       <div className={styles.panelEmpty}>
-        <p>Pick an export to read its doc comment, its options and its signature.</p>
+        <p>{ENTRY_UI[entryId].hint}</p>
         {/* The panel's resting state is 420px of nothing until you click
             something, which is exactly where the keys are worth knowing. */}
         <dl className={styles.keys}>
           <div>
             <dt>/</dt>
-            <dd>search every export</dd>
+            <dd>search every {ENTRY_UI[entryId].item}</dd>
           </div>
           <div>
             <dt>↑ ↓</dt>
@@ -292,10 +385,15 @@ function Detail({
   }
 
   const { symbol, leaf } = hit;
-  const blocks = symbol.docs ? docBlocks(symbol.docs) : [];
+  const text = symbol.docs ?? symbol.summary;
+  const blocks = text ? docBlocks(text) : [];
   const options = optionsOf(symbol.members ?? []);
   const required = options.filter((option) => option.required).length;
-  const importLine = `import { ${symbol.name} } from '${leaf.specifier}'`;
+  const usage = symbol.usage ?? {
+    label: 'import it from',
+    text: `import { ${symbol.name} } from '${leaf.specifier}'`,
+  };
+  const optionNoun = entryId === 'cli' ? 'flag' : 'option';
 
   return (
     <>
@@ -332,6 +430,10 @@ function Detail({
               )
             )}
           </div>
+        ) : symbol.usage ? (
+          <p className={`${styles.prose} ${styles.undocumented}`}>
+            Pikku’s source has no description for this yet.
+          </p>
         ) : (
           <p className={`${styles.prose} ${styles.undocumented}`}>
             No doc comment yet — the signature below is all there is.
@@ -349,11 +451,18 @@ function Detail({
 
         <div>
           <div className={styles.labRow}>
-            <div className={styles.lab}>import it from</div>
-            <CopyButton key={keyOf(hit)} text={importLine} />
+            <div className={styles.lab}>{usage.label}</div>
+            <CopyButton key={keyOf(hit)} text={usage.text} />
           </div>
-          <pre className={`${styles.code} ${styles.wrap}`}>{importLine}</pre>
+          <pre className={`${styles.code} ${styles.wrap}`}>{usage.text}</pre>
         </div>
+
+        {symbol.defaultValue !== undefined && (
+          <div>
+            <div className={styles.lab}>default</div>
+            <pre className={`${styles.code} ${styles.wrap}`}>{symbol.defaultValue}</pre>
+          </div>
+        )}
 
         {symbol.examples && symbol.examples.length > 0 && (
           <div>
@@ -371,7 +480,7 @@ function Detail({
         {options.length > 0 && (
           <div>
             <div className={styles.lab}>
-              {options.length} {options.length === 1 ? 'option' : 'options'}
+              {options.length} {options.length === 1 ? optionNoun : `${optionNoun}s`}
               {required > 0 && ` · ${required} required`}
             </div>
             <div className={styles.members}>
@@ -380,6 +489,9 @@ function Detail({
                   <code>
                     {option.line}
                     {option.required && <span className={styles.required}>required</span>}
+                    {option.default !== undefined && (
+                      <span className={styles.defaultTag}>default {option.default}</span>
+                    )}
                   </code>
                   {option.doc && (
                     <p>
@@ -399,7 +511,7 @@ function Detail({
           </details>
         )}
 
-        <div className={styles.originLine}>{originText(symbol.origin)}</div>
+        <div className={styles.originLine}>{originText(symbol.origin, symbol.provider)}</div>
       </div>
     </>
   );
@@ -698,14 +810,14 @@ export default function SurfaceExplorer() {
   }
 
   const groups = stepsOf(entry);
-  const total = entry.leaves.reduce((count, each) => count + each.symbols.length, 0);
+  const ui = ENTRY_UI[entry.id];
   const allBehindBase = entry.leaves.every(
     (each) =>
       each.specifier === entry.specifierBase ||
       each.specifier.startsWith(`${entry.specifierBase}/`)
   );
   const matchCount = results
-    ? `${results.length} ${results.length === 1 ? 'export matches' : 'exports match'} “${state.query}”`
+    ? `${results.length} ${results.length === 1 ? `${ui.item} matches` : `${ui.items} match`} “${state.query}”`
     : '';
   const guide = leaf ? guideFor(entry.id, leaf) : null;
   const sheetOpen = phone && Boolean(selected);
@@ -721,7 +833,7 @@ export default function SurfaceExplorer() {
           aria-controls="surface-doors"
           onClick={() => setNavOpen((isOpen) => !isOpen)}
         >
-          <span className={styles.doorBtnLabel}>Door</span>
+          <span className={styles.doorBtnLabel}>{ui.groupLabel}</span>
           <span className={styles.doorBtnName}>{results ? 'all' : leaf?.name}</span>
           <Icon path={CHEVRON} />
         </button>
@@ -734,8 +846,8 @@ export default function SurfaceExplorer() {
             id="surface-search"
             type="search"
             value={state.query}
-            placeholder="Search every export"
-            aria-label="Search every export"
+            placeholder={ui.search}
+            aria-label={ui.search}
             autoComplete="off"
             spellCheck={false}
             onChange={(event) => {
@@ -755,7 +867,7 @@ export default function SurfaceExplorer() {
         </div>
 
         <div className={styles.count}>
-          {total} exports · {entry.leaves.length} doors · v{doc.version}
+          {countLine(entry, ui)} · v{doc.version}
         </div>
         <div role="status" aria-live="polite" className="sr-only">
           {matchCount}
@@ -767,7 +879,7 @@ export default function SurfaceExplorer() {
           ref={navRef}
           id="surface-doors"
           className={styles.nav}
-          aria-label="Doors"
+          aria-label={ui.groups}
           inert={phone && !navOpen}
         >
           <DoorSwitch doc={doc} current={entry.id} className={styles.navDoors} onPick={pickEntry} />
@@ -779,7 +891,7 @@ export default function SurfaceExplorer() {
                   key={each.name}
                   type="button"
                   className={styles.navRow}
-                  aria-label={`${each.specifier}, ${each.symbols.length} ${each.symbols.length === 1 ? 'export' : 'exports'}`}
+                  aria-label={`${each.specifier}, ${each.symbols.length} ${each.symbols.length === 1 ? ui.item : ui.items}`}
                   aria-current={(!results && leaf?.name === each.name) || undefined}
                   onClick={() => openLeaf(each.name)}
                 >
@@ -795,7 +907,7 @@ export default function SurfaceExplorer() {
           {unknownLink && (
             <p className={styles.notice} role="status">
               Nothing in this release answers to <code>{unknownLink}</code>. Search for the name, or
-              pick a door.
+              pick a {ui.group}.
             </p>
           )}
 
@@ -820,10 +932,12 @@ export default function SurfaceExplorer() {
                 <div className={styles.docHead}>
                   <div className={styles.step}>{leaf.step}</div>
                   <h2>{leaf.specifier}</h2>
-                  <p>{proseFor(leaf.step)}</p>
-                  <p>
-                    <Prose text={leaf.summary} />
-                  </p>
+                  {proseFor(leaf.step) && <p>{proseFor(leaf.step)}</p>}
+                  {leaf.summary && (
+                    <p>
+                      <Prose text={leaf.summary} />
+                    </p>
+                  )}
                   {guide && (
                     <Link to={guide} className={styles.guide}>
                       Read the guide<span className="sr-only"> for {leaf.specifier}</span>
@@ -849,8 +963,14 @@ export default function SurfaceExplorer() {
             </div>
           ) : (
             <div className={styles.empty}>
-              Nothing here answers to that. Try <code>wire</code>, <code>func</code> or{' '}
-              <code>Error</code>.
+              Nothing here answers to that. Try{' '}
+              {ui.examples.map((example, index) => (
+                <React.Fragment key={example}>
+                  {index > 0 && (index === ui.examples.length - 1 ? ' or ' : ', ')}
+                  <code>{example}</code>
+                </React.Fragment>
+              ))}
+              .
             </div>
           )}
         </div>
@@ -862,7 +982,7 @@ export default function SurfaceExplorer() {
           aria-label="Export detail"
           inert={overlay && !selected}
         >
-          <Detail hit={selected} onClose={() => select(null)} closeRef={closeRef} />
+          <Detail hit={selected} entryId={entry.id} onClose={() => select(null)} closeRef={closeRef} />
         </aside>
       </div>
 

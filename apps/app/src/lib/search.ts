@@ -9,7 +9,7 @@ const SITE_PAGES: SearchRow[] = [
   ['/getting-started', 'Getting started', 'Create a project, run pikku dev, deploy', []],
   ['/features', 'Features', 'Every feature, with what each one does', []],
   ['/benchmarks', 'Benchmarks', 'Express, Fastify, uWS and in-process fetch compared', []],
-  ['/api', 'SDK reference', 'Everything Pikku gives you to import', []],
+  ['/api', 'API reference', 'Every export, CLI command and flag, and pikku.config.json key', [['cli', 'CLI commands and flags'], ['config', 'pikku.config.json keys']]],
   ['/addons', 'Addon search', 'Ready-made addons, and connectors generated from OpenAPI specs', []],
   ['/core/function', 'Pikku functions', 'One function, many ways in', []],
   ['/core/database', 'Database', 'Tables, migrations, pikku db commands, personal data', []],
@@ -32,6 +32,9 @@ const SITE_PAGES: SearchRow[] = [
   ['/core/analytics', 'Analytics and telemetry', 'Typed events, consent, sinks and OpenTelemetry', []],
   ['/clients/translations', 'Translations', 'Typed messages and the pikku i18n commands', []],
   ['/core/coding-agents', 'Coding agents', 'pikku skills, meta, graph, changes and knowledge', []],
+  ['/core/errors', 'Errors', 'PikkuError, addError, status codes and what each caller sees', []],
+  ['/core/middleware', 'Middleware', 'The onion, priority, tags, channel and agent middleware', []],
+  ['/core/feature-flags', 'Feature flags', 'defineFeatureFlags, rollouts, overrides and GET /feature-flags', []],
 ]
 
 async function rows(src: typeof source, includeHeadings: boolean): Promise<SearchRow[]> {

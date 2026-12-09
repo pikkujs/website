@@ -245,5 +245,6 @@
   "mcp-client": { "as": "file", "file": "packages/functions/servers/mcp-client.json", "lang": "json" },
   "ea-file-bun-server": { "as": "file", "file": "packages/functions/servers/bun-server.ts", "lang": "typescript" },
   "kn-note": { "as": "file", "file": "knowledge/decisions/security/cancelling-is-a-scope.md", "lang": "markdown" },
-  "cfg-ts-paths": { "as": "file", "file": "tsconfig.json", "lang": "json" }
+  "cfg-ts-paths": { "as": "file", "file": "tsconfig.json", "lang": "json" },
+  "cfg-ff-scaffold": { "file": "pikku.example.config.json", "keys": ["scaffold.featureFlags"] }
 }
