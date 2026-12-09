@@ -4,8 +4,9 @@ import Layout from '@/components/site/Layout'
 import { Close, Hero } from '@/components/Story/Hero'
 import { HowItWorks } from '@/components/Story/Figure'
 import { Timeline } from '@/components/Story/Timeline'
+import { GoodToKnow } from '@/components/Story/GoodToKnow'
 import { CodeFlipProvider } from '@/components/Story/ScrollStory'
-import { SETTING_GROUPS, STORY } from './services-page/content'
+import { GOTCHAS, SETTING_GROUPS, STORY } from './services-page/content'
 import { ServicesFigure } from './services-page/Figure'
 import './services-page/services.css'
 
@@ -55,8 +56,7 @@ export default function ServicesPage() {
             art={<PegboardArt />}
             note="no container, no decorators"
           >
-            <Link to="/docs/core-features/services" className="btn-ink">Read the docs</Link>
-            <a href="#how-it-works" className="btn-line">How it works</a>
+            <a href="#how-it-works" className="btn-ink">How it works</a>
           </Hero>
 
           <HowItWorks
@@ -84,11 +84,12 @@ export default function ServicesPage() {
             items={SETTING_GROUPS}
           />
 
+          <GoodToKnow items={GOTCHAS} />
           <Close
             mascot={false}
             title="Your services are handed in. Next, change a contract without breaking callers."
           >
-            <Link to="/docs/core-features/services" className="btn-line">Services in the docs</Link>
+            <Link to="/core/versioning" className="btn-line">Versioning</Link>
           </Close>
         </div>
       </CodeFlipProvider>

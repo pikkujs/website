@@ -2,7 +2,7 @@ import type { DeckItem } from '@/components/Story/Deck'
 
 /* The build steps Cloudflare, AWS and Azure share (@pikku/cli deploy/build-pipeline.ts, analyzer/grouping.ts). */
 
-export const DEPLOY_DOCS = { to: '/docs/deploy', label: 'Read more about deploying' }
+export const DEPLOY_DOCS = { to: '/core/treeshaking', label: 'Read more about deploying' }
 export const TREESHAKE = { to: '/core/treeshaking', label: 'Read more about targeted deploys' }
 
 /** Reading the project and cutting it into units. */
@@ -20,7 +20,7 @@ export const GROUP: DeckItem = {
   gist: 'By shared services, or your rules',
   title: 'Functions that need the same services share a unit',
   text: 'By default, functions that take the same set of services go into one unit. Rules can carve out or merge units by tag, addon or route, or you can ask for one unit per function. MCP servers, agents, WebSocket channels and workflows get units of their own, which call the function units when they need them.',
-  more: { to: '/docs/deploy', label: 'Read more about grouping units' },
+  more: { to: '/core/treeshaking', label: 'Read more about grouping units' },
   snippet: 'cfg-grouping-rules',
 }
 
@@ -38,7 +38,7 @@ export const BUNDLE: DeckItem = {
   gist: 'Minified, one bundle per unit',
   title: 'Each unit is bundled on its own',
   text: 'Every unit is bundled and minified separately, so it starts, fails and scales without the others. A unit that fails to build is reported by name and the deploy stops.',
-  more: { to: '/docs/pikku-cli/tree-shaking', label: 'Read more about tree-shaking' },
+  more: { to: '/core/treeshaking', label: 'Read more about tree-shaking' },
 }
 
 export const CMD = 'the commands'

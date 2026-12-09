@@ -56,8 +56,7 @@ export default function StandaloneDeployPage() {
             art={<StandaloneHeroArt />}
             note="no cloud account needed"
           >
-            <Link to="/docs/deploy" className="btn-ink">Read the docs</Link>
-            <a href="#how-it-works" className="btn-line">How it works</a>
+            <a href="#how-it-works" className="btn-ink">How it works</a>
           </Hero>
           <HowItWorks
             title="The whole shop, in one file."
@@ -83,7 +82,7 @@ export default function StandaloneDeployPage() {
           />
           <GoodToKnow items={GOTCHAS} />
           <Close mascot={false} title="One file to copy, one file to run.">
-            <Link to="/docs/deploy" className="btn-line">Deploying in the docs</Link>
+            <Link to="/core/treeshaking" className="btn-line">How the app is cut</Link>
           </Close>
         </div>
       </CodeFlipProvider>

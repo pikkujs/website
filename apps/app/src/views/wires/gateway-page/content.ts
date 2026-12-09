@@ -3,7 +3,7 @@ import type { Gotcha } from '@/components/Story/GoodToKnow'
 import { inGroups } from '@/components/Story/Timeline'
 
 const SLACK = { to: '/docs/wiring/gateway/slack', label: 'Read more about the Slack adapter' }
-const SESSIONS = { to: '/docs/core-features/user-sessions', label: 'Read more about auth and sessions' }
+const SESSIONS = { to: '/core/security', label: 'Read more about auth and sessions' }
 const MIDDLEWARE = { to: '/docs/core-features/middleware', label: 'Read more about middleware' }
 
 

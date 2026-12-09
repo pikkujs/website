@@ -1,17 +1,9 @@
 {
   "title": "Core Features",
   "pages": [
-    "wires",
     "middleware",
-    "services",
-    "server-lifecycle",
-    "secrets",
     "errors",
-    "user-sessions",
-    "permission-guards",
     "feature-flags",
-    "scenarios",
-    "virtual-users",
     "..."
   ]
 }

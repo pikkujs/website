@@ -398,7 +398,7 @@ A backend's own `deploy` block overrides `provider` and `target`, and holds two 
 
 | Option | Type | Description |
 |--------|------|-------------|
-| `backends.<name>.deploy.grouping` | `object` | How many deployment units the backend's functions collapse into — `{ strategy: "services" \| "function" \| "single", rules: [{ unit, tags?, addon?, routes? }] }` (`services` is the default). See [Deployment unit grouping](/docs/deploy#deployment-unit-grouping) |
+| `backends.<name>.deploy.grouping` | `object` | How many deployment units the backend's functions collapse into — `{ strategy: "services" \| "function" \| "single", rules: [{ unit, tags?, addon?, routes? }] }` (`services` is the default). See [Deployment unit grouping](/core/treeshaking) |
 | `backends.<name>.deploy.embed` | `Record<string, string>` | Files a standalone binary carries, as name to path. Build them before deploying |
 
 A frontend's `deploy` is `false` to leave it out, or `{ provider, target }`.
@@ -513,7 +513,7 @@ Maps local directory paths to published package names so generated imports use t
 `filter` accepts `names`, `tags`, `wires`, `directories`, `httpRoutes`,
 `httpMethods`, an `exclude*` variant of each (`excludeNames`, `excludeTags`,
 `excludeWires`, …), and `target` / `excludeTarget` (`serverless` | `server`).
-See [Tree-Shaking](/docs/pikku-cli/tree-shaking) for how they combine.
+See [Tree-Shaking](/core/treeshaking) for how they combine.
 
 ## Linting
 
@@ -677,4 +677,4 @@ Compile a TypeScript entrypoint to a self-contained native binary with
 ## Next Steps
 
 - [Pikku CLI Commands](/docs/pikku-cli) — Full CLI reference
-- [Tree-Shaking](/docs/pikku-cli/tree-shaking) — How filtering and tree-shaking work
+- [Tree-Shaking](/core/treeshaking) — How filtering and tree-shaking work

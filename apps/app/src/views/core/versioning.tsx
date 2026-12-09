@@ -3,9 +3,10 @@ import Link from '@/components/site/Link'
 import Layout from '@/components/site/Layout'
 import { Close, Hero } from '@/components/Story/Hero'
 import { HowItWorks } from '@/components/Story/Figure'
+import { GoodToKnow } from '@/components/Story/GoodToKnow'
 import { CodeFlipProvider } from '@/components/Story/ScrollStory'
 import { Timeline } from '@/components/Story/Timeline'
-import { SETTING_GROUPS, STORY } from './versioning-page/content'
+import { GOTCHAS, SETTING_GROUPS, STORY } from './versioning-page/content'
 import './versioning-page/versioning.css'
 
 /** Two index cards for getItem, v1 stamped and kept, v2 on top with its new fields. */
@@ -115,8 +116,7 @@ export default function VersioningPage() {
             art={<CardsArt />}
             note="the old one keeps answering"
           >
-            <Link to="/docs/core-features/versioning" className="btn-ink">Read the docs</Link>
-            <a href="#how-it-works" className="btn-line">How it works</a>
+            <a href="#how-it-works" className="btn-ink">How it works</a>
           </Hero>
 
           <HowItWorks
@@ -145,11 +145,12 @@ export default function VersioningPage() {
             items={SETTING_GROUPS}
           />
 
+          <GoodToKnow items={GOTCHAS} />
           <Close
             mascot={false}
             title="Contracts hold. Next, the webhooks your shop takes in and sends out."
           >
-            <Link to="/docs/core-features/versioning" className="btn-line">Versioning in the docs</Link>
+            <Link to="/core/webhooks" className="btn-line">Webhooks</Link>
           </Close>
         </div>
       </CodeFlipProvider>

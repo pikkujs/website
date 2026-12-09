@@ -5,7 +5,7 @@ import type { DeckItem } from '@/components/Story/Deck'
    dropping and retyping a column on SQLite, and every command here by running it. */
 
 const err = (code: string) => ({ to: `/docs/pikku-cli/errors/${code}`, label: `What ${code.toUpperCase()} means` })
-const SCOPES = { to: '/docs/core-features/permission-guards', label: 'Read more about scopes and roles' }
+const SCOPES = { to: '/core/security', label: 'Read more about scopes and roles' }
 
 const STOPS = 'stops'
 const ASK = 'ask'

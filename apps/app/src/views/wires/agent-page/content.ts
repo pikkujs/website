@@ -1,9 +1,10 @@
 import type { DeckItem } from '@/components/Story/Deck'
+import type { Gotcha } from '@/components/Story/GoodToKnow'
 import { inGroups } from '@/components/Story/Timeline'
 
-const SESSIONS = { to: '/docs/core-features/user-sessions', label: 'Read more about auth and sessions' }
-const PERMISSIONS = { to: '/docs/core-features/permission-guards', label: 'Read more about permissions' }
-const SCOPES = { to: '/docs/core-features/permission-guards', label: 'Read more about scopes and roles' }
+const SESSIONS = { to: '/core/security', label: 'Read more about auth and sessions' }
+const PERMISSIONS = { to: '/core/security', label: 'Read more about permissions' }
+const SCOPES = { to: '/core/scopes', label: 'Read more about scopes and roles' }
 
 /** One agent run, in the order @pikku/core does it (agent-runner.ts runAgent, agent-prepare.ts, agent-stream.ts). */
 export const RUN: DeckItem[] = [
@@ -74,3 +75,10 @@ export const PROPERTY_GROUPS = inGroups(PROPERTIES, [
   [TOOLSIDE, 'On your functions'],
   [AFTER, 'Grading and builds'],
 ])
+
+export const GOTCHAS: Gotcha[] = [
+  { text: 'owners on AgentRunService.listThreads is an authorization constraint, not a filter. resourceId is an optional exact match, and leaving it off returns everything. owners restricts the result to threads owned by one of the given session principals, so a thread matches when its resourceId is the principal or starts with the principal and a colon. An empty array matches nothing. Anything that exposes threads over the wire must work owners out from the session, never from input.' },
+  { text: 'An agent needs four services under their own keys: agentRunner for the model calls, agentStorage for threads, messages and working memory, agentRunState for the run lifecycle and the tool approvals waiting for a person, and agentRunService for read-only run and thread queries. The Kysely storage services implement run state as well, so one instance serves both keys, and InMemoryAgentRunStateService is there for development.', to: '/core/built-in-services' },
+  { text: 'A run keeps one score row per scorer, and a scorer can grade the same run more than once, because a retried job appends rather than replaces, so a re-grade never overwrites the grade that was acted on.', to: '/core/scorers' },
+  { text: 'The voice middlewares read transcribe and generateSpeech off the runner rather than taking services of their own, so a runner without them makes them no-ops. A runner can also offer withApiKey, to bill per tenant or per user, and leaves it undefined when it cannot.' },
+]

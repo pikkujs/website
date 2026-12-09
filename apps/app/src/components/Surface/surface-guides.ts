@@ -7,12 +7,12 @@ import type { SurfaceEntryPointId, SurfaceLeaf } from './surface.types';
 
 const BY_DOOR: Record<string, string> = {
   function: '/core/function',
-  setup: '/docs/core-features/services',
+  setup: '/core/services',
   addon: '/extend',
   analytics: '/core/analytics',
   error: '/docs/core-features/errors',
   middleware: '/docs/core-features/middleware',
-  secrets: '/docs/core-features/secrets',
+  secrets: '/core/secrets',
   variables: '/core/secrets',
   channel: '/wires/websocket',
   cli: '/clients/cli',
@@ -22,21 +22,21 @@ const BY_DOOR: Record<string, string> = {
   queue: '/wires/queue',
   scheduler: '/wires/cron',
   trigger: '/wires/trigger',
-  auth: '/docs/core-features/permission-guards',
-  scopes: '/docs/api/scope-service',
+  auth: '/core/security',
+  scopes: '/core/scopes',
   agent: '/docs/wiring/ai-agents',
   workflow: '/wires/workflow',
-  scenarios: '/docs/core-features/scenarios',
+  scenarios: '/core/testing',
 };
 
 const BY_SKILL: Record<string, string> = {
   'pikku-addon': '/extend',
   'pikku-agent': '/docs/wiring/ai-agents',
-  'pikku-auth': '/docs/core-features/permission-guards',
+  'pikku-auth': '/core/security',
   'pikku-concepts': '/core/function',
   'pikku-middleware': '/docs/core-features/middleware',
-  'pikku-scenario': '/docs/core-features/scenarios',
-  'pikku-services': '/docs/core-features/services',
+  'pikku-scenario': '/core/testing',
+  'pikku-services': '/core/services',
   'pikku-wiring': '/features',
   'pikku-workflow': '/wires/workflow',
 };

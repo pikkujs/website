@@ -79,7 +79,7 @@ export default function EmailPage() {
             mascot={false}
             title="Email is one service you plug in. Next, the others Pikku knows by name."
           >
-            <Link to="/docs/frontend/i18n" className="btn-line">Translations in the docs</Link>
+            <Link to="/clients/translations" className="btn-line">Translations in the docs</Link>
           </Close>
         </div>
       </CodeFlipProvider>

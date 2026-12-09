@@ -72,4 +72,5 @@ export const GOTCHAS: Gotcha[] = [
   { text: 'NATS needs a server on 2.14 or newer: delays and cron ride JetStream message schedules, and the factory refuses an older server when it starts.' },
   { text: 'On NATS, jobId dedupes only inside duplicateWindowMs, and the server’s own default is two minutes. Set it on purpose if a retrying producer relies on it. A job is removed the moment it is acknowledged, so success and failure rates come from telemetry, not from the stream.' },
   { text: 'The NATS client reconnects for ever. If the connection closes for good, nothing reopens it, so give the factory an onConnectionLost that fails a readiness check or exits and lets a supervisor restart the process.' },
+  { text: 'SQSQueueService, from @pikku/aws-services, supports standard queues only, delays a job by at most 900 seconds (15 minutes), and cannot report a job’s status or result, because it is fire and forget and getJob throws.' },
 ]

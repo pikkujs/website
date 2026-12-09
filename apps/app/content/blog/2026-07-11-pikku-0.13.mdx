@@ -122,7 +122,7 @@ pikku db reset     # start over
 
 Dialects for Postgres, SQLite (`node:sqlite`, Bun, libSQL/Turso), and MySQL. Columns can carry data classifications (PII tiers), enforced at codegen.
 
-📚 **[Kysely storage docs →](https://pikku.dev/docs/storage/kysely)** • **[Storage overview →](https://pikku.dev/docs/storage/)**
+📚 **[Built-in services and where they are stored →](https://pikku.dev/core/built-in-services)**
 
 ---
 
@@ -144,7 +144,7 @@ export const auth = pikkuBetterAuth(async ({ secrets, kysely }) => {
 
 You get stateful or stateless sessions, unified human + machine auth (`pikku login` for people, API keys for services), user impersonation for support flows, and delegated auth — sign users in with credentials from an upstream API. And because it's Better Auth, its entire plugin ecosystem comes along for the ride: MFA, passkeys, organizations, Stripe billing, magic links, last-used login method, and more. The auth server tree-shakes out of deploy units that don't need it.
 
-📚 **[Better Auth docs →](https://pikku.dev/docs/middleware/better-auth)** • **[JWT](https://pikku.dev/docs/middleware/auth-jwt)** / **[cookies](https://pikku.dev/core/security)** / **[API keys](https://pikku.dev/core/security)**
+📚 **[Better Auth docs →](https://pikku.dev/docs/middleware/better-auth)** • **[JWT, cookies and API keys](https://pikku.dev/core/security)**
 
 ---
 
@@ -188,7 +188,7 @@ You get back a pass/fail verdict with the reasoning and the full transcript. You
 
 Run scenarios with `pikku dev --coverage` and you get in-process V8 **precise coverage attributed per scenario** — you can see exactly which functions your flows actually exercise.
 
-📚 **[Scenarios docs →](https://pikku.dev/docs/core-features/scenarios)** • **[Testing →](https://pikku.dev/core/testing)**
+📚 **[Testing →](https://pikku.dev/core/testing)**
 
 ---
 
@@ -296,7 +296,7 @@ Also new or expanded: **TanStack Start**, Cloudflare Workers (including workflow
 
 Configuration is now declared, not scattered: `wireSecret` (with rotation periods) and `wireVariable` give you a typed, auditable inventory of everything your app reads from the environment. New in 0.13: **per-user credentials** via `wireCredential` — store each user's OAuth tokens or API keys and let functions act on their behalf.
 
-📚 **[Secrets →](https://pikku.dev/docs/core-features/secrets)** • **[Variables →](https://pikku.dev/core/secrets)** • **[Credentials →](https://pikku.dev/core/secrets)**
+📚 **[Secrets, variables and credentials →](https://pikku.dev/core/secrets)**
 
 ---
 
@@ -309,13 +309,13 @@ Because three minor versions don't fit in one post:
 - **Queues matured** — BullMQ and pg-boss transports, in-memory retries, and benchmarks across all of them. [Queues →](https://pikku.dev/wires/queue)
 - **RPC hardening** — aliases, addon-scoped names, configurable public auth, and remote internal RPC with encrypted sessions. [RPC →](https://pikku.dev/wires/rpc)
 - **React Query hooks** — generated, typed hooks for your RPCs. [React Query →](https://pikku.dev/clients/sdks)
-- **Deploy targets** — per-unit deploy codegen with tree-shaking, `pikku all --deploy serverless|server`, and container images out of the box. [Deploy →](https://pikku.dev/docs/deploy/)
+- **Deploy targets** — per-unit deploy codegen with tree-shaking, `pikku all --deploy serverless|server`, and container images out of the box. [Deploy →](https://pikku.dev/core/treeshaking)
 - **`pikku new`** — scaffolds for functions, wirings, middleware, permissions, and addons; plus `pikku info`, structural `--diff`, and JSON/NDJSON output for CI.
 - **Coded diagnostics** — every CLI error now has a `PKU` code with a documentation page and `--fail-on-*` severity control. [Error reference →](https://pikku.dev/docs/pikku-cli/errors/)
 - **i18n** — `@pikku/paraglide` generates typed enum-label lookups reconciled against your database enums.
-- **Function versioning** — version your functions and keep old clients working while you move on. [Versioning →](https://pikku.dev/docs/core-features/versioning)
+- **Function versioning** — version your functions and keep old clients working while you move on. [Versioning →](https://pikku.dev/core/versioning)
 - **Content service** — bucket-aware typed storage with a new Backblaze backend alongside S3.
-- **Audit logging** — a per-invocation `auditLog` service slot with a durable Kysely sink. [Audit service →](https://pikku.dev/docs/api/audit-service)
+- **Audit logging** — a per-invocation `auditLog` service slot with a durable Kysely sink. [Audit service →](https://pikku.dev/core/audit)
 - **Native binaries & AI skills** — the CLI ships as native binaries (Windows included) and bundles Claude Code skills so AI assistants write idiomatic Pikku out of the box.
 
 ---

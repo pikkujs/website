@@ -2,7 +2,7 @@ import type { DeckItem } from '@/components/Story/Deck'
 import type { Gotcha } from '@/components/Story/GoodToKnow'
 import { inGroups } from '@/components/Story/Timeline'
 
-const SESSIONS = { to: '/docs/core-features/user-sessions', label: 'Read more about auth and sessions' }
+const SESSIONS = { to: '/core/security', label: 'Read more about auth and sessions' }
 
 
 

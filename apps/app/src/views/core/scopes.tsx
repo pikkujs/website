@@ -3,9 +3,10 @@ import Link from '@/components/site/Link'
 import Layout from '@/components/site/Layout'
 import { Close, Hero } from '@/components/Story/Hero'
 import { HowItWorks } from '@/components/Story/Figure'
+import { GoodToKnow } from '@/components/Story/GoodToKnow'
 import { CodeFlipProvider } from '@/components/Story/ScrollStory'
 import { Timeline } from '@/components/Story/Timeline'
-import { SETTING_GROUPS, STORY } from './scopes-page/content'
+import { GOTCHAS, SETTING_GROUPS, STORY } from './scopes-page/content'
 import { ScopesFigure } from './scopes-page/Figure'
 
 /** A ring of keys, each tagged with a scope, hung from a hook marked with a role. */
@@ -50,8 +51,7 @@ export default function ScopesPage() {
             art={<KeysArt />}
             note="declared in code, granted in the database"
           >
-            <Link to="/docs/api/scope-service" className="btn-ink">Read the docs</Link>
-            <a href="#how-it-works" className="btn-line">How it works</a>
+            <a href="#how-it-works" className="btn-ink">How it works</a>
           </Hero>
 
           <HowItWorks
@@ -79,11 +79,12 @@ export default function ScopesPage() {
             items={SETTING_GROUPS}
           />
 
+          <GoodToKnow items={GOTCHAS} />
           <Close
             mascot={false}
             title="People are sorted. Next, a record of what they did."
           >
-            <Link to="/docs/core-features/permission-guards" className="btn-line">Permissions in the docs</Link>
+            <Link to="/core/audit" className="btn-line">Audit</Link>
           </Close>
         </div>
       </CodeFlipProvider>

@@ -3,9 +3,10 @@ import Link from '@/components/site/Link'
 import Layout from '@/components/site/Layout'
 import { Close, Hero } from '@/components/Story/Hero'
 import { HowItWorks } from '@/components/Story/Figure'
+import { GoodToKnow } from '@/components/Story/GoodToKnow'
 import { CodeFlipProvider } from '@/components/Story/ScrollStory'
 import { Timeline } from '@/components/Story/Timeline'
-import { SETTING_GROUPS, STORY } from './virtual-users-page/content'
+import { GOTCHAS, SETTING_GROUPS, STORY } from './virtual-users-page/content'
 import { VirtualUsersFigure } from './virtual-users-page/Figure'
 
 /** A person wandering a map of endpoints, not in a straight line, and flagging one of them. */
@@ -47,8 +48,7 @@ export default function VirtualUsersPage() {
             art={<WanderArt />}
             note="an LLM decides what’s next"
           >
-            <Link to="/docs/core-features/virtual-users" className="btn-ink">Read the docs</Link>
-            <a href="#how-it-works" className="btn-line">How it works</a>
+            <a href="#how-it-works" className="btn-ink">How it works</a>
           </Hero>
           <HowItWorks
             title="Nobody writes the steps."
@@ -72,11 +72,12 @@ export default function VirtualUsersPage() {
             note="that is the whole set"
             items={SETTING_GROUPS}
           />
+          <GoodToKnow items={GOTCHAS} />
           <Close
             mascot={false}
             title="Tested and explored. Next, grade what your agents answer."
           >
-            <Link to="/docs/core-features/virtual-users" className="btn-line">Virtual users in the docs</Link>
+            <Link to="/core/scorers" className="btn-line">Scorers</Link>
           </Close>
         </div>
       </CodeFlipProvider>

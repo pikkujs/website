@@ -17,7 +17,7 @@ export const GROUPS: GroupSpec[] = [
     title: 'Build',
     blurb: 'The pieces you write: functions, the wires that expose them, and what guards them.',
     rows: [
-      { url: '/docs/core-features/wires', icon: 'l:Layers', hue: 'clay', title: 'Core features', description: 'Functions, services, middleware, sessions and errors' },
+      { url: '/core/function', icon: 'l:Layers', hue: 'clay', title: 'Core features', description: 'Functions, services, middleware, sessions and errors' },
       { url: '/features', icon: 'w:rpc', hue: 'moss', title: 'Wiring', description: 'HTTP, WebSockets, queues, cron, CLI, MCP, agents and more' },
       { url: '/docs/middleware/better-auth', icon: 'l:ShieldCheck', hue: 'slate', title: 'Middleware', description: 'Authentication middleware and the built-ins in @pikku/core' },
       { url: '/docs/addon/creating', icon: 'l:Package', hue: 'ochre', title: 'Addons', description: 'Create, install and ship packages of functions' },
@@ -27,11 +27,10 @@ export const GROUPS: GroupSpec[] = [
   {
     id: 'run',
     title: 'Run it',
-    blurb: 'Where it lives: deploy targets, runtimes and storage backends.',
+    blurb: 'Where it lives: deploy targets and runtimes.',
     rows: [
-      { url: '/docs/deploy', icon: 'l:Rocket', hue: 'clay' },
+      { url: '/core/treeshaking', icon: 'l:Rocket', hue: 'clay', title: 'Deploy', description: 'One codebase, cut into the units each target runs' },
       { url: '/deploy/existing-app', icon: 'l:Server', hue: 'moss', title: 'Runtimes', description: 'Node, Bun, serverless platforms, web frameworks and queue backends' },
-      { url: '/docs/storage', icon: 'l:Database', hue: 'slate', title: 'Storage' },
     ],
   },
   {
@@ -41,7 +40,7 @@ export const GROUPS: GroupSpec[] = [
     rows: [
       { url: '/docs/pikku-cli', icon: 'w:cli', hue: 'clay' },
       { url: '/api', icon: 'l:BookOpen', hue: 'moss', title: 'SDK', description: 'Everything Pikku gives you to import, in the order you meet it while building a service' },
-      { url: '/docs/api', icon: 'l:Boxes', hue: 'slate' },
+      { url: '/core/built-in-services', icon: 'l:Boxes', hue: 'slate', title: 'Built-in services', description: 'Every service Pikku looks up by name, and where each one is stored' },
       { url: '/docs/pikku-cli/errors', icon: 'l:TriangleAlert', hue: 'rose' },
       { url: '/addons', icon: 'l:Puzzle', hue: 'ochre', title: 'Addons', description: 'One search for ready-made addons, and connectors you generate from an OpenAPI spec' },
     ],
@@ -52,8 +51,7 @@ export const GROUPS: GroupSpec[] = [
     blurb: 'The ideas behind it, for when you want the reasoning before the reference.',
     rows: [
       { url: '/features', icon: 'l:Lightbulb', hue: 'ochre', title: 'Features', description: 'What Pikku does, one page per feature' },
-      { url: '/docs/philosophy/limitations', icon: 'l:Workflow', hue: 'slate' },
-      { url: '/docs/pikku-cli/tree-shaking', icon: 'l:Scissors', hue: 'rose' },
+      { url: '/getting-started', icon: 'l:Workflow', hue: 'slate', title: 'Getting started', description: 'Create a project, run it, and what Pikku does not do' },
     ],
   },
 ]
@@ -64,12 +62,12 @@ export const QUESTIONS: (RowSpec & { q: string })[] = [
   { q: 'How do I process work in the background?', url: '/wires/queue', title: 'Queues', description: 'Hand slow work to a background worker, on BullMQ, pg-boss, NATS or SQS', icon: 'w:queue', hue: 'moss' },
   { q: 'How do I stream updates to the browser?', url: '/wires/http', title: 'Server-sent events', description: 'Stream messages to the browser from a GET route', icon: 'w:sse', hue: 'slate' },
   { q: 'How do I authenticate requests?', url: '/docs/middleware/better-auth', icon: 'l:KeyRound', hue: 'clay' },
-  { q: 'How do I keep secrets out of my code?', url: '/docs/core-features/secrets', icon: 'l:Lock', hue: 'rose' },
+  { q: 'How do I keep secrets out of my code?', url: '/core/secrets', title: 'Secrets and variables', description: 'Declare keys once, keep them typed and out of your functions', icon: 'l:Lock', hue: 'rose' },
   { q: 'How do I give AI agents access to my functions?', url: '/wires/mcp', title: 'MCP', description: 'Offer functions to AI clients as tools, resources and prompts', icon: 'w:mcp', hue: 'moss' },
   { q: 'How do I build a multi-step, durable workflow?', url: '/wires/workflow', title: 'Workflows', description: 'Multi-step runs that pick up where they stopped after a crash', icon: 'w:workflow', hue: 'slate' },
   { q: 'How do I generate an OpenAPI spec?', url: '/wires/http', title: 'OpenAPI', description: 'Write an OpenAPI file from your HTTP routes', icon: 'l:FileJson', hue: 'ochre' },
   { q: 'How do I test a function?', url: '/core/testing', title: 'Tests', description: 'Scenarios over the API or a browser, and direct calls in a unit test', icon: 'l:FlaskConical', hue: 'clay' },
-  { q: 'How do I change a function without breaking clients?', url: '/docs/core-features/versioning', icon: 'l:GitCompare', hue: 'rose' },
+  { q: 'How do I change a function without breaking clients?', url: '/core/versioning', title: 'Versioning', description: 'Keep old callers working when a function’s input or output changes', icon: 'l:GitCompare', hue: 'rose' },
   { q: 'What does this PKU error mean?', url: '/docs/pikku-cli/errors', icon: 'l:TriangleAlert', hue: 'rose' },
 ]
 

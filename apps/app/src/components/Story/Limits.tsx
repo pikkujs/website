@@ -13,7 +13,7 @@ export function Limits({ title = 'Where it stops, plainly.', items, more, id, le
   /** h2 when the block is a section of its own, h3 inside another section. */
   level?: 'h2' | 'h3'
   items: Limit[]
-  /** A link to the full list, such as /docs/philosophy/limitations. */
+  /** A link to the full list, such as /getting-started. */
   more?: { to: string; label: string }
 }) {
   return (

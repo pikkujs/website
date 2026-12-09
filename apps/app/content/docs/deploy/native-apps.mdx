@@ -311,7 +311,7 @@ build stays the version it was, since no updater is wired in.
 - Native builds are not signed or notarised, do not update themselves and are not uploaded to app stores.
 - CI builds Linux, macOS, an Android debug build and an iOS simulator build. Windows packages, but is not tested in CI.
 - Only desktop apps can carry the server inside. Mobile apps bundle the UI and call a deployed API.
-- The standalone build is Bun only, and serves exactly one frontend, as a single-page or static site. See [Deploying](/docs/deploy).
+- The standalone build is Bun only, and serves exactly one frontend, as a single-page or static site. See [Deploying](/core/treeshaking).
 - Cloudflare, AWS and Azure deploy the API only, without a frontend.
 - The frontend is Vite and React. There are no Vue or Svelte bindings, and the router glue is for TanStack only.
 - Pikku never builds your frontend. It runs your build script and ships what lands in `dist`.

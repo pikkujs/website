@@ -4,8 +4,9 @@ import Layout from '@/components/site/Layout'
 import { Close, Hero } from '@/components/Story/Hero'
 import { HowItWorks } from '@/components/Story/Figure'
 import { Timeline } from '@/components/Story/Timeline'
+import { GoodToKnow } from '@/components/Story/GoodToKnow'
 import { CodeFlipProvider } from '@/components/Story/ScrollStory'
-import { PROPERTY_GROUPS, RUN } from './agent-page/content'
+import { GOTCHAS, PROPERTY_GROUPS, RUN } from './agent-page/content'
 import { AgentFigure } from './agent-page/Figure'
 
 /** A message arrives, the agent thinks, and reaches for a shelf of tools. */
@@ -79,6 +80,7 @@ export default function AgentPage() {
             note="most of it is optional"
             items={PROPERTY_GROUPS}
           />
+          <GoodToKnow items={GOTCHAS} />
           <Close mascot={false} title="Your functions are the tools. Their rules come with them.">
             <Link to="/docs/wiring/ai-agents" className="btn-line">Agents in the docs</Link>
           </Close>

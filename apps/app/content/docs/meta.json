@@ -3,23 +3,18 @@
     "index",
     "---Start---",
     "[Getting Started](/getting-started)",
-    "philosophy/limitations",
     "---Build---",
     "core-features",
     "wiring",
     "middleware",
     "addon",
-    "frontend",
     "---Run it---",
     "deploy",
-    "storage",
     "---Reference---",
     "pikku-cli",
     "[SDK](/api)",
     "api",
-    "advanced",
     "custom-runtimes",
-    "!philosophy",
     "..."
   ]
 }

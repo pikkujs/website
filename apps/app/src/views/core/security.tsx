@@ -5,7 +5,8 @@ import { Close, Hero } from '@/components/Story/Hero'
 import { HowItWorks } from '@/components/Story/Figure'
 import { CodeFlipProvider } from '@/components/Story/ScrollStory'
 import { Timeline } from '@/components/Story/Timeline'
-import { PIPELINE, PROPERTY_GROUPS } from './security-page/content'
+import { GoodToKnow } from '@/components/Story/GoodToKnow'
+import { GOTCHAS, PIPELINE, PROPERTY_GROUPS } from './security-page/content'
 import { Gates } from './security-page/Gates'
 
 /** Calls from several ways in queue at one gate. */
@@ -51,7 +52,7 @@ export default function SecurityPage() {
             note="who you are, what you hold, what you may touch"
           >
             <Link to="/core/better-auth" className="btn-ink">First, set up sign-in</Link>
-            <Link to="/docs/core-features/permission-guards" className="btn-line">Read the docs</Link>
+            <a href="#how-it-works" className="btn-line">How it works</a>
           </Hero>
           <HowItWorks
             title="A call to cancelOrder meets these checks first."
@@ -75,11 +76,12 @@ export default function SecurityPage() {
             note="most are one line"
             items={PROPERTY_GROUPS}
           />
+          <GoodToKnow items={GOTCHAS} />
           <Close
             mascot={false}
             title="The checks are in place. Next, who holds orders:cancel?"
           >
-            <Link to="/docs/core-features/user-sessions" className="btn-line">Sessions in the docs</Link>
+            <Link to="/core/scopes" className="btn-line">Scopes and roles</Link>
           </Close>
         </div>
       </CodeFlipProvider>

@@ -4,7 +4,7 @@ import type { DeckItem } from '@/components/Story/Deck'
 const NATIVE = { to: '/docs/deploy/native-apps', label: 'Read more about native apps' }
 const FRONTENDS = { to: '/docs/pikku-cli/configuration#frontends', label: 'Read more about the frontends config' }
 const CLIENTS = { to: '/docs/pikku-cli/configuration#client-generation', label: 'Read more about generated clients' }
-const STANDALONE = { to: '/docs/deploy', label: 'Read more about deploying' }
+const STANDALONE = { to: '/core/treeshaking', label: 'Read more about deploying' }
 
 /** From a function to an app on a phone, in the order you would do it (@pikku/cli, @pikku/react, @pikku/deploy-standalone). */
 export const STORY: DeckItem[] = [
@@ -41,6 +41,7 @@ export const PROPERTIES: StoryItem[] = [
   { group: NAT, name: 'bundleServer', snippet: 'cmd-native-server', title: 'The server inside the app', text: 'Desktop only. The compiled server runs beside the window on 127.0.0.1 and stops when the app closes. It is built for the machine you build on.' },
   { group: GEN, name: 'envFile', snippet: 'cfg-client-types', title: 'The API address', text: 'apiUrl(), which reads VITE_API_URL or falls back to the page’s own origin. The typesFile beside it is on the typed SDKs page.', more: CLIENTS },
   { group: GEN, name: 'rpcFile / authClientFile', snippet: 'cfg-client-router', title: 'Router glue', text: 'rpc() for route loaders, and Better Auth client glue. These two are for TanStack Start and Router only.' },
+  { group: GEN, name: 'UI packages', title: 'Optional pieces for the screens', text: '@pikku/mantine has Mantine components whose text props take a message, @pikku/react-layout-panel has a shell, panels and a phone tab bar, @pikku/workflow-graph draws a workflow as a graph, @pikku/assistant-ui is a chat for your agents, and @pikku/voice-agents is the microphone and playback for voice. An app can use @pikku/react alone.' },
   { group: BIN, name: 'PIKKU_DATA_DIR', snippet: 'cmd-binary-data', title: 'Where data lives', text: 'The folder for the SQLite file and runtime state, kept between releases. Set DATABASE_URL to use Postgres instead.' },
   { group: BIN, name: 'db migrate / backup', snippet: 'cmd-binary-db', title: 'Operate it', text: 'The binary runs its own migrations, reports their status and backs up SQLite. Serving is what it does with no command.' },
 ]

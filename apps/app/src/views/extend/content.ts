@@ -1,4 +1,5 @@
 import type { DeckItem } from '@/components/Story/Deck'
+import type { Gotcha } from '@/components/Story/GoodToKnow'
 import { inGroups } from '@/components/Story/Timeline'
 
 /* Checked against pikku origin/main and the published @pikku/core 0.12.166 / @pikku/cli 0.12.221:
@@ -12,7 +13,7 @@ import { inGroups } from '@/components/Story/Timeline'
    @pikku/core/state. Do not describe it as a sandbox. The shop's own wiring is packages/functions/src/wirings/shop.payments.ts;
    the other examples are packages/functions/src/lib/examples/{addons,pages-a,runtimes,errors-a,security}.example.ts. */
 
-const CONSUMING = { to: '/docs/addon/consuming', label: 'Read more about using addons' }
+const CONSUMING = { to: '/extend/connectors', label: 'Read more about using addons' }
 const CREATING = { to: '/docs/addon/creating', label: 'Read more about making one' }
 
 /* ── the overview: what an addon is for ─────────────────────────────────── */
@@ -29,7 +30,7 @@ export const USES: DeckItem[] = [
 export const CONNECT_STORY: DeckItem[] = [
   { name: 'Find one', title: 'Look before you write a client', text: 'pikku addons search looks through the addon registry by vendor or by what you want to do, and says whether your project already has one. With --openapi it also searches APIs that publish an OpenAPI spec.', snippet: 'cmd-addons-search', more: { to: '/addons', label: 'Search addons and connectors' } },
   { name: 'Add it', title: 'One command adds it', text: 'The shop already has Stripe, so here it adds a second one: pikku addons add sendgrid installs @pikku/addon-sendgrid, writes a wiring that needs a session and exposes nothing, and prints the secrets you have to fill in.', snippet: 'cmd-addons-add' },
-  { name: 'Wire it', title: 'Its name becomes its namespace', text: 'wireAddon gives the instance a name. Every function the addon exports is then reachable as stripe:<function>.', snippet: 'ea-addon-namespace', focus: ["name: 'stripe'"], more: CONSUMING },
+  { name: 'Wire it', title: 'Its name becomes its namespace', text: 'wireAddon gives the instance a name. Every function the addon exports is then reachable as stripe:<function>.', snippet: 'ea-addon-namespace', focus: ["name: 'stripe'"] },
   { name: 'Gate it', title: 'You decide who may use it', text: 'The shop requires the payments:charge scope for anything in the Stripe addon, on top of each function’s own checks.', snippet: 'shopStripeWiring', focus: ['scopes:'], more: { to: '/extend/security', label: 'Read more about addon security' } },
   { name: 'Call it', title: 'Checkout calls Stripe like any function', text: 'chargeCard asks for stripe:paymentIntentCreate through rpc.invoke. The addon’s function types are merged into your typed client, so the input and the result are checked like your own.', snippet: 'shopSecretUsage', focus: [["rpc.invoke('stripe:paymentIntentCreate'", '});']], main: true },
   { name: 'Hear from it', title: 'Its events reach your functions', text: 'The addon checks Stripe’s webhook signature and publishes each event. The shop subscribes to stripe:payment_intent.succeeded and the rest with ordinary triggers, and maps each one to an order.', snippet: 'shopStripeTriggers', focus: ['stripe:payment_intent.succeeded'], more: { to: '/wires/trigger', label: 'Read more about triggers' } },
@@ -38,16 +39,20 @@ export const CONNECT_STORY: DeckItem[] = [
 const KEYS = 'keys'
 const SPEC = 'spec'
 const OFFER = 'offer'
+const COPY = 'copy'
 
 export const CONNECT_SETTINGS = inGroups([
   { group: KEYS, name: 'defineSecret', title: 'It says which keys it needs', text: 'The secrets an addon declares are the ones it can read without a grant, and the ones pikku addons add tells you to fill in.', snippet: 'pa-secret-hosts', focus: ['defineSecret({', 'secretId:'], more: { to: '/core/secrets', label: 'Read more about secrets' } },
-  { group: KEYS, name: 'secretOverrides', title: 'Use your names for its keys', text: 'Maps the secret the addon reads to one your app declares. credentialOverrides does the same for credentials.', snippet: 'pa-addon-overrides', focus: ['secretOverrides:'], more: { to: '/docs/addon/consuming', label: 'Read more about wiring an addon' } },
+  { group: KEYS, name: 'secretOverrides', title: 'Use your names for its keys', text: 'Maps the secret the addon reads to one your app declares. credentialOverrides does the same for credentials.', snippet: 'pa-addon-overrides', focus: ['secretOverrides:'] },
   { group: KEYS, name: 'credentialOverrides', title: 'One account each, or one for everyone', text: 'The object form decides where a credential is read from: wire is each signed-in user’s own account, singleton is one for the whole deployment. The addon declares a default and the wiring decides.', snippet: 'ad-credential-mode', focus: ['credentialOverrides:'] },
   { group: KEYS, name: 'two instances', title: 'Two accounts, two names', text: 'Wire the same package twice under two names and point each at its own key. stripeUk:refundCreate and stripeUs:refundCreate are then separate.', snippet: 'ad-two-instances' },
   { group: SPEC, name: 'pikku addons add <spec>', title: 'No addon yet? Generate one', text: 'Give pikku addons add an OpenAPI spec, as a path, a URL or the name of a connector on the addons page, and it generates an addon into packages/, wires it and builds it. --auth says whether each user connects their own account (user), one key serves everyone (shared), or the API is public (none).', snippet: 'cmd-addons-openapi', more: { to: '/addons', label: 'Search addons and connectors' } },
+  { group: OFFER, name: 'refHTTP · refChannel', title: 'Mount the routes it ships', text: 'An addon cannot wire its own routes, that is your decision. It can ship a contract: a named group of routes with their methods and paths worked out. wireHTTPRoutes(refHTTP("todos:todosRoutes")) mounts one, by the same namespace:name key rpc.invoke uses. Pass a basePath to mount it elsewhere, or a group config with your own middleware, tags and auth. The contract carries none of those by design, so nothing fights you for them. refChannel does the same inside wireChannel, and an unknown key is a type error.', more: { to: '/docs/pikku-cli/errors/pku921', label: 'What PKU921 means' } },
+  { group: OFFER, name: 'wireTriggerSource', title: 'Listen to what it listens to', text: 'An addon can export trigger sources, such as a database change feed or a Redis channel. Declare your own trigger with wireTrigger, then point the source at it with wireTriggerSource, giving the input that says what to listen for, such as the table and the events. The handler receives the trigger’s output as typed input.', snippet: 'rt-addon-trigger-handler', focus: [['export const onChange', '});'], 'wireTrigger({', 'name:', 'func: onChange'] },
+  { group: COPY, name: 'pikku cloud addon add <id>', title: 'Copy its source into your repo', text: 'Installs an addon from the Pikku Studio community registry by copying its source into addons/, or the folder --dir names, the way shadcn/ui does, so you can read, audit and fork it. It adds addons/* to the workspaces in your root package.json, so an install links it and wireAddon finds it by package name, and it records the registry id and version in pikku-addons.json. Wire it like any other addon. pikku cloud addon verify and publish are the other side.' },
   { group: OFFER, name: 'mcp · mcpEndpoint', title: 'Offer it to AI clients', text: 'true offers what the addon declared as tools; a list names the functions to offer. mcpEndpoint gives them a server of their own instead of your shared one.', snippet: 'pa-addon-mcp', focus: ['mcp:', 'mcpEndpoint:'], more: { to: '/wires/mcp', label: 'Read more about MCP' } },
   { group: OFFER, name: 'expose', title: 'Let your apps call it directly', text: 'Nothing in an addon is reachable from your apps until the wiring says so: true opens what the addon marked expose: true, a list narrows that.', snippet: 'rt-addon-expose', focus: ['expose:'] },
-], [[KEYS, 'Keys and accounts'], [SPEC, 'From an OpenAPI spec'], [OFFER, 'Where else it shows up']])
+], [[KEYS, 'Keys and accounts'], [SPEC, 'From an OpenAPI spec'], [COPY, 'Another way in'], [OFFER, 'Where else it shows up']])
 
 /* ── reuse: invoicing split out of the shop ─────────────────────────────── */
 
@@ -62,12 +67,17 @@ export const REUSE_STORY: DeckItem[] = [
 
 const NAME = 'name'
 const FILES = 'files'
+const TABLES = 'tables'
 
 export const REUSE_SETTINGS = inGroups([
   { group: NAME, name: 'name · package', title: 'Which addon, under what name', text: 'The namespace its functions are called by, and the package it ships in, spelled as published.', snippet: 'ea-addon-package-name', focus: ['wireAddon('] },
   { group: NAME, name: 'tags', title: 'Tag everything in it', text: 'Added to every function in the addon, so your tag middleware and permissions apply to them, and so a build can leave the addon out.', snippet: 'pa-addon-tags', focus: ['tags:'] },
   { group: FILES, name: 'contentBucket · contentGrants', title: 'Where its files go', text: 'Its own folder in your file store, named after the instance by default, and any other paths it may read or write.', snippet: 'pa-addon-content', focus: ['contentBucket:', 'contentGrants:'] },
-], [[NAME, 'Naming it'], [FILES, 'Its files']])
+  { group: TABLES, name: 'db/tables.ts', title: 'It declares tables, and does not create them', text: 'An addon runs inside the app that wires it, against that app’s database, so it declares what it needs with defineTables in its own db/tables.ts, as an app does, and the app’s migrations create them. Every table must start with the name the app wires the addon under and an underscore, or db generate refuses it, so addons cannot collide with the app or each other. declareOnly is not allowed. An addon that still has SQL under db/sqlite, db/postgres or db/mysql and no db/tables.ts is refused: that SQL is no longer published.' },
+  { group: TABLES, name: 'pikku db export', title: 'Publish the declaration', text: 'pikku all already writes it on every build, as .pikku/addon/db/pikku-db-meta.gen.json, and an addon with no tables writes an empty one on purpose, so a consumer can tell a package with no tables from one that cannot say. db export writes the same file on demand.', snippet: 'cmd-db-export' },
+  { group: TABLES, name: 'exports · files', title: 'Ship the file', text: 'The app finds it through the package name, so package.json must export ./.pikku/db/pikku-db-meta.gen.json, pointing at dist/.pikku/addon/db/pikku-db-meta.gen.json, and pack dist. If it cannot be found, db generate stops and names both causes, an old CLI or a missing export, instead of carrying on. A file over 1 MB or with over 1000 tables is not read.' },
+  { group: TABLES, name: 'pikku db generate', title: 'The app writes the migration', text: 'Wired as usual, with no separate registration. pikku all records the declaration, db generate writes the migrations for every source not yet covered, and db migrate applies them. After an upgrade it writes only what changed, and nothing when nothing did. A remote addon contributes nothing, because its tables belong to the deployment that runs it, and an addon wired twice counts once.', snippet: 'cmd-db-generate' },
+], [[NAME, 'Naming it'], [FILES, 'Its files'], [TABLES, 'Its tables']])
 
 /* ── security: what the wiring decides, and what it does not ────────────── */
 
@@ -112,3 +122,20 @@ export const REMOTE_SETTINGS = inGroups([
   { group: REACH, name: 'expose', title: 'What your /rpc forwards', text: 'true forwards every contract function, a list only those named, and unset forwards none. Your own server-side calls are not affected.', snippet: 'ad-remote-limits', focus: ['expose:'] },
   { group: REACH, name: 'timeoutMs', title: 'How long a call may take', text: 'Milliseconds before the call is aborted and reported as a timeout.', snippet: 'ad-remote-limits', focus: ['timeoutMs:'] },
 ], [[WHERE, 'Where it is'], [AUTH, 'How calls authenticate'], [REACH, 'Limits']])
+
+export const CONNECT_GOTCHAS: Gotcha[] = [
+  { text: 'expose takes a list typed against the functions the addon publishes, and a name it does not publish fails the build with PKU343. It belongs to the wiring, so two wireAddon calls for one package can expose different things, and a deploy carries only what its wiring exposes. rpc.invoke from your own functions is not affected.', to: '/docs/pikku-cli/errors/pku343' },
+  { text: 'expose controls what can be reached, not who may call it. An exposed function still runs its own auth and permissions, plus the wiring’s auth and scopes, so a sessionless function that nothing gates is public.' },
+  { text: 'Scopes on a wiring apply to every function in the addon alike. The shop’s payments:charge covers Stripe refunds as well as charges, so treat that scope as a real boundary.', to: '/extend/security' },
+]
+
+export const REUSE_GOTCHAS: Gotcha[] = [
+  { text: 'Tables are named after the wiring, so wire an addon under a different name and its declared tables no longer match the prefix. Choose the name when you write the addon, and document it.' },
+  { text: 'A new column on an existing table comes over as ADD COLUMN. One that is NOT NULL with no default gets a REVIEW comment, because it cannot be applied to a table that already has rows until you decide what those rows get.' },
+  { text: 'Order is Better Auth first, then the @pikku/kysely runtime tables, then addons, so an addon table may refer to the auth user table or a runtime table. Between addons it is the order they were wired, so an addon should not depend on another addon’s tables.' },
+]
+
+export const OVERVIEW_GOTCHAS: Gotcha[] = [
+  { text: 'Pikku publishes two addons of its own beside the community ones. @pikku/addon-admin is administration as namespaced RPCs: users, roles and scopes, credentials, secrets and variables, feature flags, files, triggers, agent threads, workflow runs and the audit trail. It touches only services your app already has. Its admin:credential functions need globalCredentials on the wiring, with the reason in words, because administering credentials cannot be scoped to a declared set.', to: '/extend/security' },
+  { text: '@pikku/addon-graph provides the graph:* steps that workflow graphs compose, so each graph does not need an addon of its own: array, data and transform helpers such as aggregate, sort, merge and pick, a branch, and an HTTP request.', to: '/wires/workflow' },
+]

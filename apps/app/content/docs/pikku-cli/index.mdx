@@ -73,7 +73,7 @@ bunx pikku serve --port 8080
 bunx pikku serve --model cheap:openai/gpt-5-nano
 ```
 
-Both commands own the full server lifecycle — creating services, starting, and shutting down. Hook into it with [lifecycle hooks](/docs/core-features/server-lifecycle) rather than writing your own entrypoint.
+Both commands own the full server lifecycle — creating services, starting, and shutting down. Hook into it with [lifecycle hooks](/deploy/standalone) rather than writing your own entrypoint.
 
 ### `pikku watch`
 
@@ -263,7 +263,7 @@ bunx pikku db reset --no-seed  # Migrate only, leaving the database empty
 bunx pikku db audit      # Report column classifications and flag columns with no anonymize strategy
 ```
 
-`db export` is run from an addon's build, not an application's — see [Shipping Database Tables](/docs/addon/database).
+`db export` is run from an addon's build, not an application's — see [Shipping Database Tables](/extend/reuse).
 
 ### `pikku binary`
 
@@ -482,7 +482,7 @@ bunx pikku examples add -n <name> -e <entity>  # Write it into this project
 
 Inspect and maintain the knowledge base — what this app is, in the language its users use.
 
-The knowledge base is the `knowledge/` folder at your repo root: markdown notes (slices, entities, decisions, questions...) about what the app *means*, for whoever picks the project up next, human or agent. Pikku already knows every function, route and table from the generated meta, so the notes cover what a generator can't derive: why a rule was chosen, what it rules out, what's still unanswered. A note's `resource:` frontmatter (`func:revokeGrant, table:grant`) points at the code it's about, and each section keeps an `index.md` listing its notes. These commands keep all that honest. The layout, note fields and section meanings are in [Knowledge Base](/docs/core-features/knowledge).
+The knowledge base is the `knowledge/` folder at your repo root: markdown notes (slices, entities, decisions, questions...) about what the app *means*, for whoever picks the project up next, human or agent. Pikku already knows every function, route and table from the generated meta, so the notes cover what a generator can't derive: why a rule was chosen, what it rules out, what's still unanswered. A note's `resource:` frontmatter (`func:revokeGrant, table:grant`) points at the code it's about, and each section keeps an `index.md` listing its notes. These commands keep all that honest. The layout, note fields and section meanings are in [Knowledge Base](/core/coding-agents).
 
 ```bash
 bunx pikku knowledge validate        # Check the knowledge base against the app-project profile
@@ -556,7 +556,7 @@ bunx pikku logout --url https://api.example.com
 
 ### `pikku cloud`
 
-The Pikku Studio Cloud command group. [Deploying with Pikku Studio](/docs/deploy/pikku-studio) covers the workflow; this is a map of the main commands. Stage commands pick the stage with `--branch/-b`. `PIKKUSTUDIO_API_URL` overrides the cloud API URL (`login`, `init`, `link`, `domains` and `addon add`/`publish` also take `--api-url`).
+The Pikku Studio Cloud command group. [Deploying with Pikku Studio](https://pikkustudio.app) covers the workflow; this is a map of the main commands. Stage commands pick the stage with `--branch/-b`. `PIKKUSTUDIO_API_URL` overrides the cloud API URL (`login`, `init`, `link`, `domains` and `addon add`/`publish` also take `--api-url`).
 
 | Command | What it does |
 |---|---|
@@ -590,7 +590,7 @@ With no finding, `pikku report` asks about the ones held from this build; `--con
 
 ### `pikku changes`
 
-The project's todo list. Read what's open, file what was decided, claim a batch, ask what you need to know, and tick items off. It is a local queue unless the checkout is linked to a Pikku Studio project; see [the changes queue](/docs/deploy/pikku-studio#the-changes-queue).
+The project's todo list. Read what's open, file what was decided, claim a batch, ask what you need to know, and tick items off. It is a local queue unless the checkout is linked to a Pikku Studio project; see [the changes queue](https://pikkustudio.app).
 
 ```bash
 bunx pikku changes list                         # Open changes, grouped the way they'll be worked
@@ -692,6 +692,6 @@ Clients are generated at `.pikku/sdk/<backend>/exposed/`. Point an alias at that
 ## Next Steps
 
 - **[Configuration](/docs/pikku-cli/configuration)** — Configure `pikku.config.json` for your project
-- **[Tree-Shaking](/docs/pikku-cli/tree-shaking)** — Learn how filtering and tree-shaking work
+- **[Tree-Shaking](/core/treeshaking)** — Learn how filtering and tree-shaking work
 - **[Errors](/docs/pikku-cli/errors)** — CLI error code reference
 - **[SDK](/api)** — What `pikku doc` prints, as a page you can navigate

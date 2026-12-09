@@ -7,7 +7,7 @@ import { inGroups } from '@/components/Story/Timeline'
    commands/dev and serve, the generated local services), and by running pikku db generate on a copy of the shop
    with one event declared. */
 
-const TELEMETRY = { to: '/docs/middleware/built-in', label: 'Read more about telemetry' }
+const TELEMETRY = { to: '/core/security', label: 'Read more about telemetry' }
 
 /** One finished checkout, from the declaration to a record a sink receives, and the trace beside it. */
 export const STORY: DeckItem[] = [

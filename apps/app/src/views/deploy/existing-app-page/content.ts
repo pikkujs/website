@@ -22,6 +22,7 @@ const FETCH = 'fetch'
 const NEXT = 'next'
 const START = 'start'
 const OWN = 'own'
+const IMPORTS = 'imports'
 
 const KINDS: DeckItem[] = [
   { group: EXPRESS, name: 'pikkuExpressMiddleware', title: 'Middleware for Express 5', text: 'Reads the body Express already parsed, so express.json() goes before it. Mount it after your own routes.', snippet: 'ea-file-express', focus: ['pikkuExpressMiddleware'] },
@@ -34,6 +35,8 @@ const KINDS: DeckItem[] = [
   { group: NEXT, name: 'nextBackendFile', title: 'Name the file to write', text: 'Next.js runs your functions in its own server process. Set clientFiles.nextBackendFile, and install @pikku/next.', snippet: 'cfg-ea-next' },
   { group: NEXT, name: 'pikku nextjs', title: 'Write the helper', text: 'Writes pikku(), with get, post, patch and del typed against your routes and staticGet for pages that read no headers, and pikkuAPIRequest to export as GET and POST from a catch-all API route. Services are created on the first call.', snippet: 'cmd-ea-next' },
   { group: NEXT, name: 'getSession', title: 'Read the session in middleware', text: 'getSession(request, singletonServices, middleware) from @pikku/next/pikku-session runs the session middleware you pass, such as authBearer, over a Next.js request and returns the session it sets, so middleware.ts and API routes can tell who is calling.' },
+  { group: IMPORTS, name: '#pikku/*', title: 'Let your imports reach the generated files', text: 'Your code imports from one door per concern, such as #pikku/function and #pikku/http, and the alias maps them onto the generated .pikku folder. The shop does it with tsconfig paths. A package.json imports map does the same when the .pikku folder sits inside the package, and it works at runtime without a bundler, so use it where the runtime does not read tsconfig paths. The first entry lets a .js specifier reach the generated .ts file, and there is no bare #pikku, only subpaths.', snippet: 'cfg-ts-paths', focus: ['"paths"', '"#pikku/*.js"', '"#pikku/*"'] },
+  { group: IMPORTS, name: 'a door, not @pikku/core', title: 'Import from the door', text: 'The generated door is typed against your own session, services and function names, so a wrong route parameter is a compile error. The same helper imported straight from @pikku/core gets you the generic version. Concrete services you pass in during setup, such as ConsoleLogger, LocalSecretService and LocalVariablesService, really do come from @pikku/core/services. In a monorepo, packageMappings in pikku.config.json maps each source directory to the package that publishes it, so generated imports between packages become package names.' },
   { group: START, name: 'VITE_API_URL', title: 'Where the server is', text: 'The generated client uses VITE_API_URL when the build inlined one, and otherwise the page’s own origin plus /api. Rendering on the server has no page to go by, so set PIKKU_API_URL or VITE_API_URL there, or the call throws.' },
   { group: START, name: 'toTanStackStartAuthHandler', title: 'Mount Better Auth as a route', text: 'From @pikku/tanstack-start. Wrap your auth instance and map both GET and POST of the /api/auth/$ server route to it. For a Pikku Better Auth factory, also pass your createConfig and createSingletonServices, and it builds them on the first request. Add tanstackStartCookies, from better-auth/tanstack-start, to the plugins.' },
   { group: START, name: 'rpcFile', title: 'Call it from loaders', text: 'The shop’s app is TanStack Start. pikku all writes an RPC client for it that works on both sides: one client in the browser, and on the server a new one per request that forwards the visitor’s cookie.', snippet: 'cfg-ea-rpc' },
@@ -49,6 +52,7 @@ const SECTIONS = [
   { group: NEXT, title: 'Next.js', label: 'Next.js' },
   { group: START, title: 'TanStack Start', label: 'TanStack Start' },
   { group: OWN, title: 'Pikku as the server', label: 'Own server' },
+  { group: IMPORTS, title: 'Importing the generated code', label: 'Imports' },
 ]
 
 export const KIND_GROUPS = inGroups(KINDS, SECTIONS.map((s) => [s.group, s.title]))

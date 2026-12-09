@@ -3,10 +3,11 @@ import Link from '@/components/site/Link'
 import Layout from '@/components/site/Layout'
 import { Close, Hero } from '@/components/Story/Hero'
 import { HowItWorks } from '@/components/Story/Figure'
+import { GoodToKnow } from '@/components/Story/GoodToKnow'
 import { CodeFlipProvider } from '@/components/Story/ScrollStory'
 import { Timeline } from '@/components/Story/Timeline'
 import { SliceArt } from './art'
-import { REUSE_STORY, REUSE_SETTINGS } from './content'
+import { REUSE_STORY, REUSE_SETTINGS, REUSE_GOTCHAS } from './content'
 import { ReuseFigure } from './figures'
 
 export default function AddonReusePage() {
@@ -49,6 +50,7 @@ export default function AddonReusePage() {
             items={REUSE_SETTINGS}
           />
 
+          <GoodToKnow items={REUSE_GOTCHAS} />
           <Close
             mascot={false}
             title="Your package is wired in. Next, what it can and cannot reach."

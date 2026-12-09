@@ -78,7 +78,7 @@ export default function AzureDeployPage() {
             items={PROPERTY_GROUPS}
           />
           <Close mascot={false} title="Azure runs it. Your code stays the same.">
-            <Link to="/docs/deploy" className="btn-line">Deploy in the docs</Link>
+            <Link to="/core/treeshaking" className="btn-line">Deploy in the docs</Link>
           </Close>
         </div>
       </CodeFlipProvider>

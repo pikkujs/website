@@ -83,7 +83,7 @@ export default function BetterAuthPage() {
             mascot={false}
             title="Now you know who is calling. Next, what may they do?"
           >
-            <Link to="/docs/core-features/user-sessions" className="btn-line">Sessions in the docs</Link>
+            <Link to="/core/security" className="btn-line">Sessions in the docs</Link>
           </Close>
         </div>
       </CodeFlipProvider>

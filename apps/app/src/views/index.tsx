@@ -78,7 +78,7 @@ const GROUPS: Group[] = [
     also: [
       { name: 'pikku db commands', to: '/core/database#commands' },
       { name: 'SQLite and Postgres', to: '/core/database#settings-sqlite' },
-      { name: 'Storage backends', to: '/docs/storage' },
+      { name: 'Storage backends', to: '/core/built-in-services' },
     ],
   },
   {
@@ -133,13 +133,13 @@ const GROUPS: Group[] = [
       { title: 'Scorers & Judges', text: 'Grade your agents’ answers with code or a model.', to: '/core/scorers', art: Art.ScoresArt },
     ],
     also: [
-      { name: 'Scenarios', to: '/docs/core-features/scenarios' },
+      { name: 'Scenarios', to: '/core/testing' },
     ],
   },
   {
     ...heading('ship'), layout: 'two',
     features: [
-      { title: 'Deploy anywhere', text: 'One binary with your app inside, or the API on Cloudflare, AWS or Azure.', to: '/docs/deploy', art: Art.DeployArt },
+      { title: 'Deploy anywhere', text: 'One binary with your app inside, or the API on Cloudflare, AWS or Azure.', to: '/core/treeshaking', art: Art.DeployArt },
       { title: 'Telemetry and analytics', text: 'OTLP traces and logs, and typed product events.', to: '/core/analytics', art: Art.TelemetryArt },
     ],
     also: [
@@ -281,7 +281,7 @@ const FRONTEND: Gets[] = [
   { title: 'Hooks for every call', text: 'usePikkuQuery and usePikkuMutation load and change data by function name, through React Query.', to: '/clients/sdks' },
   { title: 'Sign-in from the app', text: 'The Better Auth client, already pointed at your API.', to: '/docs/middleware/better-auth' },
   { title: 'Translations', text: 'Every string the user sees comes from a message file, and TypeScript catches a missing one.', to: '/clients/translations' },
-  { title: 'A chat for your agents', text: 'A ready-made chat component that talks to the agents on your backend.', to: '/docs/frontend/ui-packages' },
+  { title: 'A chat for your agents', text: 'A ready-made chat component that talks to the agents on your backend.', to: '/clients/apps' },
 ]
 
 function GetList({ items, label }: { items: Gets[]; label: string }) {
@@ -340,7 +340,7 @@ const SHIP: Place[] = [
   { title: 'Desktop', text: 'macOS, Windows and Linux, with Tauri', to: '/docs/deploy/native-apps' },
   { title: 'Phones', text: 'Android and iOS, from the same app', to: '/docs/deploy/native-apps' },
   { title: 'One binary', text: 'the API and the app in a single file', to: '/deploy/standalone' },
-  { title: 'The cloud', text: 'the API on Cloudflare, AWS or Azure', to: '/docs/deploy' },
+  { title: 'The cloud', text: 'the API on Cloudflare, AWS or Azure', to: '/core/treeshaking' },
 ]
 
 function Frontend() {

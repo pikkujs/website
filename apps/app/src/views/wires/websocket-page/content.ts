@@ -4,8 +4,8 @@ import { inGroups } from '@/components/Story/Timeline'
 
 const CLIENT = { to: '/clients/sdks', label: 'The typed WebSocket client' }
 const SSE = { to: '/wires/http', label: 'Read more about server-sent events' }
-const SESSIONS = { to: '/docs/core-features/user-sessions', label: 'Read more about auth and sessions' }
-const PERMISSIONS = { to: '/docs/core-features/permission-guards', label: 'Read more about permissions' }
+const SESSIONS = { to: '/core/security', label: 'Read more about auth and sessions' }
+const PERMISSIONS = { to: '/core/security', label: 'Read more about permissions' }
 const MIDDLEWARE = { to: '/docs/core-features/middleware', label: 'Read more about middleware' }
 
 /**

@@ -54,7 +54,7 @@ export default function DatabasePage() {
             art={<DrumArt />}
             note="the SQL is yours to read"
           >
-            <Link to="/docs/storage" className="btn-ink">Read the docs</Link>
+            <Link to="/core/built-in-services" className="btn-ink">Read the docs</Link>
             <a href="#how-it-works" className="btn-line">How it works</a>
           </Hero>
 

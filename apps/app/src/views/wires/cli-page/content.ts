@@ -2,8 +2,8 @@ import type { DeckItem } from '@/components/Story/Deck'
 import type { Gotcha } from '@/components/Story/GoodToKnow'
 import { inGroups } from '@/components/Story/Timeline'
 
-const SESSIONS = { to: '/docs/core-features/user-sessions', label: 'Read more about auth and sessions' }
-const PERMISSIONS = { to: '/docs/core-features/permission-guards', label: 'Read more about permissions' }
+const SESSIONS = { to: '/core/security', label: 'Read more about auth and sessions' }
+const PERMISSIONS = { to: '/core/security', label: 'Read more about permissions' }
 const MIDDLEWARE = { to: '/docs/core-features/middleware', label: 'Read more about middleware' }
 
 

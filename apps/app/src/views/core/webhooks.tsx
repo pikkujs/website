@@ -3,9 +3,10 @@ import Link from '@/components/site/Link'
 import Layout from '@/components/site/Layout'
 import { Close, Hero } from '@/components/Story/Hero'
 import { HowItWorks } from '@/components/Story/Figure'
+import { GoodToKnow } from '@/components/Story/GoodToKnow'
 import { CodeFlipProvider } from '@/components/Story/ScrollStory'
 import { Timeline } from '@/components/Story/Timeline'
-import { SETTING_GROUPS, STORY } from './webhooks-page/content'
+import { GOTCHAS, SETTING_GROUPS, STORY } from './webhooks-page/content'
 import { WebhooksFigure } from './webhooks-page/Figure'
 
 /** A hook on a line: one envelope swinging in on the left, another going out on the right, both sealed. */
@@ -52,8 +53,7 @@ export default function WebhooksPage() {
             art={<HookArt />}
             note="answered before your code runs"
           >
-            <Link to="/docs/api/webhook-service" className="btn-ink">Read the docs</Link>
-            <a href="#how-it-works" className="btn-line">How it works</a>
+            <a href="#how-it-works" className="btn-ink">How it works</a>
           </Hero>
           <HowItWorks
             title="Take one paid order."
@@ -77,6 +77,7 @@ export default function WebhooksPage() {
             note="that’s all of it"
             items={SETTING_GROUPS}
           />
+          <GoodToKnow items={GOTCHAS} />
           <Close
             mascot={false}
             title="Webhooks run for you. Next, the emails your shop sends."

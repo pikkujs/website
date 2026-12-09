@@ -7,7 +7,6 @@ import { inGroups } from '@/components/Story/Timeline'
    knowledge checks in scratch directories and against the shop. */
 
 const CLI = { to: '/docs/pikku-cli', label: 'Read the CLI reference' }
-const KNOWLEDGE = { to: '/docs/core-features/knowledge', label: 'Read more about knowledge notes' }
 
 /** An agent asked to email shoppers when the sold-out decaf is back. */
 export const STORY: DeckItem[] = [
@@ -48,8 +47,10 @@ const CMDS: DeckItem[] = [
   { group: TRACK, name: 'changes done', title: 'Close it', text: 'Refused until the commit and the checks are right.', snippet: 'cmd-ch-done' },
   { group: IMPORT, name: 'import n8n', title: 'Turn an n8n export into a workflow', text: 'Takes one export, a folder of them, or a file holding several. It writes the workflow graph, a start file for what triggers it, the addons its nodes resolve to, a manifest of the integrations it needs, and a stub function for every node it could not map. --out says where; without it, scaffold.functionDir, then the working directory.', snippet: 'cmd-n8n-import' },
   { group: IMPORT, name: 'import n8n --setup', title: 'Install what it needs', text: 'After the import, installs the addons the nodes name, runs pikku all --tsc-summary and prints what each graph still needs, such as missing inputs and stubs.', snippet: 'cmd-n8n-setup' },
-  { group: REMEMBER, name: 'knowledge validate', title: 'Check the notes', text: 'Notes in knowledge/ say what the app is and why. This checks their format and the code they point at, and warns about functions, tables and workflows no note describes.', snippet: 'cmd-kn-validate', more: KNOWLEDGE },
-  { group: REMEMBER, name: 'knowledge index', title: 'Keep the indexes current', text: 'Rewrites only the marked index blocks in the notes.', snippet: 'cmd-kn-index' },
+  { group: REMEMBER, name: 'a note', title: 'One file for each thing worth remembering', text: 'A note is a markdown file under knowledge/ and its path is its identity, so moving it renames it. Only type is required in the frontmatter. title, description, resource, tags and timestamp are read as well. resource names the code the note is about, and knowledge validate fails when that code is gone.', snippet: 'kn-note', focus: [['type: decision', 'tags: [authorization, rbac]']] },
+  { group: REMEMBER, name: 'sections', title: 'Each folder answers one question', text: 'The folders it knows are entities, decisions (with design, internals and security under it), questions and wishlist. Every folder needs its own index.md saying what belongs in it, and knowledge validate warns about one without, or a note left at the root. Folders that copy what the project already declares, such as virtual-users, scenarios, schemas, tables and routes, are errors, because the copy drifts.' },
+  { group: REMEMBER, name: 'knowledge validate', title: 'Check the notes', text: 'Notes in knowledge/ say what the app is and why. This checks their format and the code they point at, and warns about functions, tables and workflows no note describes.', snippet: 'cmd-kn-validate' },
+  { group: REMEMBER, name: 'knowledge index', title: 'Keep the indexes current', text: 'Rewrites only the marked index blocks in the notes. --check reports stale indexes without writing, so CI can gate on it.', snippet: 'cmd-kn-index' },
   { group: REMEMBER, name: 'knowledge gaps', title: 'Notes nothing has built yet', text: 'Lists notes no filed change builds, so they can become changes.', snippet: 'cmd-kn-gaps' },
 ]
 
@@ -71,4 +72,5 @@ export const GOTCHAS: Gotcha[] = [
   { text: 'In the local queue, changes ask --option and changes shot --image store nothing.' },
   { text: 'meta functions get returns no JSON schema. Use meta schemas get with the schema’s name.' },
   { text: 'The CLI does not write an AGENTS.md or CLAUDE.md.' },
+  { text: 'Generated files are the same every time for the same source. The starter template’s .gitignore leaves out .pikku and the *.gen.* files, so a fresh checkout or a CI job has to run pikku all before it type-checks or runs tests, and an agent has to run it after editing a function.' },
 ]

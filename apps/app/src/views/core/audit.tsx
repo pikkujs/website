@@ -3,9 +3,10 @@ import Link from '@/components/site/Link'
 import Layout from '@/components/site/Layout'
 import { Close, Hero } from '@/components/Story/Hero'
 import { HowItWorks } from '@/components/Story/Figure'
+import { GoodToKnow } from '@/components/Story/GoodToKnow'
 import { CodeFlipProvider } from '@/components/Story/ScrollStory'
 import { Timeline } from '@/components/Story/Timeline'
-import { SETTING_GROUPS, STORY } from './audit-page/content'
+import { GOTCHAS, SETTING_GROUPS, STORY } from './audit-page/content'
 import { AuditFigure } from './audit-page/Figure'
 
 /** An open ledger with dated lines, a pen resting on it, and one line just written. */
@@ -46,8 +47,7 @@ export default function AuditPage() {
             art={<LedgerArt />}
             note="a record you can read back"
           >
-            <Link to="/docs/api/audit-service" className="btn-ink">Read the docs</Link>
-            <a href="#how-it-works" className="btn-line">How it works</a>
+            <a href="#how-it-works" className="btn-ink">How it works</a>
           </Hero>
           <HowItWorks
             title="Take one cancelled order."
@@ -71,6 +71,7 @@ export default function AuditPage() {
             note="write what you must keep"
             items={SETTING_GROUPS}
           />
+          <GoodToKnow items={GOTCHAS} />
           <Close
             mascot={false}
             title="There is a record of what they did. Next, the keys your server holds."

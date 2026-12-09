@@ -1,14 +1,17 @@
 {
-  "base": "https://github.com/pikkujs/template-online-shop/blob/0cddcc62207dc7da7fda46868b3378d63ddcc226/",
+  "base": "https://github.com/pikkujs/template-online-shop/blob/d995d36e18454449c5575449318892ca15d8dbba/",
   "sources": {
+    "shopUserSession": {
+      "path": "packages/functions/src/application-types.d.ts#L14-L24"
+    },
     "fi-service-type": {
-      "path": "packages/functions/src/application-types.d.ts#L56-L57"
+      "path": "packages/functions/src/application-types.d.ts#L58-L59"
     },
     "shopSingletonServicesType": {
-      "path": "packages/functions/src/application-types.d.ts#L31-L59"
+      "path": "packages/functions/src/application-types.d.ts#L33-L61"
     },
     "shopServicesType": {
-      "path": "packages/functions/src/application-types.d.ts#L63-L63"
+      "path": "packages/functions/src/application-types.d.ts#L65-L65"
     },
     "betterAuthConfig": {
       "path": "packages/functions/src/auth.ts#L32-L91"
@@ -3128,6 +3131,14 @@
     "ea-file-bun-server": {
       "path": "packages/functions/servers/bun-server.ts",
       "lang": "typescript"
+    },
+    "kn-note": {
+      "path": "knowledge/decisions/security/cancelling-is-a-scope.md",
+      "lang": "markdown"
+    },
+    "cfg-ts-paths": {
+      "path": "tsconfig.json",
+      "lang": "json"
     }
   }
 }

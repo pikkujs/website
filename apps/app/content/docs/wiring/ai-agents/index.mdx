@@ -256,7 +256,7 @@ into audio events as sentences finish. Accepts `model`, `voice`, `format`,
 Neither needs a service of its own: both read `agentRunner` and use its optional
 modality methods — `transcribe` for input, `generateSpeech` for output. A runner
 without them is a no-op rather than an error, so check your
-[`AgentRunnerService`](/docs/api/ai-services) implements the one you need.
+[`AgentRunnerService`](/wires/agent) implements the one you need.
 `@pikku/ai-deepinfra` supplies DeepInfra speech and transcription models for use
 with the Vercel AI SDK runner.
 

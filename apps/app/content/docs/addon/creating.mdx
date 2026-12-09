@@ -342,4 +342,4 @@ Addons can export trigger source functions that consumers wire to their own hand
 
 Trigger sources are built with `pikkuTriggerFunc` from `#pikku/addon/trigger`, typed with an input and an output. The Postgres example's `onChanges` takes `{ table: string; events: ('INSERT' | 'UPDATE' | 'DELETE')[] }` and emits `{ event: string; data: any }`. It has a `title` (`'Postgres Changes'`), a `description` (`'Triggers on row changes in a PostgreSQL table'`) and a `func` that receives the addon's services (`{ postgres }`), the input (`{ table, events }`) and `{ trigger }`. Inside, set up LISTEN/NOTIFY and call `trigger.invoke()` on each change.
 
-Consumers wire this to their own handler — see [Consuming Addons](/docs/addon/consuming#using-trigger-sources).
+Consumers wire this to their own handler — see [Consuming Addons](/extend/connectors).

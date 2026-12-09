@@ -4,7 +4,8 @@ import Layout from '@/components/site/Layout'
 import { Close, Hero } from '@/components/Story/Hero'
 import { CodeFlipProvider } from '@/components/Story/ScrollStory'
 import { Timeline } from '@/components/Story/Timeline'
-import { SERVICE_GROUPS } from './built-in-services-page/content'
+import { GoodToKnow } from '@/components/Story/GoodToKnow'
+import { GOTCHAS, SERVICE_GROUPS } from './built-in-services-page/content'
 import './built-in-services-page/built-in-services.css'
 
 /** A cabinet of labelled drawers, some filled, one pulled open and empty. */
@@ -51,8 +52,7 @@ export default function BuiltInServicesPage() {
             art={<DrawersArt />}
             note="same key, any backend"
           >
-            <Link to="/docs/api" className="btn-ink">Every interface</Link>
-            <a href="#services" className="btn-line">See them all</a>
+            <a href="#services" className="btn-ink">See them all</a>
           </Hero>
 
           <Timeline
@@ -65,11 +65,11 @@ export default function BuiltInServicesPage() {
             items={SERVICE_GROUPS}
           />
 
+          <GoodToKnow items={GOTCHAS} />
           <Close
             mascot={false}
             title="You have the services. Next, ship only the ones each deploy uses."
           >
-            <Link to="/docs/api" className="btn-line">Service interfaces in the docs</Link>
             <Link to="/addons" className="btn-line">Search addons</Link>
           </Close>
         </div>

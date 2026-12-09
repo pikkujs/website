@@ -1,15 +1,14 @@
 import type { DeckItem } from '@/components/Story/Deck'
+import type { Gotcha } from '@/components/Story/GoodToKnow'
 
 /* Checked against the published @pikku/core 0.12.166, @pikku/cli 0.12.221 and @pikku/inspector 0.12.126: the
    generated pikkuServices and pikkuWireServices wrappers (shadowing warning, partial return type),
    core function-runner (singletonServicesOnly, merge order, closeWireServices), core services/secretless,
    the inspector's wire-service set (names on Services that SingletonServices lacks) and the generated services map. */
 
-const DOCS = { to: '/docs/core-features/services', label: 'Read more about services' }
-
 /** How cancelOrder gets its database and its queue, in the order it happens. */
 export const STORY: DeckItem[] = [
-  { name: 'The shared factory', title: 'Shared services are built once', text: 'pikkuServices takes your config and any services the host has already built, and returns the rest. Under pikku dev the host hands in a kysely bound to the local database, so the shop takes that one, and passes the host’s other services, queueService among them, straight through. Return your own over one the host passed and Pikku logs a warning, because the replacement starts empty.', snippet: 'shopServices', focus: ['pikkuServices(', ['if (!existingServices?.kysely)', 'const kysely'], '...(existingServices ?? {})'], more: DOCS },
+  { name: 'The shared factory', title: 'Shared services are built once', text: 'pikkuServices takes your config and any services the host has already built, and returns the rest. Under pikku dev the host hands in a kysely bound to the local database, so the shop takes that one, and passes the host’s other services, queueService among them, straight through. Return your own over one the host passed and Pikku logs a warning, because the replacement starts empty.', snippet: 'shopServices', focus: ['pikkuServices(', ['if (!existingServices?.kysely)', 'const kysely'], '...(existingServices ?? {})'] },
   { name: 'Secrets, read here', title: 'Secrets stop at the factory', text: 'A factory may read secrets. Each comes back wrapped; reveal it as you construct the client that needs it, and hand your functions the client, never the key. Functions and permissions get their services without secrets: the generated types leave it out, and touching it at run time throws.', snippet: 'co-secret-client', focus: ['getSecret(', 'reveal())'], more: { to: '/core/secrets', label: 'Read more about secrets' } },
   { name: 'The function names them', title: 'cancelOrder says what it uses', text: 'cancelOrder destructures kysely and queueService from its first argument, so you can see what it depends on without reading the body. Pikku reads those names from your source. Taking services as one whole object fails pikku all, unless you turn that rule down in pikku.config.json.', snippet: 'cancelOrder', focus: ['func: async ({ kysely, queueService }'], more: { to: '/docs/pikku-cli/errors/pku410', label: 'What PKU410 means' } },
   { name: 'The per-call factory', title: 'Some services are built for each call', text: 'pikkuWireServices gets the shared services and the wire, which describes this call, and returns services for it alone; on a name clash the per-call one wins. Pikku runs it for a function that names a service declared on Services but not on SingletonServices. cancelOrder names only shared ones, so for it this step is skipped.', snippet: 'shopWireServices', focus: ['pikkuWireServices(', 'createInvocationAudit(', 'kysely: createAuditedKysely'] },
@@ -24,7 +23,7 @@ const CFG = 'in pikku.config.json'
 
 /** What you write, declare, generate and set, grouped by where it lives. Not a sequence. */
 const SETTINGS: DeckItem[] = [
-  { group: FACT, name: 'pikkuServices', title: 'Build the shared services', text: 'Gets your config and the host’s services; returns yours. Import it from #pikku/setup, which Pikku generates with your own types.', snippet: 'shopServices', focus: ['pikkuServices(', 'return {'], more: DOCS },
+  { group: FACT, name: 'pikkuServices', title: 'Build the shared services', text: 'Gets your config and the host’s services; returns yours. Import it from #pikku/setup, which Pikku generates with your own types.', snippet: 'shopServices', focus: ['pikkuServices(', 'return {'] },
   { group: FACT, name: 'existingServices', title: 'Take what the host built', text: 'Write existingServices?.emailService ?? new Yours() so the host’s instance wins when there is one and your own is used when there is not.', snippet: 'shopServices', focus: [['const emailService', '});']] },
   { group: FACT, name: 'pikkuWireServices', title: 'Build per-call services', text: 'Optional. Gets the shared services and the wire, and returns only what changes per call.', snippet: 'shopWireServices', focus: ['pikkuWireServices(', 'return { auditLog }'] },
   { group: TYPE, name: 'SingletonServices', snippet: 'shopSingletonServicesType', title: 'What lives for the whole app', text: 'Your own interface for the shared services. Pikku’s own keys, such as logger and queueService, are typed for you.' },
@@ -42,3 +41,10 @@ export const SETTING_GROUPS: DeckItem[] = [
   ['Generated by pikku all', GEN],
   ['In pikku.config.json', CFG],
 ].map(([title, group]) => ({ name: title, title, text: '', parts: SETTINGS.filter((p) => p.group === group) }))
+
+export const GOTCHAS: Gotcha[] = [
+  { text: 'There is no injection container. Your factory builds everything; Pikku only hands the services out by name and closes the per-call ones.' },
+  { text: 'The services map says what a build needs, but it does not stop your factory constructing the rest. Guard a heavy client with the map and import() it inside the branch, or every deployment still loads it.', to: '/core/treeshaking' },
+  { text: 'Shared services are shared by every call, so they must hold nothing about one request, such as a user id or a session. That is what per-call services are for.' },
+  { text: 'A WebSocket connection held by a Pikku server keeps its per-call services for the life of the connection, instead of building them per message. Serverless channel runners build and close them for each connect, message and disconnect.' },
+]

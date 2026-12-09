@@ -243,5 +243,7 @@
   "qb-nats": { "as": "file", "file": "packages/functions/servers/queue-nats.ts", "lang": "typescript" },
   "mcp-stdio": { "as": "file", "file": "packages/functions/servers/mcp-stdio.ts", "lang": "typescript" },
   "mcp-client": { "as": "file", "file": "packages/functions/servers/mcp-client.json", "lang": "json" },
-  "ea-file-bun-server": { "as": "file", "file": "packages/functions/servers/bun-server.ts", "lang": "typescript" }
+  "ea-file-bun-server": { "as": "file", "file": "packages/functions/servers/bun-server.ts", "lang": "typescript" },
+  "kn-note": { "as": "file", "file": "knowledge/decisions/security/cancelling-is-a-scope.md", "lang": "markdown" },
+  "cfg-ts-paths": { "as": "file", "file": "tsconfig.json", "lang": "json" }
 }

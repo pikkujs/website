@@ -3,9 +3,10 @@ import Link from '@/components/site/Link'
 import Layout from '@/components/site/Layout'
 import { Close, Hero } from '@/components/Story/Hero'
 import { HowItWorks } from '@/components/Story/Figure'
+import { GoodToKnow } from '@/components/Story/GoodToKnow'
 import { CodeFlipProvider } from '@/components/Story/ScrollStory'
 import { Timeline } from '@/components/Story/Timeline'
-import { SETTING_GROUPS, STORY } from './testing-page/content'
+import { GOTCHAS, SETTING_GROUPS, STORY } from './testing-page/content'
 import { TestingFigure } from './testing-page/Figure'
 
 /** One script on a sheet, and the same lines read out to a browser window and to a terminal. */
@@ -54,8 +55,7 @@ export default function TestingPage() {
             art={<ScriptArt />}
             note="signed in like anyone else"
           >
-            <Link to="/docs/core-features/scenarios" className="btn-ink">Read the docs</Link>
-            <a href="#how-it-works" className="btn-line">How it works</a>
+            <a href="#how-it-works" className="btn-ink">How it works</a>
           </Hero>
           <HowItWorks
             title="Features, scenarios and steps."
@@ -79,11 +79,12 @@ export default function TestingPage() {
             note="pick what you need"
             items={SETTING_GROUPS}
           />
+          <GoodToKnow items={GOTCHAS} />
           <Close
             mascot={false}
             title="A scenario follows your script. Virtual users make up their own."
           >
-            <Link to="/docs/core-features/scenarios" className="btn-line">Scenarios in the docs</Link>
+            <Link to="/core/virtual-users" className="btn-line">Virtual users</Link>
           </Close>
         </div>
       </CodeFlipProvider>

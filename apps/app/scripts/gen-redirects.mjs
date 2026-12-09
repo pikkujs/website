@@ -13,7 +13,7 @@ const page = (to) => {
 }
 const surface = JSON.parse(fs.readFileSync('src/data/surface.json', 'utf8'))
 const app = surface.entryPoints.find((e) => e.id === 'app')
-const r = new Map([[OLD, '/api'], [`${OLD}/addons`, '/api#addon'], ['/fabric', 'https://pikkustudio.app'], ['/developers', '/'], ['/docs/deploy/fabric', '/docs/deploy/pikku-studio'], ['/wires/bot', '/wires/agent'], ['/wires/cli', '/clients/cli'], ['/core/addons', '/extend'], ['/openapis', '/addons?kind=connectors']])
+const r = new Map([[OLD, '/api'], [`${OLD}/addons`, '/api#addon'], ['/fabric', 'https://pikkustudio.app'], ['/developers', '/'], ['/docs/deploy/fabric', 'https://pikkustudio.app'], ['/wires/bot', '/wires/agent'], ['/wires/cli', '/clients/cli'], ['/core/addons', '/extend'], ['/openapis', '/addons?kind=connectors']])
 // docs pages folded into the feature pages
 for (const [from, to] of [
   ['/docs/wiring', '/features'],
@@ -111,6 +111,45 @@ for (const [from, to] of [
   ['/docs/api/user-session-service', '/core/security'],
   ['/docs/api/variables-service', '/core/secrets'],
   ['/docs/api/workflow-service', '/wires/workflow'],
+  ['/docs/core-features/knowledge', '/core/coding-agents'],
+  ['/docs/core-features/permission-guards', '/core/security'],
+  ['/docs/core-features/user-sessions', '/core/security'],
+  ['/docs/core-features/scenarios', '/core/testing'],
+  ['/docs/core-features/secrets', '/core/secrets'],
+  ['/docs/core-features/server-lifecycle', '/deploy/standalone'],
+  ['/docs/core-features/services', '/core/services'],
+  ['/docs/core-features/versioning', '/core/versioning'],
+  ['/docs/core-features/virtual-users', '/core/virtual-users'],
+  ['/docs/core-features/wires', '/core/function'],
+  ['/docs/middleware/auth-jwt', '/core/security'],
+  ['/docs/middleware/built-in', '/core/security'],
+  ['/docs/addon/consuming', '/extend/connectors'],
+  ['/docs/addon/database', '/extend/reuse'],
+  ['/docs/addon/shipped-addons', '/extend'],
+  ['/docs/storage', '/core/built-in-services'],
+  ['/docs/storage/kysely', '/core/built-in-services'],
+  ['/docs/storage/mongodb', '/core/built-in-services'],
+  ['/docs/storage/postgresql', '/core/built-in-services'],
+  ['/docs/storage/redis', '/core/built-in-services'],
+  ['/docs/storage/aws-services', '/core/secrets'],
+  ['/docs/api', '/core/built-in-services'],
+  ['/docs/api/audit-service', '/core/audit'],
+  ['/docs/api/schema-service', '/core/built-in-services'],
+  ['/docs/api/scope-service', '/core/scopes'],
+  ['/docs/api/webhook-service', '/core/webhooks'],
+  ['/docs/api/browser-service', '/core/built-in-services'],
+  ['/docs/api/ai-services', '/wires/agent'],
+  ['/docs/advanced/import-patterns', '/deploy/existing-app'],
+  ['/docs/advanced/node-metadata', '/core/function'],
+  ['/docs/advanced/oauth2', '/core/secrets'],
+  ['/docs/pikku-cli/generated-files', '/core/coding-agents'],
+  ['/docs/pikku-cli/tree-shaking', '/core/treeshaking'],
+  ['/docs/pikku-cli/create-pikku', '/getting-started'],
+  ['/docs/frontend/i18n', '/clients/translations'],
+  ['/docs/frontend/ui-packages', '/clients/apps'],
+  ['/docs/deploy', '/core/treeshaking'],
+  ['/docs/deploy/pikku-studio', 'https://pikkustudio.app'],
+  ['/docs/philosophy/limitations', '/getting-started'],
 ]) r.set(from, to)
 for (const s of new Set(Object.values(SLUGS))) r.set(`${OLD}/${s}`, '/api')
 for (const leaf of app.leaves) { const s = SLUGS[leaf.step]; if (s) r.set(`${OLD}/${s}/${leaf.name}`, `/api#app/${leaf.name}`) }

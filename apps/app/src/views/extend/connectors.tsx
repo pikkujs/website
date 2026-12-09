@@ -3,10 +3,11 @@ import Link from '@/components/site/Link'
 import Layout from '@/components/site/Layout'
 import { Close, Hero } from '@/components/Story/Hero'
 import { HowItWorks } from '@/components/Story/Figure'
+import { GoodToKnow } from '@/components/Story/GoodToKnow'
 import { CodeFlipProvider } from '@/components/Story/ScrollStory'
 import { Timeline } from '@/components/Story/Timeline'
 import { PlugArt } from './art'
-import { CONNECT_STORY, CONNECT_SETTINGS } from './content'
+import { CONNECT_STORY, CONNECT_SETTINGS, CONNECT_GOTCHAS } from './content'
 import { AddonsFigure } from './ConnectorsFigure'
 
 export default function AddonConnectorsPage() {
@@ -20,8 +21,7 @@ export default function AddonConnectorsPage() {
             art={<PlugArt />}
             note="no client to write"
           >
-            <Link to="/docs/addon/consuming" className="btn-ink">Read the docs</Link>
-            <a href="#how-it-works" className="btn-line">How it works</a>
+            <a href="#how-it-works" className="btn-ink">How it works</a>
           </Hero>
 
           <HowItWorks
@@ -49,6 +49,7 @@ export default function AddonConnectorsPage() {
             items={CONNECT_SETTINGS}
           />
 
+          <GoodToKnow items={CONNECT_GOTCHAS} />
           <Close
             mascot={false}
             title="Someone else wrote that one. Next, package part of your own app."

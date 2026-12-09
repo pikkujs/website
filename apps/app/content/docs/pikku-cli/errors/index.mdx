@@ -197,7 +197,7 @@ What the build checks do not catch:
 - `pikku db generate` does not write a migration for a type or constraint change: it refuses and leaves it to you. Drops never cascade.
 - `pikku ci` lets destructive migrations through on its own only when the run is in a worktree with its own SQLite or embedded database, which is treated as disposable.
 - The leak scan (`--security`) is opt-in and slow. The scope check is a TypeScript check, so it runs only where you type-check.
-- Contract hashes cover input and output schemas, not what the function does inside. See [Versioning](/docs/core-features/versioning).
+- Contract hashes cover input and output schemas, not what the function does inside. See [Versioning](/core/versioning).
 
 ## How to Use This Documentation
 

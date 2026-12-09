@@ -2,8 +2,8 @@ import type { DeckItem } from '@/components/Story/Deck'
 import type { Gotcha } from '@/components/Story/GoodToKnow'
 import { inGroups } from '@/components/Story/Timeline'
 
-const SESSIONS = { to: '/docs/core-features/user-sessions', label: 'Read more about auth and sessions' }
-const PERMISSIONS = { to: '/docs/core-features/permission-guards', label: 'Read more about permissions' }
+const SESSIONS = { to: '/core/security', label: 'Read more about auth and sessions' }
+const PERMISSIONS = { to: '/core/security', label: 'Read more about permissions' }
 const ERRORS = { to: '/docs/core-features/errors', label: 'Read more about errors' }
 
 /**
@@ -32,7 +32,7 @@ export const PROPERTIES: DeckItem[] = [
   { group: FUNC, name: 'expose', title: 'Let the app call it', text: 'Makes the function reachable through POST /rpc/<name>. Without a session requirement or a permission, that means anyone can call it, so pair it with auth.', snippet: 'rpcFunc' },
   { group: FUNC, name: 'auth', title: 'Exposed, but signed in', text: 'An exposed function that needs a session refuses callers without one. A sessionless function stays open unless it says auth: true.', snippet: 'eb-exposed-requires-session', more: SESSIONS },
   { group: FUNC, name: 'permissions', title: 'Exposed, but only to the owner', text: 'Permissions run however the function is called, so the public endpoint gets the same checks as everything else.', snippet: 'eb-exposed-with-permission', more: PERMISSIONS },
-  { group: FUNC, name: 'remote', title: 'Part of a remote addon', text: 'Publishes the function in your package’s remote surface, which is what an app using it as a remote addon gets a typed client for.', more: { to: '/docs/addon/consuming', label: 'Read more about addons' }, snippet: 'ft-rpc-remote', focus: ['remote: true'] },
+  { group: FUNC, name: 'remote', title: 'Part of a remote addon', text: 'Publishes the function in your package’s remote surface, which is what an app using it as a remote addon gets a typed client for.', more: { to: '/extend/connectors', label: 'Read more about addons' }, snippet: 'ft-rpc-remote', focus: ['remote: true'] },
   { group: INSIDE, name: 'rpc.invoke', title: 'Call another function', text: 'By name, fully typed, with the caller’s session and trace. Falls through to the deployment service when the function is not in this app.', snippet: 'rpcInternalCall' },
   { group: INSIDE, name: 'rpc.mesh', title: 'Call another deployment', text: 'Always goes through the deployment service, to whichever deployment registered the function. Without a deployment service it throws.', snippet: 'wb-rpc-remote-call' },
   { group: INSIDE, name: 'rpc.exposed', title: 'Call only what is exposed', text: 'The same as invoke, but refuses anything not marked expose: true. The generated endpoint is built on it.', snippet: 'wb-rpc-exposed-endpoint' },
@@ -64,5 +64,6 @@ export const PROPERTY_GROUPS = inGroups(PROPERTIES, [
 export const GOTCHAS: Gotcha[] = [
   { text: 'Give each deployment its own deploymentId, and call deploymentService.start once the server is listening, because the endpoint it registers has to answer.' },
   { text: 'Mesh calls are only as private as the secret. The session travels encrypted with PIKKU_MESH_SECRET, so a deployment with a different secret cannot read it and the call is refused.' },
+  { text: 'The mesh route is guarded by pikkuMeshAuthMiddleware, which the generated route already carries. Once PIKKU_MESH_SECRET is set, a call needs a Bearer token whose audience is pikku-mesh, and a token that names a function is only accepted on that function’s /mesh/rpc path. The secret must be at least 32 characters or the call throws, and with the secret set but no jwt service the middleware throws too.' },
   { text: 'An exposed function with no auth setting and no permission can be called by anyone, from any language. Decide who may call it before setting expose.' },
 ]

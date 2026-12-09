@@ -1,16 +1,16 @@
 import type { DeckItem } from '@/components/Story/Deck'
+import type { Gotcha } from '@/components/Story/GoodToKnow'
 
 /* Checked against the published @pikku/cli 0.12.221 and @pikku/core 0.12.166: versions init, update and check run on
    the shop, a changed published contract (PKU861), the version a graph workflow records for a step, a mocked function
    left out of the manifest, and core's workflow-version-fallback for runs that started before a change. */
 
 const err = (code: string) => ({ to: `/docs/pikku-cli/errors/${code}`, label: `What ${code.toUpperCase()} means` })
-const DOCS = { to: '/docs/core-features/versioning', label: 'Read more about versioning' }
 const WORKFLOWS = { to: '/wires/workflow', label: 'Read more about workflows' }
 
 /** One change to the shop's getItem, from the day it shipped to the day v1 is still answering. */
 export const STORY: DeckItem[] = [
-  { name: 'Record the contract', title: 'getItem’s contract is written down', text: 'The web app calls getItem, a phone app built against it is in people’s pockets, and a workflow is halfway through a run that uses it. versions init creates versions.pikku.json once, and versions update fills it with a hash of each function’s input and output schema. Commit the file, so a contract change shows up in the diff.', snippet: 'cmd-versions-start', more: DOCS },
+  { name: 'Record the contract', title: 'getItem’s contract is written down', text: 'The web app calls getItem, a phone app built against it is in people’s pockets, and a workflow is halfway through a run that uses it. versions init creates versions.pikku.json once, and versions update fills it with a hash of each function’s input and output schema. Commit the file, so a contract change shows up in the diff.', snippet: 'cmd-versions-start' },
   { name: 'The output changes', title: 'Then the item grows new fields', text: 'The product page wants stock and a picture, so getItem’s output gains stock, imageUrl and more besides. Callers built against the old shape do not know about them, and some may not cope.', snippet: 'shopItemOutput', focus: ['stock:', 'imageUrl:'] },
   { name: 'The check notices', title: 'The published version won’t quietly change', text: 'A recorded version is immutable. pikku all reports that the contract changed, leaves versions.pikku.json as it was and carries on building. pikku versions check fails, naming the function and the way out: revert the change, or add a version.', snippet: 'cmd-versions-check', more: err('pku861') },
   { name: 'Keep v1 beside v2', title: 'The old version stays, under its own name', text: 'Copy the old function, export it as getItemV1 with version: 1, and give the new one version: 2. Pikku drops the V1 suffix, so the two are getItem@v1 and getItem@v2: one name with two contracts, each with its own code. Versions go up one at a time.', snippet: 'shopVersionedItem', focus: ['export const getItemV1', 'version: 1', 'export const getItem =', 'version: 2'], main: true, more: err('pku864') },
@@ -39,3 +39,14 @@ export const SETTING_GROUPS: DeckItem[] = [
   ['The commands', CMD],
   ['On the function', CODE],
 ].map(([title, group]) => ({ name: title, title, text: '', parts: SETTINGS.filter((p) => p.group === group) }))
+
+export const GOTCHAS: Gotcha[] = [
+  { text: 'The hashes cover the input and output schemas only. Change what a function does without changing its shape and nothing is reported. Bugs in an old version’s body can be fixed freely.' },
+  { text: 'Keeping an old version means keeping its code. Pikku does not translate a version 1 call into a version 2 one.' },
+  { text: 'While a recorded schema has changed, versions update saves nothing at all, not even new functions. It prints the error and exits normally, and pikku all does the same and keeps building. Add --fail-on-error to pikku all to make it fail.', to: '/docs/pikku-cli/errors/pku861' },
+  { text: 'The recorded and current hashes in that error are the input schema only, so if you changed just the output, the two print the same value.' },
+  { text: 'versions update still records a skipped number or an unrecorded old version as it finds them, and so does pikku all. Once that rewritten manifest is committed, versions check passes. Run the check before update or a build, and review changes to versions.pikku.json as you would code.' },
+  { text: 'The check does not catch a version you delete. Removing getItemV1 is not an error, and changing version from 1 to 2 without keeping the old export drops version 1. It also skips new functions, which can start at any version, and incoming webhook receivers, which are left out of the manifest.' },
+  { text: 'In CI, run the check before any step that runs pikku all, because a build can add to the manifest before the check reads it. The check does not change the manifest.' },
+  { text: 'A run of a workflow with inline steps (pikkuWorkflowComplexFunc) that started before a change fails with a version conflict. Graph workflows resume on the graph they started with.', to: '/wires/workflow' },
+]

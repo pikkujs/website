@@ -7,6 +7,7 @@ import {
   BtnPrimary, BtnGhost, CodeCard, Terminal, CheckItem, StepBadge,
 } from '@/components/PaperLayout';
 import { WiringIcon } from '@/components/WiringIcons';
+import { GoodToKnow, type Gotcha } from '@/components/Story/GoodToKnow';
 import snippets from '@/data/snippets.json';
 import styles from './getting-started.module.css';
 
@@ -188,6 +189,24 @@ function StepShip() {
 }
 
 /* ─────────────────────────────────────────────────────────
+   Good to know: the generator and what Pikku does not do
+   ───────────────────────────────────────────────────────── */
+/* Checked against create-pikku 0.12.19 (its options, template list and the starter's Bun requirement) and the
+   engines field of @pikku/core and @pikku/cli 0.12. */
+const GOTCHAS: Gotcha[] = [
+  { text: <>With no options, <code>bun create pikku@latest</code> makes <code>./my-app</code> from the starter template, keeps its default frontend, installs the dependencies and runs Pikku setup. <code>--name</code> picks another folder. The starter uses Bun and refuses any other package manager, so install Bun first or pass <code>--skip-install</code> to only create the files.</> },
+  { text: <>The other options are <code>--template</code>, <code>--install</code>, <code>--package-manager</code>, <code>--version</code> for a template version or branch, <code>--frontend</code> for which frontend app to keep, <code>--yarn-link</code> for a local Pikku checkout and <code>--variations</code>, which opens the full menu. Passing them all up front skips the prompts.</> },
+  { text: <>The other templates are servers (express, express-middleware, fastify, fastify-plugin, bun, uws, ws and cli), serverless (aws-lambda, aws-lambda-websocket, cloudflare-workers and cloudflare-websocket), queues and workflows (bullmq, pg-boss, workflows-pg-boss, workflows-bullmq, mesh-rpc-pg and mesh-rpc-redis), full-stack and AI (nextjs, nextjs-full, tanstack, ai-postgres and gateway-whatsapp) and mcp-server.</> },
+  { text: 'Pikku needs Node 24 or later, or Bun. Your functions run on a server or a serverless runtime, and browsers get the generated typed clients.' },
+  { text: 'Functions take and return JSON. They do not accept multipart file uploads: clients ask the content service for signed upload and download URLs, so the file bytes never pass through your functions.', to: '/core/files' },
+  { text: 'Pikku is 0.x. A minor release, such as 0.12 to 0.13, can contain breaking changes, which the changelog lists under Breaking.' },
+];
+
+function Known() {
+  return <div className="sh"><GoodToKnow items={GOTCHAS} /></div>;
+}
+
+/* ─────────────────────────────────────────────────────────
    What's next
    ───────────────────────────────────────────────────────── */
 const NEXT = [
@@ -240,6 +259,7 @@ export default function GettingStartedPage() {
         <StepRun />
         <StepWrite />
         <StepShip />
+        <Known />
         <NextSteps />
       </PaperPage>
     </Layout>

@@ -3,9 +3,10 @@ import Link from '@/components/site/Link'
 import Layout from '@/components/site/Layout'
 import { Close, Hero } from '@/components/Story/Hero'
 import { HowItWorks } from '@/components/Story/Figure'
+import { GoodToKnow } from '@/components/Story/GoodToKnow'
 import { CodeFlipProvider } from '@/components/Story/ScrollStory'
 import { Timeline } from '@/components/Story/Timeline'
-import { SETTING_GROUPS, STORY } from './treeshaking-page/content'
+import { GOTCHAS, SETTING_GROUPS, STORY } from './treeshaking-page/content'
 import './treeshaking-page/treeshaking.css'
 
 /** A tree being shaken, its fruit labelled with the shop's functions, each falling into the crate for the services it needs. */
@@ -130,8 +131,7 @@ export default function TreeShakingPage() {
             art={<ShakeArt />}
             note="shake it, and sort what falls"
           >
-            <Link to="/docs/deploy" className="btn-ink">Read the docs</Link>
-            <a href="#how-it-works" className="btn-line">How it works</a>
+            <a href="#how-it-works" className="btn-ink">How it works</a>
           </Hero>
 
           <HowItWorks
@@ -160,11 +160,12 @@ export default function TreeShakingPage() {
             items={SETTING_GROUPS}
           />
 
+          <GoodToKnow items={GOTCHAS} />
           <Close
             mascot={false}
             title="Each unit builds only its services. Next, whole packages of functions."
           >
-            <Link to="/docs/deploy" className="btn-line">Deploying in the docs</Link>
+            <Link to="/extend" className="btn-line">Addons</Link>
           </Close>
         </div>
       </CodeFlipProvider>

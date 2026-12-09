@@ -322,7 +322,7 @@ export default function Detail({ spec }: { spec: Spec }): React.ReactNode {
                 <p className={addons.stepBody}>
                   The name you pick becomes the namespace for all{' '}
                   {total.toLocaleString()} functions. See{' '}
-                  <Link to="/docs/addon/consuming">Consuming addons</Link>.
+                  <Link to="/extend/connectors">Consuming addons</Link>.
                 </p>
               </li>
 

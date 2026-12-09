@@ -3,9 +3,10 @@ import Link from '@/components/site/Link'
 import Layout from '@/components/site/Layout'
 import { Close, Hero } from '@/components/Story/Hero'
 import { HowItWorks } from '@/components/Story/Figure'
+import { GoodToKnow } from '@/components/Story/GoodToKnow'
 import { CodeFlipProvider } from '@/components/Story/ScrollStory'
 import { Timeline } from '@/components/Story/Timeline'
-import { SETTING_GROUPS, STORY } from './secrets-page/content'
+import { GOTCHAS, SETTING_GROUPS, STORY } from './secrets-page/content'
 import { SecretsFigure } from './secrets-page/Figure'
 import './secrets-page/secrets.css'
 
@@ -54,8 +55,7 @@ export default function SecretsPage() {
             art={<SafeArt />}
             note="the logs only ever say [secret]"
           >
-            <Link to="/docs/core-features/secrets" className="btn-ink">Read the docs</Link>
-            <a href="#how-it-works" className="btn-line">How it works</a>
+            <a href="#how-it-works" className="btn-ink">How it works</a>
           </Hero>
 
           <HowItWorks
@@ -83,6 +83,7 @@ export default function SecretsPage() {
             items={SETTING_GROUPS}
           />
 
+          <GoodToKnow items={GOTCHAS} />
           <Close
             mascot={false}
             title="The keys are wrapped. Next, what the build catches before anything runs."

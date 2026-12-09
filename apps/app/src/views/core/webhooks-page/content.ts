@@ -1,4 +1,5 @@
 import type { DeckItem } from '@/components/Story/Deck'
+import type { Gotcha } from '@/components/Story/GoodToKnow'
 import { inGroups } from '@/components/Story/Timeline'
 
 /* Checked against the published @pikku/core 0.12.166 (dist/wirings/trigger/webhook-source-runner, webhook-source.types;
@@ -8,7 +9,6 @@ import { inGroups } from '@/components/Story/Timeline'
    (stripe.webhook-source, functions/webhooks/source.function). The shop's code is wirings/shop.payments.ts,
    wirings/shop.webhooks.ts, functions/orders/apply-stripe-event.function.ts and lib/examples/platform.example.ts. */
 
-const DOCS = { to: '/docs/api/webhook-service', label: 'Read the webhook service docs' }
 const TRIGGERS = { to: '/wires/trigger', label: 'Read more about triggers' }
 
 /** One paid order: Stripe's event in, the shop's order.paid out. */
@@ -18,12 +18,12 @@ export const STORY: DeckItem[] = [
   { name: 'Register', title: 'pikku webhooks sets it up at Stripe', text: 'setup runs each source’s own check, and creates or updates the endpoint for this deployment’s URL where the check is not ok. Stripe’s setup also stores the endpoint’s signing secret as a credential, so nobody copies it from the dashboard. status only checks; teardown removes it.', snippet: 'cmd-webhooks' },
   { name: 'Queued', title: 'Stripe is answered once the event is safe', text: 'The event goes on the pikku-incoming-webhooks queue and Stripe gets its answer. The job id is built from Stripe’s event id, so on a queue that honours job ids a redelivery is dropped.', snippet: 'api-incoming-webhooks', focus: ['accept({'] },
   { name: 'The trigger', title: 'The order is marked paid, from the queue', text: 'A worker runs applyStripeEvent with the event. If it throws, the queue tries again, three more times by default with growing gaps, and Stripe never sees the failure.', snippet: 'stripeApply', focus: ["'payment_intent.succeeded'", ".updateTable('order')"] },
-  { name: 'Declare', title: 'Name what the shop sends', text: 'defineOutgoingWebhook names an event and the schema of its data. It sends nothing and registers no URL; pikku all collects it into a typed list of the shop’s events.', snippet: 'wh-define', more: DOCS },
+  { name: 'Declare', title: 'Name what the shop sends', text: 'defineOutgoingWebhook names an event and the schema of its data. It sends nothing and registers no URL; pikku all collects it into a typed list of the shop’s events.', snippet: 'wh-define' },
   { name: 'Send', title: 'order.paid goes to the warehouse', text: 'A function hands webhookService the URL, the event and its data, and gets a job id back at once. With the generated typedWebhookService, data that does not match the order.paid schema fails to compile, and so does a payload with a secret value anywhere in it.', snippet: 'wh-send', focus: ['typedWebhookService(', "event: 'order.paid'", 'data: {'] },
   { name: 'Signed', title: 'Signed before it is queued', text: 'The JSON body is signed with HMAC-SHA256 using the secret named in config, and the signature rides in X-Pikku-Signature as sha256= and the hex digest. The event name goes in X-Pikku-Event. If the secret resolves to nothing, the webhook goes unsigned and an error is logged.', snippet: 'wh-config', focus: ['secret:', 'signatureHeader:'] },
   { name: 'Delivered', title: 'The queue keeps trying', text: 'A worker posts it, with a 30 second limit. Anything but a 2xx answer counts as a failure and the queue tries again: three more times by default, with exponential backoff, or a fixed gap you set.', snippet: 'wh-config', focus: ['retries:', 'retryDelay:'] },
   { name: 'Only there', title: 'Only to hosts you allow', text: 'With allowedHosts set, nothing else can be posted to. Private and internal addresses are refused either way, unless you list them in privateHosts, so a URL pointed at your own network goes nowhere.', snippet: 'wh-config', focus: ['allowedHosts:', 'privateHosts:'] },
-  { name: 'History', title: 'Each delivery and each attempt, if you keep them', text: 'The plain queue service keeps no history. A store-backed one, such as KyselyWebhookService in @pikku/kysely, records each send and every attempt with its status code, and lists them back.', snippet: 'wh-history', focus: ['listDeliveries('], more: DOCS },
+  { name: 'History', title: 'Each delivery and each attempt, if you keep them', text: 'The plain queue service keeps no history. A store-backed one, such as KyselyWebhookService in @pikku/kysely, records each send and every attempt with its status code, and lists them back.', snippet: 'wh-history', focus: ['listDeliveries('] },
 ]
 
 const IN = 'in'
@@ -54,3 +54,9 @@ export const SETTING_GROUPS = inGroups(SETTINGS, [
   [SEND, 'What send takes'],
   [CONFIG, 'config.webhook'],
 ])
+
+export const GOTCHAS: Gotcha[] = [
+  { text: 'The delivery worker is generated, not automatic. Set scaffold.webhook in pikku.config.json and pikku all writes a queue worker for pikku-outgoing-webhooks. Without it nothing consumes the queue, and deliveries pile up.' },
+  { text: 'The default service keeps no history. Its reads answer empty and only recording an attempt throws, so a store-backed one such as KyselyWebhookService is what puts deliveries on the console’s webhooks page.' },
+  { text: 'If the secret that signs a send resolves to nothing, the webhook goes out unsigned and an error is logged.' },
+]

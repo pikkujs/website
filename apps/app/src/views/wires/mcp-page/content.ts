@@ -2,8 +2,8 @@ import type { DeckItem } from '@/components/Story/Deck'
 import type { Gotcha } from '@/components/Story/GoodToKnow'
 import { inGroups } from '@/components/Story/Timeline'
 
-const SESSIONS = { to: '/docs/core-features/user-sessions', label: 'Read more about auth and sessions' }
-const PERMISSIONS = { to: '/docs/core-features/permission-guards', label: 'Read more about permissions' }
+const SESSIONS = { to: '/core/security', label: 'Read more about auth and sessions' }
+const PERMISSIONS = { to: '/core/security', label: 'Read more about permissions' }
 const MIDDLEWARE = { to: '/docs/core-features/middleware', label: 'Read more about middleware' }
 const ERRORS = { to: '/docs/core-features/errors', label: 'Read more about errors' }
 
@@ -36,7 +36,7 @@ export const PROPERTIES: DeckItem[] = [
   { group: TOOL, name: 'mcp: true', title: 'Offer a function you already have', text: 'Any function with mcp: true is listed as a tool too, and its return value is sent as JSON text.', snippet: 'wa-mcp-expose-true' },
   { group: TOOL, name: 'name', title: 'What the model calls it', text: 'Defaults to the export name. It is the tool’s identity, so renaming it breaks clients that already know it. Names with characters MCP does not allow are rewritten on the wire.', snippet: 'wa-mcp-tool-config' },
   { group: TOOL, name: 'description', title: 'Why the model should pick it', text: 'What the tool does and when to use it. The build warns about a tool without one. title and summary give it a readable name and a one-line version.', snippet: 'wa-mcp-tool-config' },
-  { group: TOOL, name: 'wireAddon mcp', title: 'Tools from an addon', text: 'true offers whatever the addon itself marks as tools; a list offers just those functions.', snippet: 'wa-mcp-addon-list', more: { to: '/docs/addon/consuming', label: 'Read more about addons' } },
+  { group: TOOL, name: 'wireAddon mcp', title: 'Tools from an addon', text: 'true offers whatever the addon itself marks as tools; a list offers just those functions.', snippet: 'wa-mcp-addon-list', more: { to: '/extend/connectors', label: 'Read more about addons' } },
   { group: RES, name: 'wireMCPResource', title: 'Data the model can read', text: 'Wires a resource function to a URI, with the title and description a client lists.', snippet: 'mcpResource' },
   { group: RES, name: 'uri', title: 'Address it with a template', text: 'Parts in braces, such as shop://items/{itemId}, are parameters. Each must be a key of the function’s input, or the wiring fails to compile. An exact URI is matched before templates.', snippet: 'wa-mcp-res-wiring-config' },
   { group: RES, name: 'mimeType', title: 'Say what it holds', text: 'Tells the client whether it is text, JSON or an image. size gives its size in bytes, where you know it ahead of the read.', snippet: 'mcpResource' },

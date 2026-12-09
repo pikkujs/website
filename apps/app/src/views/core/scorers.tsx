@@ -42,7 +42,7 @@ export default function ScorersPage() {
             art={<MarkedArt />}
             note="graded after it answers"
           >
-            <Link to="/docs/core-features/scenarios" className="btn-ink">Read the docs</Link>
+            <Link to="/core/testing" className="btn-ink">Read the docs</Link>
             <a href="#how-it-works" className="btn-line">How it works</a>
           </Hero>
           <HowItWorks

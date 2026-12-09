@@ -5,7 +5,7 @@ import type { DeckItem } from '@/components/Story/Deck'
    type-checked, against those builds. Do not publish this page before they are released. */
 
 const EMAIL_DOCS = { to: '/docs/api/email-service', label: 'Read the email service docs' }
-const I18N = { to: '/docs/frontend/i18n', label: 'Read more about translations' }
+const I18N = { to: '/clients/translations', label: 'Read more about translations' }
 
 /** What happens to one email, from the component you write to the message that leaves. */
 export const STORY: DeckItem[] = [

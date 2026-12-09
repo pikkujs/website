@@ -20,8 +20,7 @@ export default function AddonRemotePage() {
             art={<FarArt />}
             note="same calls, another machine"
           >
-            <Link to="/docs/addon/consuming" className="btn-ink">Read the docs</Link>
-            <a href="#how-it-works" className="btn-line">How it works</a>
+            <a href="#how-it-works" className="btn-ink">How it works</a>
           </Hero>
 
           <HowItWorks
@@ -54,7 +53,7 @@ export default function AddonRemotePage() {
             title="The addons are wired. Next, the database behind them."
           >
             <Link to="/core/database" className="btn-ink">Database</Link>
-            <Link to="/docs/addon/consuming" className="btn-line">Remote addons in the docs</Link>
+            <Link to="/extend/security" className="btn-line">Addon security</Link>
           </Close>
         </div>
       </CodeFlipProvider>

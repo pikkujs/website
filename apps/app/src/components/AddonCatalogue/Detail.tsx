@@ -163,7 +163,7 @@ export default function Detail({ addon }: { addon: Addon }): React.ReactNode {
                 </code>
                 <p className={styles.stepBody}>
                   The name you pick becomes the namespace for all {functions.length}{' '}
-                  functions. See <Link to="/docs/addon/consuming">Consuming addons</Link>.
+                  functions. See <Link to="/extend/connectors">Consuming addons</Link>.
                 </p>
               </li>
 

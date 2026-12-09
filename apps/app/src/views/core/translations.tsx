@@ -53,8 +53,7 @@ export default function TranslationsPage() {
             art={<KeyArt />}
             note="one key, every language"
           >
-            <Link to="/docs/frontend/i18n" className="btn-ink">Read the docs</Link>
-            <a href="#how-it-works" className="btn-line">How it works</a>
+            <a href="#how-it-works" className="btn-ink">How it works</a>
           </Hero>
           <HowItWorks
             title="Follow one button from English into German."

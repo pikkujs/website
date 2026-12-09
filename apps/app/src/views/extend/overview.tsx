@@ -3,10 +3,11 @@ import Link from '@/components/site/Link'
 import Layout from '@/components/site/Layout'
 import { Close, Hero, SectionHead } from '@/components/Story/Hero'
 import { HowItWorks } from '@/components/Story/Figure'
+import { GoodToKnow } from '@/components/Story/GoodToKnow'
 import { CodeFlipProvider } from '@/components/Story/ScrollStory'
 import { Timeline } from '@/components/Story/Timeline'
 import { CrateArt } from './art'
-import { USES } from './content'
+import { USES, OVERVIEW_GOTCHAS } from './content'
 import { OverviewFigure } from './figures'
 import './addon.css'
 
@@ -72,6 +73,7 @@ export default function AddonOverviewPage() {
             </div>
           </section>
 
+          <GoodToKnow items={OVERVIEW_GOTCHAS} />
           <Close
             mascot={false}
             title="Start with the ones other people wrote. Next, connectors."

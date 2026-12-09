@@ -2,8 +2,8 @@ import type { DeckItem } from '@/components/Story/Deck'
 import type { Gotcha } from '@/components/Story/GoodToKnow'
 import { inGroups } from '@/components/Story/Timeline'
 
-const SESSIONS = { to: '/docs/core-features/user-sessions', label: 'Read more about auth and sessions' }
-const SCOPES = { to: '/docs/core-features/permission-guards', label: 'Read more about scopes and roles' }
+const SESSIONS = { to: '/core/security', label: 'Read more about auth and sessions' }
+const SCOPES = { to: '/core/security', label: 'Read more about scopes and roles' }
 const CONFIG = { to: '/docs/wiring/workflows/deployment', label: 'Read more about stores and workers' }
 const DEPLOY = { to: '/docs/wiring/workflows/deployment', label: 'Read more about running workers' }
 const GRAPH = { to: '/docs/wiring/workflows/graph-workflows', label: 'Read more about graph workflows' }

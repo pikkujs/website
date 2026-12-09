@@ -2,8 +2,6 @@
   "title": "Middleware",
   "pages": [
     "better-auth",
-    "auth-jwt",
-    "built-in",
     "..."
   ]
 }
