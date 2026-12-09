@@ -1,5 +1,5 @@
 {
-  "base": "https://github.com/pikkujs/template-online-shop/blob/adae7b2e8573e5c5b58613adad72dc45544c37fd/",
+  "base": "https://github.com/pikkujs/template-online-shop/blob/3242db7e91f4db83517e4524727297411597967b/",
   "sources": {
     "shopUserSession": {
       "path": "packages/functions/src/application-types.d.ts#L14-L24"
@@ -74,9 +74,6 @@
     "shopVersionedItem": {
       "path": "packages/functions/src/functions/items/get-item.function.ts#L23-L77",
       "trimmed": true
-    },
-    "listFunction": {
-      "path": "packages/functions/src/functions/items/list-item-rows.function.ts#L2-L36"
     },
     "readFunction": {
       "path": "packages/functions/src/functions/items/list-items.function.ts#L31-L82",
@@ -154,7 +151,7 @@
       "path": "packages/functions/src/functions/orders/list-orders.function.ts#L10-L24"
     },
     "approvalDescription": {
-      "path": "packages/functions/src/functions/orders/refund-order.function.ts#L7-L33"
+      "path": "packages/functions/src/functions/orders/refund-order.function.ts#L7-L34"
     },
     "completeFunction": {
       "path": "packages/functions/src/functions/orders/request-refund.function.ts#L2-L37"
@@ -172,9 +169,6 @@
     "dailySalesReport": {
       "path": "packages/functions/src/functions/reports/daily-sales-report.function.ts#L4-L60",
       "trimmed": true
-    },
-    "listDueRestockAlerts": {
-      "path": "packages/functions/src/functions/restock/list-due-restock-alerts.function.ts#L4-L21"
     },
     "db-zod-import": {
       "path": "packages/functions/src/functions/restock/request-restock-alert.function.ts#L4-L9"
@@ -976,6 +970,9 @@
     "serverLifecycle": {
       "path": "packages/functions/src/lib/examples/lifecycle.example.ts#L5-L12"
     },
+    "listFunction": {
+      "path": "packages/functions/src/lib/examples/list-func.example.ts#L2-L36"
+    },
     "mw-priority": {
       "path": "packages/functions/src/lib/examples/middleware-page.example.ts#L12-L21"
     },
@@ -1215,6 +1212,21 @@
     },
     "au-read": {
       "path": "packages/functions/src/lib/examples/platform.example.ts#L124-L142"
+    },
+    "workflowApprovalGate": {
+      "path": "packages/functions/src/lib/examples/refund-approval.example.ts#L7-L48"
+    },
+    "workflowApprovalAnswer": {
+      "path": "packages/functions/src/lib/examples/refund-approval.example.ts#L63-L90"
+    },
+    "workflowApprovalsWaiting": {
+      "path": "packages/functions/src/lib/examples/refund-approval.example.ts#L94-L139"
+    },
+    "workflowComplexFunc": {
+      "path": "packages/functions/src/lib/examples/refund-complex.example.ts#L4-L30"
+    },
+    "listDueRestockAlerts": {
+      "path": "packages/functions/src/lib/examples/restock-alerts.example.ts#L4-L21"
     },
     "rt-wire-addon-local": {
       "path": "packages/functions/src/lib/examples/runtimes.example.ts#L6-L11"
@@ -1837,32 +1849,20 @@
       "path": "packages/functions/src/wirings/checkout.workflow.ts#L255-L303",
       "trimmed": true
     },
-    "workflowApprovalGate": {
-      "path": "packages/functions/src/wirings/refund-approval.workflow.ts#L7-L48"
-    },
-    "workflowApprovalAnswer": {
-      "path": "packages/functions/src/wirings/refund-approval.workflow.ts#L62-L89"
-    },
-    "workflowApprovalsWaiting": {
-      "path": "packages/functions/src/wirings/refund-approval.workflow.ts#L93-L138"
-    },
-    "workflowComplexFunc": {
-      "path": "packages/functions/src/wirings/refund.workflow.ts#L7-L33"
-    },
     "workflowGraph": {
-      "path": "packages/functions/src/wirings/refund.workflow.ts#L37-L57"
+      "path": "packages/functions/src/wirings/housekeeping.workflow.ts#L4-L24"
     },
     "aiAgent": {
-      "path": "packages/functions/src/wirings/shop.bot.ts#L14-L24"
+      "path": "packages/functions/src/wirings/shop.bot.ts#L15-L25"
     },
     "aiAgentInvoke": {
-      "path": "packages/functions/src/wirings/shop.bot.ts#L28-L34"
+      "path": "packages/functions/src/wirings/shop.bot.ts#L29-L35"
     },
     "aiAgentStream": {
-      "path": "packages/functions/src/wirings/shop.bot.ts#L38-L44"
+      "path": "packages/functions/src/wirings/shop.bot.ts#L39-L45"
     },
     "aiAgentApprove": {
-      "path": "packages/functions/src/wirings/shop.bot.ts#L48-L62"
+      "path": "packages/functions/src/wirings/shop.bot.ts#L49-L63"
     },
     "channelLifecycle": {
       "path": "packages/functions/src/wirings/shop.channel.ts#L12-L22"
@@ -2152,16 +2152,16 @@
       "trimmed": true
     },
     "tr-param": {
-      "path": "apps/app/src/pages/CataloguePage.tsx#L32-L37"
+      "path": "apps/app/src/pages/CataloguePage.tsx#L33-L38"
     },
     "tr-card": {
-      "path": "apps/app/src/pages/CataloguePage.tsx#L128-L154"
+      "path": "apps/app/src/pages/CataloguePage.tsx#L129-L155"
     },
     "ft-rpc-react": {
       "path": "apps/app/src/pages/OrderPage.tsx#L35-L36"
     },
     "paraglide-enums-vite-config": {
-      "path": "apps/app/vite.config.ts#L18-L27"
+      "path": "apps/app/vite.config.ts#L17-L26"
     },
     "db-seed": {
       "path": "db/sqlite-dev-seed.sql#L39-L42",
