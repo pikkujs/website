@@ -1,5 +1,5 @@
 {
-  "base": "https://github.com/pikkujs/template-online-shop/blob/ece51e552b8bd29a4aa627931db58add4652aa29/",
+  "base": "https://github.com/pikkujs/template-online-shop/blob/703377bdeb7632019e2c2810638ceeb1b7b99185/",
   "sources": {
     "shopUserSession": {
       "path": "packages/functions/src/application-types.d.ts#L14-L24"
@@ -156,34 +156,31 @@
       "path": "packages/functions/src/functions/sweep-low-stock.function.ts#L11-L35"
     },
     "analyticsEvents": {
-      "path": "packages/functions/src/lib/analytics.example.ts#L23-L32"
+      "path": "packages/functions/src/lib/analytics.example.ts#L21-L30"
     },
     "recordAnalyticsEvent": {
-      "path": "packages/functions/src/lib/analytics.example.ts#L36-L46"
+      "path": "packages/functions/src/lib/analytics.example.ts#L34-L44"
     },
     "createAnalyticsClient": {
-      "path": "packages/functions/src/lib/analytics.example.ts#L50-L57"
+      "path": "packages/functions/src/lib/analytics.example.ts#L48-L55"
     },
     "cookieAnalyticsIdentity": {
-      "path": "packages/functions/src/lib/analytics.example.ts#L61-L64"
+      "path": "packages/functions/src/lib/analytics.example.ts#L59-L62"
     },
     "anonymousAnalyticsIdentity": {
-      "path": "packages/functions/src/lib/analytics.example.ts#L68-L70"
+      "path": "packages/functions/src/lib/analytics.example.ts#L66-L68"
     },
     "mintVendorCookie": {
-      "path": "packages/functions/src/lib/analytics.example.ts#L81-L93"
+      "path": "packages/functions/src/lib/analytics.example.ts#L79-L91"
     },
     "analyticsIdentity": {
-      "path": "packages/functions/src/lib/analytics.example.ts#L97-L104"
+      "path": "packages/functions/src/lib/analytics.example.ts#L95-L102"
     },
     "analyticsService": {
-      "path": "packages/functions/src/lib/analytics.example.ts#L108-L113"
+      "path": "packages/functions/src/lib/analytics.example.ts#L106-L111"
     },
     "analyticsServices": {
-      "path": "packages/functions/src/lib/analytics.example.ts#L117-L124"
-    },
-    "fanOutAnalytics": {
-      "path": "packages/functions/src/lib/analytics.example.ts#L128-L133"
+      "path": "packages/functions/src/lib/analytics.example.ts#L115-L122"
     },
     "missingServiceError": {
       "path": "packages/functions/src/lib/error.example.ts#L13-L17"
