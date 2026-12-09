@@ -1,5 +1,5 @@
 {
-  "base": "https://github.com/pikkujs/template-online-shop/blob/703377bdeb7632019e2c2810638ceeb1b7b99185/",
+  "base": "https://github.com/pikkujs/template-online-shop/blob/adae7b2e8573e5c5b58613adad72dc45544c37fd/",
   "sources": {
     "shopUserSession": {
       "path": "packages/functions/src/application-types.d.ts#L14-L24"
@@ -27,6 +27,12 @@
     },
     "aiAgentStreamClient": {
       "path": "packages/functions/src/client-examples.ts#L58-L68"
+    },
+    "contentBrowserUpload": {
+      "path": "packages/functions/src/client-examples.ts#L72-L104"
+    },
+    "pikkuConfig": {
+      "path": "packages/functions/src/config.ts#L4-L14"
     },
     "ff-define": {
       "path": "packages/functions/src/flags.ts#L6-L14"
@@ -69,6 +75,9 @@
       "path": "packages/functions/src/functions/items/get-item.function.ts#L23-L77",
       "trimmed": true
     },
+    "listFunction": {
+      "path": "packages/functions/src/functions/items/list-item-rows.function.ts#L2-L36"
+    },
     "readFunction": {
       "path": "packages/functions/src/functions/items/list-items.function.ts#L31-L82",
       "trimmed": true
@@ -85,6 +94,21 @@
     },
     "updateItem": {
       "path": "packages/functions/src/functions/items/update-item.function.ts#L15-L37"
+    },
+    "contentPermissions": {
+      "path": "packages/functions/src/functions/media/damage-photo.permission.ts#L5-L17"
+    },
+    "contentAgentAttachment": {
+      "path": "packages/functions/src/functions/media/describe-damage-photo.function.ts#L11-L46"
+    },
+    "contentDownloadUrl": {
+      "path": "packages/functions/src/functions/media/get-damage-photo-url.function.ts#L11-L35"
+    },
+    "contentUploadUrl": {
+      "path": "packages/functions/src/functions/media/request-damage-photo-upload.function.ts#L23-L36"
+    },
+    "contentSaveKey": {
+      "path": "packages/functions/src/functions/media/save-damage-photo.function.ts#L17-L34"
     },
     "queueWorkerFunction": {
       "path": "packages/functions/src/functions/notifications/send-order-confirmation.function.ts#L11-L45",
@@ -109,8 +133,11 @@
     "auditDispatch": {
       "path": "packages/functions/src/functions/orders/create-order.function.ts#L127-L132"
     },
+    "checkoutCompleted": {
+      "path": "packages/functions/src/functions/orders/create-order.function.ts#L135-L141"
+    },
     "createOrder": {
-      "path": "packages/functions/src/functions/orders/create-order.function.ts#L24-L138"
+      "path": "packages/functions/src/functions/orders/create-order.function.ts#L24-L147"
     },
     "scopedFunction": {
       "path": "packages/functions/src/functions/orders/delete-order.function.ts#L4-L18"
@@ -128,6 +155,9 @@
     },
     "approvalDescription": {
       "path": "packages/functions/src/functions/orders/refund-order.function.ts#L7-L33"
+    },
+    "completeFunction": {
+      "path": "packages/functions/src/functions/orders/request-refund.function.ts#L2-L37"
     },
     "cleanupFunction": {
       "path": "packages/functions/src/functions/reports/cleanup-abandoned-baskets.function.ts#L5-L23"
@@ -154,6 +184,9 @@
     },
     "rpcInternalCall": {
       "path": "packages/functions/src/functions/sweep-low-stock.function.ts#L11-L35"
+    },
+    "pikkuWebhookReceive": {
+      "path": "packages/functions/src/functions/warehouse-webhook-receive.function.ts#L5-L17"
     },
     "analyticsEvents": {
       "path": "packages/functions/src/lib/analytics.example.ts#L21-L30"
@@ -235,6 +268,39 @@
     },
     "ba-impersonation": {
       "path": "packages/functions/src/lib/examples/better-auth-more.example.ts#L45-L52"
+    },
+    "betterAuthSessionMiddleware": {
+      "path": "packages/functions/src/lib/examples/better-auth-recipes.example.ts#L45-L57"
+    },
+    "betterAuthStatelessSession": {
+      "path": "packages/functions/src/lib/examples/better-auth-recipes.example.ts#L62-L66"
+    },
+    "betterAuthStoreSession": {
+      "path": "packages/functions/src/lib/examples/better-auth-recipes.example.ts#L71-L84"
+    },
+    "betterAuthServerSession": {
+      "path": "packages/functions/src/lib/examples/better-auth-recipes.example.ts#L95-L110"
+    },
+    "betterAuthHandler": {
+      "path": "packages/functions/src/lib/examples/better-auth-recipes.example.ts#L116-L117"
+    },
+    "betterAuthUserAdmin": {
+      "path": "packages/functions/src/lib/examples/better-auth-recipes.example.ts#L122-L137"
+    },
+    "betterAuthInvite": {
+      "path": "packages/functions/src/lib/examples/better-auth-recipes.example.ts#L146-L173"
+    },
+    "betterAuthScopeGate": {
+      "path": "packages/functions/src/lib/examples/better-auth-recipes.example.ts#L179-L185"
+    },
+    "betterAuthCredentialOAuth": {
+      "path": "packages/functions/src/lib/examples/better-auth-recipes.example.ts#L196-L217"
+    },
+    "betterAuthDelegated": {
+      "path": "packages/functions/src/lib/examples/better-auth-recipes.example.ts#L237-L262"
+    },
+    "betterAuthCrossSiteRelay": {
+      "path": "packages/functions/src/lib/examples/better-auth-recipes.example.ts#L266-L280"
     },
     "cli-remote-ask": {
       "path": "packages/functions/src/lib/examples/cli-remote.example.ts#L12-L20"
@@ -907,6 +973,9 @@
     "sl-signature": {
       "path": "packages/functions/src/lib/examples/gateway-slack.example.ts#L94-L107"
     },
+    "serverLifecycle": {
+      "path": "packages/functions/src/lib/examples/lifecycle.example.ts#L5-L12"
+    },
     "mw-priority": {
       "path": "packages/functions/src/lib/examples/middleware-page.example.ts#L12-L21"
     },
@@ -1108,6 +1177,24 @@
     "em-queue": {
       "path": "packages/functions/src/lib/examples/pages-b.example.ts#L276-L293"
     },
+    "platformServices": {
+      "path": "packages/functions/src/lib/examples/platform-recipes.example.ts#L18-L23"
+    },
+    "tablesDeclaration": {
+      "path": "packages/functions/src/lib/examples/platform-recipes.example.ts#L27-L37"
+    },
+    "collectionsDeclaration": {
+      "path": "packages/functions/src/lib/examples/platform-recipes.example.ts#L41-L59"
+    },
+    "assertRateLimitArgs": {
+      "path": "packages/functions/src/lib/examples/platform-recipes.example.ts#L80-L80"
+    },
+    "hasScopes": {
+      "path": "packages/functions/src/lib/examples/platform-recipes.example.ts#L103-L103"
+    },
+    "wireRemoteAddon": {
+      "path": "packages/functions/src/lib/examples/platform-recipes.example.ts#L108-L114"
+    },
     "wh-send": {
       "path": "packages/functions/src/lib/examples/platform.example.ts#L16-L27"
     },
@@ -1207,17 +1294,29 @@
     "sec-addon-variables": {
       "path": "packages/functions/src/lib/examples/security.example.ts#L99-L104"
     },
+    "registerOtlpSink": {
+      "path": "packages/functions/src/lib/examples/telemetry-sinks.example.ts#L20-L28"
+    },
+    "registerAnalyticsSink": {
+      "path": "packages/functions/src/lib/examples/telemetry-sinks.example.ts#L32-L36"
+    },
+    "declaredAnalyticsEvents": {
+      "path": "packages/functions/src/lib/examples/telemetry-sinks.example.ts#L40-L49"
+    },
+    "stitchRuns": {
+      "path": "packages/functions/src/lib/examples/telemetry-sinks.example.ts#L56-L80"
+    },
     "testing-step-surfaces": {
-      "path": "packages/functions/src/lib/examples/testing.example.ts#L15-L40"
+      "path": "packages/functions/src/lib/examples/testing.example.ts#L15-L38"
     },
     "testing-step-witness": {
-      "path": "packages/functions/src/lib/examples/testing.example.ts#L44-L63"
+      "path": "packages/functions/src/lib/examples/testing.example.ts#L42-L61"
     },
     "testing-virtual-user-dials": {
-      "path": "packages/functions/src/lib/examples/testing.example.ts#L67-L86"
+      "path": "packages/functions/src/lib/examples/testing.example.ts#L65-L84"
     },
     "testing-virtual-user-tick": {
-      "path": "packages/functions/src/lib/examples/testing.example.ts#L90-L96"
+      "path": "packages/functions/src/lib/examples/testing.example.ts#L88-L94"
     },
     "wa-http-first-function": {
       "path": "packages/functions/src/lib/examples/wiring-a.example.ts#L15-L30"
@@ -1738,6 +1837,21 @@
       "path": "packages/functions/src/wirings/checkout.workflow.ts#L255-L303",
       "trimmed": true
     },
+    "workflowApprovalGate": {
+      "path": "packages/functions/src/wirings/refund-approval.workflow.ts#L7-L48"
+    },
+    "workflowApprovalAnswer": {
+      "path": "packages/functions/src/wirings/refund-approval.workflow.ts#L62-L89"
+    },
+    "workflowApprovalsWaiting": {
+      "path": "packages/functions/src/wirings/refund-approval.workflow.ts#L93-L138"
+    },
+    "workflowComplexFunc": {
+      "path": "packages/functions/src/wirings/refund.workflow.ts#L7-L33"
+    },
+    "workflowGraph": {
+      "path": "packages/functions/src/wirings/refund.workflow.ts#L37-L57"
+    },
     "aiAgent": {
       "path": "packages/functions/src/wirings/shop.bot.ts#L14-L24"
     },
@@ -1750,35 +1864,44 @@
     "aiAgentApprove": {
       "path": "packages/functions/src/wirings/shop.bot.ts#L48-L62"
     },
+    "channelLifecycle": {
+      "path": "packages/functions/src/wirings/shop.channel.ts#L12-L22"
+    },
     "wireChannel": {
-      "path": "packages/functions/src/wirings/shop.channel.ts#L20-L26"
+      "path": "packages/functions/src/wirings/shop.channel.ts#L27-L33"
     },
     "orderStatusChannel": {
-      "path": "packages/functions/src/wirings/shop.channel.ts#L19-L27"
+      "path": "packages/functions/src/wirings/shop.channel.ts#L26-L34"
+    },
+    "channelRoutes": {
+      "path": "packages/functions/src/wirings/shop.channel.ts#L46-L48"
     },
     "channelWiring": {
-      "path": "packages/functions/src/wirings/shop.channel.ts#L31-L42"
+      "path": "packages/functions/src/wirings/shop.channel.ts#L38-L51"
     },
     "channelPubSub": {
-      "path": "packages/functions/src/wirings/shop.channel.ts#L46-L58"
+      "path": "packages/functions/src/wirings/shop.channel.ts#L55-L67"
     },
     "remoteChannelFunc": {
-      "path": "packages/functions/src/wirings/shop.channel.ts#L62-L72"
+      "path": "packages/functions/src/wirings/shop.channel.ts#L71-L81"
     },
     "wireCli": {
-      "path": "packages/functions/src/wirings/shop.cli.ts#L8-L15"
+      "path": "packages/functions/src/wirings/shop.cli.ts#L13-L20"
     },
     "cliSubcommands": {
-      "path": "packages/functions/src/wirings/shop.cli.ts#L7-L16"
+      "path": "packages/functions/src/wirings/shop.cli.ts#L12-L21"
+    },
+    "cliCommandContract": {
+      "path": "packages/functions/src/wirings/shop.cli.ts#L26-L41"
     },
     "cliWiring": {
-      "path": "packages/functions/src/wirings/shop.cli.ts#L20-L28"
+      "path": "packages/functions/src/wirings/shop.cli.ts#L25-L44"
     },
     "cliUsage": {
-      "path": "packages/functions/src/wirings/shop.cli.ts#L32-L42"
+      "path": "packages/functions/src/wirings/shop.cli.ts#L48-L58"
     },
     "cliRenderer": {
-      "path": "packages/functions/src/wirings/shop.cli.ts#L46-L55"
+      "path": "packages/functions/src/wirings/shop.cli.ts#L62-L71"
     },
     "shopCredential": {
       "path": "packages/functions/src/wirings/shop.credential.ts#L22-L39"
@@ -1808,27 +1931,39 @@
       "path": "packages/functions/src/wirings/shop.gateway.ts#L43-L52"
     },
     "shopCancelRoute": {
-      "path": "packages/functions/src/wirings/shop.http.ts#L49-L49"
+      "path": "packages/functions/src/wirings/shop.http.ts#L56-L56"
     },
     "wireHttp": {
-      "path": "packages/functions/src/wirings/shop.http.ts#L22-L53",
+      "path": "packages/functions/src/wirings/shop.http.ts#L29-L60",
       "trimmed": true
     },
     "shopRoutes": {
-      "path": "packages/functions/src/wirings/shop.http.ts#L21-L54",
+      "path": "packages/functions/src/wirings/shop.http.ts#L28-L61",
       "trimmed": true
     },
+    "httpRoutesWiring": {
+      "path": "packages/functions/src/wirings/shop.http.ts#L65-L65"
+    },
     "httpSingleRoute": {
-      "path": "packages/functions/src/wirings/shop.http.ts#L60-L66"
+      "path": "packages/functions/src/wirings/shop.http.ts#L69-L75"
     },
     "httpAuthRoute": {
-      "path": "packages/functions/src/wirings/shop.http.ts#L70-L74"
+      "path": "packages/functions/src/wirings/shop.http.ts#L79-L83"
     },
     "httpMiddleware": {
-      "path": "packages/functions/src/wirings/shop.http.ts#L78-L93"
+      "path": "packages/functions/src/wirings/shop.http.ts#L87-L102"
     },
     "funcMultiWire": {
-      "path": "packages/functions/src/wirings/shop.http.ts#L97-L99"
+      "path": "packages/functions/src/wirings/shop.http.ts#L106-L108"
+    },
+    "httpSse": {
+      "path": "packages/functions/src/wirings/shop.http.ts#L115-L123"
+    },
+    "httpUpload": {
+      "path": "packages/functions/src/wirings/shop.http.ts#L127-L167"
+    },
+    "keyPairs": {
+      "path": "packages/functions/src/wirings/shop.keypair.ts#L4-L16"
     },
     "mcpTools": {
       "path": "packages/functions/src/wirings/shop.mcp.ts#L4-L38",
@@ -1912,22 +2047,34 @@
       "path": "packages/functions/src/wirings/shop.secret.ts#L5-L16"
     },
     "shopIsAuthenticated": {
-      "path": "packages/functions/src/wirings/shop.security.ts#L4-L6"
+      "path": "packages/functions/src/wirings/shop.security.ts#L9-L11"
     },
     "permissionFunction": {
-      "path": "packages/functions/src/wirings/shop.security.ts#L11-L20"
+      "path": "packages/functions/src/wirings/shop.security.ts#L16-L25"
     },
     "shopIsOrderOwner": {
-      "path": "packages/functions/src/wirings/shop.security.ts#L10-L21"
+      "path": "packages/functions/src/wirings/shop.security.ts#L15-L26"
+    },
+    "permissionFactory": {
+      "path": "packages/functions/src/wirings/shop.security.ts#L30-L36"
+    },
+    "globalPermission": {
+      "path": "packages/functions/src/wirings/shop.security.ts#L40-L45"
     },
     "permissionsCompact": {
-      "path": "packages/functions/src/wirings/shop.security.ts#L25-L26"
+      "path": "packages/functions/src/wirings/shop.security.ts#L49-L50"
     },
     "wireTrigger": {
-      "path": "packages/functions/src/wirings/shop.trigger.ts#L7-L10"
+      "path": "packages/functions/src/wirings/shop.trigger.ts#L16-L19"
     },
     "triggerSource": {
-      "path": "packages/functions/src/wirings/shop.trigger.ts#L14-L27"
+      "path": "packages/functions/src/wirings/shop.trigger.ts#L23-L36"
+    },
+    "wireTriggerSource": {
+      "path": "packages/functions/src/wirings/shop.trigger.ts#L40-L53"
+    },
+    "wireTriggerWebhookSource": {
+      "path": "packages/functions/src/wirings/shop.trigger.ts#L57-L86"
     },
     "variables": {
       "path": "packages/functions/src/wirings/shop.variable.ts#L5-L55",
@@ -1959,22 +2106,22 @@
       "path": "apps/app/src/examples/analytics.example.tsx#L8-L22"
     },
     "co-react-provider": {
-      "path": "apps/app/src/examples/core.example.tsx#L7-L13"
+      "path": "apps/app/src/examples/core.example.tsx#L10-L16"
     },
     "co-react-feature-flags": {
-      "path": "apps/app/src/examples/core.example.tsx#L17-L26"
+      "path": "apps/app/src/examples/core.example.tsx#L20-L29"
     },
     "ea-start-loader": {
       "path": "apps/app/src/examples/existing-app.example.tsx#L4-L6"
     },
     "ff-react-provider": {
-      "path": "apps/app/src/examples/feature-flags.example.tsx#L8-L18"
+      "path": "apps/app/src/examples/feature-flags.example.tsx#L11-L21"
     },
     "ff-react-hook": {
-      "path": "apps/app/src/examples/feature-flags.example.tsx#L22-L31"
+      "path": "apps/app/src/examples/feature-flags.example.tsx#L25-L34"
     },
     "ff-react-refresh": {
-      "path": "apps/app/src/examples/feature-flags.example.tsx#L35-L39"
+      "path": "apps/app/src/examples/feature-flags.example.tsx#L38-L42"
     },
     "fi-browser-upload": {
       "path": "apps/app/src/examples/files.example.tsx#L4-L17"
@@ -1992,10 +2139,10 @@
       "path": "apps/app/src/examples/translations.example.tsx#L22-L31"
     },
     "i18n-messages-usage": {
-      "path": "apps/app/src/i18n/i18n-usage.example.tsx#L6-L17"
+      "path": "apps/app/src/i18n/i18n-usage.example.tsx#L5-L16"
     },
     "enum-label-lookup": {
-      "path": "apps/app/src/i18n/i18n-usage.example.tsx#L21-L32"
+      "path": "apps/app/src/i18n/i18n-usage.example.tsx#L20-L31"
     },
     "create-locale-store": {
       "path": "apps/app/src/i18n/locale-store.ts#L6-L15"
@@ -2005,16 +2152,16 @@
       "trimmed": true
     },
     "tr-param": {
-      "path": "apps/app/src/pages/CataloguePage.tsx#L44-L63"
+      "path": "apps/app/src/pages/CataloguePage.tsx#L32-L37"
     },
     "tr-card": {
-      "path": "apps/app/src/pages/CataloguePage.tsx#L153-L183"
+      "path": "apps/app/src/pages/CataloguePage.tsx#L128-L154"
     },
     "ft-rpc-react": {
-      "path": "apps/app/src/pages/OrderPage.tsx#L34-L35"
+      "path": "apps/app/src/pages/OrderPage.tsx#L35-L36"
     },
     "paraglide-enums-vite-config": {
-      "path": "apps/app/vite.config.ts#L17-L26"
+      "path": "apps/app/vite.config.ts#L18-L27"
     },
     "db-seed": {
       "path": "db/sqlite-dev-seed.sql#L39-L42",
