@@ -180,7 +180,7 @@ function StepShip() {
           </div>
           <div className={styles.shipCard}>
             <h3>Pikku Studio</h3>
-            <p>Managed hosting with observability and an assistant that knows your system.</p>
+            <p>Managed hosting with observability.</p>
             <a href="https://pikkustudio.app" className={styles.shipLink}>Pikku Studio</a>
           </div>
         </div>

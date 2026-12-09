@@ -245,7 +245,7 @@ const trimOpenApi = (entry) => ({
   provider: entry.provider,
   categories: entry.categories ?? [],
   logo: entry.logo,
-  /* Filled by fabric's meta-extraction pass. Rows it has not reached yet come
+  /* Filled by Studio's meta-extraction pass. Rows it has not reached yet come
      back 0, and the spec pass below fills those in from the spec itself. */
   operations: entry.totalOperations || undefined,
   /* Security schemes the spec declares — same shape the spec pass produces. */
@@ -289,7 +289,7 @@ const detailFromApi = (entry) => ({
   description: entry.description || undefined,
   /* What `pikku new addon --openapi` would generate: the addon's name, the
      functions it would ship, the secrets and variables it would declare.
-     Produced by fabric's meta extraction, which already has the document open
+     Produced by Studio's meta extraction, which already has the document open
      and runs the real generator over it — read here rather than re-derived,
      so the page cannot drift from what the CLI writes. */
   generated: fromCodegen(entry.codegen),
@@ -312,7 +312,7 @@ const detailFromApi = (entry) => ({
   enrichedAt: entry.enrichedAt ?? undefined,
   enrichConfidence: entry.enrichConfidence ?? undefined,
   /* docsUrl, signupUrl, pricingUrl, scopes, rateLimitTier, webhooks… — an
-     allowlisted projection, so whatever fabric sends here is safe to render. */
+     allowlisted projection, so whatever Studio sends here is safe to render. */
   enrichment: entry.enrichment && Object.keys(entry.enrichment).length ? entry.enrichment : undefined,
 })
 
@@ -339,13 +339,13 @@ const listAllOpenApis = async () => {
  * Operation counts, auth schemes and the per-spec operation list, read from the
  * specs themselves.
  *
- * fabric's own extraction (registry:startMetaExtraction, nightly) fills the
+ * Studio's own extraction (registry:startMetaExtraction, nightly) fills the
  * counts and the schemes, and whatever it has reached wins — this pass only
  * covers the rows it has not got to yet. The operation *list* has no equivalent
  * on the API at all, and it is what a spec's page is mostly made of, so this
  * runs either way.
  *
- * Deliberately mirrors fabric's extractor, packages/addon-registry/src/functions/
+ * Deliberately mirrors Studio's extractor, packages/addon-registry/src/functions/
  * start-meta-extraction.function.ts, so the two agree on any spec they both read.
  */
 const SPEC_META_CACHE = resolve(root, 'src/data/openapi-spec-meta.json')
@@ -411,7 +411,7 @@ const readSpecMeta = (doc) => {
       }
       /* What `pikku new addon --openapi` would generate a function for, one
          entry each. This is the "functions" half of the catalogue and it comes
-         entirely from the spec — fabric's enrichment carries no operations. */
+         entirely from the spec — Studio's enrichment carries no operations. */
       if (kept.length < MAX_DETAIL_OPERATIONS) {
         kept.push({
           method,
@@ -425,7 +425,7 @@ const readSpecMeta = (doc) => {
   }
 
   /* Where the spec itself says its documentation lives. This is the same pair
-     fabric's enricher seeds `docsUrl` from before it asks a model to refine it,
+     Studio's enricher seeds `docsUrl` from before it asks a model to refine it,
      so it is the honest half of that field and needs no model to obtain. */
   const docsUrl = doc.externalDocs?.url ?? doc.info?.contact?.url ?? undefined
 
@@ -567,7 +567,7 @@ const writeSpecDetails = (list, apis) => {
     )
     if (detail.enriched) enriched++
   }
-  console.log(`[registry] specs: ${list.length} detail files, ${enriched} enriched by fabric`)
+  console.log(`[registry] specs: ${list.length} detail files, ${enriched} enriched by Studio`)
 }
 
 const syncOpenApis = async () => {
