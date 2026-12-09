@@ -183,7 +183,7 @@ Each hash is the first 8 hex characters of a SHA-256 of the function's base name
 
 - The hashes cover the input and output schemas. Change what a function does without changing its shape and nothing is reported.
 - Keeping an old version means keeping its code. Pikku does not translate a version 1 call into a version 2 one.
-- A run of a [workflow](/docs/wiring/workflows) with inline steps (`pikkuWorkflowComplexFunc`) that started before a change fails with a version conflict. Graph workflows resume on the graph they started with.
+- A run of a [workflow](/wires/workflow) with inline steps (`pikkuWorkflowComplexFunc`) that started before a change fails with a version conflict. Graph workflows resume on the graph they started with.
 - `pikku all` reports a changed published contract and keeps building. Only `pikku versions check`, or `--fail-on-error`, makes it fail.
 
 ## Next steps

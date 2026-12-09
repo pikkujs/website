@@ -4,8 +4,9 @@ import Layout from '@/components/site/Layout'
 import { Close, Hero } from '@/components/Story/Hero'
 import { HowItWorks } from '@/components/Story/Figure'
 import { Timeline } from '@/components/Story/Timeline'
+import { GoodToKnow } from '@/components/Story/GoodToKnow'
 import { CodeFlipProvider } from '@/components/Story/ScrollStory'
-import { PROPERTY_GROUPS, STORY } from './mcp-page/content'
+import { GOTCHAS, PROPERTY_GROUPS, STORY } from './mcp-page/content'
 import { McpFigure } from './mcp-page/Figure'
 
 /** A menu card of tools, resources and prompts, plugged in at /mcp. */
@@ -55,8 +56,7 @@ export default function MCPPage() {
             art={<MenuArt />}
             note="tools, resources and prompts"
           >
-            <Link to="/docs/wiring/mcp" className="btn-ink">Read the docs</Link>
-            <a href="#how-it-works" className="btn-line">How it works</a>
+            <a href="#how-it-works" className="btn-ink">How it works</a>
           </Hero>
           <HowItWorks
             title="Your functions, on an AI client’s menu."
@@ -80,8 +80,9 @@ export default function MCPPage() {
             note="a description is what the model reads"
             items={PROPERTY_GROUPS}
           />
+          <GoodToKnow items={GOTCHAS} />
           <Close mascot={false} title="The model asks, and your own rules still apply.">
-            <Link to="/docs/wiring/mcp" className="btn-line">MCP in the docs</Link>
+            <Link to="/wires/agent" className="btn-line">AI agents</Link>
           </Close>
         </div>
       </CodeFlipProvider>

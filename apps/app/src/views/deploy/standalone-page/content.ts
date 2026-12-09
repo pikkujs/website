@@ -1,4 +1,5 @@
 import type { DeckItem } from '@/components/Story/Deck'
+import type { Gotcha } from '@/components/Story/GoodToKnow'
 import { inGroups } from '@/components/Story/Timeline'
 
 const DEPLOY = { to: '/docs/deploy', label: 'Read more about deploying' }
@@ -46,3 +47,9 @@ export const PROPERTY_GROUPS = inGroups(SETTINGS, [
   [CONFIG, 'pikku.config.json'],
   [HOST, 'On the machine'],
 ])
+
+export const GOTCHAS: Gotcha[] = [
+  { text: 'pikku dev, pikku serve and container builds run on @pikku/node-http-server, a plain node:http server. If you start it yourself, give it port and hostname. It allows 30 seconds for the headers and for a whole request, holds an idle connection for 65 seconds, closes a socket after 1000 requests, and on stop gives requests in flight 10 seconds before it closes them. headersTimeout, requestTimeout, keepAliveTimeout, maxRequestsPerSocket and shutdownGracePeriodMs change each of these.' },
+  { text: 'On that server healthCheckPath, when set, answers {"ok":true}; without it there is no health route. For WebSockets, pass configureServer in its options and attach the channel handler from @pikku/ws to the server it gives you.' },
+  { text: 'With content configured, signed asset reads are checked against a JWT service: contentSigningJWT in its options, or else singletonServices.jwt. With neither, every signed read is refused.' },
+]

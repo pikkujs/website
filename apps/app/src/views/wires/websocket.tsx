@@ -4,8 +4,9 @@ import Layout from '@/components/site/Layout'
 import { Close, Hero } from '@/components/Story/Hero'
 import { HowItWorks } from '@/components/Story/Figure'
 import { Timeline } from '@/components/Story/Timeline'
+import { GoodToKnow } from '@/components/Story/GoodToKnow'
 import { CodeFlipProvider } from '@/components/Story/ScrollStory'
-import { PROPERTY_GROUPS, STORY } from './websocket-page/content'
+import { GOTCHAS, PROPERTY_GROUPS, STORY } from './websocket-page/content'
 import { RealtimeFigure } from './websocket-page/Figure'
 
 /** A function pins a note to a topic, and two open pages hear it: one over a stream, one over a socket. */
@@ -56,8 +57,7 @@ export default function WebSocketPage() {
             art={<NoticeArt />}
             note="WebSockets, channels and server-sent events"
           >
-            <Link to="/docs/wiring/channels" className="btn-ink">Read the docs</Link>
-            <a href="#how-it-works" className="btn-line">How it works</a>
+            <a href="#how-it-works" className="btn-ink">How it works</a>
           </Hero>
           <HowItWorks
             title="Listening and telling meet at a topic."
@@ -81,8 +81,9 @@ export default function WebSocketPage() {
             note="only name and route are needed"
             items={PROPERTY_GROUPS}
           />
+          <GoodToKnow items={GOTCHAS} />
           <Close mascot={false} title="Nobody has to poll for the news.">
-            <Link to="/docs/wiring/channels" className="btn-line">Channels in the docs</Link>
+            <Link to="/clients/sdks" className="btn-line">The typed WebSocket client</Link>
           </Close>
         </div>
       </CodeFlipProvider>

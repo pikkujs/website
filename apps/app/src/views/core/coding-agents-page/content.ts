@@ -27,6 +27,7 @@ const LEARN = 'learn'
 const READ = 'read'
 const TRACK = 'track'
 const REMEMBER = 'remember'
+const IMPORT = 'import'
 
 const CMDS: DeckItem[] = [
   { group: LEARN, name: 'skills list', title: 'What there is to install', text: 'Marks the skills already present for each agent.', snippet: 'cmd-ag-skills-list' },
@@ -45,6 +46,8 @@ const CMDS: DeckItem[] = [
   { group: TRACK, name: 'changes claim', title: 'Take one', text: 'With --worktree it also makes a separate checkout to work in.', snippet: 'cmd-ch-claim' },
   { group: TRACK, name: 'changes ask · reply', title: 'A question and its answer', text: 'reply --person is the answer from you, and lets the change move again.', snippet: 'cmd-ch-reply' },
   { group: TRACK, name: 'changes done', title: 'Close it', text: 'Refused until the commit and the checks are right.', snippet: 'cmd-ch-done' },
+  { group: IMPORT, name: 'import n8n', title: 'Turn an n8n export into a workflow', text: 'Takes one export, a folder of them, or a file holding several. It writes the workflow graph, a start file for what triggers it, the addons its nodes resolve to, a manifest of the integrations it needs, and a stub function for every node it could not map. --out says where; without it, scaffold.functionDir, then the working directory.', snippet: 'cmd-n8n-import' },
+  { group: IMPORT, name: 'import n8n --setup', title: 'Install what it needs', text: 'After the import, installs the addons the nodes name, runs pikku all --tsc-summary and prints what each graph still needs, such as missing inputs and stubs.', snippet: 'cmd-n8n-setup' },
   { group: REMEMBER, name: 'knowledge validate', title: 'Check the notes', text: 'Notes in knowledge/ say what the app is and why. This checks their format and the code they point at, and warns about functions, tables and workflows no note describes.', snippet: 'cmd-kn-validate', more: KNOWLEDGE },
   { group: REMEMBER, name: 'knowledge index', title: 'Keep the indexes current', text: 'Rewrites only the marked index blocks in the notes.', snippet: 'cmd-kn-index' },
   { group: REMEMBER, name: 'knowledge gaps', title: 'Notes nothing has built yet', text: 'Lists notes no filed change builds, so they can become changes.', snippet: 'cmd-kn-gaps' },
@@ -55,9 +58,13 @@ export const COMMAND_GROUPS = inGroups(CMDS, [
   [READ, 'Read the project'],
   [TRACK, 'Track the work'],
   [REMEMBER, 'Remember why'],
+  [IMPORT, 'Bring workflows in'],
 ])
 
 export const GOTCHAS: Gotcha[] = [
+  { text: 'An n8n node the importer cannot map becomes a stub that throws when it runs. Implement it, or add the addon it needs. Do not edit the generated files to hide one.' },
+  { text: 'A workflow the importer cannot take, such as one that refers to another workflow, is reported and skipped, and nothing partial is written for it. A batch imports the rest and exits with 1 if any failed, so read the log to see what landed.' },
+  { text: 'An addon the registry does not publish is left out of the addons file, and its nodes stay stubs. Report the missing integration instead of writing a client for one workflow.' },
   { text: 'skills install --core leaves out pikku-changes, which changes next --exec needs. Install without --core.' },
   { text: 'Codex and Gemini are not supported yet; the CLI says so and stops.' },
   { text: 'The queue lives in your repository’s git folder, shared by every worktree and never committed. With cloud.projectId set it lives in Pikku Studio instead, and needs you signed in.' },

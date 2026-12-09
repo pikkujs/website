@@ -42,7 +42,7 @@ There is no timeout middleware. A timeout is declared on the HTTP wiring itself,
 ```typescript @snippet co-http-timeout
 ```
 
-It's a per-route number, not a chain wrapper, so there's no ordering to get right. Work that can outlast a request should be dispatched to a [queue](/docs/wiring/queue) rather than given a longer timeout.
+It's a per-route number, not a chain wrapper, so there's no ordering to get right. Work that can outlast a request should be dispatched to a [queue](/wires/queue) rather than given a longer timeout.
 
 ## Telemetry
 

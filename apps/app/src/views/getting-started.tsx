@@ -109,13 +109,13 @@ function StepRun() {
    ───────────────────────────────────────────────────────── */
 const WIRE_CHIPS = [
   { icon: 'http', label: 'HTTP', link: '/wires/http' },
-  { icon: 'websocket', label: 'WebSocket', link: '/docs/wiring/channels' },
+  { icon: 'websocket', label: 'WebSocket', link: '/wires/websocket' },
   { icon: 'rpc', label: 'RPC', link: '/wires/rpc' },
-  { icon: 'queue', label: 'Queue', link: '/docs/wiring/queue' },
-  { icon: 'cron', label: 'Cron', link: '/docs/wiring/scheduled-tasks' },
-  { icon: 'workflow', label: 'Workflow', link: '/docs/wiring/workflows' },
+  { icon: 'queue', label: 'Queue', link: '/wires/queue' },
+  { icon: 'cron', label: 'Cron', link: '/wires/cron' },
+  { icon: 'workflow', label: 'Workflow', link: '/wires/workflow' },
   { icon: 'bot', label: 'AI Agent', link: '/docs/wiring/ai-agents' },
-  { icon: 'mcp', label: 'MCP', link: '/docs/wiring/mcp' },
+  { icon: 'mcp', label: 'MCP', link: '/wires/mcp' },
   { icon: 'cli', label: 'CLI', link: '/clients/cli' },
 ];
 
@@ -192,11 +192,11 @@ function StepShip() {
    ───────────────────────────────────────────────────────── */
 const NEXT = [
   { icon: 'http', title: 'Core Features', desc: 'Functions, services, middleware, permissions', link: '/core/function' },
-  { icon: 'websocket', title: 'Channels', desc: 'Real-time with WebSocket', link: '/docs/wiring/channels' },
-  { icon: 'queue', title: 'Queues', desc: 'Background job processing', link: '/docs/wiring/queue' },
+  { icon: 'websocket', title: 'Channels', desc: 'Real-time with WebSocket', link: '/wires/websocket' },
+  { icon: 'queue', title: 'Queues', desc: 'Background job processing', link: '/wires/queue' },
   { icon: 'bot', title: 'AI Agents', desc: 'Conversational AI with tools', link: '/docs/wiring/ai-agents' },
-  { icon: 'workflow', title: 'Workflows', desc: 'Durable multi-step processes', link: '/docs/wiring/workflows' },
-  { icon: 'mcp', title: 'MCP', desc: 'Expose functions to AI models', link: '/docs/wiring/mcp' },
+  { icon: 'workflow', title: 'Workflows', desc: 'Durable multi-step processes', link: '/wires/workflow' },
+  { icon: 'mcp', title: 'MCP', desc: 'Expose functions to AI models', link: '/wires/mcp' },
 ];
 
 function NextSteps() {

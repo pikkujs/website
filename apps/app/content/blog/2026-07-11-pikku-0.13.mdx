@@ -81,7 +81,7 @@ The run parks itself — no worker held hostage, no timeout to babysit — until
 npm create pikku@latest -- --template workflows-pg-boss
 ```
 
-📚 **[Workflow docs →](https://pikku.dev/docs/wiring/workflows/)** • **[Graph workflows →](https://pikku.dev/docs/wiring/workflows/graph-workflows)**
+📚 **[Workflow docs →](https://pikku.dev/wires/workflow)** • **[Graph workflows →](https://pikku.dev/docs/wiring/workflows/graph-workflows)**
 
 ---
 
@@ -222,7 +222,7 @@ wireTriggerSource({
 
 The `TriggerService` runs on Postgres, Redis, or in-memory, and workflows auto-register as trigger targets — so "an event arrived" can mean "a durable, resumable, retryable process just started", not "a callback fired and hopefully finished". This is the glue layer between your system and everyone else's.
 
-📚 **[Trigger docs →](https://pikku.dev/docs/wiring/triggers/)**
+📚 **[Trigger docs →](https://pikku.dev/wires/trigger)**
 
 ---
 
@@ -243,7 +243,7 @@ wireGateway({
 
 The first adapter is **Slack** — slash-command parsing, request signature verification, and install-URL flows included. Adapters are a tiny `parse`/`send` interface and resolve lazily from your services, so wrapping Discord, Teams, WhatsApp, or your own webhook format is an afternoon, not a project. Pair a gateway with an AI agent and you have a bot that answers in Slack with your real API behind it — permissions and all.
 
-📚 **[Gateway docs →](https://pikku.dev/docs/wiring/gateway/)** • **[Slack →](https://pikku.dev/docs/wiring/gateway/slack)**
+📚 **[Gateway docs →](https://pikku.dev/wires/gateway)** • **[Slack →](https://pikku.dev/docs/wiring/gateway/slack)**
 
 ---
 
@@ -278,7 +278,7 @@ Email templates get HTML and plain-text previews and an inline source editor —
 
 A new `PikkuRealtime` client mirrors the RPC client for server-pushed events: a generic `/events` channel over SSE with full type safety, channel state (`setState`/`getState`) that survives across messages, and a pluggable event hub (local or Postgres) for fan-out.
 
-📚 **[Channel docs →](https://pikku.dev/docs/wiring/channels/)** • **[SSE →](https://pikku.dev/docs/wiring/http/server-sent-events)**
+📚 **[Channel docs →](https://pikku.dev/wires/websocket)** • **[SSE →](https://pikku.dev/wires/http)**
 
 ---
 
@@ -288,7 +288,7 @@ Two big arrivals. **Bun** is now a first-class runtime — `pikku dev` auto-sele
 
 Also new or expanded: **TanStack Start**, Cloudflare Workers (including workflows on Durable Objects), Azure Functions, and a Next.js worker-RPC transport. Node 24 is now the baseline.
 
-📚 **[Bun →](https://pikku.dev/docs/runtimes/bun-server)** • **[Node HTTP server →](https://pikku.dev/docs/runtimes/node-http-server)** • **[TanStack Start →](https://pikku.dev/docs/runtimes/tanstack-start)**
+📚 **[Bun →](https://pikku.dev/deploy/existing-app)** • **[Node HTTP server →](https://pikku.dev/deploy/standalone)** • **[TanStack Start →](https://pikku.dev/deploy/existing-app)**
 
 ---
 
@@ -305,10 +305,10 @@ Configuration is now declared, not scattered: `wireSecret` (with rotation period
 Because three minor versions don't fit in one post:
 
 - **Zod schemas** — `pikkuFunc({ input, output })` accepts Zod schemas as an alternative to generics, with runtime validation for free. [Types & schemas →](https://pikku.dev/core/function)
-- **MCP auto-mount** — wire an MCP tool, resource, or prompt and the Node server mounts an MCP endpoint automatically. [MCP →](https://pikku.dev/docs/wiring/mcp/)
-- **Queues matured** — BullMQ and pg-boss transports, in-memory retries, and benchmarks across all of them. [Queues →](https://pikku.dev/docs/wiring/queue/)
-- **RPC hardening** — aliases, addon-scoped names, configurable public auth, and remote internal RPC with encrypted sessions. [RPC →](https://pikku.dev/docs/wiring/rpcs/)
-- **React Query hooks** — generated, typed hooks for your RPCs. [React Query →](https://pikku.dev/docs/wiring/rpcs/react-query)
+- **MCP auto-mount** — wire an MCP tool, resource, or prompt and the Node server mounts an MCP endpoint automatically. [MCP →](https://pikku.dev/wires/mcp)
+- **Queues matured** — BullMQ and pg-boss transports, in-memory retries, and benchmarks across all of them. [Queues →](https://pikku.dev/wires/queue)
+- **RPC hardening** — aliases, addon-scoped names, configurable public auth, and remote internal RPC with encrypted sessions. [RPC →](https://pikku.dev/wires/rpc)
+- **React Query hooks** — generated, typed hooks for your RPCs. [React Query →](https://pikku.dev/clients/sdks)
 - **Deploy targets** — per-unit deploy codegen with tree-shaking, `pikku all --deploy serverless|server`, and container images out of the box. [Deploy →](https://pikku.dev/docs/deploy/)
 - **`pikku new`** — scaffolds for functions, wirings, middleware, permissions, and addons; plus `pikku info`, structural `--diff`, and JSON/NDJSON output for CI.
 - **Coded diagnostics** — every CLI error now has a `PKU` code with a documentation page and `--fail-on-*` severity control. [Error reference →](https://pikku.dev/docs/pikku-cli/errors/)

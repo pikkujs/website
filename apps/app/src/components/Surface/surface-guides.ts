@@ -14,18 +14,18 @@ const BY_DOOR: Record<string, string> = {
   middleware: '/docs/core-features/middleware',
   secrets: '/docs/core-features/secrets',
   variables: '/core/secrets',
-  channel: '/docs/wiring/channels',
+  channel: '/wires/websocket',
   cli: '/clients/cli',
-  gateway: '/docs/wiring/gateway',
+  gateway: '/wires/gateway',
   http: '/wires/http',
-  mcp: '/docs/wiring/mcp',
-  queue: '/docs/wiring/queue',
-  scheduler: '/docs/wiring/scheduled-tasks',
-  trigger: '/docs/wiring/triggers',
+  mcp: '/wires/mcp',
+  queue: '/wires/queue',
+  scheduler: '/wires/cron',
+  trigger: '/wires/trigger',
   auth: '/docs/core-features/permission-guards',
   scopes: '/docs/api/scope-service',
   agent: '/docs/wiring/ai-agents',
-  workflow: '/docs/wiring/workflows',
+  workflow: '/wires/workflow',
   scenarios: '/docs/core-features/scenarios',
 };
 
@@ -38,7 +38,7 @@ const BY_SKILL: Record<string, string> = {
   'pikku-scenario': '/docs/core-features/scenarios',
   'pikku-services': '/docs/core-features/services',
   'pikku-wiring': '/features',
-  'pikku-workflow': '/docs/wiring/workflows',
+  'pikku-workflow': '/wires/workflow',
 };
 
 export const guideFor = (entry: SurfaceEntryPointId, leaf: SurfaceLeaf): string | null => {

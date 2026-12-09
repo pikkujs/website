@@ -6,11 +6,10 @@ import { inGroups } from '@/components/Story/Timeline'
    @pikku/fastify-plugin 0.12.11, @pikku/next 0.12.13 and @pikku/cli 0.12.221 (runtimes/nextjs, the rpcFile client),
    and by running packages/functions/servers/{express,fastify,bun}.ts against a copy of the shop with a fresh database. */
 
-const RUNTIMES = { to: '/docs/runtimes/express-middleware', label: 'Read more about runtimes' }
 
 /** The cappuccino cups, answered by getItem from inside an Express app the shop already had. */
 export const STORY: DeckItem[] = [
-  { name: 'Install', title: 'Add one package to the server you have', text: 'The adapter takes Express as a peer, so it brings no second server with it.', snippet: 'cmd-ea-express-install', more: RUNTIMES },
+  { name: 'Install', title: 'Add one package to the server you have', text: 'The adapter takes Express as a peer, so it brings no second server with it.', snippet: 'cmd-ea-express-install' },
   { name: 'Generate', title: 'pikku all writes the bootstrap', text: 'Besides the clients, it writes pikku-bootstrap.gen.ts: one import that registers every route, function, schema and permission it found.', snippet: 'cmd-sdk' },
   { name: 'Start', title: 'Create the services once, at startup', text: 'Import the bootstrap, then call your createSingletonServices. The shop passes in what pikku dev would have handed it: the generated createLocalServices fills in queues, workflows and the rest over its own database.', snippet: 'ea-file-start', focus: ['pikku-bootstrap.gen.js', 'createLocalServices({}', 'createSingletonServices(config'] },
   { name: 'Mount', title: 'Hand the rest of the requests to Pikku', text: 'Your own routes come first. pikkuExpressMiddleware goes last and answers the routes the shop wired with wireHTTP, with the same middleware, permissions and schemas as under pikku dev.', snippet: 'ea-file-express', focus: ['express.json()', "app.get('/health'", 'pikkuExpressMiddleware({ logger })'], main: true },
@@ -22,18 +21,25 @@ const FASTIFY = 'fastify'
 const FETCH = 'fetch'
 const NEXT = 'next'
 const START = 'start'
+const OWN = 'own'
 
 const KINDS: DeckItem[] = [
-  { group: EXPRESS, name: 'pikkuExpressMiddleware', title: 'Middleware for Express 5', text: 'Reads the body Express already parsed, so express.json() goes before it. Mount it after your own routes.', snippet: 'ea-file-express', focus: ['pikkuExpressMiddleware'], more: { to: '/docs/runtimes/express-middleware', label: 'Read about the Express middleware' } },
+  { group: EXPRESS, name: 'pikkuExpressMiddleware', title: 'Middleware for Express 5', text: 'Reads the body Express already parsed, so express.json() goes before it. Mount it after your own routes.', snippet: 'ea-file-express', focus: ['pikkuExpressMiddleware'] },
   { group: EXPRESS, name: 'bun add', title: 'The package', text: '@pikku/express-middleware, beside the express you have.', snippet: 'cmd-ea-express-install' },
-  { group: FASTIFY, name: 'pikkuFastifyPlugin', title: 'A plugin for Fastify 5', text: 'Registers one catch-all route, so the routes you declare yourself still match first. Options go under pikku.', snippet: 'ea-file-fastify', focus: ['register(pikkuFastifyPlugin'], more: { to: '/docs/runtimes/fastify-plugin', label: 'Read about the Fastify plugin' } },
+  { group: FASTIFY, name: 'pikkuFastifyPlugin', title: 'A plugin for Fastify 5', text: 'Registers one catch-all route, so the routes you declare yourself still match first. Options go under pikku.', snippet: 'ea-file-fastify', focus: ['register(pikkuFastifyPlugin'] },
   { group: FASTIFY, name: 'bun add', title: 'The package', text: '@pikku/fastify-plugin, beside the fastify you have.', snippet: 'cmd-ea-fastify-install' },
   { group: FETCH, name: 'fetch', title: 'Anything that hands you a web Request', text: 'fetch from @pikku/core/http takes a Request and returns a Response. Here it sits behind Bun’s own server, which serves a module whose default export has a fetch.', snippet: 'ea-file-bun', focus: ['pikku(request)', 'export default'] },
+  { group: FETCH, name: 'PikkuBunServer', title: 'Or let Pikku own the Bun server', text: 'From @pikku/bun-server. Give it port, and optionally hostname and healthCheckPath, which answers {"ok":true}, with the logger. enableExitOnSignals stops the singleton services before the process exits. It can mount an MCP server at mcpPath, /mcp unless you say otherwise, when you pass the generated mcp.gen.json as mcpJson.', snippet: 'ea-file-bun-server', focus: ['new PikkuBunServer', 'enableExitOnSignals', 'server.start'] },
   { group: FETCH, name: 'bun run', title: 'Run it', text: 'Bun serves the default export on the port it names.', snippet: 'cmd-ea-bun' },
-  { group: NEXT, name: 'nextBackendFile', title: 'Name the file to write', text: 'Next.js runs your functions in its own server process. Set clientFiles.nextBackendFile, and install @pikku/next.', snippet: 'cfg-ea-next', more: { to: '/docs/runtimes/nextjs-app', label: 'Read about Next.js' } },
+  { group: NEXT, name: 'nextBackendFile', title: 'Name the file to write', text: 'Next.js runs your functions in its own server process. Set clientFiles.nextBackendFile, and install @pikku/next.', snippet: 'cfg-ea-next' },
   { group: NEXT, name: 'pikku nextjs', title: 'Write the helper', text: 'Writes pikku(), with get, post, patch and del typed against your routes and staticGet for pages that read no headers, and pikkuAPIRequest to export as GET and POST from a catch-all API route. Services are created on the first call.', snippet: 'cmd-ea-next' },
+  { group: NEXT, name: 'getSession', title: 'Read the session in middleware', text: 'getSession(request, singletonServices, middleware) from @pikku/next/pikku-session runs the session middleware you pass, such as authBearer, over a Next.js request and returns the session it sets, so middleware.ts and API routes can tell who is calling.' },
+  { group: START, name: 'VITE_API_URL', title: 'Where the server is', text: 'The generated client uses VITE_API_URL when the build inlined one, and otherwise the page’s own origin plus /api. Rendering on the server has no page to go by, so set PIKKU_API_URL or VITE_API_URL there, or the call throws.' },
+  { group: START, name: 'toTanStackStartAuthHandler', title: 'Mount Better Auth as a route', text: 'From @pikku/tanstack-start. Wrap your auth instance and map both GET and POST of the /api/auth/$ server route to it. For a Pikku Better Auth factory, also pass your createConfig and createSingletonServices, and it builds them on the first request. Add tanstackStartCookies, from better-auth/tanstack-start, to the plugins.' },
   { group: START, name: 'rpcFile', title: 'Call it from loaders', text: 'The shop’s app is TanStack Start. pikku all writes an RPC client for it that works on both sides: one client in the browser, and on the server a new one per request that forwards the visitor’s cookie.', snippet: 'cfg-ea-rpc' },
   { group: START, name: 'rpc().invoke', title: 'A typed call in a loader', text: 'The function name and its input are checked against the shop’s RPC map, as on the typed SDKs page.', snippet: 'ea-start-loader', more: { to: '/clients/sdks', label: 'See the typed SDKs' } },
+  { group: OWN, name: 'PikkuExpressServer · PikkuFastifyServer · PikkuUWSServer', title: 'Let Pikku own the server', text: 'From @pikku/express, @pikku/fastify and @pikku/uws. Give it the config and the logger, then init() and start(), and stop() when you shut down. port and hostname are required, and server.app is the underlying app, for routes of your own. Its health route answers at healthCheckPath, /health-check when you leave it out.' },
+  { group: OWN, name: 'limits · content · enableCors', title: 'What the Express server adds', text: 'limits sets the size of json, xml and urlencoded bodies, 1mb each unless you say otherwise. content serves local files with enableStaticAssets, and enableCors takes the cors package’s options.' },
 ]
 
 const SECTIONS = [
@@ -42,6 +48,7 @@ const SECTIONS = [
   { group: FETCH, title: 'Bun, and any fetch handler', label: 'Bun' },
   { group: NEXT, title: 'Next.js', label: 'Next.js' },
   { group: START, title: 'TanStack Start', label: 'TanStack Start' },
+  { group: OWN, title: 'Pikku as the server', label: 'Own server' },
 ]
 
 export const KIND_GROUPS = inGroups(KINDS, SECTIONS.map((s) => [s.group, s.title]))

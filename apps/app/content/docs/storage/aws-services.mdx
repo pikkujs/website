@@ -84,7 +84,7 @@ SQS is a fire-and-forget service — `supportsResults` is `false`:
 - Delay limited to 900 seconds (SQS constraint)
 - Standard queues only (no FIFO)
 
-For job result tracking, use [BullMQ](/docs/runtimes/bullmq) or [PG Boss](/docs/runtimes/pg-boss) instead.
+For job result tracking, use [BullMQ](/wires/queue) or [PG Boss](/wires/queue) instead.
 
 ### Processing SQS Messages
 
@@ -92,7 +92,7 @@ On the worker side, use `runSQSQueueWorker` from `@pikku/lambda` to process mess
 
 The SQS handler is typed as `SQSHandler`. It awaits your `coldStart()` to get the `logger`, then returns `runSQSQueueWorker(logger, event)` from `@pikku/lambda`.
 
-See [AWS Lambda — SQS Queue Worker](/docs/runtimes/aws-lambda#sqs-queue-worker) for the full setup.
+See [AWS Lambda — SQS Queue Worker](/deploy/serverless#sqs-queue-worker) for the full setup.
 
 ## Setup Example
 

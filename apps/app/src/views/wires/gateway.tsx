@@ -4,8 +4,9 @@ import Layout from '@/components/site/Layout'
 import { Close, Hero } from '@/components/Story/Hero'
 import { HowItWorks } from '@/components/Story/Figure'
 import { Timeline } from '@/components/Story/Timeline'
+import { GoodToKnow } from '@/components/Story/GoodToKnow'
 import { CodeFlipProvider } from '@/components/Story/ScrollStory'
-import { PROPERTY_GROUPS, STORY } from './gateway-page/content'
+import { GOTCHAS, PROPERTY_GROUPS, STORY } from './gateway-page/content'
 import { GatewayFigure } from './gateway-page/Figure'
 
 /** Speech bubbles from three places funnel into one function, and one reply bubble goes back out. */
@@ -46,8 +47,7 @@ export default function GatewayPage() {
             art={<BubblesArt />}
             note="one handler, every chat"
           >
-            <Link to="/docs/wiring/gateway" className="btn-ink">Read the docs</Link>
-            <a href="#how-it-works" className="btn-line">How it works</a>
+            <a href="#how-it-works" className="btn-ink">How it works</a>
           </Hero>
           <HowItWorks
             title="A chat message is a call with a reply."
@@ -71,8 +71,9 @@ export default function GatewayPage() {
             note="name, type, adapter and func are needed"
             items={PROPERTY_GROUPS}
           />
+          <GoodToKnow items={GOTCHAS} />
           <Close mascot={false} title="Your function now answers in a chat.">
-            <Link to="/docs/wiring/gateway" className="btn-line">Gateways in the docs</Link>
+            <Link to="/docs/wiring/gateway/slack" className="btn-line">The Slack adapter</Link>
           </Close>
         </div>
       </CodeFlipProvider>

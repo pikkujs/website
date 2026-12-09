@@ -1,7 +1,7 @@
 import type { DeckItem } from '@/components/Story/Deck'
+import type { Gotcha } from '@/components/Story/GoodToKnow'
 import { inGroups } from '@/components/Story/Timeline'
 
-const TOOLS = { to: '/docs/wiring/mcp', label: 'Read more about MCP' }
 const SESSIONS = { to: '/docs/core-features/user-sessions', label: 'Read more about auth and sessions' }
 const PERMISSIONS = { to: '/docs/core-features/permission-guards', label: 'Read more about permissions' }
 const MIDDLEWARE = { to: '/docs/core-features/middleware', label: 'Read more about middleware' }
@@ -12,7 +12,7 @@ const ERRORS = { to: '/docs/core-features/errors', label: 'Read more about error
  * (pikku-mcp-fetch-server.ts, mcp-auth.ts), then @pikku/core wirings/mcp/mcp-runner.ts and the function runner.
  */
 export const STORY: DeckItem[] = [
-  { name: 'The menu', gist: 'Built when you run pikku', title: 'The client reads the menu', text: 'When you build, Pikku finds every tool, resource and prompt and writes them into an MCP manifest. A client that connects to /mcp asks for the lists and gets names, descriptions and input schemas from it. A tool with no description is flagged at build time, because the description is what the model chooses by.', snippet: 'mcpSingleTool', more: TOOLS },
+  { name: 'The menu', gist: 'Built when you run pikku', title: 'The client reads the menu', text: 'When you build, Pikku finds every tool, resource and prompt and writes them into an MCP manifest. A client that connects to /mcp asks for the lists and gets names, descriptions and input schemas from it. A tool with no description is flagged at build time, because the description is what the model chooses by.', snippet: 'mcpSingleTool' },
   { name: 'At the door', gist: 'No credentials, no entry', title: 'A call that needs a sign-in is challenged', text: 'Before anything runs, the server looks at which tool the request names. If that tool needs a session and the request carries no Authorization header or cookie, the answer is a 401 that points the client at the OAuth discovery document, so it knows where to sign in. Open tools are answered as usual, so one endpoint can serve both.', more: SESSIONS, snippet: 'ft-mcp-server', focus: ['mcpAuth', 'authorizationServers'] },
   { name: 'Find the tool', gist: 'Only this endpoint’s tools', title: 'The name is looked up', text: 'The name the client sent is matched back to the registered tool. It has to be on this endpoint’s own list: a tool that belongs to another MCP endpoint in the same project is refused as not found, even though it exists.', snippet: 'wa-mcp-tool-config' },
   { name: 'Who is calling', gist: 'A fresh server per request', title: 'The caller comes with the call', text: 'Each HTTP request gets its own server, built around that request. Your auth middleware reads the caller from it exactly as it would for a route, so the tool knows who is asking. Over stdio there is no request, and the call is anonymous.', more: SESSIONS, snippet: 'pa-sign-in' },
@@ -32,8 +32,8 @@ const SERVER = 'the server'
 
 /** mcp.types.ts (CoreMCPTool, CoreMCPResource, CoreMCPPrompt, PikkuMCP), functions.types.ts (mcp), wire-addon.ts (mcp), mcp-auth.ts. */
 export const PROPERTIES: DeckItem[] = [
-  { group: TOOL, name: 'pikkuMCPToolFunc', title: 'A function made to be a tool', text: 'Becomes a tool on its own, with no wiring call. It returns MCP content parts directly, so you decide what the model reads.', snippet: 'mcpSingleTool', more: TOOLS },
-  { group: TOOL, name: 'mcp: true', title: 'Offer a function you already have', text: 'Any function with mcp: true is listed as a tool too, and its return value is sent as JSON text.', snippet: 'wa-mcp-expose-true', more: TOOLS },
+  { group: TOOL, name: 'pikkuMCPToolFunc', title: 'A function made to be a tool', text: 'Becomes a tool on its own, with no wiring call. It returns MCP content parts directly, so you decide what the model reads.', snippet: 'mcpSingleTool' },
+  { group: TOOL, name: 'mcp: true', title: 'Offer a function you already have', text: 'Any function with mcp: true is listed as a tool too, and its return value is sent as JSON text.', snippet: 'wa-mcp-expose-true' },
   { group: TOOL, name: 'name', title: 'What the model calls it', text: 'Defaults to the export name. It is the tool’s identity, so renaming it breaks clients that already know it. Names with characters MCP does not allow are rewritten on the wire.', snippet: 'wa-mcp-tool-config' },
   { group: TOOL, name: 'description', title: 'Why the model should pick it', text: 'What the tool does and when to use it. The build warns about a tool without one. title and summary give it a readable name and a one-line version.', snippet: 'wa-mcp-tool-config' },
   { group: TOOL, name: 'wireAddon mcp', title: 'Tools from an addon', text: 'true offers whatever the addon itself marks as tools; a list offers just those functions.', snippet: 'wa-mcp-addon-list', more: { to: '/docs/addon/consuming', label: 'Read more about addons' } },
@@ -49,6 +49,8 @@ export const PROPERTIES: DeckItem[] = [
   { group: AROUND, name: 'addError', title: 'Choose the error code', text: 'Register an error class with an mcpCode, and that is the code a client gets when it is thrown.', snippet: 'wa-mcp-error', more: ERRORS },
   { group: AROUND, name: 'rateLimit', title: 'Its own limit', text: 'Set on the function, it replaces the global limit for MCP and HTTP calls to it. false exempts it.', snippet: 'co-rate-limit-func', focus: ['rateLimit'] },
   { group: SERVER, name: 'path', title: 'Where it is mounted', text: '/mcp unless you say otherwise. The OAuth discovery document is answered beside it.', snippet: 'ft-mcp-server', focus: ['mcpPath'] },
+  { group: SERVER, name: 'PikkuMCPServer', title: 'Over stdio, for a client that starts it', text: 'For a client that runs your server as a process and talks to it over stdin and stdout. Build the server from the generated mcp.gen.json, init it, and connect stdio. connectHTTP serves the same endpoints on a port you choose.', snippet: 'mcp-stdio', focus: ['new PikkuMCPServer', 'connectStdio'] },
+  { group: SERVER, name: 'mcpServers', title: 'Tell the client how to start it', text: 'The command, its arguments and the folder to run it in, in the client’s own config file.', snippet: 'mcp-client' },
   { group: SERVER, name: 'authorizationServers', title: 'Who signs clients in', text: 'The authorization servers named in the discovery document. By default, the origin the client reached, which suits an app that signs its own users in.', more: SESSIONS, snippet: 'ft-mcp-server', focus: ['authorizationServers'] },
 ]
 
@@ -61,3 +63,12 @@ export const PROPERTY_GROUPS = inGroups(PROPERTIES, [
   [AROUND, 'Around each call'],
   [SERVER, 'The server'],
 ])
+
+export const GOTCHAS: Gotcha[] = [
+  { text: 'Over stdio there is no HTTP request, so calls are anonymous. A tool that needs a signed-in user can only be used over HTTP.' },
+  { text: 'Over stdio, stdout carries the protocol. A logger that writes to it, as console.info does, corrupts the stream, so send logs to stderr.' },
+  { text: 'Only a request with no credentials at all is answered with a 401. An expired or wrong token goes through, and the refusal reaches the client as a tool error.' },
+  { text: 'Hiding a tool takes it out of the list, but a client that knows its name can still call it. Use permissions to refuse a call.' },
+  { text: 'Turning resources and prompts on and off does not change their lists; only tools are filtered.' },
+  { text: 'What is switched on is kept by the server process, so it changes the list for every client of that server.' },
+]

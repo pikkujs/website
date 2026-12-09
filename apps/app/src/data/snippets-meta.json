@@ -3065,6 +3065,69 @@
       "path": "package.json",
       "trimmed": true,
       "lang": "shell"
+    },
+    "cmd-openapi": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cfg-openapi": {
+      "path": "pikku.example.config.json",
+      "trimmed": true,
+      "lang": "json"
+    },
+    "cmd-rpc-curl": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cfg-mesh-rpc": {
+      "path": "pikku.example.config.json",
+      "trimmed": true,
+      "lang": "json"
+    },
+    "cmd-n8n-import": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-n8n-setup": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "cmd-wf-stores": {
+      "path": "package.json",
+      "trimmed": true,
+      "lang": "shell"
+    },
+    "api-gateway-inbound": {
+      "path": "node_modules/@pikku/core/dist/wirings/gateway/gateway.types.d.ts",
+      "external": true
+    },
+    "qb-bullmq": {
+      "path": "packages/functions/servers/queue-bullmq.ts",
+      "lang": "typescript"
+    },
+    "qb-pg-boss": {
+      "path": "packages/functions/servers/queue-pg-boss.ts",
+      "lang": "typescript"
+    },
+    "qb-nats": {
+      "path": "packages/functions/servers/queue-nats.ts",
+      "lang": "typescript"
+    },
+    "mcp-stdio": {
+      "path": "packages/functions/servers/mcp-stdio.ts",
+      "lang": "typescript"
+    },
+    "mcp-client": {
+      "path": "packages/functions/servers/mcp-client.json",
+      "lang": "json"
+    },
+    "ea-file-bun-server": {
+      "path": "packages/functions/servers/bun-server.ts",
+      "lang": "typescript"
     }
   }
 }

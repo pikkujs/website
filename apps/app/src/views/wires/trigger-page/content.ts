@@ -1,14 +1,14 @@
 import type { DeckItem } from '@/components/Story/Deck'
+import type { Gotcha } from '@/components/Story/GoodToKnow'
 import { inGroups } from '@/components/Story/Timeline'
 
-const DOCS = { to: '/docs/wiring/triggers', label: 'Read more about triggers' }
 const SESSIONS = { to: '/docs/core-features/user-sessions', label: 'Read more about auth and sessions' }
 
 
 
 /** A listening trigger, in the order @pikku/core runs it (trigger-runner.ts, pikku-trigger-service.ts, in-memory-trigger-service.ts). */
 export const STORY: DeckItem[] = [
-  { name: 'Wire both halves', gist: 'Two wirings that share a name', title: 'The trigger and its source are wired apart', text: 'wireTrigger names the function to run. wireTriggerSource names the code that listens. They meet only by name, so what feeds low-stock can change without touching onLowStock. A wiring whose metadata was not generated, usually because it shares a file with its function, is skipped with a warning.', more: DOCS, snippet: 'wireTrigger' },
+  { name: 'Wire both halves', gist: 'Two wirings that share a name', title: 'The trigger and its source are wired apart', text: 'wireTrigger names the function to run. wireTriggerSource names the code that listens. They meet only by name, so what feeds low-stock can change without touching onLowStock. A wiring whose metadata was not generated, usually because it shares a file with its function, is skipped with a warning.', snippet: 'wireTrigger' },
   { name: 'Service starts', gist: 'Every source with a trigger', title: 'The trigger service starts the sources', text: 'Nothing listens until a trigger service starts. The built-in one walks every source, skips any with no trigger of the same name, and sets up the rest. A source that fails to start is logged, and the others carry on.', snippet: 'api-trigger-service', focus: ['start()'] },
   { name: 'Source subscribes', gist: 'Runs once, not once per event', title: 'The source sets up its subscription', text: 'A source runs once, with the input from its wiring, such as a stock threshold. It gets singleton services only: no session and no request, because it outlives every event it will see. It subscribes to whatever it watches and hands back a teardown.', snippet: 'ft-trigger-source' },
   { name: 'Event fires', gist: 'wire.trigger.invoke(data)', title: 'Something happens, and the source fires', text: 'Each time the warehouse reports stock, the source calls invoke with the event data. It can also name the user the event belongs to, kept apart from the data so nothing in a payload can set it. An empty or non-string user is a bug in the source, so that event is dropped and logged.', more: SESSIONS, snippet: 'ft-trigger-source', focus: ['trigger.invoke'] },
@@ -49,3 +49,11 @@ export const PROPERTY_GROUPS = inGroups(PROPERTIES, [
   [WEBHOOK, 'A webhook source'],
   [RUN, 'Running it'],
 ])
+
+export const GOTCHAS: Gotcha[] = [
+  { text: 'The built-in trigger service runs in one process. Start it on a second instance and every source subscribes twice.' },
+  { text: 'A source with no trigger of the same name is skipped, and a trigger with no source never fires. Both are logged, not errors.' },
+  { text: 'A listened event that fails is logged, not retried. Use a webhook source, or put the work on a queue, when it has to happen.' },
+  { text: 'The built-in service calls functions. To start a workflow from an event, have the trigger’s function start it.' },
+  { text: 'A webhook source with events to deliver needs an incomingWebhookService to queue them. Without one the request fails.' },
+]

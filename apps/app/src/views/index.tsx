@@ -93,8 +93,8 @@ const GROUPS: Group[] = [
       { name: 'MCP', to: '/wires/mcp' },
       { name: 'RPC', to: '/wires/rpc' },
       { name: 'Chat gateways', to: '/wires/gateway' },
-      { name: 'Server-sent events', to: '/docs/wiring/http/server-sent-events' },
-      { name: 'OpenAPI spec', to: '/docs/wiring/http/openapi' },
+      { name: 'Server-sent events', to: '/wires/http' },
+      { name: 'OpenAPI spec', to: '/wires/http' },
     ],
   },
   {
@@ -105,8 +105,8 @@ const GROUPS: Group[] = [
       { title: 'CLI', text: 'A command-line program made from your functions, run on your machine or on your server as a signed-in user.', to: '/clients/cli', art: Art.CliArt },
     ],
     also: [
-      { name: 'React hooks', to: '/docs/frontend/react' },
-      { name: 'React Query hooks', to: '/docs/wiring/rpcs/react-query' },
+      { name: 'React hooks', to: '/clients/sdks' },
+      { name: 'React Query hooks', to: '/clients/sdks' },
       { name: 'Translations', to: '/clients/translations' },
       { name: 'Native apps', to: '/docs/deploy/native-apps' },
     ],
@@ -145,7 +145,7 @@ const GROUPS: Group[] = [
     also: [
       { name: 'Add to an existing app', to: '/deploy/existing-app' },
       { name: 'Standalone', to: '/deploy/standalone' },
-      { name: 'Runtimes', to: '/docs/runtimes/express-middleware' },
+      { name: 'Runtimes', to: '/deploy/existing-app' },
       { name: 'Feature flags', to: '/docs/core-features/feature-flags' },
       { name: 'Logging', to: '/core/built-in-services' },
     ],
@@ -278,7 +278,7 @@ const BACKEND: Gets[] = [
 const FRONTEND: Gets[] = [
   { title: 'A React app to start from', text: 'pikku app new adds a Vite and React app to the project, from the starter template.', to: '/clients/apps' },
   { title: 'Clients it writes for you', text: 'Typed SDKs for routes, functions, hooks and WebSocket channels. Rename a field on the server and the app stops compiling until it is fixed.', to: '/clients/sdks' },
-  { title: 'Hooks for every call', text: 'usePikkuQuery and usePikkuMutation load and change data by function name, through React Query.', to: '/docs/frontend/react' },
+  { title: 'Hooks for every call', text: 'usePikkuQuery and usePikkuMutation load and change data by function name, through React Query.', to: '/clients/sdks' },
   { title: 'Sign-in from the app', text: 'The Better Auth client, already pointed at your API.', to: '/docs/middleware/better-auth' },
   { title: 'Translations', text: 'Every string the user sees comes from a message file, and TypeScript catches a missing one.', to: '/clients/translations' },
   { title: 'A chat for your agents', text: 'A ready-made chat component that talks to the agents on your backend.', to: '/docs/frontend/ui-packages' },

@@ -229,5 +229,19 @@
   "cmd-ch-done": { "as": "terminal", "file": "package.json", "keys": ["scripts.changes:done"] },
   "cmd-kn-validate": { "as": "terminal", "file": "package.json", "keys": ["scripts.knowledge:validate"] },
   "cmd-kn-index": { "as": "terminal", "file": "package.json", "keys": ["scripts.knowledge:index"] },
-  "cmd-kn-gaps": { "as": "terminal", "file": "package.json", "keys": ["scripts.knowledge:gaps"] }
+  "cmd-kn-gaps": { "as": "terminal", "file": "package.json", "keys": ["scripts.knowledge:gaps"] },
+  "cmd-openapi": { "as": "terminal", "file": "package.json", "keys": ["scripts.openapi"] },
+  "cfg-openapi": { "file": "pikku.example.config.json", "keys": ["openAPI"] },
+  "cmd-rpc-curl": { "as": "terminal", "file": "package.json", "keys": ["scripts.rpc:curl"] },
+  "cfg-mesh-rpc": { "file": "pikku.example.config.json", "keys": ["scaffold.meshRpc"] },
+  "cmd-n8n-import": { "as": "terminal", "file": "package.json", "keys": ["scripts.n8n:import"] },
+  "cmd-n8n-setup": { "as": "terminal", "file": "package.json", "keys": ["scripts.n8n:setup"] },
+  "cmd-wf-stores": { "as": "terminal", "file": "package.json", "keys": ["scripts.workflows:postgres", "scripts.workflows:redis"] },
+  "api-gateway-inbound": { "as": "interface", "file": "node_modules/@pikku/core/dist/wirings/gateway/gateway.types.d.ts", "name": "GatewayInboundMessage" },
+  "qb-bullmq": { "as": "file", "file": "packages/functions/servers/queue-bullmq.ts", "lang": "typescript" },
+  "qb-pg-boss": { "as": "file", "file": "packages/functions/servers/queue-pg-boss.ts", "lang": "typescript" },
+  "qb-nats": { "as": "file", "file": "packages/functions/servers/queue-nats.ts", "lang": "typescript" },
+  "mcp-stdio": { "as": "file", "file": "packages/functions/servers/mcp-stdio.ts", "lang": "typescript" },
+  "mcp-client": { "as": "file", "file": "packages/functions/servers/mcp-client.json", "lang": "json" },
+  "ea-file-bun-server": { "as": "file", "file": "packages/functions/servers/bun-server.ts", "lang": "typescript" }
 }

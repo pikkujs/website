@@ -4,8 +4,9 @@ import Layout from '@/components/site/Layout'
 import { Close, Hero } from '@/components/Story/Hero'
 import { HowItWorks } from '@/components/Story/Figure'
 import { Timeline } from '@/components/Story/Timeline'
+import { GoodToKnow } from '@/components/Story/GoodToKnow'
 import { CodeFlipProvider } from '@/components/Story/ScrollStory'
-import { PROPERTY_GROUPS, STORY } from './queue-page/content'
+import { GOTCHAS, PROPERTY_GROUPS, STORY } from './queue-page/content'
 import { QueueFigure } from './queue-page/Figure'
 
 /** Job tickets waiting in a lane, the next one sliding into the worker, and a loop back for another try. */
@@ -50,8 +51,7 @@ export default function QueuePage() {
             art={<LaneArt />}
             note="it gets done, just not while they wait"
           >
-            <Link to="/docs/wiring/queue" className="btn-ink">Read the docs</Link>
-            <a href="#how-it-works" className="btn-line">How it works</a>
+            <a href="#how-it-works" className="btn-ink">How it works</a>
           </Hero>
           <HowItWorks
             title="Hand off the slow part, and carry on."
@@ -75,8 +75,9 @@ export default function QueuePage() {
             note="each backend applies what it can"
             items={PROPERTY_GROUPS}
           />
+          <GoodToKnow items={GOTCHAS} />
           <Close mascot={false} title="The slow work is out of the way.">
-            <Link to="/docs/wiring/queue" className="btn-line">Queues in the docs</Link>
+            <Link to="/wires/cron" className="btn-line">Scheduled tasks</Link>
           </Close>
         </div>
       </CodeFlipProvider>

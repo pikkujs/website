@@ -47,8 +47,7 @@ export default function ExistingAppPage() {
             art={<DrawerArt />}
             note="Express, Fastify, Bun, Next.js, TanStack Start"
           >
-            <Link to="/docs/runtimes/express-middleware" className="btn-ink">Read the docs</Link>
-            <a href="#how-it-works" className="btn-line">How it works</a>
+            <a href="#how-it-works" className="btn-ink">How it works</a>
           </Hero>
           <JumpBar label="Sections of this page" items={JUMPS} />
           <HowItWorks

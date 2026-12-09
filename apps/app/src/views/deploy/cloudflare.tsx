@@ -57,8 +57,7 @@ export default function CloudflareDeployPage() {
             art={<CloudflareHeroArt />}
             note="one command, then it is live"
           >
-            <Link to="/docs/runtimes/cloudflare-functions" className="btn-ink">Read the docs</Link>
-            <a href="#how-it-works" className="btn-line">How it works</a>
+            <a href="#how-it-works" className="btn-ink">How it works</a>
           </Hero>
           <HowItWorks
             title="Each Worker carries only what it uses."
@@ -83,7 +82,7 @@ export default function CloudflareDeployPage() {
             items={PROPERTY_GROUPS}
           />
           <Close mascot={false} title="Your API is at the edge. Your code did not move.">
-            <Link to="/docs/runtimes/cloudflare-functions" className="btn-line">Cloudflare in the docs</Link>
+            <Link to="/deploy/serverless" className="btn-line">AWS Lambda</Link>
           </Close>
         </div>
       </CodeFlipProvider>

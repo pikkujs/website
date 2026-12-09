@@ -1,7 +1,7 @@
 import type { DeckItem } from '@/components/Story/Deck'
+import type { Gotcha } from '@/components/Story/GoodToKnow'
 import { inGroups } from '@/components/Story/Timeline'
 
-const REMOTE = { to: '/docs/wiring/cli/remote-cli', label: 'Read more about the remote CLI' }
 const SESSIONS = { to: '/docs/core-features/user-sessions', label: 'Read more about auth and sessions' }
 const PERMISSIONS = { to: '/docs/core-features/permission-guards', label: 'Read more about permissions' }
 const MIDDLEWARE = { to: '/docs/core-features/middleware', label: 'Read more about middleware' }
@@ -24,10 +24,10 @@ export const STORY: DeckItem[] = [
 /** A remote run, in the order the generated client and channel handle it (serialize-channel-cli-client.js,
     serialize-channel-cli.js, cli-raw-client-runner.js and cli-raw-channel-runner.js in @pikku/cli 0.12.221 and @pikku/core 0.12.166). */
 export const REMOTE_STORY: DeckItem[] = [
-  { name: 'Declare it', gist: 'A channel entrypoint', title: 'Ask for a remote program as well', text: 'Give the program an entry with type channel. pikku all then writes two files: a WebSocket channel for your server, named shop-cli at /cli/shop, and a small client program for the people who will type the commands.', snippet: 'cfg-cli-entrypoints', focus: ['"type": "channel"', 'wirePath', '"path"'], more: REMOTE },
+  { name: 'Declare it', gist: 'A channel entrypoint', title: 'Ask for a remote program as well', text: 'Give the program an entry with type channel. pikku all then writes two files: a WebSocket channel for your server, named shop-cli at /cli/shop, and a small client program for the people who will type the commands.', snippet: 'cfg-cli-entrypoints', focus: ['"type": "channel"', 'wirePath', '"path"'] },
   { name: 'Sign in', gist: 'pikku login, once', title: 'A person signs in once', text: 'pikku login runs Better Auth’s device authorization flow against your server: it prints a code, you approve it in a browser, and the token is saved in ~/.pikku/session.json. Your server needs Better Auth’s device authorization plugin for this; the shop template does not turn it on.', snippet: 'cmd-cli-login', more: SESSIONS },
   { name: 'Or a key', gist: 'PIKKU_API_KEY', title: 'A script brings a key instead', text: 'Set PIKKU_API_KEY and the client sends it as an x-api-key header, ahead of any saved login. Your server maps it to a session the way it does for an HTTP call.', snippet: 'cmd-cli-remote-key' },
-  { name: 'Connect', gist: 'One socket, credentials once', title: 'The client opens one WebSocket', text: 'It connects to PIKKU_WS_URL with the credentials as headers. They are read once, when the socket opens, and every command on it runs as that session. With auth left on, a connection without a session gets “Authentication required” and the client exits with 1.', snippet: 'cmd-cli-remote', more: REMOTE },
+  { name: 'Connect', gist: 'One socket, credentials once', title: 'The client opens one WebSocket', text: 'It connects to PIKKU_WS_URL with the credentials as headers. They are read once, when the socket opens, and every command on it runs as that session. With auth left on, a connection without a session gets “Authentication required” and the client exits with 1.', snippet: 'cmd-cli-remote' },
   { name: 'Send the words', gist: 'Parsed on the server', title: 'What you typed goes to the server untouched', text: 'The client does not know your commands. It sends the arguments as they are, and the server parses them, writes the help and picks the command, so a client built last month still runs the commands you added today, printing them as JSON until it is rebuilt with their renderers.' },
   { name: 'Run as you', gist: 'Session, scopes, permissions', title: 'The function runs on the server, as you', text: 'The command’s function gets the server’s services and the session from the connection. Its scopes, permissions and middleware are checked exactly as they would be for an HTTP call.', snippet: 'ft-cli-command', focus: ['auth: true', 'permissions:'], main: true, more: PERMISSIONS },
   { name: 'Progress', gist: 'Streamed as it works', title: 'Progress arrives while it works', text: 'Each channel.send from the function is sent on as it happens, and the client prints it with the command’s renderer.', snippet: 'wb-cli-progress' },
@@ -35,7 +35,7 @@ export const REMOTE_STORY: DeckItem[] = [
   { name: 'Ask back', gist: 'Only what the client offers', title: 'The server can ask your machine for something', text: 'A command can call channel.remote to run a function on the machine it was typed on, such as reading the git commit. The client refuses any name it did not offer. The generated client offers none; write your own client to offer some.', snippet: 'cli-remote-ask' },
   { name: 'Agree to it', gist: 'Asked, or not', title: 'You choose what runs without asking', text: 'A capability marked needsApproval: false runs straight away; a bare function asks yes, no or always each time. Without a terminal, or with --auto-approve, anything that needs asking is refused.', snippet: 'cli-remote-client', focus: ['capabilities:', ['gitSha:', 'readFile']] },
   { name: 'Errors', gist: 'A message and an exit code', title: 'Failures end the run with 1', text: 'The exit code comes from the server’s last message. A failed command prints its error; in production the server sends only “Command failed” and keeps the detail in its own log. A socket that closes before the command finishes exits with 1.' },
-  { name: 'Ship it', gist: 'One file to hand out', title: 'Hand the client out as one file', text: 'The client is one TypeScript file that imports only your renderers, @pikku/core and @pikku/websocket, and ws when it runs on Node. Pikku does not package it; Bun compiles it into a single executable you can give to your team.', snippet: 'cmd-cli-remote-build', more: REMOTE },
+  { name: 'Ship it', gist: 'One file to hand out', title: 'Hand the client out as one file', text: 'The client is one TypeScript file that imports only your renderers, @pikku/core and @pikku/websocket, and ws when it runs on Node. Pikku does not package it; Bun compiles it into a single executable you can give to your team.', snippet: 'cmd-cli-remote-build' },
 ]
 
 const PROGRAM = 'the program'
@@ -67,8 +67,8 @@ export const PROPERTIES: DeckItem[] = [
   { group: OPTION, name: 'choices', title: 'A fixed set of values', text: 'Anything else is an error, and the allowed values are listed in the help.', snippet: 'ft-cli-options', focus: ['choices:'] },
   { group: OPTION, name: 'type', title: 'Rarely needed', text: 'string, number, boolean or string[]. Normally read from the function’s input schema, so set it only for a flag no function input describes.', snippet: 'ft-cli-options', focus: ['type:'] },
   { group: RUN, name: 'local', title: 'Run it in-process', text: 'A path in cli.entrypoints generates a script that builds your services, runs the function on your machine and exits. It suits admin scripts and dev tools.', snippet: 'cfg-cli-entrypoints' },
-  { group: REMOTE_RUN, name: 'type: channel', title: 'Run it on the server', text: 'An entry with type channel in cli.entrypoints. wirePath is where the server’s channel is written, inside your source so the server picks it up, and path is the client program.', more: REMOTE, snippet: 'cfg-cli-entrypoints', focus: ['"type": "channel"', 'wirePath', '"path"'] },
-  { group: REMOTE_RUN, name: 'name / route', title: 'Where the channel answers', text: 'shop-cli at /cli/shop unless you name them. The client connects to PIKKU_WS_URL, or to ws://localhost:4002 and the route.', more: REMOTE, snippet: 'cmd-cli-remote' },
+  { group: REMOTE_RUN, name: 'type: channel', title: 'Run it on the server', text: 'An entry with type channel in cli.entrypoints. wirePath is where the server’s channel is written, inside your source so the server picks it up, and path is the client program.', snippet: 'cfg-cli-entrypoints', focus: ['"type": "channel"', 'wirePath', '"path"'] },
+  { group: REMOTE_RUN, name: 'name / route', title: 'Where the channel answers', text: 'shop-cli at /cli/shop unless you name them. The client connects to PIKKU_WS_URL, or to ws://localhost:4002 and the route.', snippet: 'cmd-cli-remote' },
   { group: REMOTE_RUN, name: 'auth', title: 'Open the channel to anyone', text: 'Set on wireCLI. Left as it is, the channel needs a session and refuses a connection without one; auth: false lets anyone connect. Each command’s own function still checks its permissions.', more: SESSIONS, snippet: 'ft-cli-program', focus: ['auth: true'] },
   { group: REMOTE_RUN, name: 'PIKKU_API_KEY', title: 'A key for scripts and CI', text: 'Sent as an x-api-key header when the socket opens, and used before any saved login.', snippet: 'cmd-cli-remote-key' },
   { group: REMOTE_RUN, name: 'pikku login', title: 'A login for people', text: 'Runs Better Auth’s device authorization flow against the server and saves the token in ~/.pikku/session.json, which the client sends as a bearer token.', snippet: 'cmd-cli-login' },
@@ -84,3 +84,8 @@ export const PROPERTY_GROUPS = inGroups(PROPERTIES, [
   [RUN, 'Where it runs'],
   [REMOTE_RUN, 'Running it remotely'],
 ])
+
+export const GOTCHAS: Gotcha[] = [
+  { text: 'pikku dev and pikku serve serve the remote channel only when @pikku/ws and ws are installed in the project. Without them they log that WebSocket support is off and the client cannot connect.' },
+  { text: 'On a server you start yourself, attach the channel with pikkuWebsocketHandler from @pikku/ws, on your Node HTTP server and a ws WebSocketServer made with noServer: true. Import the generated bootstrap once so the wirings are registered.' },
+]

@@ -18,10 +18,10 @@ export const GROUPS: GroupSpec[] = [
     blurb: 'The pieces you write: functions, the wires that expose them, and what guards them.',
     rows: [
       { url: '/docs/core-features/wires', icon: 'l:Layers', hue: 'clay', title: 'Core features', description: 'Functions, services, middleware, sessions and errors' },
-      { url: '/docs/wiring/queue', icon: 'w:rpc', hue: 'moss', title: 'Wiring', description: 'HTTP, WebSockets, queues, cron, CLI, MCP, agents and more' },
+      { url: '/features', icon: 'w:rpc', hue: 'moss', title: 'Wiring', description: 'HTTP, WebSockets, queues, cron, CLI, MCP, agents and more' },
       { url: '/docs/middleware/better-auth', icon: 'l:ShieldCheck', hue: 'slate', title: 'Middleware', description: 'Authentication middleware and the built-ins in @pikku/core' },
       { url: '/docs/addon/creating', icon: 'l:Package', hue: 'ochre', title: 'Addons', description: 'Create, install and ship packages of functions' },
-      { url: '/docs/frontend/react', icon: 'l:AppWindow', hue: 'rose', title: 'Frontend', description: 'React hooks, UI packages and internationalization' },
+      { url: '/clients/sdks', icon: 'l:AppWindow', hue: 'rose', title: 'Frontend', description: 'React hooks, UI packages and internationalization' },
     ],
   },
   {
@@ -30,7 +30,7 @@ export const GROUPS: GroupSpec[] = [
     blurb: 'Where it lives: deploy targets, runtimes and storage backends.',
     rows: [
       { url: '/docs/deploy', icon: 'l:Rocket', hue: 'clay' },
-      { url: '/docs/runtimes/express-middleware', icon: 'l:Server', hue: 'moss', title: 'Runtimes', description: 'Node, Bun, serverless platforms, web frameworks and queue backends' },
+      { url: '/deploy/existing-app', icon: 'l:Server', hue: 'moss', title: 'Runtimes', description: 'Node, Bun, serverless platforms, web frameworks and queue backends' },
       { url: '/docs/storage', icon: 'l:Database', hue: 'slate', title: 'Storage' },
     ],
   },
@@ -60,14 +60,14 @@ export const GROUPS: GroupSpec[] = [
 
 /** Task rows: the question a developer actually has, and the one page that answers it. */
 export const QUESTIONS: (RowSpec & { q: string })[] = [
-  { q: 'How do I run a cron job?', url: '/docs/wiring/scheduled-tasks', icon: 'w:cron', hue: 'ochre' },
-  { q: 'How do I process work in the background?', url: '/docs/wiring/queue', icon: 'w:queue', hue: 'moss' },
-  { q: 'How do I stream updates to the browser?', url: '/docs/wiring/http/server-sent-events', icon: 'w:sse', hue: 'slate' },
+  { q: 'How do I run a cron job?', url: '/wires/cron', title: 'Scheduled tasks', description: 'Run a function on a schedule, in your process or on the platform', icon: 'w:cron', hue: 'ochre' },
+  { q: 'How do I process work in the background?', url: '/wires/queue', title: 'Queues', description: 'Hand slow work to a background worker, on BullMQ, pg-boss, NATS or SQS', icon: 'w:queue', hue: 'moss' },
+  { q: 'How do I stream updates to the browser?', url: '/wires/http', title: 'Server-sent events', description: 'Stream messages to the browser from a GET route', icon: 'w:sse', hue: 'slate' },
   { q: 'How do I authenticate requests?', url: '/docs/middleware/better-auth', icon: 'l:KeyRound', hue: 'clay' },
   { q: 'How do I keep secrets out of my code?', url: '/docs/core-features/secrets', icon: 'l:Lock', hue: 'rose' },
-  { q: 'How do I give AI agents access to my functions?', url: '/docs/wiring/mcp', icon: 'w:mcp', hue: 'moss' },
-  { q: 'How do I build a multi-step, durable workflow?', url: '/docs/wiring/workflows', icon: 'w:workflow', hue: 'slate' },
-  { q: 'How do I generate an OpenAPI spec?', url: '/docs/wiring/http/openapi', icon: 'l:FileJson', hue: 'ochre' },
+  { q: 'How do I give AI agents access to my functions?', url: '/wires/mcp', title: 'MCP', description: 'Offer functions to AI clients as tools, resources and prompts', icon: 'w:mcp', hue: 'moss' },
+  { q: 'How do I build a multi-step, durable workflow?', url: '/wires/workflow', title: 'Workflows', description: 'Multi-step runs that pick up where they stopped after a crash', icon: 'w:workflow', hue: 'slate' },
+  { q: 'How do I generate an OpenAPI spec?', url: '/wires/http', title: 'OpenAPI', description: 'Write an OpenAPI file from your HTTP routes', icon: 'l:FileJson', hue: 'ochre' },
   { q: 'How do I test a function?', url: '/core/testing', title: 'Tests', description: 'Scenarios over the API or a browser, and direct calls in a unit test', icon: 'l:FlaskConical', hue: 'clay' },
   { q: 'How do I change a function without breaking clients?', url: '/docs/core-features/versioning', icon: 'l:GitCompare', hue: 'rose' },
   { q: 'What does this PKU error mean?', url: '/docs/pikku-cli/errors', icon: 'l:TriangleAlert', hue: 'rose' },

@@ -1,24 +1,24 @@
 import type { DeckItem } from '@/components/Story/Deck'
+import type { Gotcha } from '@/components/Story/GoodToKnow'
 import { inGroups } from '@/components/Story/Timeline'
 
 const SESSIONS = { to: '/docs/core-features/user-sessions', label: 'Read more about auth and sessions' }
 const SCOPES = { to: '/docs/core-features/permission-guards', label: 'Read more about scopes and roles' }
-const STEPS = { to: '/docs/wiring/workflows/steps', label: 'Read more about steps' }
-const CONFIG = { to: '/docs/wiring/workflows/configuration', label: 'Read more about storage and queues' }
+const CONFIG = { to: '/docs/wiring/workflows/deployment', label: 'Read more about stores and workers' }
 const DEPLOY = { to: '/docs/wiring/workflows/deployment', label: 'Read more about running workers' }
 const GRAPH = { to: '/docs/wiring/workflows/graph-workflows', label: 'Read more about graph workflows' }
 
 /** One workflow run, in the order @pikku/core does it (wirings/workflow/pikku-workflow-service.ts and friends). */
 export const RUN: DeckItem[] = [
-  { name: 'Declare', gist: 'A function made of steps', title: 'A workflow is a function', text: 'Write it with pikkuWorkflowFunc and await one step after another, as checkout does with its four. The CLI finds it and registers it, so there is no wiring call.', snippet: 'checkoutWorkflow', anchor: 'basics', more: { to: '/docs/wiring/workflows', label: 'Read the workflow guide' } },
+  { name: 'Declare', gist: 'A function made of steps', title: 'A workflow is a function', text: 'Write it with pikkuWorkflowFunc and await one step after another, as checkout does with its four. The CLI finds it and registers it, so there is no wiring call.', snippet: 'checkoutWorkflow', anchor: 'basics' },
   { name: 'Start', gist: 'You get a run id back', title: 'Starting it gives you a run id', text: 'Start it from any function and you get back a run id. In the shop, a signed-in POST to /checkout does exactly that. The workflow’s own auth, scopes and permissions are checked when it starts, and the user who started it becomes the run’s owner.', snippet: 'workflowHTTPWiring', more: SESSIONS },
   { name: 'Record', gist: 'Written down before it runs', title: 'The run is stored before anything happens', text: 'A run is created in your workflow store with its input and status. With no queue service, it goes start to finish in the calling process. With one, an orchestrator job picks it up.', snippet: 'api-workflow', focus: ['startWorkflow'] },
-  { name: 'Steps', gist: 'Each step is one of your functions', title: 'Steps are your functions', text: 'workflow.do names a step and the function that performs it: Validate basket runs validateBasket, an ordinary function. The step runs as the user who started the run, so a function that needs a session still works. Naming another workflow starts a child run.', snippet: 'workflowSteps', more: STEPS },
+  { name: 'Steps', gist: 'Each step is one of your functions', title: 'Steps are your functions', text: 'workflow.do names a step and the function that performs it: Validate basket runs validateBasket, an ordinary function. The step runs as the user who started the run, so a function that needs a session still works. Naming another workflow starts a child run.', snippet: 'workflowSteps' },
   { name: 'Inline steps', gist: 'Or a few lines of your own', title: 'Or a closure, stored all the same', text: 'Pass a function instead of a name for small steps such as a call to an outside API. Its result is stored like any other step.', snippet: 'wa-wf-inline-step-example' },
   { name: 'Replay', gist: 'Done steps are never redone', title: 'Finished steps are not run again', text: 'Each result is stored under the step’s name. When a run picks up again, the body replays from the top and finished steps hand back their stored result. Keep step names stable and in order.', snippet: 'wa-wf-replay', main: true },
   { name: 'Retries', gist: 'Five retries unless you say otherwise', title: 'Failed steps are retried', text: 'A failed step is retried 5 times by default. Set retries and retryDelay on the step to change that. Every attempt shares one invocation id, which you can use to avoid doing the work twice.', snippet: 'wa-wf-rpc-step-example' },
   { name: 'Queued steps', gist: 'Opt in, per function', title: 'Heavy steps get their own worker', text: 'Steps run inside the orchestrator unless their function sets workflowQueued. Then the step goes onto a queue of its own. Without a queue service, that step throws rather than quietly running inline.', snippet: 'co-workflow-queued', focus: ['workflowQueued'] },
-  { name: 'Sleep', gist: 'Wait minutes or days', title: 'It can wait', text: 'workflow.sleep pauses the run for a duration such as 5min or 2days. With a queue and a scheduler service, the run is parked and woken later, so it survives a restart. In an inline run it waits in the process.', snippet: 'workflowBranching' },
+  { name: 'Sleep', gist: 'Wait minutes or days', title: 'It can wait', text: 'workflow.sleep pauses the run for a duration written as a string, such as 5s, 10min, 1hour, 2days or 1week: whole numbers and no spaces. With a queue and a scheduler service, the run is parked and woken later, so it survives a restart. In an inline run it waits in the process.', snippet: 'workflowBranching' },
   { name: 'Approval', gist: 'A person answers', title: 'It can wait for a person', text: 'workflow.approval stops the run until someone records a decision. You choose who may answer: anyone, the owner, or anyone but the owner, optionally with a scope. With an expiry, the gate returns expired instead of waiting for ever.', more: SCOPES, snippet: 'ft-wf-approval', focus: ['workflow.approval', 'expiry'] },
   { name: 'Undo', gist: 'Failure rolls back in reverse', title: 'On failure, it undoes what it did', text: 'Give a function a compensate and a failed run unwinds. Each undo runs in reverse order as a stored step of its own, so a refund never fires twice. A milestone marks where the unwind stops.', snippet: 'co-workflow-compensate', focus: ['compensate:'] },
   { name: 'Cancel', gist: 'Stop on purpose', title: 'It can stop itself', text: 'Throw a WorkflowCancelledException from the body, or cancel the run from outside, and it ends as cancelled.', snippet: 'wa-wf-cancellation' },
@@ -51,6 +51,8 @@ export const PROPERTIES: DeckItem[] = [
   { group: NODE, name: 'next / input', title: 'Edges and data', text: 'next names the following node, several nodes, or branches. input builds a node’s input from earlier outputs.', snippet: 'wa-graph-basic' },
   { group: NODE, name: 'forEach / mode', title: 'Once per item', text: 'Runs a node once for each element of an earlier array, in parallel or one after another.', snippet: 'ft-wf-foreach', focus: ['forEach:', 'mode:'] },
   { group: RUNS, name: 'workflowService', title: 'Where runs are stored', text: 'Postgres, MySQL or SQLite through Kysely, Redis, MongoDB, or a Cloudflare Durable Object. The in-memory store suits tests and loses runs on restart.', more: CONFIG, snippet: 'api-workflow' },
+  { group: RUNS, name: 'bun add', title: 'The packages for a store', text: '@pikku/kysely-postgres with @pikku/queue-pg-boss for Postgres, or @pikku/redis with @pikku/queue-bullmq for Redis. Each persistent store takes the lease service, so create it first and register the same instance as leaseService.', snippet: 'cmd-wf-stores', more: CONFIG },
+  { group: RUNS, name: 'getRun · getRunHistory', title: 'Read a run from your own code', text: 'getRun returns the run and its status, and getRunHistory every attempt of every step, in order. To wait for the end, poll getRun until the status is completed, failed, cancelled, compensated or compensation_failed.', snippet: 'wa-wf-poll' },
   { group: RUNS, name: 'leaseService', title: 'One driver per run', text: 'Makes sure only one process drives a run at a time.', snippet: 'api-lease' },
   { group: RUNS, name: 'queueService', title: 'Turn on queued runs', text: 'With a queue such as BullMQ, pg-boss or NATS in your services, runs are driven by orchestrator jobs. Without one, they run inline in the caller.', more: DEPLOY, snippet: 'api-queue', focus: ['add<'] },
   { group: RUNS, name: 'queueStrategy', title: 'One queue per workflow, or shared', text: 'One queue per workflow by default, so a slow workflow cannot block the others. Shared groups put them on shared queues with a concurrency cap.', snippet: 'ft-wf-store', focus: ['queueStrategy', 'queueConcurrency'] },
@@ -66,3 +68,13 @@ export const PROPERTY_GROUPS = inGroups(PROPERTIES, [
   [NODE, 'Graph nodes'],
   [RUNS, 'Where it runs'],
 ])
+
+export const GOTCHAS: Gotcha[] = [
+  { text: 'The in-memory workflow store runs everything in one process and loses its runs on a restart. Use it for tests and single-process tools.' },
+  { text: 'A sleep only survives a restart when you have a queue service and a scheduler service. Otherwise it waits inside the process.' },
+  { text: 'A step whose function sets workflowQueued throws if there is no queue service.' },
+  { text: 'workflowRetries and workflowTimeout on a function are not read by the workflow engine. Set retries on the step.' },
+  { text: 'Renaming or inserting steps while runs are in flight breaks their replay. Add new steps after the ones that already ran.' },
+  { text: 'Each workflow gets its own orchestrator queue by default, named wf-orchestrator- and the workflow’s name in kebab case. When a dedicated queue was not generated for it, it falls back to the shared pikku-workflow-orchestrator.' },
+  { text: 'A run’s status is running, suspended, completed, failed, cancelled, compensating, compensated or compensation_failed. A step’s is pending, running, scheduled, succeeded, failed or suspended. A check for only a few of them will miss some.' },
+]

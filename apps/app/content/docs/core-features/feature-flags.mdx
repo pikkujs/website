@@ -116,7 +116,7 @@ It returns one boolean per declared flag, resolved for the calling session:
 
 The booleans are the collapsed `show` value, not the two halves. Sending `available` and `capable` separately would tell every visitor which features exist but are dark. The endpoint is unauthenticated because a signed-out visitor still renders a page, and a flag they can't hold just resolves `false`. The session is always the server's, so nobody can ask what someone else would see.
 
-With React, build a client with `createFeatureFlags` and read it through the hooks in [`@pikku/react`](/docs/frontend/react):
+With React, build a client with `createFeatureFlags` and read it through the hooks in [`@pikku/react`](/clients/sdks):
 
 ```tsx @snippet co-react-feature-flags
 ```

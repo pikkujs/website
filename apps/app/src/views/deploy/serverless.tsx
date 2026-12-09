@@ -55,8 +55,7 @@ export default function ServerlessDeployPage() {
             art={<ServerlessHeroArt />}
             note="you read it before it ships"
           >
-            <Link to="/docs/runtimes/aws-lambda" className="btn-ink">Read the docs</Link>
-            <a href="#how-it-works" className="btn-line">How it works</a>
+            <a href="#how-it-works" className="btn-ink">How it works</a>
           </Hero>
           <HowItWorks
             title="Your wirings become a serverless.yml."
@@ -81,7 +80,7 @@ export default function ServerlessDeployPage() {
             items={PROPERTY_GROUPS}
           />
           <Close mascot={false} title="You read the file before it ships.">
-            <Link to="/docs/runtimes/aws-lambda" className="btn-line">AWS Lambda in the docs</Link>
+            <Link to="/deploy/cloudflare" className="btn-line">Cloudflare Workers</Link>
           </Close>
         </div>
       </CodeFlipProvider>

@@ -4,8 +4,9 @@ import Layout from '@/components/site/Layout'
 import { Close, Hero } from '@/components/Story/Hero'
 import { HowItWorks } from '@/components/Story/Figure'
 import { Timeline } from '@/components/Story/Timeline'
+import { GoodToKnow } from '@/components/Story/GoodToKnow'
 import { CodeFlipProvider } from '@/components/Story/ScrollStory'
-import { PROPERTY_GROUPS, STORY } from './cron-page/content'
+import { GOTCHAS, PROPERTY_GROUPS, STORY } from './cron-page/content'
 import { CronFigure } from './cron-page/Figure'
 
 /** A wall clock at six, a calendar card with the cron line, and the call it makes. */
@@ -56,8 +57,7 @@ export default function CronPage() {
             art={<ClockArt />}
             note="five fields and a name"
           >
-            <Link to="/docs/wiring/scheduled-tasks" className="btn-ink">Read the docs</Link>
-            <a href="#how-it-works" className="btn-line">How it works</a>
+            <a href="#how-it-works" className="btn-ink">How it works</a>
           </Hero>
           <HowItWorks
             title="Some work starts because it is time."
@@ -81,8 +81,9 @@ export default function CronPage() {
             note="name, schedule and func are needed"
             items={PROPERTY_GROUPS}
           />
+          <GoodToKnow items={GOTCHAS} />
           <Close mascot={false} title="Nobody has to remember to run it.">
-            <Link to="/docs/wiring/scheduled-tasks" className="btn-line">Scheduled tasks in the docs</Link>
+            <Link to="/wires/queue" className="btn-line">Queues</Link>
           </Close>
         </div>
       </CodeFlipProvider>

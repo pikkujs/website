@@ -140,7 +140,7 @@ This pattern works with any trigger source — Redis pub/sub, Telegram updates, 
 
 The Redis addon works the same way. Import `subscribe` from `@pikku/addon-redis` and wire it with `wireTriggerSource({ name: 'subscribe', func: subscribe, input: { channels: new Set(['notifications']), jsonParseBody: true } })`, after declaring `wireTrigger({ name: 'subscribe', func: onMessage })` for your own handler.
 
-See [Triggers](/docs/wiring/triggers) for more details on how triggers work, and the [`#pikku/addon` door in the SDK explorer](/api#app/addon) for every option `wireAddon` takes.
+See [Triggers](/wires/trigger) for more details on how triggers work, and the [`#pikku/addon` door in the SDK explorer](/api#app/addon) for every option `wireAddon` takes.
 
 ## Multiple Addons
 

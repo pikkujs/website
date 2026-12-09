@@ -1,10 +1,9 @@
 import type { DeckItem } from '@/components/Story/Deck'
+import type { Gotcha } from '@/components/Story/GoodToKnow'
 import { inGroups } from '@/components/Story/Timeline'
 
-const CHANNELS = { to: '/docs/wiring/channels', label: 'Read more about channels' }
-const ROUTES = { to: '/docs/wiring/channels', label: 'Read more about channels' }
 const CLIENT = { to: '/clients/sdks', label: 'The typed WebSocket client' }
-const SSE = { to: '/docs/wiring/http/server-sent-events', label: 'Read more about server-sent events' }
+const SSE = { to: '/wires/http', label: 'Read more about server-sent events' }
 const SESSIONS = { to: '/docs/core-features/user-sessions', label: 'Read more about auth and sessions' }
 const PERMISSIONS = { to: '/docs/core-features/permission-guards', label: 'Read more about permissions' }
 const MIDDLEWARE = { to: '/docs/core-features/middleware', label: 'Read more about middleware' }
@@ -15,9 +14,9 @@ const MIDDLEWARE = { to: '/docs/core-features/middleware', label: 'Read more abo
  */
 export const STORY: DeckItem[] = [
   { name: 'Upgrade', gist: 'Middleware sees the request first', title: 'The socket asks to be let in', text: 'A WebSocket starts life as an HTTP request. Before it is accepted, your app-wide * middleware and any channel upgrade middleware run against that request. That is where a cookie or a token becomes a session, the same way it does for a route.', more: SESSIONS, snippet: 'ft-ws-upgrade' },
-  { name: 'Channel', gist: 'The path picks one', title: 'The path picks a channel', text: 'The path picks one wired channel: the shop opens /orders/status. No match is a 404. The query and path parameters are checked against the channel’s input schema and kept as the connection’s opening data, readable by every function for as long as the socket stays open.', snippet: 'wb-channel-opening-data', more: ROUTES },
+  { name: 'Channel', gist: 'The path picks one', title: 'The path picks a channel', text: 'The path picks one wired channel: the shop opens /orders/status. No match is a 404. The query and path parameters are checked against the channel’s input schema and kept as the connection’s opening data, readable by every function for as long as the socket stays open.', snippet: 'wb-channel-opening-data' },
   { name: 'onConnect', gist: 'Its answer is the first message', title: 'The connect function runs once', text: 'If the channel has an onConnect function, it runs as the socket opens, and whatever it returns is sent as the first message. A throw is sent as an error message rather than dropping the socket.', snippet: 'wb-channel-lifecycle' },
-  { name: 'A message', gist: 'Routed by a key in the payload', title: 'A message is routed by one of its keys', text: 'The shop’s channel routes on type: a message with type: "subscribe" goes to one function, type: "unsubscribe" to another. The routing key is taken out before the function sees the data, and put back on the reply so the client can match it. A message no route claims goes to onMessage, if there is one.', snippet: 'channelWiring', more: CHANNELS },
+  { name: 'A message', gist: 'Routed by a key in the payload', title: 'A message is routed by one of its keys', text: 'The shop’s channel routes on type: a message with type: "subscribe" goes to one function, type: "unsubscribe" to another. The routing key is taken out before the function sees the data, and put back on the reply so the client can match it. A message no route claims goes to onMessage, if there is one.', snippet: 'channelWiring' },
   { name: 'Session', gist: 'Needed unless it says otherwise', title: 'No session, no answer', text: 'A channel needs a session unless it says auth: false, and one action can open itself up on its own. A message that needs a session and arrives without one gets an Unauthorized reply and runs nothing. An open action such as authenticate can set the session, and every later message on that socket carries it.', snippet: 'wb-channel-authenticate', more: SESSIONS },
   { name: 'Your function', gist: 'Same checks as everywhere else', title: 'Then it runs like any other call', text: 'Middleware, permissions and input validation run as they would for HTTP or a queue. The function gets the channel too, so it can send as many messages as it likes before it returns, or close the socket.', snippet: 'wb-channel-send', main: true, more: PERMISSIONS },
   { name: 'Subscribe', gist: 'The server picks the topic', title: 'Asking to listen is a function too', text: 'To follow an order, the page calls a subscribe function. It runs every check above, and if it returns, its answer is the topic, such as order:o_1, and the socket is subscribed to it. The client never names a topic and is never told it. If the function throws, nothing is subscribed and the client gets an error message.', anchor: 'subscribe', snippet: 'orderStatusChannel' },
@@ -37,12 +36,12 @@ const CLIENTS = 'on the client'
 /** wireChannel and its neighbours (channel.types.ts, channel-handler.ts, event-hub/*, client-websocket, client-fetch). */
 export const PROPERTIES: DeckItem[] = [
   { group: CHANNEL, name: 'name', title: 'Name it', text: 'Unique in the project. It is how the generated client and pikku meta refer to the channel.', snippet: 'wb-channel-lifecycle-wiring' },
-  { group: CHANNEL, name: 'route', title: 'Give it a path', text: 'The path a client opens the socket on. Path parameters and the query string become the opening data.', snippet: 'wb-channel-opening-data', more: ROUTES },
+  { group: CHANNEL, name: 'route', title: 'Give it a path', text: 'The path a client opens the socket on. Path parameters and the query string become the opening data.', snippet: 'wb-channel-opening-data' },
   { group: CHANNEL, name: 'auth', title: 'Open or closed', text: 'Defaults to true. A single action can override it with its own auth, which is how a closed channel offers an open authenticate action.', snippet: 'wb-channel-authenticate-wiring', more: SESSIONS },
   { group: CHANNEL, name: 'binary', title: 'Carry raw bytes', text: 'Lets the channel take binary frames. They go to onBinaryMessage instead of onMessage, and text frames are still read as JSON.', snippet: 'ft-ws-channel', focus: ['binary: true', 'onBinaryMessage'] },
   { group: CHANNEL, name: 'tags', title: 'Choose what goes in a build', text: 'Filters the channel in or out of a build. It has no effect at runtime.', snippet: 'ft-ws-channel', focus: ['tags:'] },
   { group: RUNS, name: 'onConnect', title: 'When a socket opens', text: 'Runs once, before any message. What it returns is sent as the first message.', snippet: 'wb-channel-lifecycle' },
-  { group: RUNS, name: 'onMessageWiring', title: 'Many actions on one socket', text: 'Routes by a field in the payload: the outer key is the field, the inner keys its values. Each action can carry its own auth and middleware.', snippet: 'channelWiring', more: CHANNELS },
+  { group: RUNS, name: 'onMessageWiring', title: 'Many actions on one socket', text: 'Routes by a field in the payload: the outer key is the field, the inner keys its values. Each action can carry its own auth and middleware.', snippet: 'channelWiring' },
   { group: RUNS, name: 'onMessage', title: 'Everything else', text: 'Takes any message no action claimed. Without it, an unrouted message is logged and dropped.', snippet: 'ft-ws-channel', focus: ['onMessage:'] },
   { group: RUNS, name: 'onDisconnect', title: 'When it closes', text: 'Runs once the socket has closed, however it closed. Nothing it returns reaches the client.', snippet: 'wb-channel-lifecycle' },
   { group: AROUND, name: 'middleware', title: 'Wrap the connection', text: 'Runs on connect, where the session is set up, not on every message.', more: MIDDLEWARE, snippet: 'ft-ws-channel', focus: ['middleware:'] },
@@ -69,3 +68,11 @@ export const PROPERTY_GROUPS = inGroups(PROPERTIES, [
   [HUB, 'The event hub'],
   [CLIENTS, 'On the client'],
 ])
+
+export const GOTCHAS: Gotcha[] = [
+  { text: 'Published events reach listeners only on a long-running server. pikku dev, pikku serve and standalone builds set the event hub up for you.' },
+  { text: 'AWS Lambda and Cloudflare hold WebSockets, and a function can answer on its own socket, but there is no event hub there, so a publish does not reach anyone. Pub/sub needs a server runtime.' },
+  { text: 'WebSocket channels do not work on Azure Functions yet: the negotiate endpoint answers 501.' },
+  { text: 'On serverless hosts a socket’s state is kept in a channel store between invocations, and onDisconnect can run more than once for one socket, so make it safe to repeat.' },
+  { text: 'Open subscriptions are checked again every minute, and idle SSE streams get a comment line every five seconds. pikku dev, pikku serve and standalone builds do not expose either setting.' },
+]

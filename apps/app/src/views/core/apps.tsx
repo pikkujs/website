@@ -82,7 +82,7 @@ export default function AppsPage() {
             mascot={false}
             title="The same backend answers a terminal too."
           >
-            <Link to="/docs/frontend/react" className="btn-line">The React docs</Link>
+            <Link to="/clients/sdks" className="btn-line">The React docs</Link>
           </Close>
         </div>
       </CodeFlipProvider>

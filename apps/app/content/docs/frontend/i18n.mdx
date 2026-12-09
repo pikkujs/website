@@ -90,7 +90,7 @@ The rules:
 `I18nString` is structurally the same brand as Paraglide's `LocalizedString`, so
 a compiled `m.key()` satisfies it with no wrapper. `I18nNode` is a drop-in for
 `ReactNode` that allows everything except a bare `string`. The
-[`@pikku/mantine`](/docs/frontend/react) components use it on their text props, so a raw
+[`@pikku/mantine`](/clients/sdks) components use it on their text props, so a raw
 string literal on a gated prop is a compile error. `asI18n` is the deliberate
 escape hatch.
 
@@ -385,6 +385,6 @@ than a copied literal.
 
 ## Next steps
 
-- **[React](/docs/frontend/react)**: provider and client hooks
+- **[React](/clients/sdks)**: provider and client hooks
 - **[Pikku CLI configuration](/docs/pikku-cli/configuration)**: `metaLocale` and the rest of the config
 - **[Email service](/docs/api/email-service)**: sending localized templates

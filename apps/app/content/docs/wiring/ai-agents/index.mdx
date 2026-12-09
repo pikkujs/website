@@ -10,7 +10,7 @@ Pikku AI Agents let you define conversational AI assistants that use your Pikku 
 
 ## What are AI Agents?
 
-An AI agent is a conversational interface backed by a large language model (LLM). When a user sends a message, the agent reasons about it, optionally calls Pikku functions as tools, and streams a response back through a [channel](/docs/wiring/channels).
+An AI agent is a conversational interface backed by a large language model (LLM). When a user sends a message, the agent reasons about it, optionally calls Pikku functions as tools, and streams a response back through a [channel](/wires/websocket).
 
 **Key features:**
 
@@ -372,7 +372,7 @@ Declare an `output` schema on the agent when downstream nodes need typed access 
 
 ## Next Steps
 
-- **[Channels](/docs/wiring/channels)**: Learn about the streaming transport used by agents
+- **[Channels](/wires/websocket)**: Learn about the streaming transport used by agents
 - **[Graph Workflows](/docs/wiring/workflows/graph-workflows)**: Run agents as workflow-graph nodes
 - **[Credentials](/core/secrets)**: Per-user credentials and OAuth2 for agent tools
 - **[Functions](/core/function)**: Understand how Pikku functions work as agent tools

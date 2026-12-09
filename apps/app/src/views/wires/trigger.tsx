@@ -4,8 +4,9 @@ import Layout from '@/components/site/Layout'
 import { Close, Hero } from '@/components/Story/Hero'
 import { HowItWorks } from '@/components/Story/Figure'
 import { Timeline } from '@/components/Story/Timeline'
+import { GoodToKnow } from '@/components/Story/GoodToKnow'
 import { CodeFlipProvider } from '@/components/Story/ScrollStory'
-import { PROPERTY_GROUPS, STORY } from './trigger-page/content'
+import { GOTCHAS, PROPERTY_GROUPS, STORY } from './trigger-page/content'
 import { TriggerFigure } from './trigger-page/Figure'
 
 /** A bell on a long pull-cord: the warehouse outside the wall tugs it. */
@@ -51,8 +52,7 @@ export default function TriggerPage() {
             art={<BellArt />}
             note="a name, and something that pulls it"
           >
-            <Link to="/docs/wiring/triggers" className="btn-ink">Read the docs</Link>
-            <a href="#how-it-works" className="btn-line">How it works</a>
+            <a href="#how-it-works" className="btn-ink">How it works</a>
           </Hero>
           <HowItWorks
             title="Something happens outside, and a function runs."
@@ -76,8 +76,9 @@ export default function TriggerPage() {
             note="name and func are enough to start"
             items={PROPERTY_GROUPS}
           />
+          <GoodToKnow items={GOTCHAS} />
           <Close mascot={false} title="The event arrives, and your function is already there.">
-            <Link to="/docs/wiring/triggers" className="btn-line">Triggers in the docs</Link>
+            <Link to="/wires/workflow" className="btn-line">Workflows</Link>
           </Close>
         </div>
       </CodeFlipProvider>

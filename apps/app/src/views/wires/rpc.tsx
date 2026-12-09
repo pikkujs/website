@@ -4,8 +4,9 @@ import Layout from '@/components/site/Layout'
 import { Close, Hero } from '@/components/Story/Hero'
 import { HowItWorks } from '@/components/Story/Figure'
 import { Timeline } from '@/components/Story/Timeline'
+import { GoodToKnow } from '@/components/Story/GoodToKnow'
 import { CodeFlipProvider } from '@/components/Story/ScrollStory'
-import { PROPERTY_GROUPS, STORY } from './rpc-page/content'
+import { GOTCHAS, PROPERTY_GROUPS, STORY } from './rpc-page/content'
 import { RpcFigure } from './rpc-page/Figure'
 
 /** A tin can lying on its side, open end facing the middle. `flip` mirrors it for the right-hand side. */
@@ -73,6 +74,7 @@ export default function RPCPage() {
             note="expose is the one to think about"
             items={PROPERTY_GROUPS}
           />
+          <GoodToKnow items={GOTCHAS} />
           <Close mascot={false} title="Calling by name needs no routes of your own.">
             <Link to="/clients/sdks" className="btn-line">The typed client</Link>
           </Close>

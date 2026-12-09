@@ -4,8 +4,9 @@ import Layout from '@/components/site/Layout'
 import { Close, Hero } from '@/components/Story/Hero'
 import { HowItWorks } from '@/components/Story/Figure'
 import { Timeline } from '@/components/Story/Timeline'
+import { GoodToKnow } from '@/components/Story/GoodToKnow'
 import { CodeFlipProvider } from '@/components/Story/ScrollStory'
-import { PROPERTY_GROUPS, RUN } from './workflow-page/content'
+import { GOTCHAS, PROPERTY_GROUPS, RUN } from './workflow-page/content'
 import { WorkflowFigure } from './workflow-page/Figure'
 
 /** A run log with ticks, a lightning strike, and an arrow back to the top: replay. */
@@ -50,8 +51,7 @@ export default function WorkflowPage() {
             art={<LedgerArt />}
             note="steps that remember"
           >
-            <Link to="/docs/wiring/workflows" className="btn-ink">Read the docs</Link>
-            <a href="#how-it-works" className="btn-line">How it works</a>
+            <a href="#how-it-works" className="btn-ink">How it works</a>
           </Hero>
           <HowItWorks
             title="Some work has to finish, however long it takes."
@@ -75,8 +75,9 @@ export default function WorkflowPage() {
             note="all optional"
             items={PROPERTY_GROUPS}
           />
+          <GoodToKnow items={GOTCHAS} />
           <Close mascot={false} title="A crash is no longer the end of the story.">
-            <Link to="/docs/wiring/workflows" className="btn-line">Workflows in the docs</Link>
+            <Link to="/wires/queue" className="btn-line">Queues</Link>
           </Close>
         </div>
       </CodeFlipProvider>

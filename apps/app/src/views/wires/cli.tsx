@@ -4,8 +4,9 @@ import Layout from '@/components/site/Layout'
 import { Close, Hero } from '@/components/Story/Hero'
 import { HowItWorks } from '@/components/Story/Figure'
 import { Timeline } from '@/components/Story/Timeline'
+import { GoodToKnow } from '@/components/Story/GoodToKnow'
 import { CodeFlipProvider } from '@/components/Story/ScrollStory'
-import { PROPERTY_GROUPS, REMOTE_STORY, STORY } from './cli-page/content'
+import { GOTCHAS, PROPERTY_GROUPS, REMOTE_STORY, STORY } from './cli-page/content'
 import { CliFigure } from './cli-page/Figure'
 import { RemoteFigure } from './cli-page/RemoteFigure'
 import './cli-page/cli.css'
@@ -96,8 +97,9 @@ export default function CliPage() {
             note="program and commands are needed"
             items={PROPERTY_GROUPS}
           />
+          <GoodToKnow items={GOTCHAS} />
           <Close mascot={false} title="The same function, at a prompt on your machine or on your server.">
-            <Link to="/docs/wiring/cli/remote-cli" className="btn-line">The remote CLI</Link>
+            <Link to="/clients/sdks" className="btn-line">The typed clients</Link>
           </Close>
         </div>
       </CodeFlipProvider>

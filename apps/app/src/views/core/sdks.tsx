@@ -4,9 +4,10 @@ import Layout from '@/components/site/Layout'
 import { Close, Hero } from '@/components/Story/Hero'
 import { HowItWorks } from '@/components/Story/Figure'
 import { Timeline } from '@/components/Story/Timeline'
+import { GoodToKnow } from '@/components/Story/GoodToKnow'
 import { JumpBar } from '@/components/Story/JumpBar'
 import { CodeFlipProvider } from '@/components/Story/ScrollStory'
-import { JUMPS, KIND_GROUPS, STORY } from './sdks-page/content'
+import { GOTCHAS, JUMPS, KIND_GROUPS, STORY } from './sdks-page/content'
 import { SdkFigure } from './sdks-page/Figure'
 
 /** A slightly wonky box, as if drawn freehand. */
@@ -91,6 +92,7 @@ export default function SdksPage() {
             note="typed, and where it stops"
             items={KIND_GROUPS}
           />
+          <GoodToKnow items={GOTCHAS} />
           <Close mascot={false} title="With the client written, put it in an app.">
             <Link to="/wires/rpc" className="btn-line">RPC in the docs</Link>
           </Close>

@@ -4,8 +4,9 @@ import Layout from '@/components/site/Layout'
 import { Close, Hero } from '@/components/Story/Hero'
 import { HowItWorks } from '@/components/Story/Figure'
 import { Timeline } from '@/components/Story/Timeline'
+import { GoodToKnow } from '@/components/Story/GoodToKnow'
 import { CodeFlipProvider } from '@/components/Story/ScrollStory'
-import { PROPERTY_GROUPS, STORY } from './http-page/content'
+import { GOTCHAS, PROPERTY_GROUPS, STORY } from './http-page/content'
 import { HttpFigure } from './http-page/Figure'
 
 /** A letter addressed to a route, posted into a function. */
@@ -65,6 +66,7 @@ export default function HttpPage() {
             note="only method, route and func are needed"
             items={PROPERTY_GROUPS}
           />
+          <GoodToKnow items={GOTCHAS} />
           <Close mascot={false} title="A route answers once. A channel stays open.">
             <Link to="/wires/websocket" className="btn-line">WebSockets</Link>
           </Close>

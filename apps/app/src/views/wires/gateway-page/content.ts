@@ -1,7 +1,7 @@
 import type { DeckItem } from '@/components/Story/Deck'
+import type { Gotcha } from '@/components/Story/GoodToKnow'
 import { inGroups } from '@/components/Story/Timeline'
 
-const DOCS = { to: '/docs/wiring/gateway', label: 'Read more about gateways' }
 const SLACK = { to: '/docs/wiring/gateway/slack', label: 'Read more about the Slack adapter' }
 const SESSIONS = { to: '/docs/core-features/user-sessions', label: 'Read more about auth and sessions' }
 const MIDDLEWARE = { to: '/docs/core-features/middleware', label: 'Read more about middleware' }
@@ -10,7 +10,7 @@ const MIDDLEWARE = { to: '/docs/core-features/middleware', label: 'Read more abo
 
 /** A webhook message, in the order @pikku/core handles it (gateway-runner.ts createWebhookPostHandler). */
 export const STORY: DeckItem[] = [
-  { name: 'Routes', gist: 'Mounted by the wiring', title: 'The wiring mounts the routes', text: 'A webhook gateway at /webhooks/slack gets a POST route, and a GET route too when its adapter can verify the platform or is built by a factory. A WebSocket gateway gets a channel instead, and a listener gets nothing. The routes themselves are open, because the platform has no session to send.', more: DOCS, snippet: 'ft-gateway-slack', focus: ['route:'] },
+  { name: 'Routes', gist: 'Mounted by the wiring', title: 'The wiring mounts the routes', text: 'A webhook gateway at /webhooks/slack gets a POST route, and a GET route too when its adapter can verify the platform or is built by a factory. A WebSocket gateway gets a channel instead, and a listener gets nothing. The routes themselves are open, because the platform has no session to send.', snippet: 'ft-gateway-slack', focus: ['route:'] },
   { name: 'Adapter', gist: 'Built once, on first use', title: 'The adapter is made ready', text: 'An adapter can be an object, or a factory that gets your services, for one that needs a token from your secrets. A factory is called once, on the first message, and kept.', snippet: 'wb-gateway-adapter-factory' },
   { name: 'Verify', gist: 'URL checks and signatures', title: 'The platform is checked', text: 'When the adapter can verify, it looks at the request first. A URL check, such as Slack’s url_verification, is answered with the challenge and goes no further. A GET that fails the check is a 401. The Slack adapter also checks the request signature, and refuses any request that fails it.', more: SLACK, snippet: 'ft-gateway-verify' },
   { name: 'Parse', gist: 'Into one shape', title: 'The message is put in one shape', text: 'The adapter turns the platform’s payload into the same message every handler sees: who sent it, the text, any attachments, and the raw event for anything else. An event that is not a message, such as a delivery receipt or a bot’s own post, parses to nothing and is acknowledged without running anything.', snippet: 'gatewayAdapter' },
@@ -38,6 +38,7 @@ export const PROPERTIES: DeckItem[] = [
   { group: WIRING, name: 'auth', title: 'Ask for a session', text: 'Left unset, the handler’s own auth decides, and a handler wired here is treated as sessionless unless it was written as one that needs a session.', more: SESSIONS, snippet: 'ft-gateway-wiring', focus: ['auth:'] },
   { group: WIRING, name: 'platform', title: 'Note the platform', text: 'Which service this speaks to, kept in the generated metadata. At runtime, wire.gateway.platform comes from the adapter’s name.', snippet: 'ft-gateway-wiring', focus: ['platform:'] },
   { group: WIRING, name: 'tags', title: 'Choose what goes in a build', text: 'Filters the gateway in or out of a build. It has no effect at runtime.', snippet: 'ft-gateway-wiring', focus: ['tags:'] },
+  { group: ADAPTER, name: 'GatewayInboundMessage', title: 'What parse returns', text: 'Who sent it, the text, and the platform’s own event as raw. Attachments and metadata are optional; an attachment has a type, and a url or the bytes in data, with a mimeType and filename.', snippet: 'api-gateway-inbound' },
   { group: ADAPTER, name: 'parse', title: 'Read a platform event', text: 'Turns the raw event into the one message shape, or returns null to ignore it.', snippet: 'gatewayAdapter' },
   { group: ADAPTER, name: 'send', title: 'Answer a sender', text: 'Delivers a reply to the sender a message came from.', snippet: 'gatewayAdapter' },
   { group: ADAPTER, name: 'verifyWebhook', title: 'Pass the platform’s checks', text: 'Optional. Answers URL checks and confirms the request came from the platform. A GET that fails it is a 401.', snippet: 'ft-gateway-verify' },
@@ -56,3 +57,12 @@ export const PROPERTY_GROUPS = inGroups(PROPERTIES, [
   [HANDLER, 'In the handler'],
   [RUN, 'Running it'],
 ])
+
+export const GOTCHAS: Gotcha[] = [
+  { text: 'Gateway routes are open. Check the platform’s signature in the adapter or in the gateway’s middleware; an adapter you write yourself does not do it for you.' },
+  { text: 'Slack is the platform with a ready-made adapter (@pikku/gateway-slack). For another, you write parse and send, plus init and close for a listener.' },
+  { text: 'For an adapter built by a factory, Pikku cannot know whether it verifies webhooks until the factory first runs, so the GET route is always registered. If the adapter turns out to have no verifyWebhook, that route answers 404.' },
+  { text: 'LocalGatewayService runs listeners in one process. A second instance connects every listener again.' },
+  { text: 'send answers by sender id alone. Platforms that reply in threads need the context from the message, which the Slack helper adds.' },
+  { text: 'A WebSocket gateway is a channel, so it needs a runtime that holds WebSocket connections.' },
+]

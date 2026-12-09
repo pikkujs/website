@@ -1,13 +1,13 @@
 import type { DeckItem } from '@/components/Story/Deck'
+import type { Gotcha } from '@/components/Story/GoodToKnow'
 import { inGroups } from '@/components/Story/Timeline'
 
-const DOCS = { to: '/docs/wiring/scheduled-tasks', label: 'Read more about scheduled tasks' }
 const MIDDLEWARE = { to: '/docs/core-features/middleware', label: 'Read more about middleware' }
 
 /** One tick, in the order it happens: wireScheduler, a scheduler service or platform timer, then runScheduledTask (core/wirings/scheduler/scheduler-runner.ts). */
 export const STORY: DeckItem[] = [
-  { name: 'Wire', gist: 'A name, a schedule, a function', title: 'The shop wires its morning report', text: 'dailySalesReport is wired to 0 6 * * *, six in the morning, with a timing middleware around it. The name must be unique: wiring a second task with the same name throws.', snippet: 'cronWirings', more: DOCS },
-  { name: 'A clock', gist: 'Something has to keep time', title: 'A scheduler picks up every task', text: 'Wiring alone schedules nothing. When a scheduler service starts, it reads every wired task: the in-process one starts a cron job for each, while the BullMQ, pg-boss and NATS ones store the schedule in Redis, Postgres or the broker. On AWS Lambda, Azure Functions and Cloudflare, the platform’s own timer calls in instead.', more: { to: '/docs/runtimes/pg-boss', label: 'See the pg-boss runtime' }, snippet: 'api-scheduler' },
+  { name: 'Wire', gist: 'A name, a schedule, a function', title: 'The shop wires its morning report', text: 'dailySalesReport is wired to 0 6 * * *, six in the morning, with a timing middleware around it. The name must be unique: wiring a second task with the same name throws.', snippet: 'cronWirings' },
+  { name: 'A clock', gist: 'Something has to keep time', title: 'A scheduler picks up every task', text: 'Wiring alone schedules nothing. When a scheduler service starts, it reads every wired task: the in-process one starts a cron job for each, while the BullMQ, pg-boss and NATS ones store the schedule in Redis, Postgres or the broker. On AWS Lambda, Azure Functions and Cloudflare, the platform’s own timer calls in instead.', more: { to: '/wires/queue', label: 'See the pg-boss runtime' }, snippet: 'api-scheduler' },
   { name: 'The tick', gist: 'The task is run by name', title: 'The time comes, and the task is run', text: 'The scheduler runs the task by its name. A new trace starts for the run. There is no session, unless whoever runs it passes one.', snippet: 'cronWirings', focus: ['name: \'dailySalesReport\'', 'schedule: \'0 6'] },
   { name: 'The wire', gist: 'Name, schedule and the time', title: 'The run knows what it is', text: 'The function’s wire gets a scheduledTask with the task’s name, its schedule, the time this run started, and a skip to end the run early.', snippet: 'ft-cron-wire' },
   { name: 'Middleware', gist: 'Wraps every run', title: 'Middleware wraps the run', text: 'The task’s middleware runs around the function. There is no request to read, so it is for timing, locking and clean-up rather than sign-in. The shop’s timingMiddleware logs how long each report took.', snippet: 'cronMiddleware', more: MIDDLEWARE },
@@ -40,3 +40,11 @@ export const PROPERTY_GROUPS = inGroups(PROPERTIES, [
   [RUN, 'During a run'],
   [LATER, 'Once, later'],
 ])
+
+export const GOTCHAS: Gotcha[] = [
+  { text: 'A schedule follows the clock of whatever runs it, so 0 6 * * * is six in that machine’s time zone, not UTC.' },
+  { text: 'The in-process scheduler runs in every process that starts it. Run two copies of your server and each task runs twice; use the BullMQ, pg-boss or NATS scheduler to run it once.' },
+  { text: 'With the in-process, pg-boss and NATS schedulers, a tick missed while nothing was running is not made up later.' },
+  { text: 'On AWS Lambda and Azure Functions, the platform’s own timer decides when, and a timer runs every scheduled task in that deployed function. On Cloudflare a cron trigger runs the task whose schedule is the same string, so two tasks with one schedule string run only the first.' },
+  { text: 'Only the in-process scheduler keeps a history of runs, and it does not retry a failed one.' },
+]

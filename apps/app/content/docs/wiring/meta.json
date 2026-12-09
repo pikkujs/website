@@ -1,15 +1,7 @@
 {
   "title": "Wiring",
   "pages": [
-    "channels",
-    "cli",
     "gateway",
-    "http",
-    "mcp",
-    "queue",
-    "rpcs",
-    "scheduled-tasks",
-    "triggers",
     "workflows",
     "..."
   ]

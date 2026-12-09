@@ -7,7 +7,7 @@ ai: true
 
 # Slack
 
-`@pikku/gateway-slack` is a ready-made [gateway adapter](/docs/wiring/gateway) for Slack. Instead of hand-rolling an adapter, install the package and get Events API parsing, thread-aware replies, multi-workspace token resolution, OAuth install flows, slash command helpers, and request-signature verification.
+`@pikku/gateway-slack` is a ready-made [gateway adapter](/wires/gateway) for Slack. Instead of hand-rolling an adapter, install the package and get Events API parsing, thread-aware replies, multi-workspace token resolution, OAuth install flows, slash command helpers, and request-signature verification.
 
 ## Installation
 
@@ -26,7 +26,7 @@ Create one `SlackGatewayAdapter` from `@pikku/gateway-slack`, with two options:
 
 Export the adapter so your handler and your wiring can both import it.
 
-Wire it like any other webhook gateway: `wireGateway` with `name: 'slack'`, `type: 'webhook'`, `route: '/webhooks/slack'`, `adapter` set to your Slack adapter, and `func` set to your handler. The generic webhook wiring is shown on the [gateway introduction](/docs/wiring/gateway#webhook).
+Wire it like any other webhook gateway: `wireGateway` with `name: 'slack'`, `type: 'webhook'`, `route: '/webhooks/slack'`, `adapter` set to your Slack adapter, and `func` set to your handler. The generic webhook wiring is shown on the [gateway introduction](/wires/gateway).
 
 The adapter handles Slack's `url_verification` challenge automatically, parses `event_callback` payloads (`message` and `app_mention` events) into the normalized `GatewayInboundMessage`, ignores bot messages to prevent loops, and maps Slack files to gateway attachments.
 
@@ -76,5 +76,5 @@ Write a middleware that reads the `x-slack-signature` and `x-slack-request-times
 
 ## Related
 
-- [Gateway introduction](/docs/wiring/gateway) — the adapter interface, transport types, and message formats
+- [Gateway introduction](/wires/gateway) — the adapter interface, transport types, and message formats
 - [AI Agents](/docs/wiring/ai-agents) — pair a Slack gateway with an agent for a conversational Slack bot
