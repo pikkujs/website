@@ -5,7 +5,8 @@ import { Close, Hero } from '@/components/Story/Hero'
 import { HowItWorks } from '@/components/Story/Figure'
 import { CodeFlipProvider } from '@/components/Story/ScrollStory'
 import { Timeline } from '@/components/Story/Timeline'
-import { SETTING_GROUPS, STORY } from './better-auth-page/content'
+import { GoodToKnow } from '@/components/Story/GoodToKnow'
+import { GOTCHAS, SETTING_GROUPS, STORY } from './better-auth-page/content'
 import { AuthFigure } from './better-auth-page/Figure'
 
 /** A person hands over a card at a window and gets a stamped pass back. */
@@ -50,8 +51,7 @@ export default function BetterAuthPage() {
             art={<PassArt />}
             note="do this before permissions"
           >
-            <Link to="/docs/middleware/better-auth" className="btn-ink">Read the docs</Link>
-            <a href="#what-it-does" className="btn-line">Set it up</a>
+            <a href="#what-it-does" className="btn-ink">Set it up</a>
           </Hero>
 
           <HowItWorks
@@ -79,6 +79,7 @@ export default function BetterAuthPage() {
             items={SETTING_GROUPS}
           />
 
+          <GoodToKnow items={GOTCHAS} />
           <Close
             mascot={false}
             title="Now you know who is calling. Next, what may they do?"

@@ -116,7 +116,7 @@ const WIRE_CHIPS = [
   { icon: 'queue', label: 'Queue', link: '/wires/queue' },
   { icon: 'cron', label: 'Cron', link: '/wires/cron' },
   { icon: 'workflow', label: 'Workflow', link: '/wires/workflow' },
-  { icon: 'bot', label: 'AI Agent', link: '/docs/wiring/ai-agents' },
+  { icon: 'bot', label: 'AI Agent', link: '/wires/agent' },
   { icon: 'mcp', label: 'MCP', link: '/wires/mcp' },
   { icon: 'cli', label: 'CLI', link: '/clients/cli' },
 ];
@@ -224,7 +224,7 @@ const NEXT = [
   { icon: 'http', title: 'Core Features', desc: 'Functions, services, middleware, permissions', link: '/core/function' },
   { icon: 'websocket', title: 'Channels', desc: 'Real-time with WebSocket', link: '/wires/websocket' },
   { icon: 'queue', title: 'Queues', desc: 'Background job processing', link: '/wires/queue' },
-  { icon: 'bot', title: 'AI Agents', desc: 'Conversational AI with tools', link: '/docs/wiring/ai-agents' },
+  { icon: 'bot', title: 'AI Agents', desc: 'Conversational AI with tools', link: '/wires/agent' },
   { icon: 'workflow', title: 'Workflows', desc: 'Durable multi-step processes', link: '/wires/workflow' },
   { icon: 'mcp', title: 'MCP', desc: 'Expose functions to AI models', link: '/wires/mcp' },
 ];

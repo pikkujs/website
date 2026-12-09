@@ -55,8 +55,8 @@ export default function AgentPage() {
             art={<AgentArt />}
             note="same functions, same rules"
           >
-            <Link to="/docs/wiring/ai-agents" className="btn-ink">Read the docs</Link>
-            <a href="#how-it-works" className="btn-line">How it works</a>
+            <a href="#how-it-works" className="btn-ink">How it works</a>
+            <a href="#properties" className="btn-line">Every setting</a>
           </Hero>
           <HowItWorks
             title="An agent is a model that may call your functions."
@@ -82,7 +82,7 @@ export default function AgentPage() {
           />
           <GoodToKnow items={GOTCHAS} />
           <Close mascot={false} title="Your functions are the tools. Their rules come with them.">
-            <Link to="/docs/wiring/ai-agents" className="btn-line">Agents in the docs</Link>
+            <Link to="/core/scorers" className="btn-line">Grade the answers</Link>
           </Close>
         </div>
       </CodeFlipProvider>

@@ -371,7 +371,7 @@ export default function Browse({ addons }: { addons: AddonRow[] }): React.ReactN
                   <button type="button" className={wall.reset} onClick={() => set({ ...NONE, kind })}>
                     Clear search and filters
                   </button>
-                  <Link className={wall.reset} to="/docs/addon/creating#openapi-generation">
+                  <Link className={wall.reset} to="/extend/connectors">
                     How generation works
                   </Link>
                 </div>

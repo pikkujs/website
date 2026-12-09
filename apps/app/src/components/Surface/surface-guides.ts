@@ -27,14 +27,14 @@ const BY_DOOR: Record<string, string> = {
   trigger: '/wires/trigger',
   auth: '/core/security',
   scopes: '/core/scopes',
-  agent: '/docs/wiring/ai-agents',
+  agent: '/wires/agent',
   workflow: '/wires/workflow',
   scenarios: '/core/testing',
 };
 
 const BY_SKILL: Record<string, string> = {
   'pikku-addon': '/extend',
-  'pikku-agent': '/docs/wiring/ai-agents',
+  'pikku-agent': '/wires/agent',
   'pikku-auth': '/core/security',
   'pikku-concepts': '/core/function',
   'pikku-middleware': '/core/middleware',
@@ -48,6 +48,6 @@ export const guideFor = (entry: SurfaceEntryPointId, leaf: SurfaceLeaf): string 
   // These maps name SDK doors; a CLI command or a config section that shares a name is not one.
   if (entry !== 'app' && entry !== 'addon') return null;
   // Setting up an addon is a different job from setting up an app.
-  if (entry === 'addon' && leaf.name === 'setup') return '/docs/addon/creating';
+  if (entry === 'addon' && leaf.name === 'setup') return '/extend/reuse';
   return BY_DOOR[leaf.name] ?? (leaf.skill ? BY_SKILL[leaf.skill] : undefined) ?? null;
 };

@@ -1,5 +1,4 @@
 import React from 'react'
-import Link from '@/components/site/Link'
 import Layout from '@/components/site/Layout'
 import { Close, Hero } from '@/components/Story/Hero'
 import { HowItWorks } from '@/components/Story/Figure'
@@ -67,13 +66,13 @@ export default function GatewayPage() {
             alt
             grouped
             title="One wiring per platform. One function for all of them."
-            lede="On the wiring, on the adapter, inside the handler and when you run it."
+            lede="On the wiring, on the adapter, inside the handler, when you run it and for Slack."
             note="name, type, adapter and func are needed"
             items={PROPERTY_GROUPS}
           />
           <GoodToKnow items={GOTCHAS} />
           <Close mascot={false} title="Your function now answers in a chat.">
-            <Link to="/docs/wiring/gateway/slack" className="btn-line">The Slack adapter</Link>
+            <a href="#properties" className="btn-line">The Slack adapter</a>
           </Close>
         </div>
       </CodeFlipProvider>

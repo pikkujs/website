@@ -3,17 +3,10 @@
     "index",
     "---Start---",
     "[Getting Started](/getting-started)",
-    "---Build---",
-    "wiring",
-    "middleware",
-    "addon",
-    "---Run it---",
-    "deploy",
     "---Reference---",
     "pikku-cli",
     "[API reference](/api)",
     "api",
-    "custom-runtimes",
     "..."
   ]
 }

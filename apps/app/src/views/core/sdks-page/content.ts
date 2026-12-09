@@ -7,7 +7,7 @@ const RPC = { to: '/wires/rpc', label: 'Read more about the RPC client' }
 const WS = { to: '/wires/websocket', label: 'Read more about channels' }
 const SSE = { to: '/wires/http', label: 'Read more about server-sent events' }
 const WORKFLOWS = { to: '/wires/workflow', label: 'Read more about workflows' }
-const AGENTS = { to: '/docs/wiring/ai-agents', label: 'Read more about agents' }
+const AGENTS = { to: '/wires/agent', label: 'Read more about agents' }
 const QUEUE = { to: '/wires/queue', label: 'Read more about the queue client' }
 
 /** From the shop's getOrder to a checked call (@pikku/cli 0.12.221, .pikku/sdk/api/exposed in the shop template). */

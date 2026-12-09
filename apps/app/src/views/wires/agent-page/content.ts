@@ -31,6 +31,7 @@ const WHO = 'who may run it'
 const HOOKS = 'hooks'
 const TOOLSIDE = 'on your functions'
 const AFTER = 'grading and builds'
+const TALK = 'talking to it'
 
 /** Fields on pikkuAgent (CoreAgent), plus the settings on functions that agents read. */
 export const PROPERTIES: DeckItem[] = [
@@ -48,7 +49,7 @@ export const PROPERTIES: DeckItem[] = [
   { group: USES, name: 'agentMode', title: 'Delegate or supervise', text: 'delegate lets the sub-agent answer the user. supervise keeps this agent answering.', snippet: 'ft-agent-modes', focus: ['agentMode'] },
   { group: USES, name: 'workflows', title: 'Let it start workflows', text: 'For work too long for one run. Each workflow is offered as a tool.', snippet: 'ft-agent-modes', focus: ['workflows:'] },
   { group: MEM, name: 'memory.lastMessages', title: 'Recent history', text: 'How many recent messages are loaded from the thread, 20 by default.', snippet: 'wb-agent-basic' },
-  { group: MEM, name: 'memory.workingMemory', title: 'Notes it keeps', text: 'A schema for structured state the agent updates as the conversation goes on, kept per thread.', snippet: 'ft-agent-settings', focus: ['workingMemory'] },
+  { group: MEM, name: 'memory.workingMemory', title: 'Notes it keeps', text: 'A schema for structured state the agent updates as the conversation goes on, kept per thread. It sees its current notes in the prompt and answers with a partial update in <working_memory> tags. Objects merge key by key, arrays are replaced, and a field set to null is deleted.', snippet: 'ft-agent-settings', focus: ['workingMemory'] },
   { group: MEM, name: 'sessionScope', title: 'Whose threads', text: 'user (the default) or org. With org, everyone in the organisation shares the threads.', snippet: 'ft-agent-settings', focus: ['sessionScope'] },
   { group: WHO, name: 'auth', title: 'Require a signed-in user', text: 'On unless set to false. Scopes and permissions are checked either way.', more: SESSIONS, snippet: 'ft-agent-settings', focus: ['auth:'] },
   { group: WHO, name: 'scopes', title: 'Demand scopes', text: 'All listed scopes must be on the session, checked before permissions.', more: SCOPES, snippet: 'ft-agent-settings', focus: ['scopes:'] },
@@ -62,6 +63,13 @@ export const PROPERTIES: DeckItem[] = [
   { group: TOOLSIDE, name: 'readonly', title: 'Promise it only reads', text: 'If a run is interrupted mid-call, the result of a read-only call is dropped rather than reported. It does not skip approval.', snippet: 'eb-exposed-public-on-purpose' },
   { group: AFTER, name: 'scorers', title: 'Grade live runs', text: 'The scorers and judges that grade this agent. Each one’s sampleRate decides how many runs it grades.', snippet: 'agentJudge' },
   { group: AFTER, name: 'tags', title: 'Choose what goes in a build', text: 'Used to filter builds. No effect at runtime.', snippet: 'ft-agent-settings', focus: ['tags:'] },
+  { group: TALK, name: 'agentStream', title: 'Stream the answer', text: 'A ready-made function that runs an agent and sends its events as they happen, instead of making the caller wait. It is typed against your agent names, so a typo is a compile error. Leave the name out and the client picks the agent with agentName in its input.', snippet: 'aiAgentStream' },
+  { group: TALK, name: 'approval mode', title: 'Which calls ask first', text: 'Passed as requiresToolApproval when streaming. explicit, the default, pauses only for functions marked approvalRequired, all pauses for every tool call, and false never pauses. A paused run emits an approval-request event with the run id, and the client answers through rpc.agent.resume.' },
+  { group: TALK, name: 'agentResume · agentApprove', title: 'Answer a paused run', text: 'Two ready-made functions to wire to your approvers’ transport. agentResume answers one pending call with the run id, the tool call id and approved. agentApprove(agentName) answers every pending call of a run at once, for a step that asked for several things. Both need a session, so they sit behind your normal auth.', snippet: 'aiAgentApprove' },
+  { group: TALK, name: 'stream events', title: 'What a client receives', text: 'step-start, text-delta, reasoning-delta, tool-call, tool-result, agent-call, agent-result, approval-request, credential-request, usage, error and audio-delta, among others. Events from a sub-agent carry its agent name and session so a client can tell who said what.' },
+  { group: TALK, name: 'voiceInput · voiceOutput', title: 'Make it a voice assistant', text: 'Two agent middlewares from @pikku/core/agent. voiceInput transcribes audio attachments, with language, model and allowedAudioHosts. voiceOutput turns finished sentences into audio events, with model, voice, format, instructions, speed, language, speakableScripts and always. voiceOutput speaks only what was spoken to, so a typed turn costs no speech; always: true speaks every reply. speakableScripts names the scripts your model can pronounce, and text in any other is left unspoken and reported once as a voice-unsupported event. Neither needs a service of its own: they use the runner’s transcribe and generateSpeech, and do nothing if it has none.', snippet: 'wb-agent-voice' },
+  { group: TALK, name: '@pikku/assistant-ui', title: 'A chat for it in React', text: 'PikkuAgentChat is a drop-in chat. Give it api, agentName, threadId and resourceId. For your own layout, usePikkuAgentRuntime takes those and also credentials, headers, a model or temperature override, initialMessages and onFinish, and returns a runtime for assistant-ui. usePikkuApproval lists the pending approvals and credential requests, and handleApproval answers one.' },
+  { group: TALK, name: 'a graph node', title: 'Use it as a workflow step', text: 'A graph workflow node can name an agent as it would a function. It runs the agent with the standard input, message, threadId and resourceId, and its result is the agent’s output, so give the agent an output schema when later nodes read its fields.', snippet: 'wa-graph-agent-node', more: { to: '/wires/workflow', label: 'Read more about workflows' } },
 ]
 
 /** The same settings, gathered under where each one lives. */
@@ -74,11 +82,15 @@ export const PROPERTY_GROUPS = inGroups(PROPERTIES, [
   [HOOKS, 'Hooks'],
   [TOOLSIDE, 'On your functions'],
   [AFTER, 'Grading and builds'],
+  [TALK, 'Talking to it'],
 ])
 
 export const GOTCHAS: Gotcha[] = [
   { text: 'owners on AgentRunService.listThreads is an authorization constraint, not a filter. resourceId is an optional exact match, and leaving it off returns everything. owners restricts the result to threads owned by one of the given session principals, so a thread matches when its resourceId is the principal or starts with the principal and a colon. An empty array matches nothing. Anything that exposes threads over the wire must work owners out from the session, never from input.' },
   { text: 'An agent needs four services under their own keys: agentRunner for the model calls, agentStorage for threads, messages and working memory, agentRunState for the run lifecycle and the tool approvals waiting for a person, and agentRunService for read-only run and thread queries. The Kysely storage services implement run state as well, so one instance serves both keys, and InMemoryAgentRunStateService is there for development.', to: '/core/built-in-services' },
   { text: 'A run keeps one score row per scorer, and a scorer can grade the same run more than once, because a retried job appends rather than replaces, so a re-grade never overwrites the grade that was acted on.', to: '/core/scorers' },
+  { text: 'The model runner is VercelAgentRunner from @pikku/ai-vercel. Give it a map of your AI SDK providers, such as openai and anthropic, and name models as provider/model. Anything the AI SDK supports works.' },
+  { text: 'Only the number of recent messages is configurable. The token budget that trims the history is fixed, and there is no vector search over older conversations: recall is the recent messages plus working memory.' },
+  { text: 'Live scoring needs a queue service. Without one, runs are not graded and a warning is logged. A paused run waits 10 minutes for an answer by default, and the wait cannot be switched off.' },
   { text: 'The voice middlewares read transcribe and generateSpeech off the runner rather than taking services of their own, so a runner without them makes them no-ops. A runner can also offer withApiKey, to bill per tenant or per user, and leaves it undefined when it cannot.' },
 ]

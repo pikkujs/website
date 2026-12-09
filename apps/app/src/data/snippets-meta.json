@@ -1,5 +1,5 @@
 {
-  "base": "https://github.com/pikkujs/template-online-shop/blob/233f690eca6c323654d34a61fd6fc4166391c0bc/",
+  "base": "https://github.com/pikkujs/template-online-shop/blob/ece51e552b8bd29a4aa627931db58add4652aa29/",
   "sources": {
     "shopUserSession": {
       "path": "packages/functions/src/application-types.d.ts#L14-L24"
@@ -232,6 +232,12 @@
     },
     "an-debug": {
       "path": "packages/functions/src/lib/examples/analytics-page.example.ts#L28-L29"
+    },
+    "ba-delegated": {
+      "path": "packages/functions/src/lib/examples/better-auth-more.example.ts#L22-L41"
+    },
+    "ba-impersonation": {
+      "path": "packages/functions/src/lib/examples/better-auth-more.example.ts#L45-L52"
     },
     "cli-remote-ask": {
       "path": "packages/functions/src/lib/examples/cli-remote.example.ts#L12-L20"
@@ -492,6 +498,18 @@
     },
     "co-wire-service-close": {
       "path": "packages/functions/src/lib/examples/core.example.ts#L1472-L1481"
+    },
+    "cr-http": {
+      "path": "packages/functions/src/lib/examples/custom-runtimes.example.ts#L15-L21"
+    },
+    "cr-queue": {
+      "path": "packages/functions/src/lib/examples/custom-runtimes.example.ts#L25-L29"
+    },
+    "cr-cron": {
+      "path": "packages/functions/src/lib/examples/custom-runtimes.example.ts#L33-L36"
+    },
+    "cr-channel": {
+      "path": "packages/functions/src/lib/examples/custom-runtimes.example.ts#L45-L77"
     },
     "db-log-refused": {
       "path": "packages/functions/src/lib/examples/database.example.ts#L14-L25"
@@ -876,6 +894,21 @@
     },
     "fi-b2": {
       "path": "packages/functions/src/lib/examples/files.example.ts#L103-L112"
+    },
+    "sl-adapter": {
+      "path": "packages/functions/src/lib/examples/gateway-slack.example.ts#L27-L31"
+    },
+    "sl-reply": {
+      "path": "packages/functions/src/lib/examples/gateway-slack.example.ts#L35-L42"
+    },
+    "sl-install": {
+      "path": "packages/functions/src/lib/examples/gateway-slack.example.ts#L46-L70"
+    },
+    "sl-slash": {
+      "path": "packages/functions/src/lib/examples/gateway-slack.example.ts#L74-L90"
+    },
+    "sl-signature": {
+      "path": "packages/functions/src/lib/examples/gateway-slack.example.ts#L94-L107"
     },
     "mw-priority": {
       "path": "packages/functions/src/lib/examples/middleware-page.example.ts#L12-L21"

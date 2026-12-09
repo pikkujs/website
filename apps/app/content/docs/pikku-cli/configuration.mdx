@@ -578,7 +578,7 @@ Options such as `--security`, `--tsc`, `--diff`, `--state-input` and `--user-ses
 | `dev` | `object` | `{ command, port, healthPath }` — how the dev runner starts it |
 | `serves` / `virtualUsers` | `string` / `string[]` | Who the app is for |
 | `serve` | `object` | Serve `dist` from the pikku server's own origin: `{ urlPrefix?, spaFallback? }` (defaults `/` and `true`). At most one frontend may set it |
-| `native` | `object` | Package it as a desktop or mobile app. Written by `pikku app native init` — see [Native Apps](/docs/deploy/native-apps) |
+| `native` | `object` | Package it as a desktop or mobile app. Written by `pikku app native init` — see [Apps](/clients/apps) |
 
 #### `native`
 
@@ -591,7 +591,7 @@ Options such as `--security`, `--tsc`, `--diff`, `--state-input` and `--user-ses
 | `native.url` | `string` | Open a deployed origin instead of bundling `dist`. Cannot be combined with `bundleServer` |
 | `native.bundleServer` | `boolean` | Ship the compiled server as a sidecar. Desktop only; installed by `pikku deploy apply --provider standalone --runtime bun` |
 
-The project is written to `<cwd>/src-tauri`. See [Native Apps](/docs/deploy/native-apps).
+The project is written to `<cwd>/src-tauri`. See [Apps](/clients/apps).
 
 `serve` names *output*, not a project: `pikku serve` and `pikku deploy` read
 `dist` and never build it. `pikku dev` ignores it — a frontend dev server owns

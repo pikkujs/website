@@ -109,7 +109,7 @@ const GROUPS: Group[] = [
       { name: 'React hooks', to: '/clients/sdks' },
       { name: 'React Query hooks', to: '/clients/sdks' },
       { name: 'Translations', to: '/clients/translations' },
-      { name: 'Native apps', to: '/docs/deploy/native-apps' },
+      { name: 'Native apps', to: '/clients/apps' },
     ],
   },
   {
@@ -280,7 +280,7 @@ const FRONTEND: Gets[] = [
   { title: 'A React app to start from', text: 'pikku app new adds a Vite and React app to the project, from the starter template.', to: '/clients/apps' },
   { title: 'Clients it writes for you', text: 'Typed SDKs for routes, functions, hooks and WebSocket channels. Rename a field on the server and the app stops compiling until it is fixed.', to: '/clients/sdks' },
   { title: 'Hooks for every call', text: 'usePikkuQuery and usePikkuMutation load and change data by function name, through React Query.', to: '/clients/sdks' },
-  { title: 'Sign-in from the app', text: 'The Better Auth client, already pointed at your API.', to: '/docs/middleware/better-auth' },
+  { title: 'Sign-in from the app', text: 'The Better Auth client, already pointed at your API.', to: '/core/better-auth' },
   { title: 'Translations', text: 'Every string the user sees comes from a message file, and TypeScript catches a missing one.', to: '/clients/translations' },
   { title: 'A chat for your agents', text: 'A ready-made chat component that talks to the agents on your backend.', to: '/clients/apps' },
 ]
@@ -338,8 +338,8 @@ type Place = { title: string; text: string; to: string }
 /** Where the finished project can go (the Apps and deploy pages). */
 const SHIP: Place[] = [
   { title: 'The web', text: 'served by your API, from the same address', to: '/clients/apps' },
-  { title: 'Desktop', text: 'macOS, Windows and Linux, with Tauri', to: '/docs/deploy/native-apps' },
-  { title: 'Phones', text: 'Android and iOS, from the same app', to: '/docs/deploy/native-apps' },
+  { title: 'Desktop', text: 'macOS, Windows and Linux, with Tauri', to: '/clients/apps' },
+  { title: 'Phones', text: 'Android and iOS, from the same app', to: '/clients/apps' },
   { title: 'One binary', text: 'the API and the app in a single file', to: '/deploy/standalone' },
   { title: 'The cloud', text: 'the API on Cloudflare, AWS or Azure', to: '/core/treeshaking' },
 ]

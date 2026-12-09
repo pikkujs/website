@@ -21,8 +21,8 @@ export default function AddonReusePage() {
             art={<SliceArt />}
             note="write it once, wire it twice"
           >
-            <Link to="/docs/addon/creating" className="btn-ink">Read the docs</Link>
-            <a href="#how-it-works" className="btn-line">How it works</a>
+            <a href="#how-it-works" className="btn-ink">How it works</a>
+            <a href="#settings" className="btn-line">Writing and shipping</a>
           </Hero>
 
           <HowItWorks
@@ -44,8 +44,8 @@ export default function AddonReusePage() {
             id="settings"
             alt
             grouped
-            title="Naming it, and where its files go."
-            lede="The rest of what the wiring decides about an addon you made."
+            title="Writing it, naming it and shipping it."
+            lede="What the package itself holds, what the wiring decides about it, and how it gets published."
             note="that is the whole set"
             items={REUSE_SETTINGS}
           />
@@ -56,7 +56,6 @@ export default function AddonReusePage() {
             title="Your package is wired in. Next, what it can and cannot reach."
           >
             <Link to="/extend/security" className="btn-ink">Addon security</Link>
-            <Link to="/docs/addon/creating" className="btn-line">Making an addon, in the docs</Link>
           </Close>
         </div>
       </CodeFlipProvider>

@@ -4,8 +4,9 @@ import Layout from '@/components/site/Layout'
 import { Close, Hero } from '@/components/Story/Hero'
 import { HowItWorks } from '@/components/Story/Figure'
 import { Timeline } from '@/components/Story/Timeline'
+import { GoodToKnow } from '@/components/Story/GoodToKnow'
 import { CodeFlipProvider } from '@/components/Story/ScrollStory'
-import { PROPERTY_GROUPS, STORY } from './apps-page/content'
+import { GOTCHAS, PROPERTY_GROUPS, STORY } from './apps-page/content'
 import { Journey } from './apps-page/Journey'
 
 /** A slightly wonky box, as if drawn freehand. */
@@ -53,8 +54,8 @@ export default function AppsPage() {
             art={<AppsHeroArt />}
             note="web, desktop and mobile, one repo"
           >
-            <Link to="/docs/deploy/native-apps" className="btn-ink">Read the docs</Link>
-            <a href="#how-it-works" className="btn-line">How it works</a>
+            <a href="#how-it-works" className="btn-ink">How it works</a>
+            <a href="#properties" className="btn-line">Settings</a>
           </Hero>
           <HowItWorks
             title="It starts with a function your app can call."
@@ -78,6 +79,7 @@ export default function AppsPage() {
             note="mostly in pikku.config.json"
             items={PROPERTY_GROUPS}
           />
+          <GoodToKnow items={GOTCHAS} />
           <Close
             mascot={false}
             title="The same backend answers a terminal too."

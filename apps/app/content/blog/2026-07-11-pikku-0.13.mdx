@@ -81,7 +81,7 @@ The run parks itself — no worker held hostage, no timeout to babysit — until
 npm create pikku@latest -- --template workflows-pg-boss
 ```
 
-📚 **[Workflow docs →](https://pikku.dev/wires/workflow)** • **[Graph workflows →](https://pikku.dev/docs/wiring/workflows/graph-workflows)**
+📚 **[Workflow docs →](https://pikku.dev/wires/workflow)** • **[Graph workflows →](https://pikku.dev/wires/workflow)**
 
 ---
 
@@ -106,7 +106,7 @@ export const todoAgent = pikkuAIAgent({
 
 Agents stream to your frontend over the assistant-ui protocol, keep conversation memory in Redis or Postgres, and can be intercepted with AI middleware (`beforeToolCall`, `afterToolCall`). And because agents are **native workflow-graph nodes**, an agent can be one durable step inside a bigger workflow — human-ish reasoning in the middle of a machine process, with retries and resumability for free.
 
-📚 **[AI agent docs →](https://pikku.dev/docs/wiring/ai-agents/)**
+📚 **[AI agent docs →](https://pikku.dev/wires/agent)**
 
 ---
 
@@ -144,7 +144,7 @@ export const auth = pikkuBetterAuth(async ({ secrets, kysely }) => {
 
 You get stateful or stateless sessions, unified human + machine auth (`pikku login` for people, API keys for services), user impersonation for support flows, and delegated auth — sign users in with credentials from an upstream API. And because it's Better Auth, its entire plugin ecosystem comes along for the ride: MFA, passkeys, organizations, Stripe billing, magic links, last-used login method, and more. The auth server tree-shakes out of deploy units that don't need it.
 
-📚 **[Better Auth docs →](https://pikku.dev/docs/middleware/better-auth)** • **[JWT, cookies and API keys](https://pikku.dev/core/security)**
+📚 **[Better Auth docs →](https://pikku.dev/core/better-auth)** • **[JWT, cookies and API keys](https://pikku.dev/core/security)**
 
 ---
 
@@ -202,7 +202,7 @@ wireAddon({ name: 'todos', package: '@pikku/addon-todos' })
 
 Namespaced RPCs, typed contracts, secret/variable overrides, tree-shaken per deploy unit. Scaffold one with `pikku new addon` — including straight **from an OpenAPI spec** (`--openapi`), which generates typed functions for an entire third-party API in one command. There's a community registry to publish and consume them, and `pikku audit` checks what your addons are allowed to touch.
 
-📚 **[Addon docs →](https://pikku.dev/extend)** • **[Creating addons →](https://pikku.dev/docs/addon/creating)**
+📚 **[Addon docs →](https://pikku.dev/extend)** • **[Creating addons →](https://pikku.dev/extend/reuse)**
 
 ---
 
@@ -243,7 +243,7 @@ wireGateway({
 
 The first adapter is **Slack** — slash-command parsing, request signature verification, and install-URL flows included. Adapters are a tiny `parse`/`send` interface and resolve lazily from your services, so wrapping Discord, Teams, WhatsApp, or your own webhook format is an afternoon, not a project. Pair a gateway with an AI agent and you have a bot that answers in Slack with your real API behind it — permissions and all.
 
-📚 **[Gateway docs →](https://pikku.dev/wires/gateway)** • **[Slack →](https://pikku.dev/docs/wiring/gateway/slack)**
+📚 **[Gateway docs →](https://pikku.dev/wires/gateway)** • **[Slack →](https://pikku.dev/wires/gateway)**
 
 ---
 
