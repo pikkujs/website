@@ -77,7 +77,7 @@ const GROUPS: Group[] = [
       { title: 'Personal data and secrets', text: 'Mark a column, and a security build reports it when it reaches a log.', to: '/core/database#settings-security', art: Art.PrivateArt },
     ],
     also: [
-      { name: 'pikku db commands', to: '/core/database#commands' },
+      { name: 'Database commands (pikku db)', to: '/core/database#commands' },
       { name: 'SQLite and Postgres', to: '/core/database#settings-sqlite' },
       { name: 'Storage backends', to: '/core/built-in-services' },
     ],

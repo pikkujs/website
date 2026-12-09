@@ -6,6 +6,7 @@ import { SnippetTerm } from '@/components/Story/Deck'
 import { inlineSpans } from '@/components/Surface/surface-docs'
 import { snippetSourceUrl } from '@/lib/snippets'
 import reference from '@/data/cli-reference.json'
+import { sinceOf } from '@/lib/api-history'
 import { GUIDES } from './cli-page/guides'
 import { examplesFor } from './cli-page/examples'
 import styles from './cli-page/cli-reference.module.css'
@@ -170,7 +171,9 @@ function Usage({ text, name }: { text: string; name: string }) {
   )
 }
 
-function FlagTable({ flags, hits, caption }: { flags: Flag[]; hits?: Set<string>; caption: string }) {
+const Since = ({ at }: { at?: string }) => (at ? <span className={styles.since}>since {at}</span> : null)
+
+function FlagTable({ flags, hits, caption, owner }: { flags: Flag[]; hits?: Set<string>; caption: string; owner: string }) {
   return (
     <table className={styles.flags}>
       <caption className="sr-only">{caption}</caption>
@@ -188,6 +191,7 @@ function FlagTable({ flags, hits, caption }: { flags: Flag[]; hits?: Set<string>
             <th scope="row" className={styles.flagName}>
               <code>{flag.name}</code>
               {flag.short && <code className={styles.short}>{flag.short}</code>}
+              <Since at={sinceOf(`cli:${owner ? `${owner} ` : ''}${flag.name}`)} />
             </th>
             <td className={styles.flagType} data-label="type">
               <code>{flag.choices ? flag.choices.join(' | ') : flag.type}</code>
@@ -240,7 +244,7 @@ function CommandBody({ command, hits }: { command: Command; hits?: Set<string> }
       )}
       <Usage text={command.usage} name={`pikku ${command.name}`} />
       {command.flags.length > 0 && (
-        <FlagTable flags={command.flags} hits={hits} caption={`Flags of pikku ${command.name}`} />
+        <FlagTable flags={command.flags} hits={hits} owner={command.name} caption={`Flags of pikku ${command.name}`} />
       )}
       <Examples name={command.name} />
     </>
@@ -262,6 +266,7 @@ const CommandArticle = memo(function CommandArticle({
         <a href={`#${command.slug}`}>
           <span className={styles.pk}>pikku</span> {command.name}
         </a>
+        <Since at={sinceOf(`cli:${command.name}`)} />
       </h4>
       <CommandBody command={command} hits={hits} />
     </article>
@@ -344,6 +349,7 @@ const Reference = memo(function Reference({ matches }: { matches: Matches | null
         <FlagTable
           flags={matches ? REF.globalFlags.filter((flag) => matches.globals.has(flag.name)) : REF.globalFlags}
           caption="Flags every command accepts"
+          owner=""
         />
       </section>
     </>

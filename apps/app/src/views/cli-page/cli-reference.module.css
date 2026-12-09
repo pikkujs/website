@@ -843,3 +843,12 @@
     transition: none !important;
   }
 }
+
+.since {
+  margin-left: 10px;
+  color: var(--cr-soft);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 400;
+  white-space: nowrap;
+}

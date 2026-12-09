@@ -5,6 +5,7 @@ import useBaseUrl from '@/components/site/useBaseUrl';
 import { docBlocks, inlineSpans, originChip, originText, unfence } from './surface-docs';
 import { proseFor, stepsOf } from './surface-steps';
 import { guideFor } from './surface-guides';
+import { sinceOf } from '@/lib/api-history';
 import { optionsOf, searchSurface, type Hit } from './surface-search';
 import type {
   SurfaceDoc,
@@ -265,14 +266,17 @@ function ExportRow({
   hit,
   current,
   showDoor,
+  entryId,
   onSelect,
 }: {
   hit: Hit;
   current: boolean;
   showDoor: boolean;
+  entryId: string;
   onSelect: (hit: Hit) => void;
 }) {
   const { symbol, leaf } = hit;
+  const since = sinceOf(`${entryId}:${leaf.name}/${symbol.name}`);
   const subject = symbol.line === undefined ? `from ${leaf.specifier}` : leaf.specifier;
   const summaryId = `surface-summary-${leaf.name}-${symbol.name}`;
   const label = [
@@ -303,6 +307,7 @@ function ExportRow({
             <span className={`${styles.badge} ${styles.deprecated}`}>deprecated</span>
           )}
           {showDoor && <span className={styles.fromDoor}>{leaf.specifier}</span>}
+          {since && <span className={styles.since}>since {since}</span>}
         </span>
         <span
           id={summaryId}
@@ -413,6 +418,9 @@ function Detail({
         <StatusChip status={symbol.status} />
         {symbol.deprecated && (
           <span className={`${styles.badge} ${styles.deprecated}`}>deprecated</span>
+        )}
+        {sinceOf(`${entryId}:${leaf.name}/${symbol.name}`) && (
+          <span className={styles.since}>since {sinceOf(`${entryId}:${leaf.name}/${symbol.name}`)}</span>
         )}
         <button
           ref={closeRef}
@@ -1001,6 +1009,7 @@ export default function SurfaceExplorer() {
                   hit={hit}
                   current={selectedKey === keyOf(hit)}
                   showDoor={Boolean(results)}
+                  entryId={state.entry}
                   onSelect={open}
                 />
               ))}

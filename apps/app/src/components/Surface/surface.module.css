@@ -517,6 +517,13 @@
 
 /* Where a search result lives. Only search shows it — inside one door every
    row would carry the same specifier, which is the heading above them. */
+.since {
+  color: var(--ex-faint);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
 .fromDoor {
   color: var(--ex-faint);
   font-family: var(--font-mono);

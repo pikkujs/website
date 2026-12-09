@@ -6,12 +6,14 @@
   "scripts": {
     "dev": "vite dev --port 7104",
     "predev": "node scripts/gen-data.mjs",
-    "build": "node scripts/check-error-docs.mjs && vite build",
+    "build": "node scripts/check-error-docs.mjs && bun scripts/check-cli.ts && vite build",
+    "check-cli": "bun scripts/check-cli.ts",
     "preview": "vite preview --port 7104",
     "lint": "oxlint",
     "tsc": "node scripts/gen-routes.mjs && tsc --noEmit --incremental --tsBuildInfoFile node_modules/.cache/app-tsc.tsbuildinfo",
     "sync-snippets": "node scripts/extract-snippets.cjs",
     "sync-api-surface": "node scripts/generate-api-surface.mjs",
+    "sync-api-history": "bun scripts/sync-api-history.ts",
     "sync-registry": "node scripts/generate-registry.mjs"
   },
   "dependencies": {
