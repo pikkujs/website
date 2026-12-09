@@ -3,17 +3,17 @@ import type { SurfaceEntryPointId, SurfaceLeaf } from './surface.types';
 /* Where "Read the guide" goes. A door with a page of its own is named here;
    any other door falls back to the page for the skill the data names. The
    explorer renders in the browser only, so the link gate never sees these:
-   every path has to be a page under content/docs. */
+   every path has to be a page that exists. */
 
 const BY_DOOR: Record<string, string> = {
   function: '/docs/core-features/functions',
   setup: '/docs/core-features/services',
-  addon: '/docs/addon',
+  addon: '/extend',
   analytics: '/docs/core-features/analytics',
   error: '/docs/core-features/errors',
   middleware: '/docs/core-features/middleware',
   secrets: '/docs/core-features/secrets',
-  variables: '/docs/core-features/variables',
+  variables: '/core/secrets',
   channel: '/docs/wiring/channels',
   cli: '/docs/wiring/cli',
   gateway: '/docs/wiring/gateway',
@@ -30,14 +30,14 @@ const BY_DOOR: Record<string, string> = {
 };
 
 const BY_SKILL: Record<string, string> = {
-  'pikku-addon': '/docs/addon',
+  'pikku-addon': '/extend',
   'pikku-agent': '/docs/wiring/ai-agents',
   'pikku-auth': '/docs/core-features/permission-guards',
-  'pikku-concepts': '/docs/core-features',
+  'pikku-concepts': '/core/function',
   'pikku-middleware': '/docs/core-features/middleware',
   'pikku-scenario': '/docs/core-features/scenarios',
   'pikku-services': '/docs/core-features/services',
-  'pikku-wiring': '/docs/wiring',
+  'pikku-wiring': '/features',
   'pikku-workflow': '/docs/wiring/workflows',
 };
 

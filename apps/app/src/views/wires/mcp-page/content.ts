@@ -1,7 +1,7 @@
 import type { DeckItem } from '@/components/Story/Deck'
 import { inGroups } from '@/components/Story/Timeline'
 
-const TOOLS = { to: '/docs/wiring/mcp/tools', label: 'Read more about tools' }
+const TOOLS = { to: '/docs/wiring/mcp', label: 'Read more about MCP' }
 const RESOURCES = { to: '/docs/wiring/mcp/resources', label: 'Read more about resources' }
 const PROMPTS = { to: '/docs/wiring/mcp/prompts', label: 'Read more about prompts' }
 const SESSIONS = { to: '/docs/core-features/user-sessions', label: 'Read more about auth and sessions' }

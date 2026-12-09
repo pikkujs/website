@@ -134,7 +134,6 @@ const GROUPS: Group[] = [
     ],
     also: [
       { name: 'Scenarios', to: '/docs/core-features/scenarios' },
-      { name: 'Unit tests', to: '/docs/core-features/testing' },
     ],
   },
   {
@@ -146,7 +145,7 @@ const GROUPS: Group[] = [
     also: [
       { name: 'Add to an existing app', to: '/deploy/existing-app' },
       { name: 'Standalone', to: '/deploy/standalone' },
-      { name: 'Runtimes', to: '/docs/runtimes' },
+      { name: 'Runtimes', to: '/docs/runtimes/express-middleware' },
       { name: 'Feature flags', to: '/docs/core-features/feature-flags' },
       { name: 'Logging', to: '/docs/api/logger' },
     ],

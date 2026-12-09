@@ -191,7 +191,7 @@ function StepShip() {
    What's next
    ───────────────────────────────────────────────────────── */
 const NEXT = [
-  { icon: 'http', title: 'Core Features', desc: 'Functions, services, middleware, permissions', link: '/docs/core-features' },
+  { icon: 'http', title: 'Core Features', desc: 'Functions, services, middleware, permissions', link: '/core/function' },
   { icon: 'websocket', title: 'Channels', desc: 'Real-time with WebSocket', link: '/docs/wiring/channels' },
   { icon: 'queue', title: 'Queues', desc: 'Background job processing', link: '/docs/wiring/queue' },
   { icon: 'bot', title: 'AI Agents', desc: 'Conversational AI with tools', link: '/docs/wiring/ai-agents' },

@@ -117,7 +117,7 @@ Turn on the generated surface in `pikku.config.json`. It needs at least one decl
 
 `runVirtualUser` takes `virtualUserId`, and optionally `goals` (up to 20), `memory`, `disposition`, `seed` and a `budget` of `steps` (1 to 500), `mutations` (0 to 500) and `durationMs` (1 second to 1 hour). Reading is a separate, smaller permission than starting, on purpose: an `adversarial` run's findings are working exploits with live ids, so treat anything that can read them as privileged.
 
-The run executes asynchronously. If you have a `queueService`, it's added to the `pikku-virtual-user-runs` queue with a single attempt (a redelivery would be a second, different outing writing into a record that already has an outcome). Without one, it runs in the background of the process. Either way it needs these variables (through [`VariablesService`](/docs/core-features/variables)):
+The run executes asynchronously. If you have a `queueService`, it's added to the `pikku-virtual-user-runs` queue with a single attempt (a redelivery would be a second, different outing writing into a record that already has an outcome). Without one, it runs in the background of the process. Either way it needs these variables (through [`VariablesService`](/core/secrets)):
 
 | Variable | Used for |
 |----------|----------|

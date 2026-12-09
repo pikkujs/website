@@ -20,7 +20,7 @@ export default function AddonSecurityPage() {
             art={<GateArt />}
             note="a wiring, not a sandbox"
           >
-            <Link to="/docs/addon/secrets" className="btn-ink">Read the docs</Link>
+            <Link to="/docs/addon/consuming" className="btn-ink">Read the docs</Link>
             <a href="#how-it-works" className="btn-line">How it works</a>
           </Hero>
 

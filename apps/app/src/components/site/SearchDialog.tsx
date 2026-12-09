@@ -13,7 +13,7 @@ const SECTIONS: Record<string, [label: string, icon: string]> = {
   'core-features': ['Core features', 'l:Layers'], wiring: ['Wiring', 'w:rpc'], middleware: ['Middleware', 'l:ShieldCheck'], addon: ['Addons', 'l:Package'],
   frontend: ['Frontend', 'l:AppWindow'], deploy: ['Deploy', 'l:Rocket'], runtimes: ['Runtimes', 'l:Server'], storage: ['Storage', 'l:Database'],
   'pikku-cli': ['CLI', 'w:cli'], api: ['Services', 'l:Boxes'], advanced: ['Advanced', 'l:Folder'], 'custom-runtimes': ['Custom runtimes', 'l:Server'],
-  philosophy: ['Why Pikku', 'l:Lightbulb'], comparison: ['Comparison', 'l:GitCompare'],
+  philosophy: ['Why Pikku', 'l:Lightbulb'],
 }
 const sectionOf = (url: string): string => {
   const seg = url.split('#')[0].split('/').filter(Boolean)
@@ -25,7 +25,7 @@ const sectionOf = (url: string): string => {
 const LABEL = (k: string): [string, string] => SECTIONS[k] ?? ({ docs: ['Documentation', 'l:FileText'], blog: ['Blog', 'l:FileText'], addons: ['Addons', 'l:Puzzle'], site: ['Site', 'l:FileText'] } as Record<string, [string, string]>)[k]
 
 // suggested when the box is empty: real pages, resolved against the index (a missing one is skipped)
-const SUGGESTED = ['/getting-started', '/docs/core-features/functions', '/docs/wiring', '/docs/deploy', '/docs/pikku-cli']
+const SUGGESTED = ['/getting-started', '/docs/core-features/functions', '/features', '/docs/deploy', '/docs/pikku-cli']
 
 let cache: Promise<Item[]> | null = null
 /** Loaded once, on first open: ~0.3 MB of titles, descriptions and headings. */

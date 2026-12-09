@@ -43,7 +43,7 @@ const SETTINGS: DeckItem[] = [
   { group: STEP, name: 'converse', title: 'Talk to one of your agents', text: 'An LLM plays the virtual user, talks to the agent and returns a verdict. It needs an LLM provider configured where the command runs.', snippet: 'converseSteps', focus: [['shopper.converse({', '}),']] },
   { group: STEP, name: 'pikkuScenarioHook', title: 'Set up and tidy away', text: 'Attached as a scenario’s before or after. It runs outside the steps, so it never appears in the report as something a person did.', snippet: 'scenarioHook' },
   { group: STEP, name: 'platform and addon steps', title: 'When no person acts', text: 'pikkuPlatformScenarioStep is the app acting on itself, such as shipping an order. pikkuAddonScenarioStep is a third party, such as a payment provider confirming.', snippet: 'platformScenarioStep', focus: ['pikkuPlatformScenarioStep'] },
-  { group: UNIT, name: 'func', title: 'Call the function directly', text: 'A Pikku function is a function: hand it mock services, input and a wire, and assert on what comes back. No server, but no auth, permissions or validation either.', snippet: 'co-test-direct-call', focus: ['await getBook.func('], more: { to: '/docs/core-features/testing', label: 'Read more about unit tests' } },
+  { group: UNIT, name: 'func', title: 'Call the function directly', text: 'A Pikku function is a function: hand it mock services, input and a wire, and assert on what comes back. No server, but no auth, permissions or validation either.', snippet: 'co-test-direct-call', focus: ['await getBook.func('] },
 ]
 
 /** The options, gathered under what each one decides. Not a sequence. */

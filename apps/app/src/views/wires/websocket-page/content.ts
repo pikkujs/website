@@ -2,8 +2,8 @@ import type { DeckItem } from '@/components/Story/Deck'
 import { inGroups } from '@/components/Story/Timeline'
 
 const CHANNELS = { to: '/docs/wiring/channels', label: 'Read more about channels' }
-const ROUTES = { to: '/docs/wiring/channels/channel-route', label: 'Read more about channel routes' }
-const CLIENT = { to: '/docs/wiring/channels/websocket-client', label: 'Read more about the WebSocket client' }
+const ROUTES = { to: '/docs/wiring/channels', label: 'Read more about channels' }
+const CLIENT = { to: '/clients/sdks', label: 'The typed WebSocket client' }
 const SSE = { to: '/docs/wiring/http/server-sent-events', label: 'Read more about server-sent events' }
 const SESSIONS = { to: '/docs/core-features/user-sessions', label: 'Read more about auth and sessions' }
 const PERMISSIONS = { to: '/docs/core-features/permission-guards', label: 'Read more about permissions' }

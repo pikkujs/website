@@ -3,7 +3,7 @@
     "index",
     "---Start---",
     "[Getting Started](/getting-started)",
-    "philosophy",
+    "philosophy/limitations",
     "---Build---",
     "core-features",
     "wiring",
@@ -20,8 +20,7 @@
     "api",
     "advanced",
     "custom-runtimes",
-    "!navigation",
-    "!comparison",
+    "!philosophy",
     "..."
   ]
 }

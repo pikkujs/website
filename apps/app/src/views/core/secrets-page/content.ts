@@ -7,7 +7,7 @@ import type { DeckItem } from '@/components/Story/Deck'
    (undeclared and non-literal keys warn), packages/services/{aws-services,kysely,redis,mongodb} (secret stores). */
 
 const SECRETS = { to: '/docs/core-features/secrets', label: 'Read more about secrets' }
-const VARIABLES = { to: '/docs/core-features/variables', label: 'Read more about variables' }
+const VARIABLES = { to: '/api#app/variables', label: 'Variables in the API reference' }
 const CREDENTIALS = { to: '/docs/wiring/credentials', label: 'Read more about credentials' }
 
 /** The shop's Stripe key, from the declaration to the client that uses it. */

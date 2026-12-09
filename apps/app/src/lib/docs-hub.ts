@@ -17,11 +17,11 @@ export const GROUPS: GroupSpec[] = [
     title: 'Build',
     blurb: 'The pieces you write: functions, the wires that expose them, and what guards them.',
     rows: [
-      { url: '/docs/core-features', icon: 'l:Layers', hue: 'clay', title: 'Core features' },
-      { url: '/docs/wiring', icon: 'w:rpc', hue: 'moss' },
-      { url: '/docs/middleware', icon: 'l:ShieldCheck', hue: 'slate' },
-      { url: '/docs/addon', icon: 'l:Package', hue: 'ochre' },
-      { url: '/docs/frontend', icon: 'l:AppWindow', hue: 'rose' },
+      { url: '/docs/core-features/functions', icon: 'l:Layers', hue: 'clay', title: 'Core features', description: 'Functions, services, middleware, sessions and errors' },
+      { url: '/docs/wiring/http', icon: 'w:rpc', hue: 'moss', title: 'Wiring', description: 'HTTP, WebSockets, queues, cron, CLI, MCP, agents and more' },
+      { url: '/docs/middleware/better-auth', icon: 'l:ShieldCheck', hue: 'slate', title: 'Middleware', description: 'Authentication middleware and the built-ins in @pikku/core' },
+      { url: '/docs/addon/creating', icon: 'l:Package', hue: 'ochre', title: 'Addons', description: 'Create, install and ship packages of functions' },
+      { url: '/docs/frontend/react', icon: 'l:AppWindow', hue: 'rose', title: 'Frontend', description: 'React hooks, UI packages and internationalization' },
     ],
   },
   {
@@ -30,7 +30,7 @@ export const GROUPS: GroupSpec[] = [
     blurb: 'Where it lives: deploy targets, runtimes and storage backends.',
     rows: [
       { url: '/docs/deploy', icon: 'l:Rocket', hue: 'clay' },
-      { url: '/docs/runtimes', icon: 'l:Server', hue: 'moss' },
+      { url: '/docs/runtimes/express-middleware', icon: 'l:Server', hue: 'moss', title: 'Runtimes', description: 'Node, Bun, serverless platforms, web frameworks and queue backends' },
       { url: '/docs/storage', icon: 'l:Database', hue: 'slate', title: 'Storage' },
     ],
   },
@@ -51,24 +51,24 @@ export const GROUPS: GroupSpec[] = [
     title: 'Why Pikku',
     blurb: 'The ideas behind it, for when you want the reasoning before the reference.',
     rows: [
-      { url: '/docs/philosophy', icon: 'l:Lightbulb', hue: 'ochre' },
-      { url: '/docs/philosophy/architecture', icon: 'l:Workflow', hue: 'slate' },
+      { url: '/features', icon: 'l:Lightbulb', hue: 'ochre', title: 'Features', description: 'What Pikku does, one page per feature' },
+      { url: '/docs/philosophy/limitations', icon: 'l:Workflow', hue: 'slate' },
       { url: '/docs/pikku-cli/tree-shaking', icon: 'l:Scissors', hue: 'rose' },
     ],
   },
 ]
 
 /** Task rows: the question a developer actually has, and the one page that answers it. */
-export const QUESTIONS: { q: string; url: string; icon: string; hue: Hue }[] = [
+export const QUESTIONS: (RowSpec & { q: string })[] = [
   { q: 'How do I run a cron job?', url: '/docs/wiring/scheduled-tasks', icon: 'w:cron', hue: 'ochre' },
   { q: 'How do I process work in the background?', url: '/docs/wiring/queue', icon: 'w:queue', hue: 'moss' },
   { q: 'How do I stream updates to the browser?', url: '/docs/wiring/http/server-sent-events', icon: 'w:sse', hue: 'slate' },
-  { q: 'How do I authenticate requests?', url: '/docs/middleware', icon: 'l:KeyRound', hue: 'clay' },
+  { q: 'How do I authenticate requests?', url: '/docs/middleware/better-auth', icon: 'l:KeyRound', hue: 'clay' },
   { q: 'How do I keep secrets out of my code?', url: '/docs/core-features/secrets', icon: 'l:Lock', hue: 'rose' },
   { q: 'How do I give AI agents access to my functions?', url: '/docs/wiring/mcp', icon: 'w:mcp', hue: 'moss' },
   { q: 'How do I build a multi-step, durable workflow?', url: '/docs/wiring/workflows', icon: 'w:workflow', hue: 'slate' },
   { q: 'How do I generate an OpenAPI spec?', url: '/docs/wiring/http/openapi', icon: 'l:FileJson', hue: 'ochre' },
-  { q: 'How do I test a function?', url: '/docs/core-features/testing', icon: 'l:FlaskConical', hue: 'clay' },
+  { q: 'How do I test a function?', url: '/core/testing', title: 'Tests', description: 'Scenarios over the API or a browser, and direct calls in a unit test', icon: 'l:FlaskConical', hue: 'clay' },
   { q: 'How do I change a function without breaking clients?', url: '/docs/core-features/versioning', icon: 'l:GitCompare', hue: 'rose' },
   { q: 'What does this PKU error mean?', url: '/docs/pikku-cli/errors', icon: 'l:TriangleAlert', hue: 'rose' },
 ]
@@ -98,7 +98,7 @@ const row = (r: RowSpec): HubRowData => {
 export const hubData = (): HubData => ({
   wires: childrenOf('/docs/wiring'),
   groups: GROUPS.map((g) => ({ id: g.id, title: g.title, blurb: g.blurb, rows: g.rows.map(row) })),
-  questions: QUESTIONS.map((x) => ({ ...row({ url: x.url, icon: x.icon, hue: x.hue }), q: x.q })),
+  questions: QUESTIONS.map(({ q, ...x }) => ({ ...row(x), q })),
 })
 
 /* ---- section hubs: the children of a folder, from the page tree ---- */
@@ -107,10 +107,12 @@ export type ChildRow = { url: string; title: string; description: string; count?
 
 const countPages = (n: any): number => (n.type === 'page' ? 1 : (n.index ? 1 : 0) + n.children.reduce((a: number, c: any) => a + countPages(c), 0))
 const firstUrl = (n: any): string | undefined => (n.type === 'page' ? n.url : n.index?.url ?? n.children.map(firstUrl).find(Boolean))
+// a section without an index page is the folder whose pages sit under `url`
+const isFolderAt = (n: any, url: string) => (n.index ? n.index.url === url : !!firstUrl(n)?.startsWith(`${url}/`))
 const findFolder = (nodes: any[], url: string): any =>
-  nodes.reduce((hit: any, n: any) => hit ?? (n.type === 'folder' ? (n.index?.url === url ? n : findFolder(n.children, url)) : undefined), undefined)
+  nodes.reduce((hit: any, n: any) => hit ?? (n.type === 'folder' ? (isFolderAt(n, url) ? n : findFolder(n.children, url)) : undefined), undefined)
 
-/** Rows for the children of the folder whose index page is `url`, in meta.json order. */
+/** Rows for the children of the folder at `url`, in meta.json order. */
 export const childrenOf = (url: string): ChildRow[] => {
   const root = source.getPageTree() as any
   const folder = url === '/docs' ? root : findFolder(root.children, url)

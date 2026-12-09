@@ -188,7 +188,7 @@ You get back a pass/fail verdict with the reasoning and the full transcript. You
 
 Run scenarios with `pikku dev --coverage` and you get in-process V8 **precise coverage attributed per scenario** — you can see exactly which functions your flows actually exercise.
 
-📚 **[Scenarios docs →](https://pikku.dev/docs/core-features/scenarios)** • **[Testing →](https://pikku.dev/docs/core-features/testing)**
+📚 **[Scenarios docs →](https://pikku.dev/docs/core-features/scenarios)** • **[Testing →](https://pikku.dev/core/testing)**
 
 ---
 
@@ -202,7 +202,7 @@ wireAddon({ name: 'todos', package: '@pikku/addon-todos' })
 
 Namespaced RPCs, typed contracts, secret/variable overrides, tree-shaken per deploy unit. Scaffold one with `pikku new addon` — including straight **from an OpenAPI spec** (`--openapi`), which generates typed functions for an entire third-party API in one command. There's a community registry to publish and consume them, and `pikku audit` checks what your addons are allowed to touch.
 
-📚 **[Addon docs →](https://pikku.dev/docs/addon/)** • **[Creating addons →](https://pikku.dev/docs/addon/creating)**
+📚 **[Addon docs →](https://pikku.dev/extend)** • **[Creating addons →](https://pikku.dev/docs/addon/creating)**
 
 ---
 
@@ -296,7 +296,7 @@ Also new or expanded: **TanStack Start**, Cloudflare Workers (including workflow
 
 Configuration is now declared, not scattered: `wireSecret` (with rotation periods) and `wireVariable` give you a typed, auditable inventory of everything your app reads from the environment. New in 0.13: **per-user credentials** via `wireCredential` — store each user's OAuth tokens or API keys and let functions act on their behalf.
 
-📚 **[Secrets →](https://pikku.dev/docs/core-features/secrets)** • **[Variables →](https://pikku.dev/docs/core-features/variables)** • **[Credentials →](https://pikku.dev/docs/wiring/credentials)**
+📚 **[Secrets →](https://pikku.dev/docs/core-features/secrets)** • **[Variables →](https://pikku.dev/core/secrets)** • **[Credentials →](https://pikku.dev/docs/wiring/credentials)**
 
 ---
 
@@ -304,7 +304,7 @@ Configuration is now declared, not scattered: `wireSecret` (with rotation period
 
 Because three minor versions don't fit in one post:
 
-- **Zod schemas** — `pikkuFunc({ input, output })` accepts Zod schemas as an alternative to generics, with runtime validation for free. [Types & schemas →](https://pikku.dev/docs/philosophy/types-and-schemas)
+- **Zod schemas** — `pikkuFunc({ input, output })` accepts Zod schemas as an alternative to generics, with runtime validation for free. [Types & schemas →](https://pikku.dev/core/function)
 - **MCP auto-mount** — wire an MCP tool, resource, or prompt and the Node server mounts an MCP endpoint automatically. [MCP →](https://pikku.dev/docs/wiring/mcp/)
 - **Queues matured** — BullMQ and pg-boss transports, in-memory retries, and benchmarks across all of them. [Queues →](https://pikku.dev/docs/wiring/queue/)
 - **RPC hardening** — aliases, addon-scoped names, configurable public auth, and remote internal RPC with encrypted sessions. [RPC →](https://pikku.dev/docs/wiring/rpcs/)

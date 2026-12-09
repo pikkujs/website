@@ -52,7 +52,9 @@ export function PinnedNav({ path, onNavigate }: { path: string; onNavigate?: () 
 export function TreeNav({ nodes, path, onNavigate }: { nodes: any[]; path: string; onNavigate?: () => void }) {
   return (
     <ul className="tn">
-      {nodes.map((n, i) => {
+      {nodes.map((node, i) => {
+        // a folder holding only its index page is just that page: no chevron that opens nothing
+        const n = node.type === 'folder' && node.index && !node.children.length ? { ...node.index, name: node.name, icon: node.icon } : node
         if (n.type === 'page') return <li key={i}><Link to={n.url as any} className={`tn-row tn-link${n.url === path ? ' is-active' : ''}`} aria-current={n.url === path ? 'page' : undefined} onClick={onNavigate}><Icons icon={n.icon} />{n.name}</Link></li>
         if (n.type === 'folder') return <Folder key={i} n={n} path={path} onNavigate={onNavigate} />
         return <li key={i} className="tn-sep">{n.name}</li>

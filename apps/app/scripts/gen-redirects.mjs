@@ -14,6 +14,37 @@ const page = (to) => {
 const surface = JSON.parse(fs.readFileSync('src/data/surface.json', 'utf8'))
 const app = surface.entryPoints.find((e) => e.id === 'app')
 const r = new Map([[OLD, '/api'], [`${OLD}/addons`, '/api#addon'], ['/fabric', 'https://pikkustudio.app'], ['/developers', '/'], ['/docs/deploy/fabric', '/docs/deploy/pikku-studio'], ['/wires/bot', '/wires/agent'], ['/wires/cli', '/clients/cli'], ['/core/addons', '/extend'], ['/openapis', '/addons?kind=connectors']])
+// docs pages folded into the feature pages
+for (const [from, to] of [
+  ['/docs/wiring', '/features'],
+  ['/docs/core-features', '/getting-started'],
+  ['/docs/addon', '/extend'],
+  ['/docs/frontend', '/clients/sdks'],
+  ['/docs/middleware', '/core/security'],
+  ['/docs/runtimes', '/deploy/existing-app'],
+  ['/docs/runtimes/google-cloud-run-functions', '/deploy/existing-app'],
+  ['/docs/custom-runtimes', '/deploy/existing-app'],
+  ['/docs/custom-runtimes/custom-mcp-server', '/wires/mcp'],
+  ['/docs/api/pikku-task-scheduler', '/wires/cron'],
+  ['/docs/advanced', '/api'],
+  ['/docs/philosophy', '/features'],
+  ['/docs/philosophy/vision', '/features'],
+  ['/docs/philosophy/typed-clients', '/clients/sdks'],
+  ['/docs/philosophy/types-and-schemas', '/core/function'],
+  ['/docs/philosophy/architecture', '/core/function'],
+  ['/docs/comparison', '/features'],
+  ['/docs/comparison/hono', '/features'],
+  ['/docs/comparison/nestjs', '/features'],
+  ['/docs/comparison/encore', '/features'],
+  ['/docs/navigation', '/docs'],
+  ['/docs/wiring/channels/channel-route', '/wires/websocket'],
+  ['/docs/wiring/channels/websocket-client', '/clients/sdks'],
+  ['/docs/wiring/http/route-groups', '/wires/http'],
+  ['/docs/wiring/mcp/tools', '/wires/mcp'],
+  ['/docs/addon/secrets', '/extend/connectors'],
+  ['/docs/core-features/variables', '/core/secrets'],
+  ['/docs/core-features/testing', '/core/testing'],
+]) r.set(from, to)
 for (const s of new Set(Object.values(SLUGS))) r.set(`${OLD}/${s}`, '/api')
 for (const leaf of app.leaves) { const s = SLUGS[leaf.step]; if (s) r.set(`${OLD}/${s}/${leaf.name}`, `/api#app/${leaf.name}`) }
 for (const [from, to] of r) { const d = path.join('public', from); fs.mkdirSync(d, { recursive: true }); fs.writeFileSync(path.join(d, 'index.html'), page(to)) }

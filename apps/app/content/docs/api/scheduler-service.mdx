@@ -54,7 +54,7 @@ Lifecycle hooks — initialize the backend connection and close it on shutdown.
 
 ### InMemorySchedulerService (in-process)
 
-Runs recurring tasks and delayed RPCs in-process — no persistence, tasks are lost on restart. See [InMemorySchedulerService](./pikku-task-scheduler) for full documentation.
+Runs recurring tasks and delayed RPCs in-process — no persistence, tasks are lost on restart. It takes no constructor arguments, and `close()` also cancels pending delayed calls.
 
 ```bash npm2yarn
 npm install @pikku/schedule

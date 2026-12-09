@@ -87,7 +87,7 @@ export default function SecretsPage() {
             mascot={false}
             title="The keys are wrapped. Next, what the build catches before anything runs."
           >
-            <Link to="/docs/core-features/variables" className="btn-line">Variables in the docs</Link>
+            <Link to="/api#app/variables" className="btn-line">Variables in the API reference</Link>
           </Close>
         </div>
       </CodeFlipProvider>
