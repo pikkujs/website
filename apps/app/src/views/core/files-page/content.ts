@@ -7,14 +7,13 @@ import { inGroups } from '@/components/Story/Timeline'
    @pikku/aws-services 0.12.19, @pikku/backblaze 0.12.12 and @pikku/fetch 0.12.16, and by signing, uploading and
    reading files through LocalContent and its request handler. */
 
-const DOCS = { to: '/docs/api/content-service', label: 'Read more about the content service' }
 
 /** A photo of the cappuccino cups, from the shop's back office to the catalogue card. */
 export const STORY: DeckItem[] = [
-  { name: 'Name a bucket', title: 'Say where files may go', text: 'content.buckets lists every bucket the project has, and sizeLimit is the largest upload accepted. A bucket is a folder name you choose; the first write creates it.', snippet: 'cfg-fi-buckets', more: DOCS },
+  { name: 'Name a bucket', title: 'Say where files may go', text: 'content.buckets lists every bucket the project has, and sizeLimit is the largest upload accepted. A bucket is a folder name you choose; the first write creates it.', snippet: 'cfg-fi-buckets' },
   { name: 'Grant it', title: 'Give the backend the buckets it uses', text: 'A backend reaches only the buckets it lists, and none when it lists none. The prefixes are the paths uploads and reads are served under.', snippet: 'cfg-fi-backend' },
   { name: 'Type it', title: 'The service is handed in', text: 'pikku dev and pikku serve create the content service and pass it to your services. Declaring it on SingletonServices with the generated ContentBucket type makes a bucket that is not listed a type error.', snippet: 'fi-service-type' },
-  { name: 'Ask for a URL', title: 'A function hands out the upload URL', text: 'Only staff who hold catalogue:write may call it. It builds the key itself and asks for a signed upload URL. The photo never passes through the function.', snippet: 'fi-upload-url', focus: ["scopes: ['catalogue:write']", 'buildFileKey(', 'content.getUploadURL', "visibility: 'public'"], main: true, more: DOCS },
+  { name: 'Ask for a URL', title: 'A function hands out the upload URL', text: 'Only staff who hold catalogue:write may call it. It builds the key itself and asks for a signed upload URL. The photo never passes through the function.', snippet: 'fi-upload-url', focus: ["scopes: ['catalogue:write']", 'buildFileKey(', 'content.getUploadURL', "visibility: 'public'"], main: true },
   { name: 'Pick the key', title: 'The server decides where bytes land', text: 'A folder per item, a random id, and the file’s own name only as a cleaned-up suffix. A key taken from the caller would let them choose the path.', snippet: 'fi-file-key' },
   { name: 'Upload', title: 'The browser sends the file straight to storage', text: 'uploadFile on the generated client sends the file as the request body to the signed URL, without the session: the signature is the permission. It throws if the upload fails.', snippet: 'fi-browser-upload', focus: ["invoke('requestItemPhotoUpload'", 'uploadFile(upload, photo, contentType)'] },
   { name: 'Save it', title: 'Keep the key, once the file is there', text: 'saveItemPhoto checks the key is under this item’s folder and is stored, then saves the photo’s URL on the item. A public file has a plain URL that does not expire.', snippet: 'fi-save', focus: ['listFilesByPrefix', 'getDownloadURL', ".set({ imageUrl"] },

@@ -51,8 +51,7 @@ export default function FilesPage() {
             art={<UploadArt />}
             note="on disk, S3 or Backblaze B2"
           >
-            <Link to="/docs/api/content-service" className="btn-ink">Read the docs</Link>
-            <a href="#how-it-works" className="btn-line">How it works</a>
+            <a href="#how-it-works" className="btn-ink">How it works</a>
           </Hero>
           <HowItWorks
             title="Follow one photo from the back office to the catalogue."

@@ -6,18 +6,18 @@ import type { SurfaceEntryPointId, SurfaceLeaf } from './surface.types';
    every path has to be a page that exists. */
 
 const BY_DOOR: Record<string, string> = {
-  function: '/docs/core-features/functions',
+  function: '/core/function',
   setup: '/docs/core-features/services',
   addon: '/extend',
-  analytics: '/docs/core-features/analytics',
+  analytics: '/core/analytics',
   error: '/docs/core-features/errors',
   middleware: '/docs/core-features/middleware',
   secrets: '/docs/core-features/secrets',
   variables: '/core/secrets',
   channel: '/docs/wiring/channels',
-  cli: '/docs/wiring/cli',
+  cli: '/clients/cli',
   gateway: '/docs/wiring/gateway',
-  http: '/docs/wiring/http',
+  http: '/wires/http',
   mcp: '/docs/wiring/mcp',
   queue: '/docs/wiring/queue',
   scheduler: '/docs/wiring/scheduled-tasks',

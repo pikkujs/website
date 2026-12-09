@@ -2,9 +2,6 @@
   "title": "HTTP",
   "icon": "http",
   "pages": [
-    "cors",
-    "fetch-client",
-    "router",
     "server-sent-events",
     "..."
   ]

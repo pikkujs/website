@@ -41,8 +41,7 @@ export default function HttpPage() {
             art={<LetterArt />}
             note="a method and a route, and that is the wiring"
           >
-            <Link to="/docs/wiring/http" className="btn-ink">Read the docs</Link>
-            <a href="#how-it-works" className="btn-line">How it works</a>
+            <a href="#how-it-works" className="btn-ink">How it works</a>
           </Hero>
           <HowItWorks
             title="Give cancelOrder a route, and a request finds it."
@@ -67,7 +66,7 @@ export default function HttpPage() {
             items={PROPERTY_GROUPS}
           />
           <Close mascot={false} title="A route answers once. A channel stays open.">
-            <Link to="/docs/wiring/http" className="btn-line">HTTP in the docs</Link>
+            <Link to="/wires/websocket" className="btn-line">WebSockets</Link>
           </Close>
         </div>
       </CodeFlipProvider>

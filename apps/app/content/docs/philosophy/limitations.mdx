@@ -18,7 +18,7 @@ Pikku functions primarily work with JSON-serializable data:
 
 ### File Uploads
 
-Functions don't accept multipart file uploads directly. Instead, files are handled through the [content service](/docs/api/content-service) — clients get signed upload/download URLs (local disk, S3, or Backblaze B2 backends) and the file bytes never flow through your functions.
+Functions don't accept multipart file uploads directly. Instead, files are handled through the [content service](/core/files) — clients get signed upload/download URLs (local disk, S3, or Backblaze B2 backends) and the file bytes never flow through your functions.
 
 ## Bring a Runtime (or Use Ours)
 

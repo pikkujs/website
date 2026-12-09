@@ -4,12 +4,11 @@ import { inGroups } from '@/components/Story/Timeline'
 const CLIENTS = { to: '/docs/pikku-cli/configuration#client-generation', label: 'Read more about generated clients' }
 const RPC = { to: '/docs/wiring/rpcs/external', label: 'Read more about the RPC client' }
 const REACT = { to: '/docs/wiring/rpcs/react-query', label: 'Read more about the React hooks' }
-const FETCH = { to: '/docs/wiring/http/fetch-client', label: 'Read more about the fetch client' }
 const WS = { to: '/docs/wiring/channels', label: 'Read more about channels' }
 const SSE = { to: '/docs/wiring/http/server-sent-events', label: 'Read more about server-sent events' }
 const WORKFLOWS = { to: '/docs/wiring/workflows', label: 'Read more about workflows' }
 const AGENTS = { to: '/docs/wiring/ai-agents', label: 'Read more about agents' }
-const QUEUE = { to: '/docs/wiring/queue/client', label: 'Read more about the queue client' }
+const QUEUE = { to: '/wires/queue', label: 'Read more about the queue client' }
 
 /** From the shop's getOrder to a checked call (@pikku/cli 0.12.221, .pikku/sdk/api/exposed in the shop template). */
 export const STORY: DeckItem[] = [
@@ -34,7 +33,7 @@ const EVENTS = 'events'
 
 /** Each generated client, what it checks and what it does not (pikku-*.gen.ts in .pikku/sdk/api/exposed). */
 export const KINDS: DeckItem[] = [
-  { group: HTTP, name: 'get / post / patch / delete', title: 'Call a route as it is wired', text: 'PikkuFetch takes the route with its :params, and the input fills the path, query and body. Route, method, input and output all come from the route map.', snippet: 'sdk-fetch', focus: ['http.get(\'/orders/:orderId\'', 'http.post'], more: FETCH },
+  { group: HTTP, name: 'get / post / patch / delete', title: 'Call a route as it is wired', text: 'PikkuFetch takes the route with its :params, and the input fills the path, query and body. Route, method, input and output all come from the route map.', snippet: 'sdk-fetch', focus: ['http.get(\'/orders/:orderId\'', 'http.post'] },
   { group: HTTP, name: 'the wrong method', title: 'A route only answers its own methods', text: 'The cancel route is wired for POST, so a GET to it does not compile.', snippet: 'sdk-fetch', focus: ['@ts-expect-error', 'http.get(\'/orders/:orderId/cancel\''] },
   { group: CALL, name: 'invoke', title: 'Any exposed function, by name', text: 'Every call is a POST to /rpc/ and the function name. The name, the input and the output are typed; a function that takes nothing is called with its name alone.', snippet: 'sdk-rpc', focus: ['invoke(\'getOrder\'', 'console.log'], more: RPC },
   { group: CALL, name: 'errors', title: 'Failures carry the server’s status', text: 'A refused or failed call throws a PikkuFetchError with the status, the error’s name and its message. Which errors a function can throw is not in its type.', snippet: 'ft-rpc-client-error', more: RPC },

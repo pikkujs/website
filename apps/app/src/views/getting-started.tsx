@@ -108,15 +108,15 @@ function StepRun() {
    Step 3 — Write & wire a function
    ───────────────────────────────────────────────────────── */
 const WIRE_CHIPS = [
-  { icon: 'http', label: 'HTTP', link: '/docs/wiring/http' },
+  { icon: 'http', label: 'HTTP', link: '/wires/http' },
   { icon: 'websocket', label: 'WebSocket', link: '/docs/wiring/channels' },
-  { icon: 'rpc', label: 'RPC', link: '/docs/wiring/rpcs' },
+  { icon: 'rpc', label: 'RPC', link: '/wires/rpc' },
   { icon: 'queue', label: 'Queue', link: '/docs/wiring/queue' },
   { icon: 'cron', label: 'Cron', link: '/docs/wiring/scheduled-tasks' },
   { icon: 'workflow', label: 'Workflow', link: '/docs/wiring/workflows' },
   { icon: 'bot', label: 'AI Agent', link: '/docs/wiring/ai-agents' },
   { icon: 'mcp', label: 'MCP', link: '/docs/wiring/mcp' },
-  { icon: 'cli', label: 'CLI', link: '/docs/wiring/cli' },
+  { icon: 'cli', label: 'CLI', link: '/clients/cli' },
 ];
 
 function StepWrite() {

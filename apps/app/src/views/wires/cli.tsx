@@ -57,8 +57,7 @@ export default function CliPage() {
             art={<TerminalArt />}
             note="local, or remote over a WebSocket"
           >
-            <Link to="/docs/wiring/cli" className="btn-ink">Read the docs</Link>
-            <a href="#how-it-works" className="btn-line">How it works</a>
+            <a href="#how-it-works" className="btn-ink">How it works</a>
           </Hero>
           <HowItWorks
             title="A command line is another way to call a function."
@@ -98,7 +97,6 @@ export default function CliPage() {
             items={PROPERTY_GROUPS}
           />
           <Close mascot={false} title="The same function, at a prompt on your machine or on your server.">
-            <Link to="/docs/wiring/cli" className="btn-line">CLI in the docs</Link>
             <Link to="/docs/wiring/cli/remote-cli" className="btn-line">The remote CLI</Link>
           </Close>
         </div>

@@ -55,7 +55,7 @@ A sink implements `exportSpans`, `exportLogs`, `exportMetrics`, `flush` and `clo
 
 ## Mesh RPC auth
 
-`pikkuMeshAuthMiddleware` protects the `/mesh/rpc/*` endpoints used for [mesh RPC calls](/docs/wiring/rpcs) between services. It verifies a JWT bearer token (audience `pikku-mesh`), checks the token is scoped to the function being called, and decrypts the caller's session so it carries across service boundaries.
+`pikkuMeshAuthMiddleware` protects the `/mesh/rpc/*` endpoints used for [mesh RPC calls](/wires/rpc) between services. It verifies a JWT bearer token (audience `pikku-mesh`), checks the token is scoped to the function being called, and decrypts the caller's session so it carries across service boundaries.
 
 It activates only when the `PIKKU_MESH_SECRET` secret is configured — without it, mesh RPC endpoints reject all calls and everything else passes through untouched. The generated [`meshRpc`](/docs/pikku-cli/configuration#meshrpc) route wires this up for you; you rarely register it by hand.
 
@@ -63,4 +63,4 @@ It activates only when the `PIKKU_MESH_SECRET` secret is configured — without 
 
 - [Middleware](/docs/core-features/middleware) — how middleware ordering and priorities work
 - [`#pikku/middleware` in the SDK explorer](/api#app/middleware) — everything on the door
-- [Better Auth](/docs/middleware/better-auth) / [JWT](/docs/middleware/auth-jwt) / [API Key](/docs/middleware/auth-apikey) — authentication middleware
+- [Better Auth](/docs/middleware/better-auth) / [JWT](/docs/middleware/auth-jwt) / [API Key](/core/security) — authentication middleware

@@ -154,7 +154,7 @@ Pikku defines service interfaces for its core features. You provide implementati
 | `agentRunService`          | `AgentRunService`            | AI agents                                       | `@pikku/kysely-postgres`, `@pikku/kysely`, `@pikku/mongodb`                                                   |
 | `aiEmbedding`              | `AIEmbeddingService`         | Semantic search                                 | Your own                                                                                                      |
 | `channelStore`             | `ChannelStore`               | Serverless [Channels](/docs/wiring/channels)   | `@pikku/kysely-postgres`, `@pikku/kysely`, `@pikku/redis`, `@pikku/mongodb`                                   |
-| `credentialService`        | `CredentialService`          | [Credentials](/docs/wiring/credentials)        | Built-in (`LocalCredentialService`), `@pikku/kysely`                                                          |
+| `credentialService`        | `CredentialService`          | [Credentials](/core/secrets)        | Built-in (`LocalCredentialService`), `@pikku/kysely`                                                          |
 | `deploymentService`        | `DeploymentService`          | Multi-instance deploy                           | `@pikku/kysely-postgres`, `@pikku/kysely`, `@pikku/redis`, `@pikku/mongodb`                                   |
 | `emailService`             | `EmailService`               | Sending email                                   | Built-in (`LocalEmailService`)                                                                                |
 | `webhookService`           | `WebhookService`             | [Outgoing webhooks](/docs/api/webhook-service)     | Built-in (`QueueWebhookService`), `@pikku/kysely` (`KyselyWebhookService`)                                    |
@@ -220,4 +220,4 @@ The key insight: **your services don't know about Pikku**. They're just classes 
 - [Server Lifecycle](/docs/core-features/server-lifecycle) – Run migrations, seeding and teardown around your services
 - [Middleware](/docs/core-features/middleware) – Add cross-cutting concerns like logging and authentication
 - [Errors](/docs/core-features/errors) – Map custom errors to HTTP status codes
-- [Functions](/docs/core-features/functions) – Understand how functions use services
+- [Functions](/core/function) – Understand how functions use services

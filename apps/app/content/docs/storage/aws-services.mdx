@@ -47,7 +47,7 @@ Every method takes a single options object, and `bucket` is a logical bucket (a 
 | `signContentKey` | `bucket`, `contentKey`, `dateLessThan` (a `Date`, e.g. one hour from now) | a signed download URL |
 | `readFile` | `bucket`, `key` | the file as a stream |
 
-See [ContentService API](/docs/api/content-service) for the full interface.
+See [ContentService API](/core/files) for the full interface.
 
 ## AWSSecrets
 
@@ -63,7 +63,7 @@ Import `AWSSecrets` from `@pikku/aws-services` and construct it with `{ awsRegio
 `AWSSecrets` is read-only. `setSecretJSON()` and `deleteSecret()` throw errors — use the AWS Console or CLI to manage secrets.
 :::
 
-See [SecretService API](/docs/api/secret-service) for the full interface.
+See [SecretService API](/core/secrets) for the full interface.
 
 ## SQSQueueService
 

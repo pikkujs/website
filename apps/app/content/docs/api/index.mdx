@@ -25,15 +25,15 @@ give up by leaving it out.
 | Key | Interface | Without it |
 |-----|-----------|------------|
 | `config` | your `CoreConfig` | Required |
-| `logger` | [`Logger`](/docs/api/logger) | Required |
-| `variables` | [`VariablesService`](/docs/api/variables-service) | Required |
-| `secrets` | [`SecretService`](/docs/api/secret-service) | Required |
+| `logger` | [`Logger`](/core/built-in-services) | Required |
+| `variables` | [`VariablesService`](/core/secrets) | Required |
+| `secrets` | [`SecretService`](/core/secrets) | Required |
 | `schema` | [`SchemaService`](/docs/api/schema-service) | No input/output validation |
-| `jwt` | [`JWTService`](/docs/api/jwt-service) | No JWT signing or verification |
-| `content` | [`ContentService`](/docs/api/content-service) | No file upload or signed URLs |
+| `jwt` | [`JWTService`](/core/security) | No JWT signing or verification |
+| `content` | [`ContentService`](/core/files) | No file upload or signed URLs |
 | `emailService` | [`EmailService`](/docs/api/email-service) | No outbound email |
-| `credentialService` | [`CredentialService`](/docs/api/credential-service) | No per-user credentials or OAuth2 |
-| `sessionStore` | [`SessionStore`](/docs/api/session-store) | No server-side session persistence |
+| `credentialService` | [`CredentialService`](/core/secrets) | No per-user credentials or OAuth2 |
+| `sessionStore` | [`SessionStore`](/core/security) | No server-side session persistence |
 | `scopeService` | [`ScopeService`](/docs/api/scope-service) | No scope resolution when building a session |
 | `featureFlags` | `FeatureFlagSource` | Declared feature flags resolve as open |
 | `audit` | [`AuditService`](/docs/api/audit-service) | Audit events are dropped |
@@ -41,13 +41,13 @@ give up by leaving it out.
 | `analyticsSinks` | `AnalyticsSinkRegistry` | Analytics events are logged instead of stored |
 | `analyticsIdentity` | `AnalyticsIdentityResolver` | Analytics events carry only what the session holds |
 | `analytics` | `AnalyticsLog` | The request-scoped buffer that writes into `analyticsSinks` — see below |
-| `queueService` | [`QueueService`](/docs/api/queue-service) | No queue workers |
-| `schedulerService` | [`SchedulerService`](/docs/api/scheduler-service) | No cron or delayed RPCs |
-| `eventHub` | [`EventHubService`](/docs/api/event-hub) | No cross-process channel broadcast |
+| `queueService` | [`QueueService`](/wires/queue) | No queue workers |
+| `schedulerService` | [`SchedulerService`](/wires/cron) | No cron or delayed RPCs |
+| `eventHub` | [`EventHubService`](/wires/websocket) | No cross-process channel broadcast |
 | `webhookService` | [`WebhookService`](/docs/api/webhook-service) | No outgoing webhook delivery |
-| `deploymentService` | [`DeploymentService`](/docs/api/deployment-service) | No deploy introspection |
-| `metaService` | [`MetaService`](/docs/api/meta-service) | Nothing can read the generated `.pikku` metadata at runtime |
-| `workflowService` | [`WorkflowService`](/docs/api/workflow-service) | No workflows |
+| `deploymentService` | [`DeploymentService`](/wires/rpc) | No deploy introspection |
+| `metaService` | [`MetaService`](/core/built-in-services) | Nothing can read the generated `.pikku` metadata at runtime |
+| `workflowService` | [`WorkflowService`](/wires/workflow) | No workflows |
 | `workflowRunService` | `WorkflowRunService` | Read-only workflow queries — see below |
 | `agentRunner` | [`AgentRunnerService`](/docs/api/ai-services) | No agents |
 | `agentStorage` | [`AgentStorageService`](/docs/api/ai-services) | No conversation persistence |
@@ -79,14 +79,14 @@ Read-only queries over workflow runs, powering workflow run views:
 `limit`/`offset`), `getRun(id)`, `getRunSteps(runId)`, `getRunHistory(runId)`,
 `getDistinctWorkflowNames()`, `getWorkflowVersion(name, graphHash)` and
 `deleteRun(id)`. It never executes anything — that is
-[`WorkflowService`](/docs/api/workflow-service).
+[`WorkflowService`](/wires/workflow).
 
 ### `auditLog` — `AuditLog`
 
 The request-scoped buffer that writes into `audit`, the durable sink. Exposes
 `readonly config`, `write(event)`, `flush()` and `close()`. It is returned as a
 wire service so the function runner flushes it via `close()` when the invocation
-ends. Like [`Logger`](/docs/api/logger), `write` is `Safe<>`-guarded: an unrevealed
+ends. Like [`Logger`](/core/built-in-services), `write` is `Safe<>`-guarded: an unrevealed
 `SecretValue` in an event fails the build rather than serializing as `[secret]`
 by accident.
 
@@ -129,8 +129,8 @@ only; nothing in a deployed app looks for it.
 
 ## Services that are not on this list
 
-[`TriggerService`](/docs/api/trigger-service), [`GatewayService`](/docs/api/gateway-service)
-and [`SessionService`](/docs/api/user-session-service) have pages here because they are
+[`TriggerService`](/wires/trigger), [`GatewayService`](/wires/gateway)
+and [`SessionService`](/core/security) are
 contracts you implement, but they are not `CoreSingletonServices` keys. You
 register them like any other service of your own and reach them by whatever name
 you gave them.

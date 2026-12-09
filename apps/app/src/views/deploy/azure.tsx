@@ -53,8 +53,7 @@ export default function AzureDeployPage() {
             art={<AzureHeroArt />}
             note="plain code you can open"
           >
-            <Link to="/docs/runtimes/azure-functions" className="btn-ink">Read the docs</Link>
-            <a href="#how-it-works" className="btn-line">How it works</a>
+            <a href="#how-it-works" className="btn-ink">How it works</a>
           </Hero>
           <HowItWorks
             title="Your wirings become Azure triggers."
@@ -79,7 +78,7 @@ export default function AzureDeployPage() {
             items={PROPERTY_GROUPS}
           />
           <Close mascot={false} title="Azure runs it. Your code stays the same.">
-            <Link to="/docs/runtimes/azure-functions" className="btn-line">Azure in the docs</Link>
+            <Link to="/docs/deploy" className="btn-line">Deploy in the docs</Link>
           </Close>
         </div>
       </CodeFlipProvider>

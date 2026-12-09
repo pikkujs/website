@@ -92,7 +92,7 @@ export default function SdksPage() {
             items={KIND_GROUPS}
           />
           <Close mascot={false} title="With the client written, put it in an app.">
-            <Link to="/docs/wiring/rpcs" className="btn-line">RPC in the docs</Link>
+            <Link to="/wires/rpc" className="btn-line">RPC in the docs</Link>
           </Close>
         </div>
       </CodeFlipProvider>

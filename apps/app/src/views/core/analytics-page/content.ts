@@ -7,12 +7,11 @@ import { inGroups } from '@/components/Story/Timeline'
    commands/dev and serve, the generated local services), and by running pikku db generate on a copy of the shop
    with one event declared. */
 
-const DOCS = { to: '/docs/core-features/analytics', label: 'Read more about analytics' }
 const TELEMETRY = { to: '/docs/middleware/built-in', label: 'Read more about telemetry' }
 
 /** One finished checkout, from the declaration to a record a sink receives, and the trace beside it. */
 export const STORY: DeckItem[] = [
-  { name: 'Declare', title: 'Name each event, with its fields', text: 'defineAnalyticsEvents takes a Zod schema per event. pikku all reads the declaration and types every recorder from it.', snippet: 'analyticsEvents', focus: ['checkout_completed', 'amount:'], more: DOCS },
+  { name: 'Declare', title: 'Name each event, with its fields', text: 'defineAnalyticsEvents takes a Zod schema per event. pikku all reads the declaration and types every recorder from it.', snippet: 'analyticsEvents', focus: ['checkout_completed', 'amount:'] },
   { name: 'Record', title: 'A function records it', text: 'analytics is on the services of every function; you do not create it. The record is stamped with who called, which function ran and the trace id, and written when the call finishes, even if it threw.', snippet: 'an-record', focus: ['analytics!.record', "name: 'checkout_completed'"], main: true },
   { name: 'See it', title: 'With nowhere to send it, it is logged', text: 'Until a sink is registered, each record goes to the logger at debug level, so turn the level down to see it.', snippet: 'an-debug' },
   { name: 'Keep it', title: 'A table for the events, when you want one', text: 'With events declared, pikku db generate adds a pikku_analytics_events table to the migration. Once it exists, pikku dev keeps every declared event in it.', snippet: 'cmd-an-tables' },

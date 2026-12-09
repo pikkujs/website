@@ -17,8 +17,8 @@ export const GROUPS: GroupSpec[] = [
     title: 'Build',
     blurb: 'The pieces you write: functions, the wires that expose them, and what guards them.',
     rows: [
-      { url: '/docs/core-features/functions', icon: 'l:Layers', hue: 'clay', title: 'Core features', description: 'Functions, services, middleware, sessions and errors' },
-      { url: '/docs/wiring/http', icon: 'w:rpc', hue: 'moss', title: 'Wiring', description: 'HTTP, WebSockets, queues, cron, CLI, MCP, agents and more' },
+      { url: '/docs/core-features/wires', icon: 'l:Layers', hue: 'clay', title: 'Core features', description: 'Functions, services, middleware, sessions and errors' },
+      { url: '/docs/wiring/queue', icon: 'w:rpc', hue: 'moss', title: 'Wiring', description: 'HTTP, WebSockets, queues, cron, CLI, MCP, agents and more' },
       { url: '/docs/middleware/better-auth', icon: 'l:ShieldCheck', hue: 'slate', title: 'Middleware', description: 'Authentication middleware and the built-ins in @pikku/core' },
       { url: '/docs/addon/creating', icon: 'l:Package', hue: 'ochre', title: 'Addons', description: 'Create, install and ship packages of functions' },
       { url: '/docs/frontend/react', icon: 'l:AppWindow', hue: 'rose', title: 'Frontend', description: 'React hooks, UI packages and internationalization' },

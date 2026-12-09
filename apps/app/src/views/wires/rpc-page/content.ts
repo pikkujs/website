@@ -1,7 +1,6 @@
 import type { DeckItem } from '@/components/Story/Deck'
 import { inGroups } from '@/components/Story/Timeline'
 
-const INTERNAL = { to: '/docs/wiring/rpcs/internal', label: 'Read more about internal calls' }
 const EXTERNAL = { to: '/docs/wiring/rpcs/external', label: 'Read more about the public endpoint' }
 const DEPLOY = { to: '/docs/wiring/rpcs/deployment', label: 'Read more about deployments' }
 const SESSIONS = { to: '/docs/core-features/user-sessions', label: 'Read more about auth and sessions' }
@@ -20,7 +19,7 @@ export const STORY: DeckItem[] = [
   { name: 'Where it lives', gist: 'Here, an addon, or elsewhere', title: 'The function is found', text: 'A plain name is a function in this app. A name such as stripe:chargeGet belongs to an addon. If the name is not here and a deployment service is set up, the call is passed to the deployment that has it.', more: DEPLOY, snippet: 'co-wire-rpc-remote', focus: ['rpc.invoke', 'rpc.mesh'] },
   { name: 'Checks', gist: 'The function’s own rules', title: 'Then it is checked like any call', text: 'The endpoint was open, but cancelOrder is not. It needs a session, the orders:cancel scope, and isOrderOwner to pass for this order. Input is validated against its schema. A call from a stranger stops here.', more: PERMISSIONS, snippet: 'cancelOrder', focus: ['orders:cancel', 'isOrderOwner'] },
   { name: 'Your function', gist: 'Runs as its own span', title: 'cancelOrder runs', text: 'It runs exactly as it would from a route or an agent, as its own span in the caller’s trace.', main: true, snippet: 'cancelOrder', focus: ['func:'] },
-  { name: 'Onward calls', gist: 'Same session, same trace', title: 'It can call other functions the same way', text: 'Inside any function, rpc.invoke calls another by name with the same session and the same trace. The shop’s low-stock sweep calls onLowStock for each item this way. Calls between functions are never rate limited, and each callee runs its own checks.', snippet: 'rpcInternalCall', more: INTERNAL },
+  { name: 'Onward calls', gist: 'Same session, same trace', title: 'It can call other functions the same way', text: 'Inside any function, rpc.invoke calls another by name with the same session and the same trace. The shop’s low-stock sweep calls onLowStock for each item this way. Calls between functions are never rate limited, and each callee runs its own checks.', snippet: 'rpcInternalCall' },
   { name: 'The answer', gist: 'JSON, or an error status', title: 'The result goes back to the app', text: 'The result comes back as JSON and arrives in the app with its type. A thrown error becomes its registered status, and the client throws it as an error carrying that status and the server’s message.', more: ERRORS, snippet: 'ft-rpc-client-error' },
 ]
 
@@ -35,7 +34,7 @@ export const PROPERTIES: DeckItem[] = [
   { group: FUNC, name: 'auth', title: 'Exposed, but signed in', text: 'An exposed function that needs a session refuses callers without one. A sessionless function stays open unless it says auth: true.', snippet: 'eb-exposed-requires-session', more: SESSIONS },
   { group: FUNC, name: 'permissions', title: 'Exposed, but only to the owner', text: 'Permissions run however the function is called, so the public endpoint gets the same checks as everything else.', snippet: 'eb-exposed-with-permission', more: PERMISSIONS },
   { group: FUNC, name: 'remote', title: 'Part of a remote addon', text: 'Publishes the function in your package’s remote surface, which is what an app using it as a remote addon gets a typed client for.', more: { to: '/docs/addon/consuming', label: 'Read more about addons' }, snippet: 'ft-rpc-remote', focus: ['remote: true'] },
-  { group: INSIDE, name: 'rpc.invoke', title: 'Call another function', text: 'By name, fully typed, with the caller’s session and trace. Falls through to the deployment service when the function is not in this app.', snippet: 'rpcInternalCall', more: INTERNAL },
+  { group: INSIDE, name: 'rpc.invoke', title: 'Call another function', text: 'By name, fully typed, with the caller’s session and trace. Falls through to the deployment service when the function is not in this app.', snippet: 'rpcInternalCall' },
   { group: INSIDE, name: 'rpc.mesh', title: 'Call another deployment', text: 'Always goes through the deployment service, to whichever deployment registered the function. Without a deployment service it throws.', snippet: 'wb-rpc-remote-call', more: DEPLOY },
   { group: INSIDE, name: 'rpc.exposed', title: 'Call only what is exposed', text: 'The same as invoke, but refuses anything not marked expose: true. The generated endpoint is built on it.', snippet: 'wb-rpc-exposed-endpoint' },
   { group: INSIDE, name: 'rpc.startWorkflow', title: 'Start a workflow', text: 'Starts a workflow by name and returns its runId straight away.', snippet: 'wa-wf-start', more: { to: '/wires/workflow', label: 'See workflows' } },

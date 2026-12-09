@@ -49,8 +49,7 @@ export default function RPCPage() {
             art={<CansArt />}
             note="no routes to write"
           >
-            <Link to="/docs/wiring/rpcs" className="btn-ink">Read the docs</Link>
-            <a href="#how-it-works" className="btn-line">How it works</a>
+            <a href="#how-it-works" className="btn-ink">How it works</a>
           </Hero>
           <HowItWorks
             title="A function can be asked for by name."
@@ -75,7 +74,7 @@ export default function RPCPage() {
             items={PROPERTY_GROUPS}
           />
           <Close mascot={false} title="Calling by name needs no routes of your own.">
-            <Link to="/docs/wiring/rpcs" className="btn-line">RPC in the docs</Link>
+            <Link to="/clients/sdks" className="btn-line">The typed client</Link>
           </Close>
         </div>
       </CodeFlipProvider>

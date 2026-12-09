@@ -122,7 +122,7 @@ const GROUPS: Group[] = [
       { name: 'Scopes and roles', to: '/core/scopes' },
       { name: 'Audit', to: '/core/audit' },
       { name: 'Secrets', to: '/core/secrets' },
-      { name: 'Credentials and OAuth2', to: '/docs/wiring/credentials' },
+      { name: 'Credentials and OAuth2', to: '/core/secrets' },
     ],
   },
   {
@@ -147,7 +147,7 @@ const GROUPS: Group[] = [
       { name: 'Standalone', to: '/deploy/standalone' },
       { name: 'Runtimes', to: '/docs/runtimes/express-middleware' },
       { name: 'Feature flags', to: '/docs/core-features/feature-flags' },
-      { name: 'Logging', to: '/docs/api/logger' },
+      { name: 'Logging', to: '/core/built-in-services' },
     ],
   },
 ];

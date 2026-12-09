@@ -142,7 +142,7 @@ export const footerColumns = [
     { label: 'Overview', to: '/' }, { label: 'Features', to: '/features' },
     { label: 'Benchmarks', to: '/benchmarks' }, { label: 'Pikku Studio (managed hosting)', to: 'https://pikkustudio.app' } ] },
   { title: 'Learn', items: [
-    { label: 'Getting Started', to: '/getting-started' }, { label: 'Documentation', to: '/docs' }, { label: 'Wiring (HTTP, WS, Queues…)', to: '/docs/wiring/http' },
+    { label: 'Getting Started', to: '/getting-started' }, { label: 'Documentation', to: '/docs' }, { label: 'Wiring (HTTP, WS, Queues…)', to: '/wires/http' },
     { label: 'Runtimes', to: '/docs/runtimes/fastify-plugin' }, { label: 'CLI Reference', to: '/docs/pikku-cli' } ] },
   { title: 'Community', items: [
     { label: 'GitHub', to: 'https://github.com/pikkujs/pikku' }, { label: 'Blog', to: '/blog' }, { label: 'Addons', to: '/addons' } ] },

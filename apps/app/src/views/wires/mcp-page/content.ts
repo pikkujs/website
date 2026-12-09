@@ -2,8 +2,6 @@ import type { DeckItem } from '@/components/Story/Deck'
 import { inGroups } from '@/components/Story/Timeline'
 
 const TOOLS = { to: '/docs/wiring/mcp', label: 'Read more about MCP' }
-const RESOURCES = { to: '/docs/wiring/mcp/resources', label: 'Read more about resources' }
-const PROMPTS = { to: '/docs/wiring/mcp/prompts', label: 'Read more about prompts' }
 const SESSIONS = { to: '/docs/core-features/user-sessions', label: 'Read more about auth and sessions' }
 const PERMISSIONS = { to: '/docs/core-features/permission-guards', label: 'Read more about permissions' }
 const MIDDLEWARE = { to: '/docs/core-features/middleware', label: 'Read more about middleware' }
@@ -39,10 +37,10 @@ export const PROPERTIES: DeckItem[] = [
   { group: TOOL, name: 'name', title: 'What the model calls it', text: 'Defaults to the export name. It is the tool’s identity, so renaming it breaks clients that already know it. Names with characters MCP does not allow are rewritten on the wire.', snippet: 'wa-mcp-tool-config' },
   { group: TOOL, name: 'description', title: 'Why the model should pick it', text: 'What the tool does and when to use it. The build warns about a tool without one. title and summary give it a readable name and a one-line version.', snippet: 'wa-mcp-tool-config' },
   { group: TOOL, name: 'wireAddon mcp', title: 'Tools from an addon', text: 'true offers whatever the addon itself marks as tools; a list offers just those functions.', snippet: 'wa-mcp-addon-list', more: { to: '/docs/addon/consuming', label: 'Read more about addons' } },
-  { group: RES, name: 'wireMCPResource', title: 'Data the model can read', text: 'Wires a resource function to a URI, with the title and description a client lists.', snippet: 'mcpResource', more: RESOURCES },
+  { group: RES, name: 'wireMCPResource', title: 'Data the model can read', text: 'Wires a resource function to a URI, with the title and description a client lists.', snippet: 'mcpResource' },
   { group: RES, name: 'uri', title: 'Address it with a template', text: 'Parts in braces, such as shop://items/{itemId}, are parameters. Each must be a key of the function’s input, or the wiring fails to compile. An exact URI is matched before templates.', snippet: 'wa-mcp-res-wiring-config' },
   { group: RES, name: 'mimeType', title: 'Say what it holds', text: 'Tells the client whether it is text, JSON or an image. size gives its size in bytes, where you know it ahead of the read.', snippet: 'mcpResource' },
-  { group: PROMPT, name: 'wireMCPPrompt', title: 'A conversation starter', text: 'Wires a prompt function by name. It returns the opening messages, and its input becomes the arguments a client asks for.', snippet: 'mcpPrompt', more: PROMPTS },
+  { group: PROMPT, name: 'wireMCPPrompt', title: 'A conversation starter', text: 'Wires a prompt function by name. It returns the opening messages, and its input becomes the arguments a client asks for.', snippet: 'mcpPrompt' },
   { group: PROMPT, name: 'arguments', title: 'Taken from the input', text: 'Each property of the prompt’s input schema becomes an argument, required or optional as the schema says, described by the schema’s own description.', snippet: 'wa-mcp-prompt-dynamic' },
   { group: INSIDE, name: 'mcp.uri', title: 'The URI that was asked for', text: 'A resource function reads the concrete URI here, with the template’s parameters already in its input.', snippet: 'wa-mcp-typed-resource' },
   { group: INSIDE, name: 'sendResourceUpdated', title: 'Tell the client it changed', text: 'Sends a resource-updated notice so the client can read it again. It does not wait; a failure is logged.', snippet: 'mcpWireObject' },

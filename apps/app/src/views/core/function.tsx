@@ -134,8 +134,7 @@ export default function FunctionPage() {
             art={<HammerArt />}
             note="write it once, hit it from anywhere"
           >
-            <Link to="/docs/core-features/functions" className="btn-ink">Read the docs</Link>
-            <a href="#how-it-works" className="btn-line">How it works</a>
+            <a href="#how-it-works" className="btn-ink">How it works</a>
           </Hero>
           <CalledBy />
           <Timeline
@@ -158,7 +157,7 @@ export default function FunctionPage() {
             mascot={false}
             title="Next, the services your function is handed."
           >
-            <Link to="/docs/core-features/functions" className="btn-line">Functions in the docs</Link>
+            <Link to="/core/services" className="btn-line">Services</Link>
           </Close>
         </div>
       </CodeFlipProvider>

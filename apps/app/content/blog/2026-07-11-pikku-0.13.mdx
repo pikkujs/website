@@ -144,7 +144,7 @@ export const auth = pikkuBetterAuth(async ({ secrets, kysely }) => {
 
 You get stateful or stateless sessions, unified human + machine auth (`pikku login` for people, API keys for services), user impersonation for support flows, and delegated auth — sign users in with credentials from an upstream API. And because it's Better Auth, its entire plugin ecosystem comes along for the ride: MFA, passkeys, organizations, Stripe billing, magic links, last-used login method, and more. The auth server tree-shakes out of deploy units that don't need it.
 
-📚 **[Better Auth docs →](https://pikku.dev/docs/middleware/better-auth)** • **[JWT](https://pikku.dev/docs/middleware/auth-jwt)** / **[cookies](https://pikku.dev/docs/middleware/auth-cookie)** / **[API keys](https://pikku.dev/docs/middleware/auth-apikey)**
+📚 **[Better Auth docs →](https://pikku.dev/docs/middleware/better-auth)** • **[JWT](https://pikku.dev/docs/middleware/auth-jwt)** / **[cookies](https://pikku.dev/core/security)** / **[API keys](https://pikku.dev/core/security)**
 
 ---
 
@@ -296,7 +296,7 @@ Also new or expanded: **TanStack Start**, Cloudflare Workers (including workflow
 
 Configuration is now declared, not scattered: `wireSecret` (with rotation periods) and `wireVariable` give you a typed, auditable inventory of everything your app reads from the environment. New in 0.13: **per-user credentials** via `wireCredential` — store each user's OAuth tokens or API keys and let functions act on their behalf.
 
-📚 **[Secrets →](https://pikku.dev/docs/core-features/secrets)** • **[Variables →](https://pikku.dev/core/secrets)** • **[Credentials →](https://pikku.dev/docs/wiring/credentials)**
+📚 **[Secrets →](https://pikku.dev/docs/core-features/secrets)** • **[Variables →](https://pikku.dev/core/secrets)** • **[Credentials →](https://pikku.dev/core/secrets)**
 
 ---
 

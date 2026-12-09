@@ -45,7 +45,7 @@ The third constructor argument:
 
 | Option | Type | Description |
 |--------|------|-------------|
-| `configureServer` | `(server: http.Server) => void` | Attach extra listeners before start — e.g. WebSocket upgrades via [`@pikku/ws`](/docs/runtimes/ws-handler) |
+| `configureServer` | `(server: http.Server) => void` | Attach extra listeners before start — e.g. WebSocket upgrades via [`@pikku/ws`](/deploy/standalone) |
 | `mcpJson` | `object` | Parsed `.pikku/mcp/mcp.gen.json` — mounts an MCP server when non-empty |
 | `mcpPath` | `string` | Path the MCP server is mounted at (default `/mcp`) |
 | `dispatchJobs` | `boolean` | Mount `POST /__pikku/queue-job` and `/__pikku/scheduler-job` so a trusted dispatcher can deliver queue jobs and scheduled tasks to this container |
@@ -58,7 +58,7 @@ The server itself only handles HTTP. Add channels by hooking the upgrade event:
 
 Pass a `configureServer` callback in the third constructor argument. It receives the underlying `httpServer`; create a `WebSocketServer` from `ws` with `{ noServer: true }` and call `pikkuWebsocketHandler({ server: httpServer, wss, logger })` (from `@pikku/ws`).
 
-See [WS Handler](/docs/runtimes/ws-handler) for the full WebSocket setup.
+See [WS Handler](/deploy/standalone) for the full WebSocket setup.
 
 ### Dispatch routes
 

@@ -37,7 +37,7 @@ export const SETTINGS: DeckItem[] = [
   { group: HOST, name: 'PIKKU_DATA_DIR', title: 'Where SQLite lives', text: 'The folder for the database file. Point it somewhere that outlives a release, so a new binary does not replace your data. PIKKU_DATABASE_FILE names the file outright.', snippet: 'cmd-binary-data' },
   { group: HOST, name: 'DATABASE_URL', title: 'Postgres instead', text: 'A Postgres build reads its connection string here and fails by name if it is missing. Back it up with pg_dump; backup is for SQLite only.', snippet: 'cmd-sa-postgres' },
   { group: HOST, name: 'PIKKU_MIGRATIONS_DIR', title: 'Migrations somewhere else', text: 'Only needed when the db folder is not beside the binary.', snippet: 'cmd-sa-migrations' },
-  { group: HOST, name: 'PIKKU_OTLP_ENDPOINT', title: 'Send traces out', text: 'With no endpoint the binary opens no connection. A non-loopback endpoint also needs PIKKU_OTLP_ALLOW_REMOTE=1 and https. Only the serve command traces.', more: { to: '/docs/core-features/analytics', label: 'Read more about telemetry' }, snippet: 'cmd-sa-otlp' },
+  { group: HOST, name: 'PIKKU_OTLP_ENDPOINT', title: 'Send traces out', text: 'With no endpoint the binary opens no connection. A non-loopback endpoint also needs PIKKU_OTLP_ALLOW_REMOTE=1 and https. Only the serve command traces.', more: { to: '/core/analytics', label: 'Read more about telemetry' }, snippet: 'cmd-sa-otlp' },
 ]
 
 /** The same settings, gathered under where each one lives. */

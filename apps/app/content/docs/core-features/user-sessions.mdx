@@ -40,9 +40,9 @@ This separation means you can use different session strategies per protocol whil
 
 Pikku ships session-aware middleware in [`#pikku/middleware`](/api#app/middleware):
 
-- **[`authCookie`](/docs/middleware/auth-cookie)** – Cookie-based sessions for HTTP
+- **[`authCookie`](/core/security)** – Cookie-based sessions for HTTP
 - **[`authBearer`](/docs/middleware/auth-jwt)** – Bearer/JWT token sessions
-- **[`authAPIKey`](/docs/middleware/auth-apikey)** – API-key based sessions
+- **[`authAPIKey`](/core/security)** – API-key based sessions
 
 These middleware handle loading sessions before your functions execute and persisting any changes afterward (the cookie middleware re-writes the cookie when the session changes). You can customize the behavior or implement your own session middleware.
 
@@ -116,6 +116,6 @@ Pikku's session system provides:
 The wire parameter is the key: it provides `session`, `setSession`, and `clearSession` so your functions work identically whether called via HTTP, WebSocket, or any other protocol that supports user sessions.
 
 For more details, see:
-- [SessionService API](/docs/api/user-session-service)
+- [SessionService API](/core/security)
 - [Middleware](/docs/core-features/middleware)
 - [Permission Guards](/docs/core-features/permission-guards)

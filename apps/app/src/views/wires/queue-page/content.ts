@@ -2,13 +2,12 @@ import type { DeckItem } from '@/components/Story/Deck'
 import { inGroups } from '@/components/Story/Timeline'
 
 const QUEUE_DOCS = { to: '/docs/wiring/queue', label: 'Read more about queues' }
-const CLIENT = { to: '/docs/wiring/queue/client', label: 'Read more about adding jobs' }
 const MIDDLEWARE = { to: '/docs/core-features/middleware', label: 'Read more about middleware' }
 const ERRORS = { to: '/docs/core-features/errors', label: 'Read more about errors' }
 
 /** One job, in the order it happens: QueueService.add, the backend, then runQueueJob (core/wirings/queue/queue-runner.ts) and the adapter's handling of what it throws. */
 export const STORY: DeckItem[] = [
-  { name: 'Add', gist: 'A function hands off the work', title: 'A function adds a job', text: 'When checkout marks an order paid, finalizeOrder adds a job to send-order-confirmation with the order and user ids, and carries on. The call resolves to the job’s id. The payload has to be safe to store: a secret value anywhere inside it fails to compile.', snippet: 'queuePublish', more: CLIENT },
+  { name: 'Add', gist: 'A function hands off the work', title: 'A function adds a job', text: 'When checkout marks an order paid, finalizeOrder adds a job to send-order-confirmation with the order and user ids, and carries on. The call resolves to the job’s id. The payload has to be safe to store: a secret value anywhere inside it fails to compile.', snippet: 'queuePublish' },
   { name: 'Options', gist: 'Delay, priority, attempts', title: 'It can say how and when', text: 'The same call can delay the job, give it a priority, allow several attempts with a backoff between them, or give it its own id. The job also carries the trace of the function that added it, so its run shows up under the same trace.', snippet: 'wb-queue-add-job' },
   { name: 'Who sent it', gist: 'Signed, or not at all', title: 'A user id goes along only when it is signed', text: 'A job can name the user it runs for. Wrap the queue service in SignedQueueService and that id is signed with the PIKKU_QUEUE_IDENTITY_SECRET secret, together with the queue, the job id and the data.', snippet: 'ft-queue-signed' },
   { name: 'The backend', gist: 'Redis, Postgres, NATS, SQS…', title: 'The job waits in your backend', text: 'BullMQ keeps it in Redis, pg-boss in Postgres, NATS in a JetStream stream, and on AWS and Cloudflare it is a message in SQS or a Cloudflare queue. Until a worker takes it, it is waiting, or delayed if it was asked to wait.', more: { to: '/docs/runtimes/bullmq', label: 'See the BullMQ runtime' }, snippet: 'api-queue' },
@@ -41,7 +40,7 @@ export const PROPERTIES: DeckItem[] = [
   { group: WORKER, name: 'drainDelay', title: 'Rest when it is empty', text: 'In seconds, how long BullMQ waits on an empty queue before asking again. BullMQ only.', snippet: 'ft-queue-worker', focus: ['drainDelay:'] },
   { group: WORKER, name: 'autorun', title: 'Start straight away', text: 'Whether the BullMQ worker starts taking jobs as soon as it is created. BullMQ only.', snippet: 'ft-queue-worker', focus: ['autorun:'] },
   { group: WORKER, name: 'name', title: 'Name the worker', text: 'A name to recognise the worker by in BullMQ’s own tools. BullMQ only.', snippet: 'wb-queue-worker-config' },
-  { group: JOB, name: 'delay', title: 'Not before', text: 'In milliseconds, how long the job waits before a worker may take it. On SQS the most it can wait is 15 minutes.', snippet: 'wb-queue-add-job', more: CLIENT },
+  { group: JOB, name: 'delay', title: 'Not before', text: 'In milliseconds, how long the job waits before a worker may take it. On SQS the most it can wait is 15 minutes.', snippet: 'wb-queue-add-job' },
   { group: JOB, name: 'priority', title: 'Which goes first', text: 'Orders waiting jobs. Which way the numbers run is the backend’s: on BullMQ a lower number goes first, on pg-boss a higher one.', snippet: 'wb-queue-add-job' },
   { group: JOB, name: 'attempts', title: 'How many tries', text: 'How many times the job may run before it is marked failed. Throwing, or calling queue.fail, uses up one attempt.', snippet: 'wb-queue-add-job' },
   { group: JOB, name: 'backoff', title: 'How long between tries', text: 'A kind, such as fixed or exponential, and a delay in milliseconds, passed on to the backend’s own retry.', snippet: 'ft-queue-job-options', focus: ['backoff'] },

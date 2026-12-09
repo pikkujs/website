@@ -8,7 +8,6 @@ import type { DeckItem } from '@/components/Story/Deck'
 
 const SECRETS = { to: '/docs/core-features/secrets', label: 'Read more about secrets' }
 const VARIABLES = { to: '/api#app/variables', label: 'Variables in the API reference' }
-const CREDENTIALS = { to: '/docs/wiring/credentials', label: 'Read more about credentials' }
 
 /** The shop's Stripe key, from the declaration to the client that uses it. */
 export const STORY: DeckItem[] = [
@@ -34,9 +33,9 @@ const SETTINGS: DeckItem[] = [
   { group: SEC, name: 'displayName · description · docsUrl', title: 'For the person setting it', text: 'Shown wherever someone is asked to fill the value in.', snippet: 'pa-secret-optional', focus: ['displayName:', 'description:', 'docsUrl:'] },
   { group: VAR, name: 'defineVariable', title: 'Settings that aren’t secret', text: 'A database URL, a stock threshold: read from the environment by variableId and typed by its schema. Unlike secrets, functions may read variables directly.', snippet: 'variables', focus: ['defineVariable({', 'variableId:', 'schema:'], more: VARIABLES },
   { group: VAR, name: 'variables.get', title: 'Read one, typed', text: 'Returns the typed value. Values that parse as JSON come back parsed, and a default in the schema answers when the variable is not set.', snippet: 'co-variables-typed', focus: ['variables.get('], more: VARIABLES },
-  { group: CRED, name: 'type', title: 'One for the app, or one per user', text: 'singleton is one value for the whole deployment; wire is one per user, stored against their account. A singleton is never read from a user’s own store, so a user cannot override it.', snippet: 'pa-credential-types', focus: ["type: 'singleton'", "type: 'wire'"], more: CREDENTIALS },
-  { group: CRED, name: 'oauth2', title: 'Connect with OAuth', text: 'The provider’s URLs and scopes, where the tokens are kept, and which secret holds your OAuth app’s client id and secret. That app secret is declared for you, as optional, if you do not declare it yourself.', snippet: 'wa-cred-oauth2', focus: [['oauth2: {', '},']], more: CREDENTIALS },
-  { group: CRED, name: 'getCredential', title: 'Use it in a function', text: 'A function reads a credential from its wire. For a per-user one, that is the signed-in user’s own value.', snippet: 'co-credential-read', focus: ['wire.getCredential'], more: CREDENTIALS },
+  { group: CRED, name: 'type', title: 'One for the app, or one per user', text: 'singleton is one value for the whole deployment; wire is one per user, stored against their account. A singleton is never read from a user’s own store, so a user cannot override it.', snippet: 'pa-credential-types', focus: ["type: 'singleton'", "type: 'wire'"] },
+  { group: CRED, name: 'oauth2', title: 'Connect with OAuth', text: 'The provider’s URLs and scopes, where the tokens are kept, and which secret holds your OAuth app’s client id and secret. That app secret is declared for you, as optional, if you do not declare it yourself.', snippet: 'wa-cred-oauth2', focus: [['oauth2: {', '},']] },
+  { group: CRED, name: 'getCredential', title: 'Use it in a function', text: 'A function reads a credential from its wire. For a per-user one, that is the signed-in user’s own value.', snippet: 'co-credential-read', focus: ['wire.getCredential'] },
 ]
 
 export const SETTING_GROUPS: DeckItem[] = [

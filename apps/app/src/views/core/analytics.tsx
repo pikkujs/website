@@ -60,8 +60,7 @@ export default function AnalyticsPage() {
             art={<TallyArt />}
             note="typed events, consent, OTLP"
           >
-            <Link to="/docs/core-features/analytics" className="btn-ink">Read the docs</Link>
-            <a href="#how-it-works" className="btn-line">How it works</a>
+            <a href="#how-it-works" className="btn-ink">How it works</a>
           </Hero>
           <JumpBar label="Sections of this page" items={JUMPS} />
           <HowItWorks

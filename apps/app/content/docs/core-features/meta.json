@@ -1,13 +1,11 @@
 {
   "title": "Core Features",
   "pages": [
-    "functions",
     "wires",
     "middleware",
     "services",
     "server-lifecycle",
     "secrets",
-    "analytics",
     "errors",
     "user-sessions",
     "permission-guards",

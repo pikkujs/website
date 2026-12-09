@@ -112,7 +112,7 @@
       "functions": "// Functions defined at the top of the page\n// getBoard, createCard, subscribeToBoardUpdates, sendOverdueNotifications, generateBoardReport",
       "wiring": "// GET board (authenticated)\nwireHTTP({\n  method: 'get',\n  route: '/board/:boardId',\n  func: getBoard,\n  auth: true,\n  docs: {\n    description: 'Get board with lists and cards',\n    tags: ['boards', 'kanban'],\n  },\n})\n\n// POST to create card (authenticated with permissions)\nwireHTTP({\n  method: 'post',\n  route: '/card',\n  func: createCard,\n  auth: true,\n  docs: {\n    description: 'Create a new card in a list',\n    tags: ['cards', 'kanban'],\n  },\n})",
       "client": "import { PikkuFetch } from './pikku-fetch.gen.js'\n\nconst pikkuFetch = new PikkuFetch({\n  serverUrl: process.env.API_BASE_URL\n})\n\n// Set authentication for protected endpoints\npikkuFetch.setAPIKey(userApiKey)\n\n// Type-safe GET board data\nconst board = await pikkuFetch.get('/board/board-123')\nconsole.log(`Board: ${board.title}`)\nconsole.log(`Lists: ${board.lists.length}`)\n\n// Type-safe POST to create card\nconst result = await pikkuFetch.post('/card', {\n  listId: 'list-456',\n  title: 'Fix login bug',\n  description: 'Users cannot login with special characters'\n})\nconsole.log(`Card created: ${result.cardId}`)",
-      "docsLink": "/docs/wiring/http",
+      "docsLink": "/wires/http",
       "readMoreText": "Learn more about HTTP APIs"
     },
     "websocket": {
