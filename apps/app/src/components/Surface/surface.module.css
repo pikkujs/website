@@ -934,3 +934,42 @@
   font-family: var(--font-mono);
   font-size: 0.92em;
 }
+
+/* ── the CLI tab: a pointer to /cli ───────────────────────── */
+
+.pointer {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 12px;
+  max-width: 42rem;
+  padding: 48px 24px;
+  color: var(--ex-body);
+}
+
+.pointer h2 {
+  margin: 0;
+  color: var(--ex-text);
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.pointer p {
+  margin: 0;
+  line-height: 1.65;
+}
+
+.pointer code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+}
+
+/* The toolbar's switch hides below 900px, where the drawer carries it; the
+   pointer has no drawer, so its switch stays in the bar and scrolls sideways. */
+.pointerDoors {
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}

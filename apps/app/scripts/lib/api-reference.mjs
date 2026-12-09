@@ -1,5 +1,6 @@
 /**
- * The CLI and config halves of the /api explorer.
+ * The /cli reference page (src/data/cli-reference.json) and the config half of
+ * the /api explorer.
  *
  * Both are read from what Pikku itself ships, never written by hand here:
  *
@@ -134,6 +135,17 @@ export const buildCliEntry = ({ cliDir, version }) => {
   const typeOf = makeTypeResolver(cliDir)
   const stats = { commands: 0, flags: 0, undescribedCommands: 0, undescribedFlags: 0, globalFlags: 0 }
 
+  /* A flag as the /cli page lists it: its parts apart, so the page can set the
+     name, the type and the default in their own columns. */
+  const flagOf = (name, option, type) => ({
+    name: `--${kebab(name)}`,
+    ...(option.short ? { short: `-${option.short}` } : {}),
+    type,
+    ...(option.choices ? { choices: option.choices.map(String) } : {}),
+    ...(option.default !== undefined ? { default: showDefault(option.default) } : {}),
+    ...(option.description ? { doc: String(option.description).replace(/\s+/g, ' ').trim() } : {}),
+  })
+
   const flagsOf = (path, command) =>
     Object.entries(command.options ?? {}).map(([name, option]) => {
       const type = typeOf(command, { ...option, __name: name })
@@ -143,6 +155,7 @@ export const buildCliEntry = ({ cliDir, version }) => {
         line: flagLine(name, option, type),
         ...(option.description ? { doc: option.description } : {}),
         ...(option.default !== undefined ? { default: showDefault(option.default) } : {}),
+        flag: flagOf(name, option, type),
       }
     })
 
@@ -157,6 +170,11 @@ export const buildCliEntry = ({ cliDir, version }) => {
       usage: { label: 'run it', text: usageOf(path, command) },
       members: flagsOf(path, command),
       provider: command.packageName || undefined,
+      args: (command.positionals ?? []).map((p) => ({
+        name: p.name,
+        ...(p.required ? { required: true } : {}),
+        ...(p.variadic ? { variadic: true } : {}),
+      })),
     }
   }
 
@@ -207,6 +225,7 @@ export const buildCliEntry = ({ cliDir, version }) => {
         line: flagLine(name, option, type),
         usage: { label: 'pass it', text: flagLine(name, option, type) },
         ...(option.default !== undefined ? { defaultValue: showDefault(option.default) } : {}),
+        flag: flagOf(name, option, type),
       }
     }),
   })
@@ -214,7 +233,48 @@ export const buildCliEntry = ({ cliDir, version }) => {
   const order = [...CLI_GROUPS.map(([name]) => name), 'More', GLOBAL_GROUP]
   const groups = order.filter((name) => leaves.some((leaf) => leaf.step === name)).map((name) => ({ name }))
 
+  /* The /cli page's copy: groups in the navigator's order, each top-level
+     command in the order CLI_GROUPS lists it, and the global flags apart. */
+  const slugOf = (name) => `pikku-${name.replace(/\s+/g, '-')}`
+  const placeIn = (group, name) => {
+    const names = CLI_GROUPS.find(([each]) => each === group)?.[1] ?? []
+    const at = names.indexOf(name)
+    return at < 0 ? names.length : at
+  }
+  const commandOf = (symbol) => ({
+    name: symbol.name,
+    slug: slugOf(symbol.name),
+    ...(symbol.summary ? { summary: symbol.summary } : {}),
+    ...(symbol.docs ? { docs: symbol.docs } : {}),
+    usage: symbol.usage.text,
+    args: symbol.args,
+    flags: symbol.members.map((member) => member.flag),
+    ...(symbol.provider ? { provider: symbol.provider } : {}),
+  })
+  const reference = {
+    version,
+    /** What `pikku` with no command runs. */
+    defaultCommand: Object.entries(program.commands).find(([, command]) => command.isDefault)?.[0] ?? null,
+    groups: order
+      .filter((name) => name !== GLOBAL_GROUP && leaves.some((leaf) => leaf.step === name))
+      .map((name) => ({
+        name,
+        tops: leaves
+          .filter((leaf) => leaf.step === name)
+          .sort((a, b) => placeIn(name, a.name) - placeIn(name, b.name))
+          .map((leaf) => ({
+            name: leaf.name,
+            slug: slugOf(leaf.name),
+            ...(leaf.summary ? { summary: String(leaf.summary).replace(/\s+/g, ' ').trim() } : {}),
+            commands: leaf.symbols.map(commandOf),
+          })),
+      })),
+    globalFlags: leaves.find((leaf) => leaf.step === GLOBAL_GROUP).symbols.map((symbol) => symbol.flag),
+    stats: { commands: stats.commands, flags: stats.flags },
+  }
+
   return {
+    reference,
     entry: {
       id: 'cli',
       job: 'Run the pikku command line',

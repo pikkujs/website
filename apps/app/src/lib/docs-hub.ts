@@ -38,8 +38,8 @@ export const GROUPS: GroupSpec[] = [
     title: 'Reference',
     blurb: 'Look something up: the CLI, every export, every service, every catalogue.',
     rows: [
-      { url: '/docs/pikku-cli', icon: 'w:cli', hue: 'clay' },
-      { url: '/api', icon: 'l:BookOpen', hue: 'moss', title: 'API reference', description: 'Every export you import, every CLI command and flag, and every pikku.config.json key' },
+      { url: '/cli', icon: 'w:cli', hue: 'clay', title: 'CLI reference', description: 'Every pikku command and flag, with its type, default and an example' },
+      { url: '/api', icon: 'l:BookOpen', hue: 'moss', title: 'API reference', description: 'Every export you import, and every pikku.config.json key' },
       { url: '/core/built-in-services', icon: 'l:Boxes', hue: 'slate', title: 'Built-in services', description: 'Every service Pikku looks up by name, and where each one is stored' },
       { url: '/docs/pikku-cli/errors', icon: 'l:TriangleAlert', hue: 'rose' },
       { url: '/addons', icon: 'l:Puzzle', hue: 'ochre', title: 'Addons', description: 'One search for ready-made addons, and connectors you generate from an OpenAPI spec' },

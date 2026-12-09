@@ -1,5 +1,7 @@
 {
+  "title": "Pikku CLI",
   "pages": [
+    "[CLI reference](/cli)",
     "configuration",
     "..."
   ]

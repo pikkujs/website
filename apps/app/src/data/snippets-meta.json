@@ -1,5 +1,5 @@
 {
-  "base": "https://github.com/pikkujs/template-online-shop/blob/567b66184a34ecd0efb9453c5e77a5a4d401e9eb/",
+  "base": "https://github.com/pikkujs/template-online-shop/blob/233f690eca6c323654d34a61fd6fc4166391c0bc/",
   "sources": {
     "shopUserSession": {
       "path": "packages/functions/src/application-types.d.ts#L14-L24"

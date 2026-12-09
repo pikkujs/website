@@ -153,6 +153,7 @@ for (const [from, to] of [
   ['/docs/core-features/errors', '/core/errors'],
   ['/docs/core-features/middleware', '/core/middleware'],
   ['/docs/core-features/feature-flags', '/core/feature-flags'],
+  ['/docs/pikku-cli', '/cli'],
 ]) r.set(from, to)
 for (const s of new Set(Object.values(SLUGS))) r.set(`${OLD}/${s}`, '/api')
 for (const leaf of app.leaves) { const s = SLUGS[leaf.step]; if (s) r.set(`${OLD}/${s}/${leaf.name}`, `/api#app/${leaf.name}`) }

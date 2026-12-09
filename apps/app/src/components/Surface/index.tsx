@@ -209,9 +209,19 @@ function DoorSwitch({
   className: string;
   onPick: (id: SurfaceEntryPointId) => void;
 }) {
+  /* The CLI has its own page now (/cli). Its tab stays here, in its old place
+     before Config, and opens a pointer to it. */
+  const tabs: { id: SurfaceEntryPointId; label: string }[] = doc.entryPoints.map((each) => ({
+    id: each.id,
+    label: ENTRY_UI[each.id]?.label ?? each.job,
+  }));
+  if (!tabs.some((each) => each.id === 'cli')) {
+    const at = tabs.findIndex((each) => each.id === 'config');
+    tabs.splice(at < 0 ? tabs.length : at, 0, { id: 'cli', label: ENTRY_UI.cli.label });
+  }
   return (
     <div className={`${styles.doors} ${className}`} role="group" aria-label="What you are building">
-      {doc.entryPoints.map((each) => (
+      {tabs.map((each) => (
         <button
           key={each.id}
           type="button"
@@ -219,7 +229,7 @@ function DoorSwitch({
           aria-pressed={each.id === current}
           onClick={() => onPick(each.id)}
         >
-          {ENTRY_UI[each.id]?.label ?? each.job}
+          {each.label}
         </button>
       ))}
     </div>
@@ -684,6 +694,20 @@ export default function SurfaceExplorer() {
     [navOpen, closeNav]
   );
 
+  /* A link into the old CLI tab (/api#cli/db/db%20migrate) opens the same
+     command on /cli. A bare #cli is the tab itself, which points there. */
+  useEffect(() => {
+    if (state.entry !== 'cli') return;
+    const slug = (name: string) => `pikku-${name.trim().replace(/\s+/g, '-')}`;
+    let hash: string | null = null;
+    if (state.symbol) hash = state.door === 'global-flags' ? 'global-options' : slug(state.symbol);
+    else if (state.door) hash = state.door === 'global-flags' ? 'global-options' : slug(state.door);
+    if (!hash && !state.query) return;
+    // A whole page load: /cli is prerendered, and its own hash handling then finds the command.
+    const search = state.query ? `?q=${encodeURIComponent(state.query)}` : '';
+    window.location.replace(`/cli${search}${hash ? `#${hash}` : ''}`);
+  }, [state.entry, state.door, state.symbol, state.query]);
+
   /* `/` focuses this page's search. Typed into a field it is a slash, and
      inside a dialog it belongs to the dialog. */
   useEffect(() => {
@@ -794,6 +818,26 @@ export default function SurfaceExplorer() {
             The API reference didn’t load. Reload the page to try again, or read the{' '}
             <Link to="/docs">docs</Link>.
           </p>
+        </div>
+      </div>
+    );
+  }
+
+  if (doc && state.entry === 'cli') {
+    return (
+      <div ref={shellRef} className={styles.shell}>
+        <div className={styles.bar}>
+          <DoorSwitch doc={doc} current="cli" className={styles.pointerDoors} onPick={pickEntry} />
+        </div>
+        <div className={styles.pointer}>
+          <h2>The CLI has its own reference</h2>
+          <p>
+            Every <code>pikku</code> command, with its usage, its flags and their types and
+            defaults, and an example from the shop template where there is one.
+          </p>
+          <Link to="/cli" className={styles.guide}>
+            Open the CLI reference<span aria-hidden="true">→</span>
+          </Link>
         </div>
       </div>
     );

@@ -14,8 +14,9 @@
  *   PIKKU_CLI_DIR=...   the directory of an installed @pikku/cli
  *   otherwise           the one installed beside this repo
  *
- * The explorer also carries a CLI section and a Config section. The CLI
- * section is read from the same package (see scripts/lib/api-reference.mjs).
+ * The explorer also carries a Config section, and the same run writes the
+ * /cli page's data (src/data/cli-reference.json). The CLI is read from the
+ * same package (see scripts/lib/api-reference.mjs).
  * The config section needs the pikku monorepo checked out at the SAME version
  * (PIKKU_SOURCE_DIR, default ../../../pikku-main) because the config type is
  * not part of the published package.
@@ -175,8 +176,11 @@ const explorerDoc = {
   })),
 }
 
-/* The CLI and config sections. The package directory is wherever surface.json
-   was read from, which is the root of the @pikku/cli being described. */
+/* The CLI reference and the config section. The package directory is wherever
+   surface.json was read from, which is the root of the @pikku/cli being
+   described. The CLI has its own page, /cli, which imports this file at build
+   time so every command is in the prerendered HTML; the /api explorer only
+   points at it. */
 const cliDir = dirname(source)
 const cli = buildCliEntry({ cliDir, version: doc.version })
 if (cli.unplaced.length > 0) {
@@ -184,7 +188,8 @@ if (cli.unplaced.length > 0) {
     `[api-surface] commands with no group in scripts/lib/api-reference.mjs (shown under "More"): ${cli.unplaced.join(', ')}`
   )
 }
-explorerDoc.entryPoints.push(cli.entry)
+const CLI_REFERENCE = resolve(root, 'src/data/cli-reference.json')
+writeFileSync(CLI_REFERENCE, `${JSON.stringify(cli.reference, null, 1)}\n`)
 
 const pikkuSource = resolvePikkuSource(root)
 let configStats = null
@@ -221,6 +226,7 @@ console.log(
 console.log(`[api-surface] read  ${source}`)
 console.log(`[api-surface] wrote ${VENDORED}`)
 console.log(`[api-surface] wrote ${EXPLORER_DATA}`)
+console.log(`[api-surface] wrote ${CLI_REFERENCE}`)
 
 /*
    public/api-surface.md — the same surface as plain text for an AI agent, one

@@ -6,7 +6,7 @@ import { inGroups } from '@/components/Story/Timeline'
    changes addon) with @pikku/skills 0.12.82 and @pikku/knowledge 0.12.23, and by running skills, doc, changes and the
    knowledge checks in scratch directories and against the shop. */
 
-const CLI = { to: '/docs/pikku-cli', label: 'Read the CLI reference' }
+const CLI = { to: '/cli', label: 'Read the CLI reference' }
 
 /** An agent asked to email shoppers when the sold-out decaf is back. */
 export const STORY: DeckItem[] = [

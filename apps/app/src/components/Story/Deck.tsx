@@ -73,6 +73,12 @@ export function Sheet(props: Parameters<typeof CodeSheet>[0]) {
   return snippetLanguage(key) === 'shell' ? <Term command={snippets[key]} /> : <CodeSheet {...props} />
 }
 
+/** Terminal snippets outside a deck, one terminal for all of them: for pages that show commands from the template. Needs an `.sh` ancestor. */
+export function SnippetTerm({ snippets: keys }: { snippets: (keyof typeof snippets)[] }) {
+  // a line two snippets share is shown once
+  return <Term command={[...new Set(keys.flatMap((key) => snippets[key].split('\n')))].join('\n')} />
+}
+
 /** A command, as typed: a dark terminal rather than a file. */
 function Term({ command }: { command: string }) {
   const [copied, setCopied] = React.useState(false)

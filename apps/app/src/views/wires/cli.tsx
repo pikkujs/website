@@ -100,6 +100,7 @@ export default function CliPage() {
           <GoodToKnow items={GOTCHAS} />
           <Close mascot={false} title="The same function, at a prompt on your machine or on your server.">
             <Link to="/clients/sdks" className="btn-line">The typed clients</Link>
+            <Link to="/cli" className="btn-line">Pikku’s own CLI reference</Link>
           </Close>
         </div>
       </CodeFlipProvider>

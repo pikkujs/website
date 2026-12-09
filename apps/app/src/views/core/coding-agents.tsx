@@ -61,7 +61,7 @@ export default function CodingAgentsPage() {
             art={<MapArt />}
             note="skills, meta, graph, changes"
           >
-            <Link to="/docs/pikku-cli" className="btn-ink">Read the docs</Link>
+            <Link to="/cli" className="btn-ink">The CLI reference</Link>
             <a href="#how-it-works" className="btn-line">How it works</a>
           </Hero>
           <JumpBar label="Sections of this page" items={JUMPS} />

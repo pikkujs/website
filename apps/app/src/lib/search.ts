@@ -1,4 +1,5 @@
 import { source, blogSource } from '@/lib/source'
+import cliReference from '@/data/cli-reference.json'
 
 /** Compact search index: [url, title, description, [[headingId, headingText], ...]] per page.
  *  Titles, descriptions and headings only (about 0.3 MB), not full text: the palette finds pages and sections. */
@@ -9,7 +10,15 @@ const SITE_PAGES: SearchRow[] = [
   ['/getting-started', 'Getting started', 'Create a project, run pikku dev, deploy', []],
   ['/features', 'Features', 'Every feature, with what each one does', []],
   ['/benchmarks', 'Benchmarks', 'Express, Fastify, uWS and in-process fetch compared', []],
-  ['/api', 'API reference', 'Every export, CLI command and flag, and pikku.config.json key', [['cli', 'CLI commands and flags'], ['config', 'pikku.config.json keys']]],
+  ['/api', 'API reference', 'Every export, and every pikku.config.json key', [['config', 'pikku.config.json keys']]],
+  // every command is a heading, so `db migrate` finds its section of the CLI reference
+  ['/cli', 'CLI reference', 'Every pikku command and flag, with types, defaults and examples', [
+    ...cliReference.groups.flatMap((group) => group.tops.flatMap((top) => [
+      ...(top.commands[0]?.name === top.name ? [] : [[top.slug, `pikku ${top.name}`] as [string, string]]),
+      ...top.commands.map((command) => [command.slug, `pikku ${command.name}`] as [string, string]),
+    ])),
+    ['global-options', 'Global options'],
+  ]],
   ['/addons', 'Addon search', 'Ready-made addons, and connectors generated from OpenAPI specs', []],
   ['/core/function', 'Pikku functions', 'One function, many ways in', []],
   ['/core/database', 'Database', 'Tables, migrations, pikku db commands, personal data', []],

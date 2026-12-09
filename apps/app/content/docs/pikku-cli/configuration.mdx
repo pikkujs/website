@@ -146,7 +146,7 @@ Each flag says only whether the *surface exists* and where its file goes. It nev
 | `{ "path": "src/my.gen.ts" }` | the surface exists and is written to `path` instead (relative to `rootDir`, or absolute) |
 | `false` or absent | the surface is not generated |
 
-Only `path` is accepted as an object key. A bare string, an unknown key, and the old `auth` key are all refused when the config loads, with a message saying so. `graph` and `webhook` are plain booleans: no `path` override.
+Only `path` is accepted as an object key, and `originLock` (a boolean) on `analytics`. A bare string, an unknown key, and the old `auth` key are all refused when the config loads, with a message saying so. `graph` and `webhook` are plain booleans: no `path` override.
 
 | Flag | Generates | Default path (under `pikkuDir`) | `pikku enable` |
 |---|---|---|---|
@@ -300,18 +300,6 @@ Configure how the CLI reaches the local development database used by `pikku dev`
 | `db.schema` | `string` | Postgres schema the generated runtime migrations create their tables in. Postgres only; with no schema the DDL is unqualified and lands wherever `search_path` points |
 | `db.defaultSchema` | `string` | Schema whose qualifier is dropped from the generated Kysely types, so `app.user` is queried as `selectFrom('user')`. Usually the same value as `db.schema`; set it only for a schema the connection's `search_path` resolves |
 | `db.pgliteExtensions` | `string[]` | Postgres extensions the CLI's embedded PGlite databases must load — the local dev database and the shadow one every `db` command migrates to diff a schema. A bare name is one of PGlite's bundled contrib extensions (`hstore`, `citext`, …); anything else must be a project dependency, such as `@electric-sql/pglite-pgvector` |
-
-The dialect is not configured here. It comes from your project's `createConfig()`: a `postgresUrl` means Postgres, and an `sqliteDb` (or a `db/sqlite/` migrations directory) means SQLite. The `db.engine` and `db.pgVersion` keys are still accepted for compatibility but are not read by the current CLI.
-
-## Emails
-
-```json
-{
-  "emailTemplatesDir": "src/emails"
-}
-```
-
-Directory containing email templates, locales, partials, and `theme.json`. Used by `pikku emails init` / `pikku emails generate`. `pikku emails init` scaffolds a starter tree and writes this key for you.
 
 ## Auth (Better Auth)
 
@@ -522,7 +510,7 @@ See [Tree-Shaking](/core/treeshaking) for how they combine.
 ## Linting
 
 Configure lint rules. The first three are evaluated by codegen; the last by
-[`pikku validate`](/docs/pikku-cli#pikku-validate):
+[`pikku validate`](/cli#pikku-validate):
 
 ```json
 {
@@ -553,7 +541,7 @@ Configure lint rules. The first three are evaluated by codegen; the last by
 | `allow.permissionsInBody` | `boolean` | Permits `permissionsInBody: true` on a function config |
 | `allow.complexWorkflows` | `boolean` | Permits `pikkuWorkflowComplexFunc`, whose inline steps cannot be serialized into the workflow graph |
 
-Options such as `--security`, `--tsc`, `--diff`, `--state-input` and `--user-session-type` are [CLI flags](/docs/pikku-cli), not config keys.
+Options such as `--security`, `--tsc`, `--diff`, `--state-input` and `--user-session-type` are [CLI flags](/cli), not config keys.
 
 ### Frontends
 
@@ -680,5 +668,5 @@ Compile a TypeScript entrypoint to a self-contained native binary with
 
 ## Next Steps
 
-- [Pikku CLI Commands](/docs/pikku-cli) — Full CLI reference
+- [CLI reference](/cli) — Every command and flag
 - [Tree-Shaking](/core/treeshaking) — How filtering and tree-shaking work

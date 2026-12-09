@@ -1,0 +1,5494 @@
+{
+ "version": "0.12.221",
+ "defaultCommand": "all",
+ "groups": [
+  {
+   "name": "Generate",
+   "tops": [
+    {
+     "name": "all",
+     "slug": "pikku-all",
+     "summary": "Generate all Pikku files (types, schemas, wirings, etc.)",
+     "commands": [
+      {
+       "name": "all",
+       "slug": "pikku-all",
+       "summary": "Generate all Pikku files (types, schemas, wirings, etc.)",
+       "usage": "pikku all [flags]",
+       "args": [],
+       "flags": [
+        {
+         "name": "--diff",
+         "type": "boolean",
+         "default": "false",
+         "doc": "On success, emit a structural diff of the generated .pikku meta (what this run added/removed/changed) as a PIKKU_DIFF <json> line on stdout. Only emitted on exit 0."
+        },
+        {
+         "name": "--backend",
+         "type": "string",
+         "doc": "Build only this backend (a key of \"backends\" in pikku.config.json) after the shared pass. Default: every declared backend"
+        },
+        {
+         "name": "--names",
+         "type": "string[]",
+         "doc": "Internal: function names a per-unit deploy codegen run keeps. Filtering is declared in backends.<name>.filter"
+        },
+        {
+         "name": "--workflow-meta",
+         "type": "string[]",
+         "doc": "Internal: keep these workflows' meta without their registration, for a deploy unit that only starts them (comma-separated)"
+        },
+        {
+         "name": "--force-relative-imports",
+         "type": "boolean",
+         "default": "false",
+         "doc": "Emit relative imports even when packageMappings would apply (used by per-unit deploy codegen)"
+        },
+        {
+         "name": "--lazy-addons",
+         "type": "boolean",
+         "default": "false",
+         "doc": "Register wired addons' functions and schemas from an exported loadAddons() instead of at startup (used by per-unit deploy codegen)"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "bootstrap",
+     "slug": "pikku-bootstrap",
+     "summary": "Generate only type files (setup phase only)",
+     "commands": [
+      {
+       "name": "bootstrap",
+       "slug": "pikku-bootstrap",
+       "summary": "Generate only type files (setup phase only)",
+       "usage": "pikku bootstrap",
+       "args": [],
+       "flags": []
+      }
+     ]
+    },
+    {
+     "name": "dist",
+     "slug": "pikku-dist",
+     "summary": "Copy the generated files tsc cannot emit — the .gen.json meta, and hand-authored .d.ts — into the build output. Run it after tsc, as a package's build script",
+     "commands": [
+      {
+       "name": "dist",
+       "slug": "pikku-dist",
+       "summary": "Copy the generated files tsc cannot emit — the .gen.json meta, and hand-authored .d.ts — into the build output.",
+       "docs": "Copy the generated files tsc cannot emit — the .gen.json meta, and hand-authored .d.ts — into the build output. Run it after tsc, as a package's build script",
+       "usage": "pikku dist [flags]",
+       "args": [],
+       "flags": [
+        {
+         "name": "--dist-dir",
+         "type": "string",
+         "doc": "Where to copy to. Defaults to the tsconfig's compilerOptions.outDir"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "schemas",
+     "slug": "pikku-schemas",
+     "summary": "Generate JSON schemas for function input/output types",
+     "commands": [
+      {
+       "name": "schemas",
+       "slug": "pikku-schemas",
+       "summary": "Generate JSON schemas for function input/output types",
+       "usage": "pikku schemas",
+       "args": [],
+       "flags": []
+      }
+     ]
+    },
+    {
+     "name": "fetch",
+     "slug": "pikku-fetch",
+     "summary": "Generate type-safe HTTP fetch client",
+     "commands": [
+      {
+       "name": "fetch",
+       "slug": "pikku-fetch",
+       "summary": "Generate type-safe HTTP fetch client",
+       "usage": "pikku fetch",
+       "args": [],
+       "flags": []
+      }
+     ]
+    },
+    {
+     "name": "websocket",
+     "slug": "pikku-websocket",
+     "summary": "Generate type-safe WebSocket client",
+     "commands": [
+      {
+       "name": "websocket",
+       "slug": "pikku-websocket",
+       "summary": "Generate type-safe WebSocket client",
+       "usage": "pikku websocket",
+       "args": [],
+       "flags": []
+      }
+     ]
+    },
+    {
+     "name": "rpc",
+     "slug": "pikku-rpc",
+     "summary": "Generate RPC client wrappers",
+     "commands": [
+      {
+       "name": "rpc",
+       "slug": "pikku-rpc",
+       "summary": "Generate RPC client wrappers",
+       "usage": "pikku rpc",
+       "args": [],
+       "flags": []
+      }
+     ]
+    },
+    {
+     "name": "react-query",
+     "slug": "pikku-react-query",
+     "summary": "Generate React Query hooks from RPC map",
+     "commands": [
+      {
+       "name": "react-query",
+       "slug": "pikku-react-query",
+       "summary": "Generate React Query hooks from RPC map",
+       "usage": "pikku react-query",
+       "args": [],
+       "flags": []
+      }
+     ]
+    },
+    {
+     "name": "product",
+     "slug": "pikku-product",
+     "summary": "Generate the typed useAnalytics and useFlag hooks from declared events and flags",
+     "commands": [
+      {
+       "name": "product",
+       "slug": "pikku-product",
+       "summary": "Generate the typed useAnalytics and useFlag hooks from declared events and flags",
+       "usage": "pikku product",
+       "args": [],
+       "flags": []
+      }
+     ]
+    },
+    {
+     "name": "tanstack-start",
+     "slug": "pikku-tanstack-start",
+     "summary": "Generate the TanStack Start server-function shim (makeApi)",
+     "commands": [
+      {
+       "name": "tanstack-start",
+       "slug": "pikku-tanstack-start",
+       "summary": "Generate the TanStack Start server-function shim (makeApi)",
+       "usage": "pikku tanstack-start",
+       "args": [],
+       "flags": []
+      }
+     ]
+    },
+    {
+     "name": "realtime",
+     "slug": "pikku-realtime",
+     "summary": "Generate the typed realtime client (PikkuRealtime websocket + SSE helper)",
+     "commands": [
+      {
+       "name": "realtime",
+       "slug": "pikku-realtime",
+       "summary": "Generate the typed realtime client (PikkuRealtime websocket + SSE helper)",
+       "usage": "pikku realtime",
+       "args": [],
+       "flags": []
+      }
+     ]
+    },
+    {
+     "name": "queue-service",
+     "slug": "pikku-queue-service",
+     "summary": "Generate queue service wrapper",
+     "commands": [
+      {
+       "name": "queue-service",
+       "slug": "pikku-queue-service",
+       "summary": "Generate queue service wrapper",
+       "usage": "pikku queue-service",
+       "args": [],
+       "flags": []
+      }
+     ]
+    },
+    {
+     "name": "openapi",
+     "slug": "pikku-openapi",
+     "summary": "Generate OpenAPI specification from HTTP routes",
+     "commands": [
+      {
+       "name": "openapi",
+       "slug": "pikku-openapi",
+       "summary": "Generate OpenAPI specification from HTTP routes",
+       "usage": "pikku openapi",
+       "args": [],
+       "flags": []
+      }
+     ]
+    },
+    {
+     "name": "nextjs",
+     "slug": "pikku-nextjs",
+     "summary": "Generate Next.js backend and HTTP wrappers",
+     "commands": [
+      {
+       "name": "nextjs",
+       "slug": "pikku-nextjs",
+       "summary": "Generate Next.js backend and HTTP wrappers",
+       "usage": "pikku nextjs",
+       "args": [],
+       "flags": []
+      }
+     ]
+    },
+    {
+     "name": "emails",
+     "slug": "pikku-emails",
+     "summary": "Email template generation commands",
+     "commands": [
+      {
+       "name": "emails init",
+       "slug": "pikku-emails-init",
+       "summary": "Scaffold emailTemplatesDir with starter locales, theme, partials, and a hello-world email",
+       "usage": "pikku emails init [flags]",
+       "args": [],
+       "flags": [
+        {
+         "name": "--force",
+         "type": "string",
+         "doc": "Overwrite an existing email scaffold"
+        }
+       ]
+      },
+      {
+       "name": "emails catalog",
+       "slug": "pikku-emails-catalog",
+       "summary": "List the ready-made emails (invitation, magic link, password reset, receipt, welcome), or show one with its locale block and wiring",
+       "usage": "pikku emails catalog [name]",
+       "args": [
+        {
+         "name": "name"
+        }
+       ],
+       "flags": []
+      },
+      {
+       "name": "emails add",
+       "slug": "pikku-emails-add",
+       "summary": "Copy a ready-made email into emailTemplatesDir and merge its copy into locales/en.json",
+       "usage": "pikku emails add <name> [flags]",
+       "args": [
+        {
+         "name": "name",
+         "required": true
+        }
+       ],
+       "flags": [
+        {
+         "name": "--force",
+         "type": "boolean",
+         "doc": "Overwrite template files and locale keys that already exist"
+        }
+       ]
+      },
+      {
+       "name": "emails generate",
+       "slug": "pikku-emails-generate",
+       "summary": "Generate typed email renderers and metadata from emailTemplatesDir in pikku.config.json",
+       "usage": "pikku emails generate",
+       "args": [],
+       "flags": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Develop",
+   "tops": [
+    {
+     "name": "dev",
+     "slug": "pikku-dev",
+     "summary": "Start a local development server with all services wired",
+     "commands": [
+      {
+       "name": "dev",
+       "slug": "pikku-dev",
+       "summary": "Start a local development server with all services wired",
+       "usage": "pikku dev [flags]",
+       "args": [],
+       "flags": [
+        {
+         "name": "--port",
+         "short": "-p",
+         "type": "string",
+         "doc": "Port for the dev server. Defaults to the port in the local environment's apiUrl, else 3000"
+        },
+        {
+         "name": "--watch",
+         "type": "boolean",
+         "default": "true",
+         "doc": "Watch for file changes and regenerate"
+        },
+        {
+         "name": "--hmr",
+         "type": "boolean",
+         "default": "true",
+         "doc": "Enable hot module reload"
+        },
+        {
+         "name": "--coverage",
+         "type": "boolean",
+         "default": "false",
+         "doc": "Collect V8 precise coverage in-process; snapshot/reset via the scenario coverage RPCs"
+        },
+        {
+         "name": "--test",
+         "type": "boolean",
+         "default": "false",
+         "doc": "Test mode: record service calls for scenario assertions and set PIKKU_TEST_RUN for isTestRun()"
+        },
+        {
+         "name": "--model",
+         "type": "string",
+         "doc": "Repoint model aliases for this run, e.g. 'cheap:openai/gpt-5-nano,tool:anthropic/claude-haiku-4-5'. Overrides the \"models\" table in pikku.config.json without editing it"
+        },
+        {
+         "name": "--frontends",
+         "type": "boolean",
+         "default": "true",
+         "doc": "Run every frontend that sets \"dev.command\" beside the API; --no-frontends runs the API alone"
+        },
+        {
+         "name": "--frontend",
+         "type": "string",
+         "doc": "Run only these frontends (comma separated names from \"frontends\" in pikku.config.json)"
+        },
+        {
+         "name": "--backend",
+         "type": "string",
+         "doc": "Run only this backend (a key of \"backends\" in pikku.config.json), serving its filtered tree on its dev.port. Default: every declared backend, each as its own process"
+        },
+        {
+         "name": "--serve-only",
+         "type": "boolean",
+         "default": "false",
+         "doc": "Internal: serve the named backend without running codegen or watching; the parent pikku dev does both and signals reloads"
+        },
+        {
+         "name": "--platform-services",
+         "type": "string[]",
+         "doc": "Set by a host: a platform services module (package or path) whose createPlatformServices replaces local services before the app builds its own, and whose serverLifecycle runs around the app's. Repeat it to stack modules: they run in the order given"
+        }
+       ]
+      },
+      {
+       "name": "dev status",
+       "slug": "pikku-dev-status",
+       "summary": "Report whether pikku dev is running, its address, and whether its last codegen pass failed",
+       "usage": "pikku dev status",
+       "args": [],
+       "flags": []
+      }
+     ]
+    },
+    {
+     "name": "serve",
+     "slug": "pikku-serve",
+     "summary": "Start a server using the bundled bun or node runner (no watch, no codegen)",
+     "commands": [
+      {
+       "name": "serve",
+       "slug": "pikku-serve",
+       "summary": "Start a server using the bundled bun or node runner (no watch, no codegen)",
+       "usage": "pikku serve [flags]",
+       "args": [],
+       "flags": [
+        {
+         "name": "--port",
+         "short": "-p",
+         "type": "string",
+         "default": "\"3000\"",
+         "doc": "Port for the server"
+        },
+        {
+         "name": "--backend",
+         "type": "string",
+         "doc": "Which backend (a key of \"backends\" in pikku.config.json) this server is. Sets the content settings it uses; optional when one backend is declared"
+        },
+        {
+         "name": "--platform-services",
+         "type": "string[]",
+         "doc": "Set by a host: a platform services module (package or path) whose createPlatformServices replaces local services before the app builds its own, and whose serverLifecycle runs around the app's. Repeat it to stack modules: they run in the order given"
+        },
+        {
+         "name": "--model",
+         "type": "string",
+         "doc": "Repoint model aliases for this run, e.g. 'cheap:openai/gpt-5-nano,tool:anthropic/claude-haiku-4-5'. Overrides the \"models\" table in pikku.config.json without editing it"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "watch",
+     "slug": "pikku-watch",
+     "summary": "Watch for file changes, regenerate, type-check, and keep .pikku/status.json current for `pikku check`",
+     "commands": [
+      {
+       "name": "watch",
+       "slug": "pikku-watch",
+       "summary": "Watch for file changes, regenerate, type-check, and keep .pikku/status.json current for `pikku check`",
+       "usage": "pikku watch [flags]",
+       "args": [],
+       "flags": [
+        {
+         "name": "--hmr",
+         "type": "boolean",
+         "default": "false",
+         "doc": "Enable hot module reload for registered functions"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "check",
+     "slug": "pikku-check",
+     "summary": "Report whether the project builds and type-checks: asks the running watcher, or does a full run if there isn't one",
+     "commands": [
+      {
+       "name": "check",
+       "slug": "pikku-check",
+       "summary": "Report whether the project builds and type-checks: asks the running watcher, or does a full run if there isn't one",
+       "usage": "pikku check [flags]",
+       "args": [],
+       "flags": [
+        {
+         "name": "--timeout",
+         "type": "string",
+         "default": "\"120\"",
+         "doc": "Seconds to wait before failing and naming the stuck stage"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "validate",
+     "slug": "pikku-validate",
+     "summary": "Run every check that applies to this project — app structure, deploy readiness, type-checks, correctness checks, and the published file set of any addon it contains. Exits non-zero on any error",
+     "commands": [
+      {
+       "name": "validate",
+       "slug": "pikku-validate",
+       "summary": "Run every check that applies to this project — app structure, deploy readiness, type-checks, correctness checks, and the published file set of any addon it contains.",
+       "docs": "Run every check that applies to this project — app structure, deploy readiness, type-checks, correctness checks, and the published file set of any addon it contains. Exits non-zero on any error",
+       "usage": "pikku validate [flags]",
+       "args": [],
+       "flags": [
+        {
+         "name": "--codegen",
+         "type": "boolean",
+         "default": "false",
+         "doc": "Run codegen first and report what it finds"
+        },
+        {
+         "name": "--strict",
+         "type": "boolean",
+         "default": "false",
+         "doc": "Release mode: asI18nStub calls, English written outside JSX and project-layout findings are errors, not warnings, and with --codegen, codegen runs with --strict-meta"
+        },
+        {
+         "name": "--skip-typecheck",
+         "type": "boolean",
+         "default": "false",
+         "doc": "Skip every type-check and the type-aware lint (structural checks only)"
+        },
+        {
+         "name": "--skip-frontends",
+         "type": "boolean",
+         "default": "false",
+         "doc": "Skip the frontend type-checks"
+        },
+        {
+         "name": "--skip-deploy-checks",
+         "type": "boolean",
+         "default": "false",
+         "doc": "Skip the deploy-readiness checks (hosting conventions: bun-only package manager, themes, migrations layout, frontends)"
+        },
+        {
+         "name": "--migrations-base",
+         "type": "string",
+         "doc": "Git ref whose migrations are frozen: a migration file on it may not be modified, deleted or renamed (default origin/main, or $PIKKU_MIGRATIONS_BASE)"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "ci",
+     "slug": "pikku-ci",
+     "summary": "Run the whole path from a commit to a deployable build, non-interactively: codegen, validate, audit, tests and app builds. With -p, in a throwaway worktree, producing a deploy plan.",
+     "commands": [
+      {
+       "name": "ci",
+       "slug": "pikku-ci",
+       "summary": "Run the whole path from a commit to a deployable build, non-interactively: codegen, validate, audit, tests and app builds.",
+       "docs": "Run the whole path from a commit to a deployable build, non-interactively: codegen, validate, audit, tests and app builds. With -p, in a throwaway worktree, producing a deploy plan.",
+       "usage": "pikku ci [flags]",
+       "args": [],
+       "flags": [
+        {
+         "name": "--provider",
+         "short": "-p",
+         "type": "string",
+         "doc": "Build for this deploy provider, in a throwaway git worktree. No default: without it, pikku ci runs in place and plans nothing"
+        },
+        {
+         "name": "--deploy",
+         "type": "boolean",
+         "default": "false",
+         "doc": "Apply the output of this run. Needs -p"
+        },
+        {
+         "name": "--skip-tests",
+         "type": "boolean",
+         "default": "false",
+         "doc": "Run without a \"test\" script, which is otherwise an error"
+        },
+        {
+         "name": "--keep-worktree",
+         "type": "boolean",
+         "default": "false",
+         "doc": "Leave the worktree in place after the run"
+        },
+        {
+         "name": "--worktree-dir",
+         "type": "string",
+         "doc": "Create the worktree under this directory instead of the system temp directory"
+        },
+        {
+         "name": "--audit-baseline",
+         "type": "string",
+         "doc": "A previous audit.json to compare against. Defaults to .deploy/audit.json, which a passing pikku ci -p writes"
+        },
+        {
+         "name": "--migrations-applied",
+         "type": "boolean",
+         "default": "false",
+         "doc": "With --deploy on Cloudflare, confirm the migrations in this build are already applied"
+        },
+        {
+         "name": "--secrets-set",
+         "type": "boolean",
+         "default": "false",
+         "doc": "With --deploy on Cloudflare, confirm the secrets this build needs are set in Cloudflare"
+        },
+        {
+         "name": "--skip-deploy-checks",
+         "type": "boolean",
+         "default": "false",
+         "doc": "Skip the Pikku Studio hosting conventions in the validate stage"
+        },
+        {
+         "name": "--allow-destructive",
+         "type": "boolean",
+         "default": "false",
+         "doc": "Let db migrate apply migrations marked -- pikku:destructive. Off unless the run is in a worktree with its own SQLite or embedded database; say so here for any other database you are sure is disposable"
+        },
+        {
+         "name": "--platform-services",
+         "type": "string[]",
+         "doc": "Set by a host: a platform services module (package or path) whose createPlatformServices runs over the services the build provides, and whose serverLifecycle runs around the app's. Repeat it to stack modules: they run in the order given. Refused by a provider that names its own modules"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "binary",
+     "slug": "pikku-binary",
+     "summary": "Compile a TypeScript entrypoint to a self-contained native binary using bun build --compile",
+     "commands": [
+      {
+       "name": "binary",
+       "slug": "pikku-binary",
+       "summary": "Compile a TypeScript entrypoint to a self-contained native binary using bun build --compile",
+       "usage": "pikku binary [flags]",
+       "args": [],
+       "flags": [
+        {
+         "name": "--compile-target",
+         "type": "string",
+         "doc": "Override compilation target (e.g. bun-linux-x64). Defaults to targets in pikku.config.json."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Scaffold",
+   "tops": [
+    {
+     "name": "new",
+     "slug": "pikku-new",
+     "summary": "Scaffold new functions and wirings",
+     "commands": [
+      {
+       "name": "new function",
+       "slug": "pikku-new-function",
+       "summary": "Create a new Pikku function file",
+       "usage": "pikku new function <name> [flags]",
+       "args": [
+        {
+         "name": "name",
+         "required": true
+        }
+       ],
+       "flags": [
+        {
+         "name": "--type",
+         "short": "-t",
+         "type": "string",
+         "default": "\"sessionless\"",
+         "doc": "Function type: func, sessionless (default), or void"
+        }
+       ]
+      },
+      {
+       "name": "new wiring",
+       "slug": "pikku-new-wiring",
+       "summary": "Create a new wiring file",
+       "usage": "pikku new wiring <name> [flags]",
+       "args": [
+        {
+         "name": "name",
+         "required": true
+        }
+       ],
+       "flags": [
+        {
+         "name": "--type",
+         "short": "-t",
+         "type": "string",
+         "default": "\"http\"",
+         "doc": "Wiring type: http (default), channel, scheduler, queue, mcp, cli, or trigger"
+        }
+       ]
+      },
+      {
+       "name": "new middleware",
+       "slug": "pikku-new-middleware",
+       "summary": "Create a new middleware file",
+       "usage": "pikku new middleware <name> [flags]",
+       "args": [
+        {
+         "name": "name",
+         "required": true
+        }
+       ],
+       "flags": [
+        {
+         "name": "--type",
+         "short": "-t",
+         "type": "string",
+         "default": "\"simple\"",
+         "doc": "Middleware type: simple (default) or factory"
+        }
+       ]
+      },
+      {
+       "name": "new permission",
+       "slug": "pikku-new-permission",
+       "summary": "Create a new permission file",
+       "usage": "pikku new permission <name> [flags]",
+       "args": [
+        {
+         "name": "name",
+         "required": true
+        }
+       ],
+       "flags": [
+        {
+         "name": "--type",
+         "short": "-t",
+         "type": "string",
+         "default": "\"simple\"",
+         "doc": "Permission type: simple (default) or factory"
+        }
+       ]
+      },
+      {
+       "name": "new addon",
+       "slug": "pikku-new-addon",
+       "summary": "Scaffold a new addon package",
+       "usage": "pikku new addon <name> [flags]",
+       "args": [
+        {
+         "name": "name",
+         "required": true
+        }
+       ],
+       "flags": [
+        {
+         "name": "--display-name",
+         "type": "string",
+         "doc": "Human-readable display name (defaults to PascalCase of name)"
+        },
+        {
+         "name": "--description",
+         "type": "string",
+         "doc": "Package description (defaults to \"{displayName} integration for Pikku\")"
+        },
+        {
+         "name": "--category",
+         "type": "string",
+         "default": "\"General\"",
+         "doc": "Forge category (defaults to \"General\")"
+        },
+        {
+         "name": "--ui",
+         "type": "boolean",
+         "default": "false",
+         "doc": "Scaffold an addon that also ships screens, for the host to mount with wireAddon({ ui: true })"
+        },
+        {
+         "name": "--dir",
+         "short": "-d",
+         "type": "string",
+         "doc": "Override output directory (defaults to scaffold.addonDir or cwd)"
+        },
+        {
+         "name": "--secret",
+         "type": "boolean",
+         "default": "false",
+         "doc": "Include secret schema file"
+        },
+        {
+         "name": "--variable",
+         "type": "boolean",
+         "default": "false",
+         "doc": "Include variable definition file"
+        },
+        {
+         "name": "--oauth",
+         "type": "boolean",
+         "default": "false",
+         "doc": "Include OAuth2 credential wiring; the API service reads its access token from the credential service"
+        },
+        {
+         "name": "--credential",
+         "type": "string",
+         "doc": "Per-user credential type (apikey, bearer, basic, or oauth2); with --openapi it defaults to what the spec declares"
+        },
+        {
+         "name": "--auth",
+         "type": "string",
+         "doc": "With --openapi: user (default — each user connects their own credential), shared (one secret behind every user), or none (public API)"
+        },
+        {
+         "name": "--test",
+         "type": "boolean",
+         "default": "true",
+         "doc": "Include test harness (default: true)"
+        },
+        {
+         "name": "--openapi",
+         "type": "string",
+         "doc": "Path or URL of an OpenAPI 3.x / Swagger 2.0 spec (YAML or JSON) to generate functions from, or the name of one in the registry catalogue (e.g. amazonaws.com:applicationcostprofiler)"
+        },
+        {
+         "name": "--registry",
+         "type": "string",
+         "doc": "Registry to look an --openapi name up in (default: the registry in pikku.config.json, else https://api.pikkustudio.app)"
+        },
+        {
+         "name": "--openapi-header",
+         "type": "string",
+         "doc": "Header sent when fetching --openapi from a URL, as \"Name: value\" (repeatable), for specs published only to authenticated requests"
+        },
+        {
+         "name": "--tags",
+         "type": "string",
+         "doc": "With --openapi: keep only operations with these tags"
+        },
+        {
+         "name": "--include",
+         "type": "string",
+         "doc": "With --openapi: keep only operations matching these globs (operationId, /path or \"METHOD /path\")"
+        },
+        {
+         "name": "--exclude",
+         "type": "string",
+         "doc": "With --openapi: drop operations matching these globs (operationId, /path or \"METHOD /path\")"
+        },
+        {
+         "name": "--install",
+         "type": "string",
+         "doc": "With --openapi inside an app: add the addon to the app — dependencies, wireAddon, auth wiring, base URL (default: on inside an app)"
+        },
+        {
+         "name": "--auth-config",
+         "type": "string",
+         "doc": "Path to an auth-config JSON overriding the spec (custom auth header, delegated login)"
+        },
+        {
+         "name": "--mcp",
+         "type": "boolean",
+         "default": "false",
+         "doc": "Add mcp: true to generated functions (expose as MCP tools)"
+        },
+        {
+         "name": "--camel-case",
+         "type": "boolean",
+         "default": "false",
+         "doc": "Convert snake_case property names to camelCase in generated Zod schemas"
+        },
+        {
+         "name": "--build",
+         "type": "boolean",
+         "default": "true",
+         "doc": "Install and build the generated addon (an unbuilt addon exports a dist/ that does not exist yet, so every ref() into it is dead at runtime)"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "enable",
+     "slug": "pikku-enable",
+     "summary": "Enable Pikku features",
+     "commands": [
+      {
+       "name": "enable rpc",
+       "slug": "pikku-enable-rpc",
+       "summary": "Enable public RPC endpoint",
+       "usage": "pikku enable rpc",
+       "args": [],
+       "flags": []
+      },
+      {
+       "name": "enable scenarios",
+       "slug": "pikku-enable-scenarios",
+       "summary": "Enable scenario instrumentation functions",
+       "usage": "pikku enable scenarios",
+       "args": [],
+       "flags": []
+      },
+      {
+       "name": "enable agent",
+       "slug": "pikku-enable-agent",
+       "summary": "Enable public agent endpoints",
+       "usage": "pikku enable agent",
+       "args": [],
+       "flags": []
+      },
+      {
+       "name": "enable workflow",
+       "slug": "pikku-enable-workflow",
+       "summary": "Enable workflow workers",
+       "usage": "pikku enable workflow",
+       "args": [],
+       "flags": []
+      },
+      {
+       "name": "enable events",
+       "slug": "pikku-enable-events",
+       "summary": "Enable the realtime events channel + SSE stream (scaffolds events.gen.ts)",
+       "usage": "pikku enable events",
+       "args": [],
+       "flags": []
+      },
+      {
+       "name": "enable mesh-rpc",
+       "slug": "pikku-enable-mesh-rpc",
+       "summary": "Enable the mesh RPC queue worker + HTTP endpoint (scaffolds rpc-mesh.gen.ts)",
+       "usage": "pikku enable mesh-rpc",
+       "args": [],
+       "flags": []
+      },
+      {
+       "name": "enable oxlint",
+       "slug": "pikku-enable-oxlint",
+       "summary": "Set up oxlint for validate: devDependencies, a config with the type-aware promise rules at error, and a lint script.",
+       "docs": "Set up oxlint for validate: devDependencies, a config with the type-aware promise rules at error, and a lint script. Config and dependencies only, never source.",
+       "usage": "pikku enable oxlint [flags]",
+       "args": [],
+       "flags": [
+        {
+         "name": "--dry-run",
+         "type": "boolean",
+         "default": "false",
+         "doc": "Print the plan and diffs; write and install nothing"
+        },
+        {
+         "name": "--strict",
+         "type": "boolean",
+         "default": "false",
+         "doc": "Also merge the strict preset (type-aware promise and throw rules, no-cycle, no-console and more) and set lint.strict in pikku.config.json"
+        }
+       ]
+      },
+      {
+       "name": "enable webhook",
+       "slug": "pikku-enable-webhook",
+       "summary": "Enable the outgoing webhook delivery queue worker (scaffolds webhook.gen.ts)",
+       "usage": "pikku enable webhook",
+       "args": [],
+       "flags": []
+      },
+      {
+       "name": "enable remote-jobs",
+       "slug": "pikku-enable-remote-jobs",
+       "summary": "Enable the remote job inbox routes for queue and scheduled work (scaffolds remote-jobs.gen.ts)",
+       "usage": "pikku enable remote-jobs",
+       "args": [],
+       "flags": []
+      }
+     ]
+    },
+    {
+     "name": "app",
+     "slug": "pikku-app",
+     "summary": "The apps in `frontends`: create one, list them, and package one as a desktop or mobile app",
+     "commands": [
+      {
+       "name": "app new",
+       "slug": "pikku-app-new",
+       "summary": "Add a frontend from the starter template, for a group the first app is not for",
+       "usage": "pikku app new <slug> [flags]",
+       "args": [
+        {
+         "name": "slug",
+         "required": true
+        }
+       ],
+       "flags": [
+        {
+         "name": "--serves",
+         "type": "string",
+         "doc": "Who the app is for, in their own word (staff, customer, supplier, patient) — not a surface word"
+        },
+        {
+         "name": "--virtual-users",
+         "type": "string",
+         "doc": "Comma-separated virtual user ids that sign into it; each must be in defineVirtualUsers({…})"
+        },
+        {
+         "name": "--template",
+         "type": "string",
+         "doc": "Template to scaffold from — a giget source or a path in the repo (defaults to gh:pikkujs/starter-template/apps/app)"
+        },
+        {
+         "name": "--primary",
+         "type": "boolean",
+         "default": "false",
+         "doc": "Make this the primary frontend"
+        },
+        {
+         "name": "--install",
+         "type": "boolean",
+         "default": "true",
+         "doc": "Run `bun install` afterwards"
+        }
+       ]
+      },
+      {
+       "name": "app build",
+       "slug": "pikku-app-build",
+       "summary": "Run each frontend's own build script in its directory, side by side, skipping deploy: false",
+       "usage": "pikku app build [flags]",
+       "args": [],
+       "flags": [
+        {
+         "name": "--only-served",
+         "type": "boolean",
+         "default": "false",
+         "doc": "Build only the frontend with \"serve\", which deploy plan embeds"
+        },
+        {
+         "name": "--skip-served",
+         "type": "boolean",
+         "default": "false",
+         "doc": "Build every frontend except the one with \"serve\""
+        }
+       ]
+      },
+      {
+       "name": "app list",
+       "slug": "pikku-app-list",
+       "summary": "List every app, where it lives and what it ships as",
+       "usage": "pikku app list",
+       "args": [],
+       "flags": []
+      },
+      {
+       "name": "app native init",
+       "slug": "pikku-app-native-init",
+       "summary": "Create the app's native project, or re-apply its config to one that exists",
+       "usage": "pikku app native init <name> [flags]",
+       "args": [
+        {
+         "name": "name",
+         "required": true
+        }
+       ],
+       "flags": [
+        {
+         "name": "--desktop",
+         "type": "boolean",
+         "doc": "Build for macOS, Windows and Linux"
+        },
+        {
+         "name": "--android",
+         "type": "boolean",
+         "doc": "Build for Android"
+        },
+        {
+         "name": "--ios",
+         "type": "boolean",
+         "doc": "Build for iOS"
+        },
+        {
+         "name": "--identifier",
+         "type": "string",
+         "doc": "Bundle id and Android package name, e.g. com.acme.shop — permanent once released (default: com.<npm scope>.<name>)"
+        },
+        {
+         "name": "--product-name",
+         "type": "string",
+         "doc": "The name people see (default: the app name)"
+        },
+        {
+         "name": "--url",
+         "type": "string",
+         "doc": "Open a deployed server instead of bundling the frontend — nothing is packaged"
+        },
+        {
+         "name": "--bundle-server",
+         "type": "boolean",
+         "doc": "Ship the compiled pikku server inside the app as a sidecar. Desktop only; installed by `pikku deploy apply --provider standalone --runtime bun`"
+        },
+        {
+         "name": "--plugins",
+         "type": "string",
+         "doc": "Comma-separated native plugins: biometric, haptics, barcode-scanner, nfc, geolocation, notification, dialog, clipboard-manager, os, store"
+        }
+       ]
+      },
+      {
+       "name": "app native add",
+       "slug": "pikku-app-native-add",
+       "summary": "Add native plugins to an app",
+       "usage": "pikku app native add <name> [plugins...]",
+       "args": [
+        {
+         "name": "name",
+         "required": true
+        },
+        {
+         "name": "plugins",
+         "variadic": true
+        }
+       ],
+       "flags": []
+      },
+      {
+       "name": "app native upgrade",
+       "slug": "pikku-app-native-upgrade",
+       "summary": "Rewrite pikku's files in the native project from the config; yours are left alone",
+       "usage": "pikku app native upgrade <name>",
+       "args": [
+        {
+         "name": "name",
+         "required": true
+        }
+       ],
+       "flags": []
+      },
+      {
+       "name": "app native check",
+       "slug": "pikku-app-native-check",
+       "summary": "Check native projects against the config, and apps against each other",
+       "usage": "pikku app native check [name]",
+       "args": [
+        {
+         "name": "name"
+        }
+       ],
+       "flags": []
+      }
+     ]
+    },
+    {
+     "name": "addons",
+     "slug": "pikku-addons",
+     "summary": "Addons this app uses — published packages, or generated from an OpenAPI spec",
+     "commands": [
+      {
+       "name": "addons search",
+       "slug": "pikku-addons-search",
+       "summary": "Search the addon registry for what you want to connect to (a vendor name, or what you want to do) and say whether the project already has one: the verdict is wired, installed, exact, several or none",
+       "usage": "pikku addons search [terms...] [flags]",
+       "args": [
+        {
+         "name": "terms",
+         "variadic": true
+        }
+       ],
+       "flags": [
+        {
+         "name": "--openapi",
+         "type": "boolean",
+         "default": "false",
+         "doc": "Also search the OpenAPI catalogue: every API that has a spec, with its auth and pricing on each row"
+        },
+        {
+         "name": "--authless",
+         "type": "boolean",
+         "default": "false",
+         "doc": "Also search the OpenAPI catalogue, keeping only APIs that need no key and are not paid"
+        },
+        {
+         "name": "--registry",
+         "type": "string",
+         "doc": "Registry to search (default: the registry in pikku.config.json, else https://api.pikkustudio.app)"
+        }
+       ]
+      },
+      {
+       "name": "addons add",
+       "slug": "pikku-addons-add",
+       "summary": "Add an addon to this app: a published name (@pikku/addon-stripe, or just stripe) is installed and wired; an OpenAPI spec path or URL, or the name of one in the registry catalogue (amazonaws.com:applicationcostprofiler…",
+       "docs": "Add an addon to this app: a published name (@pikku/addon-stripe, or just stripe) is installed and wired; an OpenAPI spec path or URL, or the name of one in the registry catalogue (amazonaws.com:applicationcostprofiler), is generated into packages/, wired and built. With no argument it uses specs/api-spec.yaml|yml|json. Prints the secrets, variables and credentials to fill in",
+       "usage": "pikku addons add [nameOrSpec] [flags]",
+       "args": [
+        {
+         "name": "nameOrSpec"
+        }
+       ],
+       "flags": [
+        {
+         "name": "--auth",
+         "type": "string",
+         "doc": "For a spec: user (each user connects their own account), shared (one key behind every user) or none (public API). Required for a path or URL; a registry name defaults to what its catalogue entry records"
+        },
+        {
+         "name": "--name",
+         "type": "string",
+         "doc": "For a spec: the addon name (defaults to the registry name, else the spec title)"
+        },
+        {
+         "name": "--registry",
+         "type": "string",
+         "doc": "Registry to look a catalogue name up in (default: the registry in pikku.config.json, else https://api.pikkustudio.app)"
+        },
+        {
+         "name": "--openapi-header",
+         "type": "string[]",
+         "doc": "For a spec URL: header sent when fetching it, as \"Name: value\" (repeatable)"
+        },
+        {
+         "name": "--tags",
+         "type": "string[]",
+         "doc": "For a spec: keep only operations with these tags"
+        },
+        {
+         "name": "--include",
+         "type": "string[]",
+         "doc": "For a spec: keep only operations matching these globs (operationId, /path or \"METHOD /path\")"
+        },
+        {
+         "name": "--exclude",
+         "type": "string[]",
+         "doc": "For a spec: drop operations matching these globs (operationId, /path or \"METHOD /path\")"
+        },
+        {
+         "name": "--dependencies",
+         "type": "boolean",
+         "doc": "Also install the addons this addon needs. Without it, a missing one is an error"
+        },
+        {
+         "name": "--dry-run",
+         "type": "boolean",
+         "doc": "Show what would be installed and which secrets it needs, then undo it"
+        },
+        {
+         "name": "--yes",
+         "short": "-y",
+         "type": "boolean",
+         "default": "false",
+         "doc": "Allow add-ons to use the add-ons they need without asking first"
+        },
+        {
+         "name": "--build",
+         "type": "boolean",
+         "default": "true",
+         "doc": "For a spec: install and build the generated addon"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "import",
+     "slug": "pikku-import",
+     "summary": "Import workflows from other systems",
+     "commands": [
+      {
+       "name": "import n8n",
+       "slug": "pikku-import-n8n",
+       "summary": "Import an n8n workflow JSON export (a single workflow, an export array, or a directory of exports) into Pikku workflow graphs + stub functions",
+       "usage": "pikku import n8n <file> [flags]",
+       "args": [
+        {
+         "name": "file",
+         "required": true
+        }
+       ],
+       "flags": [
+        {
+         "name": "--out",
+         "short": "-o",
+         "type": "string",
+         "doc": "Output directory (defaults to scaffold.functionDir or cwd)"
+        },
+        {
+         "name": "--setup",
+         "type": "boolean",
+         "default": "false",
+         "doc": "After the import: install the addons it names (pikku addons add), run pikku all --tsc-summary, and print what each graph still needs (missing required inputs, stubs)"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "examples",
+     "slug": "pikku-examples",
+     "summary": "Worked examples of the things that are easy to get wrong and hard to discover — read one, or write it into this project already named for your own entity",
+     "commands": [
+      {
+       "name": "examples list",
+       "slug": "pikku-examples-list",
+       "summary": "List every example, with what each one is for",
+       "usage": "pikku examples list [flags]",
+       "args": [],
+       "flags": [
+        {
+         "name": "--group",
+         "short": "-g",
+         "type": "string",
+         "doc": "Only the examples whose name starts with this, e.g. `scenario`"
+        }
+       ]
+      },
+      {
+       "name": "examples show",
+       "slug": "pikku-examples-show",
+       "summary": "Print one example, renamed onto your own entity, with everything the recipe says about itself",
+       "usage": "pikku examples show [flags]",
+       "args": [],
+       "flags": [
+        {
+         "name": "--name",
+         "short": "-n",
+         "type": "string",
+         "doc": "Which example"
+        },
+        {
+         "name": "--entity",
+         "short": "-e",
+         "type": "string",
+         "doc": "The domain symbol to rewrite the example's own onto"
+        }
+       ]
+      },
+      {
+       "name": "examples add",
+       "slug": "pikku-examples-add",
+       "summary": "Write one example into this project, or say what is in the way and write nothing",
+       "usage": "pikku examples add [flags]",
+       "args": [],
+       "flags": [
+        {
+         "name": "--name",
+         "short": "-n",
+         "type": "string",
+         "doc": "Which example"
+        },
+        {
+         "name": "--entity",
+         "short": "-e",
+         "type": "string",
+         "doc": "The domain symbol to rename the example's own onto"
+        },
+        {
+         "name": "--app",
+         "short": "-a",
+         "type": "string",
+         "doc": "Which frontend a screen belongs to, for a project with more than one"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "skills",
+     "slug": "pikku-skills",
+     "summary": "Install bundled agent skills (Claude Code, opencode, pi; Codex/Gemini coming soon)",
+     "commands": [
+      {
+       "name": "skills list",
+       "slug": "pikku-skills-list",
+       "summary": "List skills bundled with @pikku/cli and which are installed",
+       "usage": "pikku skills list",
+       "args": [],
+       "flags": []
+      },
+      {
+       "name": "skills install",
+       "slug": "pikku-skills-install",
+       "summary": "Copy bundled skills into the current project",
+       "usage": "pikku skills install [flags]",
+       "args": [],
+       "flags": [
+        {
+         "name": "--agent",
+         "type": "string",
+         "default": "\"claude\"",
+         "doc": "Target agent (claude | opencode | pi). Default: claude"
+        },
+        {
+         "name": "--only",
+         "type": "string",
+         "doc": "Comma-separated list of skill names to install (default: all)"
+        },
+        {
+         "name": "--core",
+         "type": "boolean",
+         "default": "false",
+         "doc": "Install skills whose frontmatter includes installGroups: [core]"
+        },
+        {
+         "name": "--client",
+         "type": "boolean",
+         "default": "false",
+         "doc": "Install skills whose frontmatter includes installGroups: [client]"
+        },
+        {
+         "name": "--update",
+         "type": "boolean",
+         "default": "false",
+         "doc": "Overwrite existing skills if already installed"
+        },
+        {
+         "name": "--agent-extensions",
+         "type": "string",
+         "doc": "Comma-separated extension paths every projected agent loads — how a host that fences its writers or routes their model adds that to the agents it installs"
+        },
+        {
+         "name": "--agent-dir",
+         "type": "string",
+         "doc": "Where to write the projected agents, overriding the harness default — an absolute path for a host whose agents live outside the project"
+        },
+        {
+         "name": "--agent-skill-dir",
+         "type": "string",
+         "doc": "The skill directory a projected agent points at, for a host that relocates the installed skills afterwards"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "ui",
+     "slug": "pikku-ui",
+     "summary": "Design the app's screens: themes, brand assets and page screenshots",
+     "commands": [
+      {
+       "name": "ui theme list",
+       "slug": "pikku-ui-theme-list",
+       "summary": "List the themes, the active one, and the presets and structures a theme can start from",
+       "usage": "pikku ui theme list",
+       "args": [],
+       "flags": []
+      },
+      {
+       "name": "ui theme apply",
+       "slug": "pikku-ui-theme-apply",
+       "summary": "Write a theme from a preset with any colours, fonts, structure, page and ink over it, make it active, and re-brand emails/theme.json",
+       "usage": "pikku ui theme apply [flags]",
+       "args": [],
+       "flags": [
+        {
+         "name": "--preset",
+         "type": "string",
+         "doc": "Preset id to start from (see `pikku ui theme list`)"
+        },
+        {
+         "name": "--structure",
+         "type": "string",
+         "doc": "Structure id for depth: shadows, radius, density"
+        },
+        {
+         "name": "--primary",
+         "type": "string",
+         "doc": "Primary colour, as hex"
+        },
+        {
+         "name": "--secondary",
+         "type": "string",
+         "doc": "Secondary colour, as hex"
+        },
+        {
+         "name": "--accent",
+         "type": "string",
+         "doc": "Accent colour, as hex"
+        },
+        {
+         "name": "--font-heading",
+         "type": "string",
+         "doc": "Heading font, a Google Fonts family"
+        },
+        {
+         "name": "--font-body",
+         "type": "string",
+         "doc": "Body font, a Google Fonts family"
+        },
+        {
+         "name": "--mode",
+         "type": "string",
+         "choices": [
+          "dark",
+          "light"
+         ],
+         "doc": "light (default) or dark. With dark, --page and --ink are the dark ground and the text on it, and card, muted, border, input and every foreground are derived for that ground (written to :root and .dark, color-scheme: dark)"
+        },
+        {
+         "name": "--page",
+         "type": "string",
+         "doc": "Page colour, as hex: the light-mode page, or the dark ground with --mode dark"
+        },
+        {
+         "name": "--ink",
+         "type": "string",
+         "doc": "Text colour, as hex: the light-mode text, or the text on the dark ground with --mode dark"
+        }
+       ]
+      },
+      {
+       "name": "ui pages list",
+       "slug": "pikku-ui-pages-list",
+       "summary": "List every page: app, route path, route file and params",
+       "usage": "pikku ui pages list [flags]",
+       "args": [],
+       "flags": [
+        {
+         "name": "--app",
+         "type": "string",
+         "doc": "Only this frontend, by its directory (e.g. apps/app)"
+        }
+       ]
+      },
+      {
+       "name": "ui pages screenshot",
+       "slug": "pikku-ui-pages-screenshot",
+       "summary": "Photograph one frontend's pages on a running server, signed out or as a virtual user",
+       "usage": "pikku ui pages screenshot [flags]",
+       "args": [],
+       "flags": [
+        {
+         "name": "--base-url",
+         "type": "string",
+         "doc": "Where the frontend is served, e.g. http://localhost:7104"
+        },
+        {
+         "name": "--app",
+         "type": "string",
+         "doc": "The frontend, when there is more than one"
+        },
+        {
+         "name": "--out",
+         "type": "string",
+         "doc": "Directory for the PNGs. Defaults to <outDir>/pages/screenshots/<app>"
+        },
+        {
+         "name": "--params",
+         "type": "string",
+         "doc": "Values for route params, as name=value,name=value. $lang and $locale default to en"
+        },
+        {
+         "name": "--as",
+         "type": "string",
+         "doc": "Sign in as this virtual user first, the way scenario virtual users do"
+        },
+        {
+         "name": "--environment",
+         "type": "string",
+         "doc": "Environment in pikku.config.json whose backend --as signs in against. Defaults to local"
+        },
+        {
+         "name": "--backend",
+         "type": "string",
+         "doc": "Which of the environment's backends --as signs in to. Optional when it has only one"
+        },
+        {
+         "name": "--viewport",
+         "type": "boolean",
+         "doc": "Capture the viewport only, not the whole page"
+        }
+       ]
+      },
+      {
+       "name": "ui pages capture",
+       "slug": "pikku-ui-pages-capture",
+       "summary": "Capture the original site of a clone into artifacts/references/<site>: every page at 1440, 390 and 1920 px (screenshot, layout, style), its text, colours, fonts and pictures, and the pictures downloaded.",
+       "docs": "Capture the original site of a clone into artifacts/references/<site>: every page at 1440, 390 and 1920 px (screenshot, layout, style), its text, colours, fonts and pictures, and the pictures downloaded. Run it once before building a clone; pages compare and pikku changes done read it",
+       "usage": "pikku ui pages capture <url> [flags]",
+       "args": [
+        {
+         "name": "url",
+         "required": true
+        }
+       ],
+       "flags": [
+        {
+         "name": "--out",
+         "type": "string",
+         "doc": "Reference folder. Defaults to artifacts/references/<host of the url> in the workspace"
+        },
+        {
+         "name": "--viewports",
+         "type": "string",
+         "doc": "Widths, as 1440,390,1920 (the default)"
+        },
+        {
+         "name": "--page",
+         "type": "string",
+         "doc": "Only these pages, as paths or addresses: /,/about. Defaults to every page of the sitemap and its links"
+        },
+        {
+         "name": "--jobs",
+         "type": "number",
+         "doc": "Pages captured at once. Defaults to 4"
+        },
+        {
+         "name": "--tiles",
+         "type": "boolean",
+         "doc": "Also cut each screenshot into small/<page>-<width>-<n>.jpg tiles to look at (needs ImageMagick). Defaults to true"
+        }
+       ]
+      },
+      {
+       "name": "ui pages compare",
+       "slug": "pikku-ui-pages-compare",
+       "summary": "Compare one frontend's pages with reference screenshots at each width: a diff image, the changed-pixel share, page heights and section differences per page, worst first",
+       "usage": "pikku ui pages compare [flags]",
+       "args": [],
+       "flags": [
+        {
+         "name": "--reference",
+         "type": "string",
+         "doc": "Folder of reference screenshots named <id>-<width>.jpg or .png (a pikku-site-clone capture, e.g. artifacts/references/<site>)"
+        },
+        {
+         "name": "--base-url",
+         "type": "string",
+         "doc": "Where the frontend is served, e.g. http://localhost:7104. Defaults to its dev server from pikku.config.json (frontends.<name>.dev): used if it answers, otherwise started for the compare and stopped after. The API is not started; run pikku dev first to compare pages with their data"
+        },
+        {
+         "name": "--app",
+         "type": "string",
+         "doc": "The frontend, when there is more than one"
+        },
+        {
+         "name": "--out",
+         "type": "string",
+         "doc": "Directory for the diff images and report.json. Defaults to artifacts/compare/<app> in the workspace"
+        },
+        {
+         "name": "--widths",
+         "type": "string",
+         "doc": "Widths to compare, as 1440,390. Defaults to the widths in the reference file names"
+        },
+        {
+         "name": "--page",
+         "type": "string",
+         "doc": "Only these reference ids, as index,about"
+        },
+        {
+         "name": "--map",
+         "type": "string",
+         "doc": "JSON file mapping a reference id to our route path, { \"about-us\": \"/about\" }. Defaults to map.json in the reference folder; otherwise index is / and <id> is /<id>"
+        },
+        {
+         "name": "--threshold",
+         "type": "number",
+         "doc": "Exit non-zero when a page changes more than this percent of its pixels, or is missing"
+        },
+        {
+         "name": "--params",
+         "type": "string",
+         "doc": "Values for route params in mapped paths, as name=value,name=value"
+        },
+        {
+         "name": "--as",
+         "type": "string",
+         "doc": "Sign in as this virtual user first, the way scenario virtual users do"
+        },
+        {
+         "name": "--environment",
+         "type": "string",
+         "doc": "Environment in pikku.config.json whose backend --as signs in against. Defaults to local"
+        },
+        {
+         "name": "--backend",
+         "type": "string",
+         "doc": "Which of the environment's backends --as signs in to. Optional when it has only one"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Data and access",
+   "tops": [
+    {
+     "name": "db",
+     "slug": "pikku-db",
+     "summary": "Local development database commands",
+     "commands": [
+      {
+       "name": "db migrate",
+       "slug": "pikku-db-migrate",
+       "summary": "Apply pending SQL migrations and regenerate db/schema.gen.ts",
+       "usage": "pikku db migrate [flags]",
+       "args": [],
+       "flags": [
+        {
+         "name": "--local-only",
+         "type": "boolean",
+         "default": "false",
+         "doc": "Refuse any database that is not on this machine"
+        },
+        {
+         "name": "--allow-destructive",
+         "type": "boolean",
+         "default": "false",
+         "doc": "Apply migrations marked `-- pikku:destructive` (a migration that drops or rewrites data). Refused without it"
+        }
+       ]
+      },
+      {
+       "name": "db generate",
+       "slug": "pikku-db-generate",
+       "summary": "Write the SQL migrations for everything that declares tables: db/tables.ts, Better Auth, the Pikku runtime and addons.",
+       "docs": "Write the SQL migrations for everything that declares tables: db/tables.ts, Better Auth, the Pikku runtime and addons. A DROP COLUMN or DROP TABLE is written only once approved (asked on a terminal, or --allowDestructive); a column declared with renamedFrom is renamed and keeps its rows; a changed column type or constraint is refused",
+       "usage": "pikku db generate [flags]",
+       "args": [],
+       "flags": [
+        {
+         "name": "--allow-destructive",
+         "type": "boolean",
+         "default": "false",
+         "doc": "Write the drops db/tables.ts asks for without asking, each marked `-- pikku:destructive` so `db migrate` still stops on it"
+        }
+       ]
+      },
+      {
+       "name": "db check",
+       "slug": "pikku-db-check",
+       "summary": "Report how the configured database differs from the schema its migrations define",
+       "usage": "pikku db check",
+       "args": [],
+       "flags": []
+      },
+      {
+       "name": "db baseline",
+       "slug": "pikku-db-baseline",
+       "summary": "Record pending migrations as applied, for a database that already has what they describe",
+       "usage": "pikku db baseline",
+       "args": [],
+       "flags": []
+      },
+      {
+       "name": "db codegen",
+       "slug": "pikku-db-codegen",
+       "summary": "Regenerate db/schema.gen.ts and db/zod.gen.ts from the migration files, without connecting to a database",
+       "usage": "pikku db codegen",
+       "args": [],
+       "flags": []
+      },
+      {
+       "name": "db export",
+       "slug": "pikku-db-export",
+       "summary": "Publish this package's schema so projects consuming it as an addon can create its tables",
+       "usage": "pikku db export",
+       "args": [],
+       "flags": []
+      },
+      {
+       "name": "db reset",
+       "slug": "pikku-db-reset",
+       "summary": "Wipe and recreate the dev database: migrate, then apply db/<engine>-dev-seed.sql.",
+       "docs": "Wipe and recreate the dev database: migrate, then apply db/<engine>-dev-seed.sql. Dev only — it refuses to run in production",
+       "usage": "pikku db reset [flags]",
+       "args": [],
+       "flags": [
+        {
+         "name": "--no-seed",
+         "type": "boolean",
+         "default": "false",
+         "doc": "Stop after migrating, leaving the database empty. For working on an empty-state or onboarding flow the test data would hide"
+        }
+       ]
+      },
+      {
+       "name": "db audit",
+       "slug": "pikku-db-audit",
+       "summary": "Report column classifications from the manifest and flag columns with no anonymize strategy",
+       "usage": "pikku db audit",
+       "args": [],
+       "flags": []
+      }
+     ]
+    },
+    {
+     "name": "scopes",
+     "slug": "pikku-scopes",
+     "summary": "Inspect and maintain declared authorization scopes",
+     "commands": [
+      {
+       "name": "scopes audit",
+       "slug": "pikku-scopes-audit",
+       "summary": "Report scopes in the database that are no longer declared in code, and the roles holding them",
+       "usage": "pikku scopes audit",
+       "args": [],
+       "flags": []
+      },
+      {
+       "name": "scopes prune",
+       "slug": "pikku-scopes-prune",
+       "summary": "Remove scopes that are no longer declared in code, cascading them out of every role",
+       "usage": "pikku scopes prune [flags]",
+       "args": [],
+       "flags": [
+        {
+         "name": "--yes",
+         "short": "-y",
+         "type": "boolean",
+         "default": "false",
+         "doc": "Actually delete. Without it, prune only reports the blast radius"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "roles",
+     "slug": "pikku-roles",
+     "summary": "Inspect and maintain the roles declared with defineSystemRole",
+     "commands": [
+      {
+       "name": "roles audit",
+       "slug": "pikku-roles-audit",
+       "summary": "Report system roles in the database that are no longer declared in code, and how many people hold them",
+       "usage": "pikku roles audit",
+       "args": [],
+       "flags": []
+      },
+      {
+       "name": "roles prune",
+       "slug": "pikku-roles-prune",
+       "summary": "Remove system roles that are no longer declared in code, cascading them out of every user grant",
+       "usage": "pikku roles prune [flags]",
+       "args": [],
+       "flags": [
+        {
+         "name": "--yes",
+         "short": "-y",
+         "type": "boolean",
+         "default": "false",
+         "doc": "Actually delete. Without it, prune only reports the blast radius"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "versions",
+     "slug": "pikku-versions",
+     "summary": "Manage function contract versions",
+     "commands": [
+      {
+       "name": "versions init",
+       "slug": "pikku-versions-init",
+       "summary": "Initialize the version manifest (versions.pikku.json)",
+       "usage": "pikku versions init [flags]",
+       "args": [],
+       "flags": [
+        {
+         "name": "--force",
+         "type": "boolean",
+         "doc": "Overwrite existing manifest"
+        }
+       ]
+      },
+      {
+       "name": "versions check",
+       "slug": "pikku-versions-check",
+       "summary": "Validate function contracts against the version manifest",
+       "usage": "pikku versions check",
+       "args": [],
+       "flags": []
+      },
+      {
+       "name": "versions update",
+       "slug": "pikku-versions-update",
+       "summary": "Update the version manifest with current contract hashes",
+       "usage": "pikku versions update",
+       "args": [],
+       "flags": []
+      }
+     ]
+    },
+    {
+     "name": "i18n",
+     "slug": "pikku-i18n",
+     "summary": "Manage the frontends' Paraglide message catalogs: locales, missing keys and the locale each app opens in",
+     "commands": [
+      {
+       "name": "i18n list",
+       "slug": "pikku-i18n-list",
+       "summary": "Report each frontend's catalogs, locales and untranslated counts; exits 1 if a key is held by two catalogs",
+       "usage": "pikku i18n list",
+       "args": [],
+       "flags": []
+      },
+      {
+       "name": "i18n add",
+       "slug": "pikku-i18n-add",
+       "summary": "Add a locale seeded from the base locale, every value marked to translate",
+       "usage": "pikku i18n add <locale> [flags]",
+       "args": [
+        {
+         "name": "locale",
+         "required": true
+        }
+       ],
+       "flags": [
+        {
+         "name": "--app",
+         "type": "string",
+         "doc": "The frontend, when there is more than one"
+        },
+        {
+         "name": "--catalog",
+         "type": "string",
+         "doc": "Only this catalog folder (e.g. packages/ui/messages); default is every catalog"
+        }
+       ]
+      },
+      {
+       "name": "i18n sync",
+       "slug": "pikku-i18n-sync",
+       "summary": "Add base keys a locale is missing and report keys only it has",
+       "usage": "pikku i18n sync [flags]",
+       "args": [],
+       "flags": [
+        {
+         "name": "--app",
+         "type": "string",
+         "doc": "Only this frontend"
+        },
+        {
+         "name": "--catalog",
+         "type": "string",
+         "doc": "Only this catalog folder (e.g. packages/ui/messages); default is every catalog"
+        }
+       ]
+      },
+      {
+       "name": "i18n key",
+       "slug": "pikku-i18n-key",
+       "summary": "Add one message in every locale: pikku i18n key account__title en=\"Your account\" de=\"Dein Konto\".",
+       "docs": "Add one message in every locale: pikku i18n key account__title en=\"Your account\" de=\"Dein Konto\". The base locale is required; the rest are marked to translate",
+       "usage": "pikku i18n key <name> <texts...> [flags]",
+       "args": [
+        {
+         "name": "name",
+         "required": true
+        },
+        {
+         "name": "texts",
+         "required": true,
+         "variadic": true
+        }
+       ],
+       "flags": [
+        {
+         "name": "--app",
+         "type": "string",
+         "doc": "The frontend, when there is more than one"
+        },
+        {
+         "name": "--catalog",
+         "type": "string",
+         "doc": "The catalog folder to write to (e.g. packages/ui/messages); required when the app has several"
+        },
+        {
+         "name": "--update",
+         "type": "boolean",
+         "doc": "Change a key that already exists, in the catalog that holds it"
+        }
+       ]
+      },
+      {
+       "name": "i18n check",
+       "slug": "pikku-i18n-check",
+       "summary": "Read-only gate: exits 1 on keys held by two catalogs, mismatched {placeholders} or stale keys; untranslated values only with --strict",
+       "usage": "pikku i18n check [flags]",
+       "args": [],
+       "flags": [
+        {
+         "name": "--app",
+         "type": "string",
+         "doc": "Only this frontend"
+        },
+        {
+         "name": "--catalog",
+         "type": "string",
+         "doc": "Only this catalog folder"
+        },
+        {
+         "name": "--strict",
+         "type": "boolean",
+         "doc": "Also fail on values still marked to translate"
+        }
+       ]
+      },
+      {
+       "name": "i18n unused",
+       "slug": "pikku-i18n-unused",
+       "summary": "List catalog keys no source file in the workspace uses (m.key, m[\"key\"]); exits 1 if the namespace is read by computed access",
+       "usage": "pikku i18n unused [flags]",
+       "args": [],
+       "flags": [
+        {
+         "name": "--app",
+         "type": "string",
+         "doc": "Only this frontend"
+        },
+        {
+         "name": "--catalog",
+         "type": "string",
+         "doc": "Only this catalog folder"
+        },
+        {
+         "name": "--fix",
+         "type": "boolean",
+         "doc": "Delete the unused keys from every locale of their catalog; needs a clean git tree for those files"
+        },
+        {
+         "name": "--force",
+         "type": "boolean",
+         "doc": "With --fix, go ahead when git is not available"
+        }
+       ]
+      },
+      {
+       "name": "i18n move",
+       "slug": "pikku-i18n-move",
+       "summary": "Move keys to another catalog of the app, in every locale, all or nothing: pikku i18n move account__title card__body --to packages/ui/messages.",
+       "docs": "Move keys to another catalog of the app, in every locale, all or nothing: pikku i18n move account__title card__body --to packages/ui/messages. Add --json for the list of moved keys",
+       "usage": "pikku i18n move <keys...> [flags]",
+       "args": [
+        {
+         "name": "keys",
+         "required": true,
+         "variadic": true
+        }
+       ],
+       "flags": [
+        {
+         "name": "--to",
+         "type": "string",
+         "doc": "The catalog folder to move the keys to (e.g. packages/ui/messages)"
+        },
+        {
+         "name": "--app",
+         "type": "string",
+         "doc": "The frontend, when there is more than one"
+        }
+       ]
+      },
+      {
+       "name": "i18n usage",
+       "slug": "pikku-i18n-usage",
+       "summary": "Read-only: for each key, the source files that use it; --by-package lists the workspace packages (apps/*, packages/*) instead",
+       "usage": "pikku i18n usage [flags]",
+       "args": [],
+       "flags": [
+        {
+         "name": "--app",
+         "type": "string",
+         "doc": "Only this frontend"
+        },
+        {
+         "name": "--catalog",
+         "type": "string",
+         "doc": "Only this catalog folder"
+        },
+        {
+         "name": "--by-package",
+         "type": "boolean",
+         "doc": "List workspace packages instead of files"
+        }
+       ]
+      },
+      {
+       "name": "i18n default",
+       "slug": "pikku-i18n-default",
+       "summary": "Set the locale a frontend opens in for a first-time visitor",
+       "usage": "pikku i18n default <locale> [flags]",
+       "args": [
+        {
+         "name": "locale",
+         "required": true
+        }
+       ],
+       "flags": [
+        {
+         "name": "--app",
+         "type": "string",
+         "doc": "The frontend, when there is more than one"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "mocks",
+     "slug": "pikku-mocks",
+     "summary": "Mock data for RPCs, kept in .mocks/ and checked against the functions it stands in for",
+     "commands": [
+      {
+       "name": "mocks add",
+       "slug": "pikku-mocks-add",
+       "summary": "Add a mock for an RPC in one step.",
+       "docs": "Add a mock for an RPC in one step. Checks the RPC is a function of the project, writes .mocks/<rpc with : as .>/<state>.json ({ label, description, state, default, status, data }), keeps exactly one default (the first mock is the default; --default moves it), checks the body against the function output, and with --flag declares the feature flag in the project flags file. Prints the stub hook to use. Never overwrites a mock without --force. The body is required unless the mock is an error mock, or an empty mock of a function that returns a list.",
+       "usage": "pikku mocks add <rpc> [flags]",
+       "args": [
+        {
+         "name": "rpc",
+         "required": true
+        }
+       ],
+       "flags": [
+        {
+         "name": "--state",
+         "type": "string",
+         "doc": "healthy (default), empty, error or slow"
+        },
+        {
+         "name": "--name",
+         "type": "string",
+         "doc": "Mock name, the file name without .json (default: the state); use it for a second mock of the same state"
+        },
+        {
+         "name": "--label",
+         "type": "string",
+         "doc": "Label shown in the mock picker"
+        },
+        {
+         "name": "--description",
+         "type": "string",
+         "doc": "What the mock stands for"
+        },
+        {
+         "name": "--default",
+         "type": "boolean",
+         "default": "false",
+         "doc": "Make this the mock the screen opens with, clearing the previous default"
+        },
+        {
+         "name": "--status",
+         "type": "number",
+         "doc": "HTTP status of an error mock (default 500)"
+        },
+        {
+         "name": "--flag",
+         "type": "string",
+         "doc": "Feature flag the stub hook publishes behind; added to the flags file when it is not declared yet"
+        },
+        {
+         "name": "--body",
+         "type": "string",
+         "doc": "The response, as JSON text"
+        },
+        {
+         "name": "--from",
+         "type": "string",
+         "doc": "Read the response from a JSON file"
+        },
+        {
+         "name": "--force",
+         "type": "boolean",
+         "default": "false",
+         "doc": "Overwrite a mock that already exists"
+        }
+       ]
+      },
+      {
+       "name": "mocks diff",
+       "slug": "pikku-mocks-diff",
+       "summary": "Report RPCs that are mocked but have no function, and mocks whose shape no longer matches their function or the lock.",
+       "docs": "Report RPCs that are mocked but have no function, and mocks whose shape no longer matches their function or the lock. Statuses: ok; added (no function yet); changed (differs from the function, or edited since the last sync); invalid (a broken file or a mock the function rejects); removed (no function and nothing calls it). removed and unused only warn; the rest exit 1. A missing lock is only a note.",
+       "usage": "pikku mocks diff [flags]",
+       "args": [],
+       "flags": [
+        {
+         "name": "--all",
+         "type": "boolean",
+         "default": "false",
+         "doc": "Also list functions that have no mock"
+        },
+        {
+         "name": "--src",
+         "type": "string",
+         "doc": "Frontend source directories, comma separated (default: every file git tracks or does not ignore); used to find unused mocks"
+        }
+       ]
+      },
+      {
+       "name": "mocks sync",
+       "slug": "pikku-mocks-sync",
+       "summary": "Write .mocks/mocks.lock.json: the shape of every mock and of the function behind it.",
+       "docs": "Write .mocks/mocks.lock.json: the shape of every mock and of the function behind it. Refuses while any mock is invalid. After this, pikku mocks diff reports a mock edited since as changed.",
+       "usage": "pikku mocks sync",
+       "args": [],
+       "flags": []
+      },
+      {
+       "name": "mocks check",
+       "slug": "pikku-mocks-check",
+       "summary": "Fail when a stub hook has no featureFlag, an undeclared flag or a mock that already fits its function, or a plain hook calls an RPC with no function; warn about unused mocks and flags",
+       "usage": "pikku mocks check [flags]",
+       "args": [],
+       "flags": [
+        {
+         "name": "--src",
+         "type": "string",
+         "doc": "Frontend source directories, comma separated (default: every file git tracks or does not ignore)"
+        },
+        {
+         "name": "--strict",
+         "type": "boolean",
+         "default": "false",
+         "doc": "Also fail on unused and dead mocks"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "webhooks",
+     "slug": "pikku-webhooks",
+     "summary": "Register webhook sources with their providers",
+     "commands": [
+      {
+       "name": "webhooks status",
+       "slug": "pikku-webhooks-status",
+       "summary": "Check each webhook source at its provider, printing one JSON line per source: ok, missing or drifted",
+       "usage": "pikku webhooks status [flags]",
+       "args": [],
+       "flags": [
+        {
+         "name": "--url",
+         "type": "string",
+         "doc": "Where this deployment serves its routes, e.g. https://shop.example.com/api"
+        },
+        {
+         "name": "--label-prefix",
+         "type": "string",
+         "doc": "Identifies this app and stage at the provider, e.g. shop:main"
+        },
+        {
+         "name": "--previous",
+         "type": "string",
+         "doc": "A JSON file of what the last setup returned as state, by source name"
+        }
+       ]
+      },
+      {
+       "name": "webhooks setup",
+       "slug": "pikku-webhooks-setup",
+       "summary": "Create or update each webhook source at its provider where its check is not ok, printing one JSON line per source",
+       "usage": "pikku webhooks setup [flags]",
+       "args": [],
+       "flags": [
+        {
+         "name": "--url",
+         "type": "string",
+         "doc": "Where this deployment serves its routes, e.g. https://shop.example.com/api"
+        },
+        {
+         "name": "--label-prefix",
+         "type": "string",
+         "doc": "Identifies this app and stage at the provider, e.g. shop:main"
+        },
+        {
+         "name": "--previous",
+         "type": "string",
+         "doc": "A JSON file of what the last setup returned as state, by source name"
+        }
+       ]
+      },
+      {
+       "name": "webhooks teardown",
+       "slug": "pikku-webhooks-teardown",
+       "summary": "Remove each webhook source from its provider, printing one JSON line per source",
+       "usage": "pikku webhooks teardown [flags]",
+       "args": [],
+       "flags": [
+        {
+         "name": "--url",
+         "type": "string",
+         "doc": "Where this deployment serves its routes, e.g. https://shop.example.com/api"
+        },
+        {
+         "name": "--label-prefix",
+         "type": "string",
+         "doc": "Identifies this app and stage at the provider, e.g. shop:main"
+        },
+        {
+         "name": "--previous",
+         "type": "string",
+         "doc": "A JSON file of what the last setup returned as state, by source name"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Test",
+   "tops": [
+    {
+     "name": "scenario",
+     "slug": "pikku-scenario",
+     "summary": "Run and inspect scenarios (pikkuScenario)",
+     "commands": [
+      {
+       "name": "scenario run",
+       "slug": "pikku-scenario-run",
+       "summary": "Run scenarios against a configured environment (environments in pikku.config.json).",
+       "docs": "Run scenarios against a configured environment (environments in pikku.config.json). Virtual users sign in with a statement signed by the key `pikku dev` created, or by VIRTUAL_USER_SIGNING_KEY for a deployed stage.",
+       "usage": "pikku scenario run <environment> [flags]",
+       "args": [
+        {
+         "name": "environment",
+         "required": true
+        }
+       ],
+       "flags": [
+        {
+         "name": "--flows",
+         "short": "-f",
+         "type": "string",
+         "doc": "Comma-separated flow names to run (default: all)"
+        },
+        {
+         "name": "--features",
+         "type": "string",
+         "doc": "Comma-separated feature names to run (pikkuFeature exports) — the feature is the run unit, so its hooks run once around the group"
+        },
+        {
+         "name": "--tags",
+         "short": "-t",
+         "type": "string",
+         "doc": "Comma-separated tags — run flows matching any"
+        },
+        {
+         "name": "--exclude-tags",
+         "type": "string",
+         "doc": "Comma-separated tags to hold back — flows matching any are not run, unless named directly with --flows"
+        },
+        {
+         "name": "--coverage",
+         "type": "boolean",
+         "default": "false",
+         "doc": "Reset/snapshot server coverage per scenario (target must run with --coverage); writes coverage/scenario-coverage.json"
+        },
+        {
+         "name": "--run",
+         "type": "string",
+         "choices": [
+          "browser",
+          "cli",
+          "default"
+         ],
+         "default": "\"default\"",
+         "doc": "Which surface every virtual user drives the system through: 'browser' (as a human), 'cli' (over the websocket), or 'default' (server-side, the fast path)"
+        },
+        {
+         "name": "--strict",
+         "type": "boolean",
+         "default": "false",
+         "doc": "Every step must run on --run: an action may not fall back to its default binding, and a `then` may not be witnessed anywhere else. No effect on --run default"
+        },
+        {
+         "name": "--spawn",
+         "type": "boolean",
+         "default": "false",
+         "doc": "Start `pikku dev` on the environment's apiUrl for the run and stop it afterwards. Without it, the environment must already be serving"
+        },
+        {
+         "name": "--keep-alive",
+         "type": "boolean",
+         "default": "false",
+         "doc": "With --spawn, leave the server running after the run (dev loop)"
+        },
+        {
+         "name": "--trace",
+         "type": "boolean",
+         "default": "false",
+         "doc": "Keep every stack frame on a failure. Without it, only the project’s own frames are shown"
+        },
+        {
+         "name": "--screenshots",
+         "type": "boolean",
+         "default": "false",
+         "doc": "Write the screenshots scenarios ask for to disk, under .pikku/scenario-runs/<run>/<scenario>. Without it `browser.screenshot()` still returns the bytes and nothing is written"
+        },
+        {
+         "name": "--video",
+         "type": "string",
+         "choices": [
+          "off",
+          "failed",
+          "all"
+         ],
+         "default": "\"failed\"",
+         "doc": "Which scenarios keep their recording: \"failed\" (the default), \"all\", or \"off\" to record nothing. Recording is decided when a window opens, before the outcome is known, so keeping only failures still records every scenario and discards the passes"
+        },
+        {
+         "name": "--backend",
+         "type": "string",
+         "doc": "Which of the environment's backends to sign in to and call. Optional when it has only one"
+        },
+        {
+         "name": "--api-url",
+         "type": "string",
+         "doc": "Override the selected backend's url for this run — for a target that only exists at run time, such as a freshly deployed sandbox"
+        },
+        {
+         "name": "--app-url",
+         "type": "string",
+         "doc": "Override the environment's frontend url for this run (the frontend browser steps navigate against). One url for everybody, or `<app>=<url>` pairs for a product whose virtual users sign into different apps — comma-separated, and a bare url is the fallback"
+        },
+        {
+         "name": "--run-id",
+         "type": "string",
+         "doc": "The id to record this run under in .pikku/scenario-runs, instead of a fresh one — so whoever started the run can follow it. Must not already exist"
+        }
+       ]
+      },
+      {
+       "name": "scenario list",
+       "slug": "pikku-scenario-list",
+       "summary": "List scenarios with names and descriptions",
+       "usage": "pikku scenario list",
+       "args": [],
+       "flags": []
+      },
+      {
+       "name": "scenario coverage",
+       "slug": "pikku-scenario-coverage",
+       "summary": "What the suite exercises: lines no scenario reaches (from the last `scenario run --coverage`), mutations no scenario drives, and pages no scenario opens",
+       "usage": "pikku scenario coverage [flags]",
+       "args": [],
+       "flags": [
+        {
+         "name": "--routes",
+         "type": "string",
+         "doc": "Comma-separated app routes, to list the ones no scenario opens"
+        }
+       ]
+      },
+      {
+       "name": "scenario mutate",
+       "slug": "pikku-scenario-mutate",
+       "summary": "Mutation-test the suite: generate mutants of the source files with StrykerJS, run each through codegen, tsc and the named scenarios against its own spawned server, and report the survivors (a mutant no scenario fails on)",
+       "usage": "pikku scenario mutate <environment> [flags]",
+       "args": [
+        {
+         "name": "environment",
+         "required": true
+        }
+       ],
+       "flags": [
+        {
+         "name": "--files",
+         "short": "-m",
+         "type": "string",
+         "doc": "Comma-separated globs of the source files to mutate, relative to the project root (e.g. packages/functions/src/**/*.function.ts)"
+        },
+        {
+         "name": "--flows",
+         "short": "-f",
+         "type": "string",
+         "doc": "Comma-separated scenario names that must catch the mutants"
+        },
+        {
+         "name": "--api-url",
+         "type": "string",
+         "doc": "Override the environment's api url for the runs, e.g. to use a free port"
+        },
+        {
+         "name": "--per-file",
+         "type": "number",
+         "default": "12",
+         "doc": "Mutants to try per file, taken across mutator types"
+        },
+        {
+         "name": "--max-mutants",
+         "type": "number",
+         "doc": "Stop after this many mutants in total"
+        },
+        {
+         "name": "--min-score",
+         "type": "number",
+         "doc": "Fail (exit 1) when killed / (killed + survived) is below this percentage"
+        },
+        {
+         "name": "--min-mutants",
+         "type": "number",
+         "default": "1",
+         "doc": "With --min-score, fail too when fewer mutants than this reached a verdict"
+        },
+        {
+         "name": "--exclude",
+         "type": "string",
+         "default": "\"StringLiteral,ArrayDeclaration\"",
+         "doc": "Comma-separated Stryker mutators to leave out"
+        },
+        {
+         "name": "--timeout",
+         "type": "number",
+         "default": "10",
+         "doc": "Minutes allowed for each stage of one mutant"
+        },
+        {
+         "name": "--list",
+         "type": "boolean",
+         "default": "false",
+         "doc": "List the mutants a run would try, without running any"
+        }
+       ]
+      },
+      {
+       "name": "scenario guide",
+       "slug": "pikku-scenario-guide",
+       "summary": "Write the user guide the suite already contains: each page's editorial prose merged with the steps and screenshots the latest run recorded.",
+       "docs": "Write the user guide the suite already contains: each page's editorial prose merged with the steps and screenshots the latest run recorded. Markdown only — no HTML, no asset URLs, no model.",
+       "usage": "pikku scenario guide [flags]",
+       "args": [],
+       "flags": [
+        {
+         "name": "--docs",
+         "type": "string",
+         "default": "\"docs\"",
+         "doc": "Where the editorial sources live, relative to the project. A `<!-- pikku:guide feature=<id> -->` marker pair in a `<section>/<slug>.md` is both the citation and the place the block is written"
+        },
+        {
+         "name": "--output",
+         "short": "-o",
+         "type": "string",
+         "doc": "Where the merged markdown is written (default: <outDir>/guide)"
+        },
+        {
+         "name": "--run-id",
+         "type": "string",
+         "doc": "Build from this run rather than the most recent one"
+        },
+        {
+         "name": "--allow-undocumented",
+         "type": "boolean",
+         "default": "false",
+         "doc": "Report features no page documents instead of failing on them"
+        },
+        {
+         "name": "--artifact-base",
+         "type": "string",
+         "doc": "Prefix every figure with this instead of the path from the page to the run's artifacts — for a host that serves them at a fixed address. Route-relative (`/docs/_media/`) keeps the output portable; an origin pins it to one host"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "virtual-user",
+     "slug": "pikku-virtual-user",
+     "summary": "The people this app is for, and running one against a real stage",
+     "commands": [
+      {
+       "name": "virtual-user run",
+       "slug": "pikku-virtual-user-run",
+       "summary": "Sign in as a declared virtual user and work the API in character against a configured environment.",
+       "docs": "Sign in as a declared virtual user and work the API in character against a configured environment. Not a test runner: it asserts nothing and reports what came back that should not have. It signs in with the key `pikku dev` created, or VIRTUAL_USER_SIGNING_KEY for a deployed stage.",
+       "usage": "pikku virtual-user run <environment> <virtualUserId> [flags]",
+       "args": [
+        {
+         "name": "environment",
+         "required": true
+        },
+        {
+         "name": "virtualUserId",
+         "required": true
+        }
+       ],
+       "flags": [
+        {
+         "name": "--disposition",
+         "short": "-d",
+         "type": "string",
+         "doc": "How they behave: realistic (default), careless, newcomer, stale, auditor, adversarial"
+        },
+        {
+         "name": "--goals",
+         "type": "string",
+         "doc": "Comma-separated goals in your own words, run alongside the virtual user's own and the ones derived from scenarios"
+        },
+        {
+         "name": "--steps",
+         "type": "string",
+         "doc": "Model turns before it stops (default 40)"
+        },
+        {
+         "name": "--mutations",
+         "type": "string",
+         "doc": "Non-read calls before it stops"
+        },
+        {
+         "name": "--duration",
+         "type": "string",
+         "doc": "Wall clock before it stops, e.g. '30m'"
+        },
+        {
+         "name": "--seed",
+         "type": "string",
+         "doc": "Replay a previous run — the same seed schedules the same run"
+        },
+        {
+         "name": "--model",
+         "type": "string",
+         "doc": "Model they think with. Defaults to scenarios.model in pikku.config.json"
+        },
+        {
+         "name": "--skip-role-check",
+         "type": "boolean",
+         "doc": "Start without verifying the declared roles against the stage. For a target whose auth reports roles somewhere pikku cannot read — findings from an unverified run may be seed drift rather than product bugs"
+        },
+        {
+         "name": "--backend",
+         "type": "string",
+         "doc": "Which of the environment's backends to sign in to and call. Optional when it has only one"
+        },
+        {
+         "name": "--api-url",
+         "type": "string",
+         "doc": "Override the selected backend's url for this run — for a target that only exists at run time, such as a freshly deployed sandbox"
+        },
+        {
+         "name": "--out",
+         "type": "string",
+         "doc": "Write the whole run — every step, response and finding — as JSON to this path"
+        }
+       ]
+      },
+      {
+       "name": "virtual-user sync",
+       "slug": "pikku-virtual-user-sync",
+       "summary": "Report which virtual users an environment will provision, with which roles, and why any of them were skipped.",
+       "docs": "Report which virtual users an environment will provision, with which roles, and why any of them were skipped. The provisioning itself happens in the deployment — pass the generated virtual users to provisionVirtualUsers from '@pikku/better-auth' — because the CLI has no connection to a deployed environment's database.",
+       "usage": "pikku virtual-user sync <environment>",
+       "args": [
+        {
+         "name": "environment",
+         "required": true
+        }
+       ],
+       "flags": []
+      },
+      {
+       "name": "virtual-user list",
+       "slug": "pikku-virtual-user-list",
+       "summary": "List the declared virtual users — who each one is, what they may do, and what they are trying to get done",
+       "usage": "pikku virtual-user list",
+       "args": [],
+       "flags": []
+      },
+      {
+       "name": "virtual-user rpc",
+       "slug": "pikku-virtual-user-rpc",
+       "summary": "Call one RPC on a running server signed in as a virtual user, and say why when it fails: not declared, a stale dev server, a failed sign-in, or a virtual user that is not permitted",
+       "usage": "pikku virtual-user rpc <rpc> [flags]",
+       "args": [
+        {
+         "name": "rpc",
+         "required": true
+        }
+       ],
+       "flags": [
+        {
+         "name": "--as",
+         "type": "string",
+         "doc": "The virtual user to sign in as"
+        },
+        {
+         "name": "--data",
+         "type": "string",
+         "doc": "The RPC's input as JSON, e.g. '{\"id\":\"1\"}'"
+        },
+        {
+         "name": "--environment",
+         "type": "string",
+         "doc": "Environment in pikku.config.json to call. Defaults to local"
+        },
+        {
+         "name": "--backend",
+         "type": "string",
+         "doc": "Which of the environment's backends to sign in to and call. Optional when it has only one"
+        },
+        {
+         "name": "--api-url",
+         "type": "string",
+         "doc": "Override the environment's apiUrl"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Inspect",
+   "tops": [
+    {
+     "name": "doc",
+     "slug": "pikku-doc",
+     "summary": "Print the API surface of the pikku installed here — the doors, what they export, and how each export is called",
+     "commands": [
+      {
+       "name": "doc",
+       "slug": "pikku-doc",
+       "summary": "Print the API surface of the pikku installed here — the doors, what they export, and how each export is called",
+       "usage": "pikku doc [topics...] [flags]",
+       "args": [
+        {
+         "name": "topics",
+         "variadic": true
+        }
+       ],
+       "flags": [
+        {
+         "name": "--ai",
+         "type": "boolean",
+         "default": "false",
+         "doc": "Name the skill that teaches each door, for an agent deciding whether it needs to load one"
+        },
+        {
+         "name": "--addon",
+         "type": "boolean",
+         "default": "false",
+         "doc": "Describe the addon surface instead of the application one"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "info",
+     "slug": "pikku-info",
+     "summary": "Show information about Pikku project resources",
+     "commands": [
+      {
+       "name": "info",
+       "slug": "pikku-info",
+       "summary": "Show information about Pikku project resources",
+       "usage": "pikku info [flags]",
+       "args": [],
+       "flags": [
+        {
+         "name": "--limit",
+         "type": "string",
+         "default": "\"50\"",
+         "doc": "Maximum number of rows to display"
+        },
+        {
+         "name": "--verbose",
+         "type": "boolean",
+         "default": "false",
+         "doc": "Show additional details (file paths, services, etc.)"
+        }
+       ]
+      },
+      {
+       "name": "info functions",
+       "slug": "pikku-info-functions",
+       "summary": "List all registered functions",
+       "usage": "pikku info functions [flags]",
+       "args": [],
+       "flags": [
+        {
+         "name": "--limit",
+         "type": "string",
+         "default": "\"50\"",
+         "doc": "Maximum number of rows to display"
+        },
+        {
+         "name": "--verbose",
+         "type": "boolean",
+         "default": "false",
+         "doc": "Show additional details (type, middleware, file)"
+        },
+        {
+         "name": "--mock",
+         "type": "boolean",
+         "default": "false",
+         "doc": "Only the functions declared `mock: true` (no implementation yet)"
+        }
+       ]
+      },
+      {
+       "name": "info tags",
+       "slug": "pikku-info-tags",
+       "summary": "List all tags with associated functions, middleware, and permissions",
+       "usage": "pikku info tags [flags]",
+       "args": [],
+       "flags": [
+        {
+         "name": "--limit",
+         "type": "string",
+         "default": "\"50\"",
+         "doc": "Maximum number of rows to display"
+        },
+        {
+         "name": "--verbose",
+         "type": "boolean",
+         "default": "false",
+         "doc": "Show names instead of counts"
+        }
+       ]
+      },
+      {
+       "name": "info middleware",
+       "slug": "pikku-info-middleware",
+       "summary": "List all middleware definitions",
+       "usage": "pikku info middleware [flags]",
+       "args": [],
+       "flags": [
+        {
+         "name": "--limit",
+         "type": "string",
+         "default": "\"50\"",
+         "doc": "Maximum number of rows to display"
+        },
+        {
+         "name": "--verbose",
+         "type": "boolean",
+         "default": "false",
+         "doc": "Show additional details (sourceFile, services)"
+        }
+       ]
+      },
+      {
+       "name": "info permissions",
+       "slug": "pikku-info-permissions",
+       "summary": "List all permission definitions",
+       "usage": "pikku info permissions [flags]",
+       "args": [],
+       "flags": [
+        {
+         "name": "--limit",
+         "type": "string",
+         "default": "\"50\"",
+         "doc": "Maximum number of rows to display"
+        },
+        {
+         "name": "--verbose",
+         "type": "boolean",
+         "default": "false",
+         "doc": "Show additional details (sourceFile, services)"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "meta",
+     "slug": "pikku-meta",
+     "summary": "Inspect project metadata in machine-readable form",
+     "commands": [
+      {
+       "name": "meta context",
+       "slug": "pikku-meta-context",
+       "summary": "A short map of the project: tables, workflows, permissions, screens, emails, one line per function. --json or --full gives the whole planner document",
+       "usage": "pikku meta context [flags]",
+       "args": [],
+       "flags": [
+        {
+         "name": "--full",
+         "short": "-f",
+         "type": "boolean",
+         "default": "false",
+         "doc": "Print the full JSON document"
+        }
+       ]
+      },
+      {
+       "name": "meta grep",
+       "slug": "pikku-meta-grep",
+       "summary": "Search the whole project: functions, workflows, wires, permissions, middleware, clients, tables and columns, screens, services, emails, translations, models.",
+       "docs": "Search the whole project: functions, workflows, wires, permissions, middleware, clients, tables and columns, screens, services, emails, translations, models. Terms are word-aware and any can match: `invit` finds `invitation`, `a|b` means either",
+       "usage": "pikku meta grep <terms...>",
+       "args": [
+        {
+         "name": "terms",
+         "required": true,
+         "variadic": true
+        }
+       ],
+       "flags": []
+      },
+      {
+       "name": "meta db",
+       "slug": "pikku-meta-db",
+       "summary": "Where the project declares its tables and what they compile to; name tables to get their generated column types",
+       "usage": "pikku meta db [tables...]",
+       "args": [
+        {
+         "name": "tables",
+         "variadic": true
+        }
+       ],
+       "flags": []
+      },
+      {
+       "name": "meta screens",
+       "slug": "pikku-meta-screens",
+       "summary": "Frontend routes: path, the RPCs the page reaches, and its page file",
+       "usage": "pikku meta screens",
+       "args": [],
+       "flags": []
+      },
+      {
+       "name": "meta services",
+       "slug": "pikku-meta-services",
+       "summary": "The project's session fields, declared services and auth setup",
+       "usage": "pikku meta services",
+       "args": [],
+       "flags": []
+      },
+      {
+       "name": "meta emails",
+       "slug": "pikku-meta-emails",
+       "summary": "Email templates with the data each takes, and their locales",
+       "usage": "pikku meta emails",
+       "args": [],
+       "flags": []
+      },
+      {
+       "name": "meta clients",
+       "slug": "pikku-meta-clients",
+       "summary": "Frontend-targeted metadata: exposed RPCs, workflows, channels with their input/output type names and descriptions",
+       "usage": "pikku meta clients",
+       "args": [],
+       "flags": []
+      },
+      {
+       "name": "meta apply",
+       "slug": "pikku-meta-apply",
+       "summary": "Apply a batch of edits to your own source, all-or-nothing.",
+       "docs": "Apply a batch of edits to your own source, all-or-nothing. Takes JSON — a file, or stdin — of {operations: [{kind, sourceFile, exportedName, ...}]}, where kind is functionConfig, functionBody or agentConfig. Config edits are spliced into the original text, so formatting and comments survive, and a permission or tool written as an identifier brings its import with it. Nothing is written unless every operation resolves, so a batch either lands whole or not at all. Run `pikku all` once afterwards to refresh generated metadata.",
+       "usage": "pikku meta apply [file]",
+       "args": [
+        {
+         "name": "file"
+        }
+       ],
+       "flags": []
+      },
+      {
+       "name": "meta functions list",
+       "slug": "pikku-meta-functions-list",
+       "summary": "List available functions (lightweight index)",
+       "usage": "pikku meta functions list",
+       "args": [],
+       "flags": []
+      },
+      {
+       "name": "meta functions get",
+       "slug": "pikku-meta-functions-get",
+       "summary": "Get full metadata for a function id",
+       "usage": "pikku meta functions get <functionId>",
+       "args": [
+        {
+         "name": "functionId",
+         "required": true
+        }
+       ],
+       "flags": []
+      },
+      {
+       "name": "meta schemas list",
+       "slug": "pikku-meta-schemas-list",
+       "summary": "List generated JSON schema names",
+       "usage": "pikku meta schemas list",
+       "args": [],
+       "flags": []
+      },
+      {
+       "name": "meta schemas get",
+       "slug": "pikku-meta-schemas-get",
+       "summary": "Get one generated JSON schema by name",
+       "usage": "pikku meta schemas get <schemaName>",
+       "args": [
+        {
+         "name": "schemaName",
+         "required": true
+        }
+       ],
+       "flags": []
+      },
+      {
+       "name": "meta workflows list",
+       "slug": "pikku-meta-workflows-list",
+       "summary": "List available workflows (lightweight index)",
+       "usage": "pikku meta workflows list",
+       "args": [],
+       "flags": []
+      },
+      {
+       "name": "meta workflows get",
+       "slug": "pikku-meta-workflows-get",
+       "summary": "Get full metadata for a workflow id",
+       "usage": "pikku meta workflows get <workflowId>",
+       "args": [
+        {
+         "name": "workflowId",
+         "required": true
+        }
+       ],
+       "flags": []
+      },
+      {
+       "name": "meta middleware list",
+       "slug": "pikku-meta-middleware-list",
+       "summary": "List available middleware (lightweight index)",
+       "usage": "pikku meta middleware list",
+       "args": [],
+       "flags": []
+      },
+      {
+       "name": "meta middleware get",
+       "slug": "pikku-meta-middleware-get",
+       "summary": "Get full metadata for a middleware id",
+       "usage": "pikku meta middleware get <middlewareId>",
+       "args": [
+        {
+         "name": "middlewareId",
+         "required": true
+        }
+       ],
+       "flags": []
+      },
+      {
+       "name": "meta permissions list",
+       "slug": "pikku-meta-permissions-list",
+       "summary": "List available permissions (lightweight index)",
+       "usage": "pikku meta permissions list",
+       "args": [],
+       "flags": []
+      },
+      {
+       "name": "meta permissions get",
+       "slug": "pikku-meta-permissions-get",
+       "summary": "Get full metadata for a permission id",
+       "usage": "pikku meta permissions get <permissionId>",
+       "args": [
+        {
+         "name": "permissionId",
+         "required": true
+        }
+       ],
+       "flags": []
+      },
+      {
+       "name": "meta wires list",
+       "slug": "pikku-meta-wires-list",
+       "summary": "List available wire types and counts",
+       "usage": "pikku meta wires list",
+       "args": [],
+       "flags": []
+      },
+      {
+       "name": "meta wires http",
+       "slug": "pikku-meta-wires-http",
+       "summary": "List HTTP wire entries",
+       "usage": "pikku meta wires http",
+       "args": [],
+       "flags": []
+      },
+      {
+       "name": "meta wires scheduler",
+       "slug": "pikku-meta-wires-scheduler",
+       "summary": "List scheduler wire entries",
+       "usage": "pikku meta wires scheduler",
+       "args": [],
+       "flags": []
+      },
+      {
+       "name": "meta wires queue",
+       "slug": "pikku-meta-wires-queue",
+       "summary": "List queue wire entries",
+       "usage": "pikku meta wires queue",
+       "args": [],
+       "flags": []
+      },
+      {
+       "name": "meta wires channel",
+       "slug": "pikku-meta-wires-channel",
+       "summary": "List channel wire entries",
+       "usage": "pikku meta wires channel",
+       "args": [],
+       "flags": []
+      },
+      {
+       "name": "meta wires trigger",
+       "slug": "pikku-meta-wires-trigger",
+       "summary": "List trigger wire entries",
+       "usage": "pikku meta wires trigger",
+       "args": [],
+       "flags": []
+      },
+      {
+       "name": "meta wires get",
+       "slug": "pikku-meta-wires-get",
+       "summary": "Get wire entries for a type",
+       "usage": "pikku meta wires get <type>",
+       "args": [
+        {
+         "name": "type",
+         "required": true
+        }
+       ],
+       "flags": []
+      }
+     ]
+    },
+    {
+     "name": "graph",
+     "slug": "pikku-graph",
+     "summary": "Show one function joined to the rest of the meta: what calls it (routes, channels, schedulers, queues, triggers, MCP, CLI, workflow steps, agent tools, other functions), what it calls, and the permissions and middleware that gate it. Add --json for the full record.",
+     "commands": [
+      {
+       "name": "graph",
+       "slug": "pikku-graph",
+       "summary": "Show one function joined to the rest of the meta: what calls it (routes, channels, schedulers, queues, triggers, MCP, CLI, workflow steps, agent tools, other functions), what it calls, and the permissions and middlewa…",
+       "docs": "Show one function joined to the rest of the meta: what calls it (routes, channels, schedulers, queues, triggers, MCP, CLI, workflow steps, agent tools, other functions), what it calls, and the permissions and middleware that gate it. Add --json for the full record.",
+       "usage": "pikku graph <functionId>",
+       "args": [
+        {
+         "name": "functionId",
+         "required": true
+        }
+       ],
+       "flags": []
+      }
+     ]
+    },
+    {
+     "name": "knowledge",
+     "slug": "pikku-knowledge",
+     "summary": "Inspect and maintain the knowledge base — what this app is, in the language its users use",
+     "commands": [
+      {
+       "name": "knowledge validate",
+       "slug": "pikku-knowledge-validate",
+       "summary": "Check the knowledge base against the app-project profile, including every resource: reference",
+       "usage": "pikku knowledge validate",
+       "args": [],
+       "flags": []
+      },
+      {
+       "name": "knowledge index",
+       "slug": "pikku-knowledge-index",
+       "summary": "Refresh every index.md so each section lists the notes actually in it",
+       "usage": "pikku knowledge index [flags]",
+       "args": [],
+       "flags": [
+        {
+         "name": "--check",
+         "type": "boolean",
+         "default": "false",
+         "doc": "Report stale indexes without writing anything, for use as a CI gate"
+        }
+       ]
+      },
+      {
+       "name": "knowledge gaps",
+       "slug": "pikku-knowledge-gaps",
+       "summary": "List the notes no change builds yet, leaving out any already filed as a change",
+       "usage": "pikku knowledge gaps",
+       "args": [],
+       "flags": []
+      },
+      {
+       "name": "knowledge plan schema",
+       "slug": "pikku-knowledge-plan-schema",
+       "summary": "Print the plan schema, so a plan is written against what is enforced rather than guessed at",
+       "usage": "pikku knowledge plan schema",
+       "args": [],
+       "flags": []
+      },
+      {
+       "name": "knowledge plan show",
+       "slug": "pikku-knowledge-plan-show",
+       "summary": "Print a changeset's plan",
+       "usage": "pikku knowledge plan show <changeset> [flags]",
+       "args": [
+        {
+         "name": "changeset",
+         "required": true
+        }
+       ],
+       "flags": [
+        {
+         "name": "--for-build",
+         "type": "boolean",
+         "default": "false",
+         "doc": "Render it as the ordered list of work a build follows, rather than as stored"
+        }
+       ]
+      },
+      {
+       "name": "knowledge plan progress",
+       "slug": "pikku-knowledge-plan-progress",
+       "summary": "Say what the changeset still owes its plan, read from the generated meta rather than from what was claimed",
+       "usage": "pikku knowledge plan progress <changeset>",
+       "args": [
+        {
+         "name": "changeset",
+         "required": true
+        }
+       ],
+       "flags": []
+      },
+      {
+       "name": "knowledge plan set",
+       "slug": "pikku-knowledge-plan-set",
+       "summary": "Validate a plan and write it, or write nothing and say what is wrong",
+       "usage": "pikku knowledge plan set <changeset> <file>",
+       "args": [
+        {
+         "name": "changeset",
+         "required": true
+        },
+        {
+         "name": "file",
+         "required": true
+        }
+       ],
+       "flags": []
+      },
+      {
+       "name": "knowledge plan defer",
+       "slug": "pikku-knowledge-plan-defer",
+       "summary": "Move one first-pass item to the next pass, with the reason on the record",
+       "usage": "pikku knowledge plan defer <changeset> <item> [flags]",
+       "args": [
+        {
+         "name": "changeset",
+         "required": true
+        },
+        {
+         "name": "item",
+         "required": true
+        }
+       ],
+       "flags": [
+        {
+         "name": "--reason",
+         "short": "-r",
+         "type": "string",
+         "doc": "Why this item cannot land in the first pass"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Release and deploy",
+   "tops": [
+    {
+     "name": "release",
+     "slug": "pikku-release",
+     "summary": "Version and changelog releases from the API surface, for trunk to ship to production",
+     "commands": [
+      {
+       "name": "release diff",
+       "slug": "pikku-release-diff",
+       "summary": "Compare this build's surface against the last release and report the semver it owes; writes .pikku/changes.gen.json",
+       "usage": "pikku release diff [flags]",
+       "args": [],
+       "flags": [
+        {
+         "name": "--against",
+         "type": "string",
+         "doc": "Baseline to compare against instead of pikku.surface.json: a .pikku directory, a snapshot file, or a snapshot URL"
+        },
+        {
+         "name": "--out",
+         "type": "string",
+         "doc": "Where to write the changes (defaults to .pikku/changes.gen.json)"
+        },
+        {
+         "name": "--fail-on",
+         "type": "string",
+         "doc": "Exit non-zero when the verdict is at or above this level: major, minor or patch"
+        }
+       ]
+      },
+      {
+       "name": "release snapshot",
+       "slug": "pikku-release-snapshot",
+       "summary": "Write this build's surface snapshot, the baseline a later diff compares against",
+       "usage": "pikku release snapshot [flags]",
+       "args": [],
+       "flags": [
+        {
+         "name": "--out",
+         "type": "string",
+         "doc": "Where to write the snapshot (defaults to stdout, after the CLI banner)"
+        }
+       ]
+      },
+      {
+       "name": "release init",
+       "slug": "pikku-release-init",
+       "summary": "Write pikku.surface.json and CHANGELOG.md, the baseline the first release is measured against",
+       "usage": "pikku release init [flags]",
+       "args": [],
+       "flags": [
+        {
+         "name": "--force",
+         "type": "boolean",
+         "default": "false",
+         "doc": "Overwrite an existing pikku.surface.json"
+        }
+       ]
+      },
+      {
+       "name": "release prepare",
+       "slug": "pikku-release-prepare",
+       "summary": "Bump package.json and write the changelog and snapshot for the next release; commits and pushes nothing",
+       "usage": "pikku release prepare [flags]",
+       "args": [],
+       "flags": [
+        {
+         "name": "--dry-run",
+         "type": "boolean",
+         "default": "false",
+         "doc": "Work out the release without writing anything"
+        },
+        {
+         "name": "--go-live",
+         "type": "boolean",
+         "default": "false",
+         "doc": "Release 1.0.0: the app is live and 0.x is over"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "audit",
+     "slug": "pikku-audit",
+     "summary": "Audit dependencies for security advisories (always) and available updates (--outdated); writes .pikku/audit.json",
+     "commands": [
+      {
+       "name": "audit",
+       "slug": "pikku-audit",
+       "summary": "Audit dependencies for security advisories (always) and available updates (--outdated); writes .pikku/audit.json",
+       "usage": "pikku audit [flags]",
+       "args": [],
+       "flags": [
+        {
+         "name": "--outdated",
+         "type": "boolean",
+         "default": "false",
+         "doc": "Also report available dependency updates"
+        },
+        {
+         "name": "--fail-on",
+         "type": "string",
+         "doc": "Exit non-zero on an advisory at this severity or worse (critical, high, moderate, low, info), or when no report could be made"
+        },
+        {
+         "name": "--baseline",
+         "type": "string",
+         "doc": "A previous audit.json: advisories it lists do not fail --fail-on"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "update",
+     "slug": "pikku-update",
+     "summary": "Report which @pikku/* dependencies can be updated, and the peers those updates need. Reports only until --update is passed",
+     "commands": [
+      {
+       "name": "update",
+       "slug": "pikku-update",
+       "summary": "Report which @pikku/* dependencies can be updated, and the peers those updates need.",
+       "docs": "Report which @pikku/* dependencies can be updated, and the peers those updates need. Reports only until --update is passed",
+       "usage": "pikku update [flags]",
+       "args": [],
+       "flags": [
+        {
+         "name": "--update",
+         "type": "boolean",
+         "default": "false",
+         "doc": "Write the new ranges into every package.json covered by the run. Without it, update only reports"
+        },
+        {
+         "name": "--update-peers",
+         "type": "boolean",
+         "default": "false",
+         "doc": "Also write the ranges unsatisfied peers require (e.g. bumping 'ai' for @pikku/ai-vercel). Implies --update, and can cross a major version of a third-party package"
+        },
+        {
+         "name": "--install",
+         "type": "boolean",
+         "default": "true",
+         "doc": "After writing, run an install with the package manager the lockfile names. --no-install leaves node_modules alone"
+        },
+        {
+         "name": "--tag",
+         "type": "string",
+         "default": "\"latest\"",
+         "doc": "Dist-tag to update to (default: 'latest')"
+        },
+        {
+         "name": "--registry",
+         "type": "string",
+         "doc": "Registry to read versions from (default: npm_config_registry, else https://registry.npmjs.org)"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "deploy",
+     "slug": "pikku-deploy",
+     "summary": "Deploy Pikku project to cloud infrastructure",
+     "commands": [
+      {
+       "name": "deploy plan",
+       "slug": "pikku-deploy-plan",
+       "summary": "Show deployment plan (what will be created, updated, deleted)",
+       "usage": "pikku deploy plan [flags]",
+       "args": [],
+       "flags": [
+        {
+         "name": "--provider",
+         "short": "-p",
+         "type": "string",
+         "doc": "Deployment provider. Overrides deploy.provider and any backend's deploy.provider; with neither set the deploy is refused"
+        },
+        {
+         "name": "--backend",
+         "type": "string",
+         "doc": "Deploy only this backend (a key of \"backends\" in pikku.config.json). Default: every declared backend"
+        },
+        {
+         "name": "--result-file",
+         "type": "string",
+         "doc": "Write structured JSON plan result to this file path"
+        },
+        {
+         "name": "--platform-services",
+         "type": "string[]",
+         "doc": "Set by a host: a platform services module (package or path) whose createPlatformServices runs over the services the build provides, and whose serverLifecycle runs around the app's. Repeat it to stack modules: they run in the order given. Refused by a provider that names its own modules"
+        }
+       ]
+      },
+      {
+       "name": "deploy apply",
+       "slug": "pikku-deploy-apply",
+       "summary": "Execute the deployment plan",
+       "usage": "pikku deploy apply [flags]",
+       "args": [],
+       "flags": [
+        {
+         "name": "--provider",
+         "short": "-p",
+         "type": "string",
+         "doc": "Deployment provider. Overrides deploy.provider and any backend's deploy.provider; with neither set the deploy is refused"
+        },
+        {
+         "name": "--backend",
+         "type": "string",
+         "doc": "Deploy only this backend (a key of \"backends\" in pikku.config.json). Default: every declared backend"
+        },
+        {
+         "name": "--runtime",
+         "type": "string",
+         "doc": "The runtime the deploy must target. Refused unless the provider supports it (standalone: bun)"
+        },
+        {
+         "name": "--from-plan",
+         "type": "boolean",
+         "default": "false",
+         "doc": "Skip build pipeline, deploy from existing plan output"
+        },
+        {
+         "name": "--result-file",
+         "type": "string",
+         "doc": "Write structured JSON deploy result to this file path"
+        },
+        {
+         "name": "--platform-services",
+         "type": "string[]",
+         "doc": "Set by a host: a platform services module (package or path) whose createPlatformServices runs over the services the build provides, and whose serverLifecycle runs around the app's. Only a build reads it, so it has no effect with --fromPlan. Repeat it to stack modules: they run in the order given. Refused by a provider that names its own modules"
+        }
+       ]
+      },
+      {
+       "name": "deploy info",
+       "slug": "pikku-deploy-info",
+       "summary": "Show project deployment info (workers, queues, crons, secrets)",
+       "usage": "pikku deploy info [flags]",
+       "args": [],
+       "flags": [
+        {
+         "name": "--provider",
+         "short": "-p",
+         "type": "string",
+         "doc": "Deployment provider (cloudflare, aws)"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Account and cloud",
+   "tops": [
+    {
+     "name": "login",
+     "slug": "pikku-login",
+     "summary": "Authenticate the CLI against a pikku server (device-authorization flow)",
+     "commands": [
+      {
+       "name": "login",
+       "slug": "pikku-login",
+       "summary": "Authenticate the CLI against a pikku server (device-authorization flow)",
+       "usage": "pikku login [flags]",
+       "args": [],
+       "flags": [
+        {
+         "name": "--url",
+         "short": "-u",
+         "type": "string",
+         "doc": "Server base URL (default: http://localhost:3000)"
+        },
+        {
+         "name": "--client-id",
+         "type": "string",
+         "default": "\"pikku-cli\"",
+         "doc": "Client identifier sent to the device flow"
+        },
+        {
+         "name": "--scope",
+         "type": "string",
+         "doc": "Optional space-separated scopes to request"
+        },
+        {
+         "name": "--auth-path",
+         "type": "string",
+         "doc": "better-auth base path (default: '/auth')"
+        },
+        {
+         "name": "--open",
+         "type": "boolean",
+         "default": "true",
+         "doc": "Open the verification URL in a browser"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "logout",
+     "slug": "pikku-logout",
+     "summary": "Remove a stored CLI session",
+     "commands": [
+      {
+       "name": "logout",
+       "slug": "pikku-logout",
+       "summary": "Remove a stored CLI session",
+       "usage": "pikku logout [flags]",
+       "args": [],
+       "flags": [
+        {
+         "name": "--url",
+         "short": "-u",
+         "type": "string",
+         "doc": "Server base URL to log out of (default: current)"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "whoami",
+     "slug": "pikku-whoami",
+     "summary": "Show the current CLI session",
+     "commands": [
+      {
+       "name": "whoami",
+       "slug": "pikku-whoami",
+       "summary": "Show the current CLI session",
+       "usage": "pikku whoami [flags]",
+       "args": [],
+       "flags": [
+        {
+         "name": "--url",
+         "short": "-u",
+         "type": "string",
+         "doc": "Server base URL to inspect (default: current)"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "cloud",
+     "slug": "pikku-cloud",
+     "summary": "Pikku Studio Cloud commands (login, link, deploy, domains, secrets, logs, …)",
+     "commands": [
+      {
+       "name": "cloud login",
+       "slug": "pikku-cloud-login",
+       "summary": "Authenticate against cloud API",
+       "usage": "pikku cloud login [flags]",
+       "args": [],
+       "flags": [
+        {
+         "name": "--api-key",
+         "type": "string",
+         "doc": "Use a static API key instead of browser flow"
+        },
+        {
+         "name": "--token",
+         "type": "string",
+         "doc": "Use an existing cloud token instead of browser flow"
+        },
+        {
+         "name": "--api-url",
+         "type": "string",
+         "doc": "Override the cloud API URL for this login"
+        },
+        {
+         "name": "--console-url",
+         "type": "string",
+         "doc": "Override the console URL the browser opens"
+        },
+        {
+         "name": "--browser",
+         "type": "boolean",
+         "default": "true",
+         "doc": "Open the sign-in link automatically (--no-browser to just print it)"
+        }
+       ],
+       "provider": "@pikku/addon-cloud-cli"
+      },
+      {
+       "name": "cloud logout",
+       "slug": "pikku-cloud-logout",
+       "summary": "Forget the saved cloud token and the git credential helper",
+       "usage": "pikku cloud logout [flags]",
+       "args": [],
+       "flags": [
+        {
+         "name": "--api-url",
+         "type": "string",
+         "doc": "Override the cloud API URL to log out of"
+        }
+       ],
+       "provider": "@pikku/addon-cloud-cli"
+      },
+      {
+       "name": "cloud git",
+       "slug": "pikku-cloud-git",
+       "summary": "Show where the linked project’s repo lives, or move it between GitHub and cloud’s Gitea with --move-to",
+       "usage": "pikku cloud git [flags]",
+       "args": [],
+       "flags": [
+        {
+         "name": "--move-to",
+         "type": "string",
+         "doc": "Where to move the repo: gitea, github (with --repo), or the URL of an existing repo"
+        },
+        {
+         "name": "--repo",
+         "type": "string",
+         "doc": "The GitHub repo to move to, as owner/name or a full URL (create it on github.com first)"
+        },
+        {
+         "name": "--dry-run",
+         "type": "boolean",
+         "default": "false",
+         "doc": "Print what cloud would do and change nothing"
+        },
+        {
+         "name": "--api-url",
+         "type": "string",
+         "doc": "Override the cloud API URL for this call"
+        }
+       ],
+       "provider": "@pikku/addon-cloud-cli"
+      },
+      {
+       "name": "cloud status",
+       "slug": "pikku-cloud-status",
+       "summary": "Show the linked project status (active + in-flight deploy)",
+       "usage": "pikku cloud status",
+       "args": [],
+       "flags": [],
+       "provider": "@pikku/addon-cloud-cli"
+      },
+      {
+       "name": "cloud init",
+       "slug": "pikku-cloud-init",
+       "summary": "Adopt an existing git repo as a cloud project",
+       "usage": "pikku cloud init <repo> [flags]",
+       "args": [
+        {
+         "name": "repo",
+         "required": true
+        }
+       ],
+       "flags": [
+        {
+         "name": "--name",
+         "type": "string",
+         "doc": "Override the project display name (defaults to repo name)"
+        },
+        {
+         "name": "--branch",
+         "type": "string",
+         "doc": "Default branch (defaults to main)"
+        },
+        {
+         "name": "--organization",
+         "type": "string",
+         "doc": "Organization to import into — slug, name or id (defaults to the one your session is in)"
+        },
+        {
+         "name": "--force",
+         "type": "boolean",
+         "default": "false",
+         "doc": "Replace a link from PIKKUSTUDIO_PROJECT_ID (a git-remote link cannot be replaced)"
+        },
+        {
+         "name": "--api-url",
+         "type": "string",
+         "doc": "Override the cloud API URL for this call"
+        }
+       ],
+       "provider": "@pikku/addon-cloud-cli"
+      },
+      {
+       "name": "cloud link",
+       "slug": "pikku-cloud-link",
+       "summary": "Register the current git repo as a cloud project and queue an initial deploy",
+       "usage": "pikku cloud link [flags]",
+       "args": [],
+       "flags": [
+        {
+         "name": "--github",
+         "type": "boolean",
+         "default": "false",
+         "doc": "Assert the repo is on github.com (fails if origin points elsewhere)"
+        },
+        {
+         "name": "--gitea",
+         "type": "boolean",
+         "default": "false",
+         "doc": "Host the repo on cloud's git server — creates and pushes to it when there is no origin"
+        },
+        {
+         "name": "--repo-name",
+         "type": "string",
+         "doc": "Name for a repo created by --gitea (defaults to the directory name)"
+        },
+        {
+         "name": "--organization",
+         "type": "string",
+         "doc": "Organization to import into — slug, name or id (defaults to the one your session is in)"
+        },
+        {
+         "name": "--api-url",
+         "type": "string",
+         "doc": "Override the cloud API URL for this call"
+        }
+       ],
+       "provider": "@pikku/addon-cloud-cli"
+      },
+      {
+       "name": "cloud addon search",
+       "slug": "pikku-cloud-addon-search",
+       "summary": "Search the registry for an addon, or an OpenAPI spec to generate one from",
+       "usage": "pikku cloud addon search <query> [flags]",
+       "args": [
+        {
+         "name": "query",
+         "required": true
+        }
+       ],
+       "flags": [
+        {
+         "name": "--limit",
+         "type": "number",
+         "doc": "How many OpenAPI entries to return (default 20)"
+        },
+        {
+         "name": "--api-url",
+         "type": "string",
+         "doc": "Override the cloud API URL for this call"
+        }
+       ],
+       "provider": "@pikku/addon-cloud-cli"
+      },
+      {
+       "name": "cloud addon get",
+       "slug": "pikku-cloud-addon-get",
+       "summary": "Look one entry up by name, in both the published-addon and OpenAPI catalogues",
+       "usage": "pikku cloud addon get <name> [flags]",
+       "args": [
+        {
+         "name": "name",
+         "required": true
+        }
+       ],
+       "flags": [
+        {
+         "name": "--api-url",
+         "type": "string",
+         "doc": "Override the cloud API URL for this call"
+        }
+       ],
+       "provider": "@pikku/addon-cloud-cli"
+      },
+      {
+       "name": "cloud addon verify",
+       "slug": "pikku-cloud-addon-verify",
+       "summary": "Verify an addon directory is correctly built and ready to publish",
+       "usage": "pikku cloud addon verify [dir]",
+       "args": [
+        {
+         "name": "dir"
+        }
+       ],
+       "flags": [],
+       "provider": "@pikku/addon-cloud-cli"
+      },
+      {
+       "name": "cloud addon publish",
+       "slug": "pikku-cloud-addon-publish",
+       "summary": "Publish the addon in this directory to the community registry (pack + upload)",
+       "usage": "pikku cloud addon publish [dir] [flags]",
+       "args": [
+        {
+         "name": "dir"
+        }
+       ],
+       "flags": [
+        {
+         "name": "--api-url",
+         "type": "string",
+         "doc": "Override the cloud API URL for this call"
+        }
+       ],
+       "provider": "@pikku/addon-cloud-cli"
+      },
+      {
+       "name": "cloud addon add",
+       "slug": "pikku-cloud-addon-add",
+       "summary": "Install an addon from the community registry into addons/ (shadcn-style)",
+       "usage": "pikku cloud addon add <id> [flags]",
+       "args": [
+        {
+         "name": "id",
+         "required": true
+        }
+       ],
+       "flags": [
+        {
+         "name": "--dir",
+         "type": "string",
+         "doc": "Addon dir (overrides pikku.config.json addons.addonDir, default addons/)"
+        },
+        {
+         "name": "--api-url",
+         "type": "string",
+         "doc": "Override the cloud API URL for this call"
+        }
+       ],
+       "provider": "@pikku/addon-cloud-cli"
+      },
+      {
+       "name": "cloud deploy apply",
+       "slug": "pikku-cloud-deploy-apply",
+       "summary": "Build + deploy a named branch or production (main), or attach to an existing deployment",
+       "usage": "pikku cloud deploy apply [branch] [flags]",
+       "args": [
+        {
+         "name": "branch"
+        }
+       ],
+       "flags": [
+        {
+         "name": "--production",
+         "type": "boolean",
+         "default": "false",
+         "doc": "Deploy production (always main)"
+        },
+        {
+         "name": "--ref",
+         "type": "string",
+         "doc": "Deploy a specific ref instead of the branch head"
+        },
+        {
+         "name": "--deployment-id",
+         "type": "string",
+         "doc": "Attach to an existing deployment instead of creating one (not with a branch/--production)"
+        },
+        {
+         "name": "--detach",
+         "type": "boolean",
+         "default": "false",
+         "doc": "Queue the deployment and exit without waiting, reporting nothing about whether it landed"
+        },
+        {
+         "name": "--auto-approve",
+         "short": "-y",
+         "type": "boolean",
+         "default": "false",
+         "doc": "Answer the confirmation prompt and publish a plan parked at the approval gate"
+        },
+        {
+         "name": "--allow-destructive",
+         "type": "boolean",
+         "default": "false",
+         "doc": "Approve a plan whose migrations drop or rewrite data (-y alone will not)"
+        },
+        {
+         "name": "--reset",
+         "type": "boolean",
+         "default": "false",
+         "doc": "Wipe the stage database and rebuild it from the migrations and the dev seed as part of this deploy (never production; -y skips the prompt)"
+        },
+        {
+         "name": "--timeout",
+         "type": "number",
+         "doc": "Seconds to wait for the deployment (default 900)"
+        },
+        {
+         "name": "--migrations-base",
+         "type": "string",
+         "doc": "Git ref whose migrations are frozen for the migration check (default origin/main)"
+        },
+        {
+         "name": "--json",
+         "type": "boolean",
+         "default": "false",
+         "doc": "Machine-readable output (NDJSON)"
+        }
+       ],
+       "provider": "@pikku/addon-cloud-cli"
+      },
+      {
+       "name": "cloud deploy list",
+       "slug": "pikku-cloud-deploy-list",
+       "summary": "List recent deployments for a branch",
+       "usage": "pikku cloud deploy list [flags]",
+       "args": [],
+       "flags": [
+        {
+         "name": "--branch",
+         "short": "-b",
+         "type": "string",
+         "doc": "Target branch"
+        }
+       ],
+       "provider": "@pikku/addon-cloud-cli"
+      },
+      {
+       "name": "cloud deploy logs",
+       "slug": "pikku-cloud-deploy-logs",
+       "summary": "Print a deployment's build log (last lines by default; --full for all of it)",
+       "usage": "pikku cloud deploy logs <deploymentId> [flags]",
+       "args": [
+        {
+         "name": "deploymentId",
+         "required": true
+        }
+       ],
+       "flags": [
+        {
+         "name": "--tail",
+         "type": "number",
+         "doc": "Number of trailing lines to show (default 100)"
+        },
+        {
+         "name": "--full",
+         "type": "boolean",
+         "default": "false",
+         "doc": "Print the whole log"
+        }
+       ],
+       "provider": "@pikku/addon-cloud-cli"
+      },
+      {
+       "name": "cloud deploy units",
+       "slug": "pikku-cloud-deploy-units",
+       "summary": "List the deployed worker units (topology) for a branch",
+       "usage": "pikku cloud deploy units [flags]",
+       "args": [],
+       "flags": [
+        {
+         "name": "--branch",
+         "short": "-b",
+         "type": "string",
+         "doc": "Target branch"
+        }
+       ],
+       "provider": "@pikku/addon-cloud-cli"
+      },
+      {
+       "name": "cloud deploy auto",
+       "slug": "pikku-cloud-deploy-auto",
+       "summary": "Show whether a push deploys without waiting for approval, or turn it on/off for a branch",
+       "usage": "pikku cloud deploy auto [state] [flags]",
+       "args": [
+        {
+         "name": "state"
+        }
+       ],
+       "flags": [
+        {
+         "name": "--branch",
+         "short": "-b",
+         "type": "string",
+         "doc": "Target branch"
+        }
+       ],
+       "provider": "@pikku/addon-cloud-cli"
+      },
+      {
+       "name": "cloud rollback",
+       "slug": "pikku-cloud-rollback",
+       "summary": "Roll live back to a previous deployment artifact",
+       "usage": "pikku cloud rollback <branch> [target] [flags]",
+       "args": [
+        {
+         "name": "branch",
+         "required": true
+        },
+        {
+         "name": "target"
+        }
+       ],
+       "flags": [
+        {
+         "name": "--list",
+         "type": "boolean",
+         "default": "false",
+         "doc": "List rollback candidates"
+        },
+        {
+         "name": "--dry-run",
+         "type": "boolean",
+         "default": "false",
+         "doc": "Show schema-compat result without switching"
+        },
+        {
+         "name": "--yes",
+         "short": "-y",
+         "type": "boolean",
+         "default": "false",
+         "doc": "Skip confirmation prompts"
+        }
+       ],
+       "provider": "@pikku/addon-cloud-cli"
+      },
+      {
+       "name": "cloud secrets set",
+       "slug": "pikku-cloud-secrets-set",
+       "summary": "Set a stage-scoped secret",
+       "usage": "pikku cloud secrets set <name> [flags]",
+       "args": [
+        {
+         "name": "name",
+         "required": true
+        }
+       ],
+       "flags": [
+        {
+         "name": "--branch",
+         "short": "-b",
+         "type": "string",
+         "doc": "Target branch"
+        },
+        {
+         "name": "--value",
+         "type": "string",
+         "doc": "Secret value (prompted if omitted, or read from stdin when piped)"
+        },
+        {
+         "name": "--force",
+         "type": "boolean",
+         "default": "false",
+         "doc": "Overwrite without confirmation"
+        }
+       ],
+       "provider": "@pikku/addon-cloud-cli"
+      },
+      {
+       "name": "cloud secrets list",
+       "slug": "pikku-cloud-secrets-list",
+       "summary": "List stage secrets",
+       "usage": "pikku cloud secrets list [flags]",
+       "args": [],
+       "flags": [
+        {
+         "name": "--branch",
+         "short": "-b",
+         "type": "string",
+         "doc": "Target branch"
+        },
+        {
+         "name": "--json",
+         "type": "boolean",
+         "default": "false",
+         "doc": "Machine-readable output"
+        }
+       ],
+       "provider": "@pikku/addon-cloud-cli"
+      },
+      {
+       "name": "cloud secrets delete",
+       "slug": "pikku-cloud-secrets-delete",
+       "summary": "Delete a single stage-scoped secret",
+       "usage": "pikku cloud secrets delete <name> [flags]",
+       "args": [
+        {
+         "name": "name",
+         "required": true
+        }
+       ],
+       "flags": [
+        {
+         "name": "--branch",
+         "short": "-b",
+         "type": "string",
+         "doc": "Target branch"
+        },
+        {
+         "name": "--force",
+         "type": "boolean",
+         "default": "false",
+         "doc": "Delete without confirmation"
+        }
+       ],
+       "provider": "@pikku/addon-cloud-cli"
+      },
+      {
+       "name": "cloud secrets rotate",
+       "slug": "pikku-cloud-secrets-rotate",
+       "summary": "Retire a stage's sealing key (secrets must be set again)",
+       "usage": "pikku cloud secrets rotate [flags]",
+       "args": [],
+       "flags": [
+        {
+         "name": "--branch",
+         "short": "-b",
+         "type": "string",
+         "doc": "Target branch"
+        },
+        {
+         "name": "--force",
+         "type": "boolean",
+         "default": "false",
+         "doc": "Confirm that existing secrets become unreadable"
+        }
+       ],
+       "provider": "@pikku/addon-cloud-cli"
+      },
+      {
+       "name": "cloud variables set",
+       "slug": "pikku-cloud-variables-set",
+       "summary": "Set a stage-scoped variable",
+       "usage": "pikku cloud variables set <name> [flags]",
+       "args": [
+        {
+         "name": "name",
+         "required": true
+        }
+       ],
+       "flags": [
+        {
+         "name": "--branch",
+         "short": "-b",
+         "type": "string",
+         "doc": "Target branch"
+        },
+        {
+         "name": "--value",
+         "type": "string",
+         "doc": "Variable value, read as JSON when it parses"
+        }
+       ],
+       "provider": "@pikku/addon-cloud-cli"
+      },
+      {
+       "name": "cloud variables get",
+       "slug": "pikku-cloud-variables-get",
+       "summary": "Read a stage-scoped variable back",
+       "usage": "pikku cloud variables get <name> [flags]",
+       "args": [
+        {
+         "name": "name",
+         "required": true
+        }
+       ],
+       "flags": [
+        {
+         "name": "--branch",
+         "short": "-b",
+         "type": "string",
+         "doc": "Target branch"
+        },
+        {
+         "name": "--json",
+         "type": "boolean",
+         "default": "false",
+         "doc": "Machine-readable output"
+        }
+       ],
+       "provider": "@pikku/addon-cloud-cli"
+      },
+      {
+       "name": "cloud stage link",
+       "slug": "pikku-cloud-stage-link",
+       "summary": "Print the access or changes link for a stage (kind: access, changes)",
+       "usage": "pikku cloud stage link <kind> [flags]",
+       "args": [
+        {
+         "name": "kind",
+         "required": true
+        }
+       ],
+       "flags": [
+        {
+         "name": "--branch",
+         "short": "-b",
+         "type": "string",
+         "doc": "Target branch"
+        },
+        {
+         "name": "--route",
+         "type": "string",
+         "doc": "Path the link opens on, e.g. /login"
+        }
+       ],
+       "provider": "@pikku/addon-cloud-cli"
+      },
+      {
+       "name": "cloud stage visibility",
+       "slug": "pikku-cloud-stage-visibility",
+       "summary": "Make a stage public or private",
+       "usage": "pikku cloud stage visibility <visibility> [flags]",
+       "args": [
+        {
+         "name": "visibility",
+         "required": true
+        }
+       ],
+       "flags": [
+        {
+         "name": "--branch",
+         "short": "-b",
+         "type": "string",
+         "doc": "Target branch"
+        }
+       ],
+       "provider": "@pikku/addon-cloud-cli"
+      },
+      {
+       "name": "cloud logs",
+       "slug": "pikku-cloud-logs",
+       "summary": "Stream or fetch logs",
+       "usage": "pikku cloud logs [flags]",
+       "args": [],
+       "flags": [
+        {
+         "name": "--branch",
+         "short": "-b",
+         "type": "string",
+         "doc": "Target branch"
+        },
+        {
+         "name": "--deployment",
+         "type": "string",
+         "doc": "Specific deployment id"
+        },
+        {
+         "name": "--level",
+         "type": "string",
+         "doc": "Minimum level (debug/info/warn/error)"
+        },
+        {
+         "name": "--since",
+         "type": "string",
+         "doc": "Time window (e.g. 15m, 2h)"
+        },
+        {
+         "name": "--follow",
+         "short": "-f",
+         "type": "boolean",
+         "default": "false",
+         "doc": "Stream new logs (SSE)"
+        },
+        {
+         "name": "--json",
+         "type": "boolean",
+         "default": "false",
+         "doc": "Machine-readable output"
+        }
+       ],
+       "provider": "@pikku/addon-cloud-cli"
+      },
+      {
+       "name": "cloud metrics",
+       "slug": "pikku-cloud-metrics",
+       "summary": "Show request rate / error rate / latency for a stage",
+       "usage": "pikku cloud metrics [flags]",
+       "args": [],
+       "flags": [
+        {
+         "name": "--branch",
+         "short": "-b",
+         "type": "string",
+         "doc": "Target branch"
+        },
+        {
+         "name": "--hours",
+         "type": "number",
+         "doc": "Lookback window in hours (default 24)"
+        },
+        {
+         "name": "--function",
+         "type": "string",
+         "doc": "Filter by wire id (e.g. function name)"
+        },
+        {
+         "name": "--json",
+         "type": "boolean",
+         "default": "false",
+         "doc": "Machine-readable output"
+        }
+       ],
+       "provider": "@pikku/addon-cloud-cli"
+      },
+      {
+       "name": "cloud trace",
+       "slug": "pikku-cloud-trace",
+       "summary": "Print every event for a single trace across the stage",
+       "usage": "pikku cloud trace <traceId> [flags]",
+       "args": [
+        {
+         "name": "traceId",
+         "required": true
+        }
+       ],
+       "flags": [
+        {
+         "name": "--branch",
+         "short": "-b",
+         "type": "string",
+         "doc": "Target branch"
+        },
+        {
+         "name": "--json",
+         "type": "boolean",
+         "default": "false",
+         "doc": "Machine-readable output"
+        }
+       ],
+       "provider": "@pikku/addon-cloud-cli"
+      },
+      {
+       "name": "cloud config",
+       "slug": "pikku-cloud-config",
+       "summary": "Show what this checkout resolves to — project, api url, frontends, settings — or change project settings: `pikku cloud config showcase.name=\"My app\" showcase.tags=voice,realtime` (an empty value clears a key)",
+       "usage": "pikku cloud config [assignments...] [flags]",
+       "args": [
+        {
+         "name": "assignments",
+         "variadic": true
+        }
+       ],
+       "flags": [
+        {
+         "name": "--api-url",
+         "type": "string",
+         "doc": "Override the cloud API URL for this call"
+        }
+       ],
+       "provider": "@pikku/addon-cloud-cli"
+      },
+      {
+       "name": "cloud projects",
+       "slug": "pikku-cloud-projects",
+       "summary": "List the projects in your organization, with their ids (works unlinked)",
+       "usage": "pikku cloud projects",
+       "args": [],
+       "flags": [],
+       "provider": "@pikku/addon-cloud-cli"
+      },
+      {
+       "name": "cloud errors",
+       "slug": "pikku-cloud-errors",
+       "summary": "Show recent error-level events for a branch (with traceIds)",
+       "usage": "pikku cloud errors [flags]",
+       "args": [],
+       "flags": [
+        {
+         "name": "--branch",
+         "short": "-b",
+         "type": "string",
+         "doc": "Target branch"
+        },
+        {
+         "name": "--function",
+         "type": "string",
+         "doc": "Filter by function name"
+        }
+       ],
+       "provider": "@pikku/addon-cloud-cli"
+      },
+      {
+       "name": "cloud db schema",
+       "slug": "pikku-cloud-db-schema",
+       "summary": "Show the live database schema (tables + columns)",
+       "usage": "pikku cloud db schema [flags]",
+       "args": [],
+       "flags": [
+        {
+         "name": "--branch",
+         "short": "-b",
+         "type": "string",
+         "doc": "Target branch"
+        }
+       ],
+       "provider": "@pikku/addon-cloud-cli"
+      },
+      {
+       "name": "cloud user add",
+       "slug": "pikku-cloud-user-add",
+       "summary": "Create a user on a deployed stage (the CLI form of the console Add user)",
+       "usage": "pikku cloud user add <email> [flags]",
+       "args": [
+        {
+         "name": "email",
+         "required": true
+        }
+       ],
+       "flags": [
+        {
+         "name": "--branch",
+         "short": "-b",
+         "type": "string",
+         "doc": "Target branch"
+        },
+        {
+         "name": "--password",
+         "type": "string",
+         "doc": "Password (prompted if omitted; blank to auto-generate)"
+        },
+        {
+         "name": "--name",
+         "type": "string",
+         "doc": "The user's display name"
+        }
+       ],
+       "provider": "@pikku/addon-cloud-cli"
+      },
+      {
+       "name": "cloud domains list",
+       "slug": "pikku-cloud-domains-list",
+       "summary": "List custom domains for the linked project",
+       "usage": "pikku cloud domains list [flags]",
+       "args": [],
+       "flags": [
+        {
+         "name": "--api-url",
+         "type": "string",
+         "doc": "Override the cloud API URL for this call"
+        }
+       ],
+       "provider": "@pikku/addon-cloud-cli"
+      },
+      {
+       "name": "cloud domains add",
+       "slug": "pikku-cloud-domains-add",
+       "summary": "Add a custom domain to the production stage",
+       "usage": "pikku cloud domains add <hostname> [flags]",
+       "args": [
+        {
+         "name": "hostname",
+         "required": true
+        }
+       ],
+       "flags": [
+        {
+         "name": "--target",
+         "type": "string",
+         "default": "\"api\"",
+         "doc": "Route target: api (Backend API) or app (Frontend App)"
+        },
+        {
+         "name": "--api-url",
+         "type": "string",
+         "doc": "Override the cloud API URL for this call"
+        }
+       ],
+       "provider": "@pikku/addon-cloud-cli"
+      },
+      {
+       "name": "cloud domains remove",
+       "slug": "pikku-cloud-domains-remove",
+       "summary": "Remove a custom domain from the production stage",
+       "usage": "pikku cloud domains remove <hostname> [flags]",
+       "args": [
+        {
+         "name": "hostname",
+         "required": true
+        }
+       ],
+       "flags": [
+        {
+         "name": "--api-url",
+         "type": "string",
+         "doc": "Override the cloud API URL for this call"
+        }
+       ],
+       "provider": "@pikku/addon-cloud-cli"
+      },
+      {
+       "name": "cloud llm key",
+       "slug": "pikku-cloud-llm-key",
+       "summary": "Mint or reuse a developer-scoped Pikku Studio Cloud AI gateway key",
+       "usage": "pikku cloud llm key [flags]",
+       "args": [],
+       "flags": [
+        {
+         "name": "--shell",
+         "type": "boolean",
+         "default": "false",
+         "doc": "Print shell export lines"
+        },
+        {
+         "name": "--env",
+         "type": "boolean",
+         "default": "false",
+         "doc": "Print .env-style key-value lines"
+        },
+        {
+         "name": "--json",
+         "type": "boolean",
+         "default": "false",
+         "doc": "Print machine-readable JSON"
+        }
+       ],
+       "provider": "@pikku/addon-cloud-cli"
+      }
+     ]
+    },
+    {
+     "name": "changes",
+     "slug": "pikku-changes",
+     "summary": "The project's todo list: read what is open, file what was decided, claim a batch, ask what you need to know, tick items off, and route what runs next. Kept in the checkout",
+     "commands": [
+      {
+       "name": "changes list",
+       "slug": "pikku-changes-list",
+       "summary": "Open changes for a project, grouped the way they will be worked",
+       "usage": "pikku changes list [flags]",
+       "args": [],
+       "flags": [
+        {
+         "name": "--project-id",
+         "short": "-p",
+         "type": "string",
+         "doc": "Project writes are registered with (defaults to the linked checkout)"
+        },
+        {
+         "name": "--stage-id",
+         "type": "string",
+         "doc": "Only changes filed on this stage"
+        },
+        {
+         "name": "--route",
+         "type": "string",
+         "doc": "Only changes filed on this route, e.g. /checkout"
+        },
+        {
+         "name": "--group-id",
+         "type": "string",
+         "doc": "Only changes in this group"
+        },
+        {
+         "name": "--pickup-only",
+         "type": "boolean",
+         "default": "false",
+         "doc": "Skip items still held for the person who just filed them"
+        },
+        {
+         "name": "--include-done",
+         "type": "boolean",
+         "default": "false",
+         "doc": "Also return done and dismissed items"
+        },
+        {
+         "name": "--limit",
+         "type": "number",
+         "doc": "How many to return (default 50, max 200)"
+        },
+        {
+         "name": "--api-url",
+         "type": "string",
+         "doc": "Override the API URL for this call"
+        }
+       ],
+       "provider": "@pikku/addon-changes-cli"
+      },
+      {
+       "name": "changes wait",
+       "slug": "pikku-changes-wait",
+       "summary": "Wait until there is work — an item past its grace window, or an answer to a question you asked — then print it and exit.",
+       "docs": "Wait until there is work — an item past its grace window, or an answer to a question you asked — then print it and exit. Run it in the background instead of polling. Exits 0 with work, 2 on --timeout/--once with none, 3 when the session is refused",
+       "usage": "pikku changes wait [flags]",
+       "args": [],
+       "flags": [
+        {
+         "name": "--project-id",
+         "short": "-p",
+         "type": "string",
+         "doc": "Project writes are registered with (defaults to the linked checkout)"
+        },
+        {
+         "name": "--route",
+         "type": "string",
+         "doc": "Only changes filed on this route, e.g. /checkout"
+        },
+        {
+         "name": "--claim",
+         "type": "boolean",
+         "default": "false",
+         "doc": "Claim what it finds as one group before returning, so no other harness takes it"
+        },
+        {
+         "name": "--claimed-by",
+         "type": "string",
+         "doc": "Who you are, e.g. claude-code — needed with --claim, and wakes you when someone answers a question you asked"
+        },
+        {
+         "name": "--title",
+         "type": "string",
+         "doc": "What to call the group --claim forms"
+        },
+        {
+         "name": "--lease-minutes",
+         "type": "number",
+         "doc": "Lease for --claim (default 30)"
+        },
+        {
+         "name": "--interval",
+         "type": "number",
+         "doc": "Seconds between checks (default 15, minimum 5)"
+        },
+        {
+         "name": "--timeout",
+         "type": "number",
+         "doc": "Give up after this many seconds and exit 2"
+        },
+        {
+         "name": "--once",
+         "type": "boolean",
+         "default": "false",
+         "doc": "Check once without waiting; exit 2 if there is nothing"
+        },
+        {
+         "name": "--api-url",
+         "type": "string",
+         "doc": "Override the API URL for this call"
+        }
+       ],
+       "provider": "@pikku/addon-changes-cli"
+      },
+      {
+       "name": "changes show",
+       "slug": "pikku-changes-show",
+       "summary": "One change with its thread, its circled elements and the build it was filed against.",
+       "docs": "One change with its thread, its circled elements and the build it was filed against. Takes 2, #2 or the uuid",
+       "usage": "pikku changes show [changeId] [flags]",
+       "args": [
+        {
+         "name": "changeId"
+        }
+       ],
+       "flags": [
+        {
+         "name": "--change-id",
+         "type": "string",
+         "doc": "The change to read — 2, #2 or its uuid"
+        },
+        {
+         "name": "--api-url",
+         "type": "string",
+         "doc": "Override the API URL for this call"
+        }
+       ],
+       "provider": "@pikku/addon-changes-cli"
+      },
+      {
+       "name": "changes file",
+       "slug": "pikku-changes-file",
+       "summary": "File an item from outside the panel — the words, without the screenshot the panel would have attached",
+       "usage": "pikku changes file [flags]",
+       "args": [],
+       "flags": [
+        {
+         "name": "--project-id",
+         "short": "-p",
+         "type": "string",
+         "doc": "Project writes are registered with (defaults to the linked checkout)"
+        },
+        {
+         "name": "--stage-id",
+         "type": "string",
+         "doc": "Stage to file against (defaults to the only stage)"
+        },
+        {
+         "name": "--title",
+         "short": "-t",
+         "type": "string",
+         "doc": "The requirement, in one line"
+        },
+        {
+         "name": "--plan",
+         "type": "string",
+         "doc": "File a whole plan in one call from a JSON file (or - for stdin): [{ \"ref\", \"title\", \"body\", \"specialist\", \"dependsOn\": [refs] }]. The first change is the data change every other one depends on. The plan is checked whole and refused with every problem named, or filed whole"
+        },
+        {
+         "name": "--body",
+         "type": "string",
+         "doc": "The detail, if a line is not enough"
+        },
+        {
+         "name": "--body-file",
+         "type": "string",
+         "doc": "Read the body from a file — use this when it has newlines"
+        },
+        {
+         "name": "--route",
+         "type": "string",
+         "doc": "The route it is about, e.g. /admin/rota"
+        },
+        {
+         "name": "--locale",
+         "type": "string",
+         "doc": "Locale it was seen in, e.g. de"
+        },
+        {
+         "name": "--specialist",
+         "type": "string",
+         "doc": "The one specialist that builds this: build, frontend, artifacts, knowledge or emails. Left out, it is inferred from the words, falling back to build"
+        },
+        {
+         "name": "--depends-on",
+         "type": "string[]",
+         "doc": "Changes that must be done before this one runs, repeatable — 2, #2 or the uuid"
+        },
+        {
+         "name": "--backlog",
+         "type": "boolean",
+         "doc": "Track it without anyone picking it up — claim, next and wait skip it until `pikku changes ready`"
+        },
+        {
+         "name": "--pages",
+         "type": "string",
+         "doc": "The pages (route paths) it builds, comma separated, e.g. /,/about: written as its Pages: line, which done compares with the original (at most 5 in a site rebuilt from an original)"
+        },
+        {
+         "name": "--api-url",
+         "type": "string",
+         "doc": "Override the API URL for this call"
+        }
+       ],
+       "provider": "@pikku/addon-changes-cli"
+      },
+      {
+       "name": "changes claim",
+       "slug": "pikku-changes-claim",
+       "summary": "Take a batch of items as one job under a lease.",
+       "docs": "Take a batch of items as one job under a lease. Naming items without a group creates the group",
+       "usage": "pikku changes claim [flags]",
+       "args": [],
+       "flags": [
+        {
+         "name": "--project-id",
+         "short": "-p",
+         "type": "string",
+         "doc": "Project the items belong to"
+        },
+        {
+         "name": "--group-id",
+         "type": "string",
+         "doc": "Claim an existing group instead of forming one"
+        },
+        {
+         "name": "--change-ids",
+         "type": "string[]",
+         "doc": "The items to take — #2, 2 or uuids — comma-separated or repeated"
+        },
+        {
+         "name": "--title",
+         "type": "string",
+         "doc": "What to call the group being formed"
+        },
+        {
+         "name": "--claimed-by",
+         "type": "string",
+         "doc": "Who is taking it — shown in the panel while the lease is held"
+        },
+        {
+         "name": "--lease-minutes",
+         "type": "number",
+         "doc": "How long to hold it before it returns to the queue (default 30)"
+        },
+        {
+         "name": "--creates",
+         "type": "string[]",
+         "doc": "Tables this changeset creates — comma-separated; implies --needs-plan"
+        },
+        {
+         "name": "--alters",
+         "type": "string[]",
+         "doc": "Tables this changeset alters — comma-separated; implies --needs-plan"
+        },
+        {
+         "name": "--reads",
+         "type": "string[]",
+         "doc": "Tables this changeset reads — it waits for whichever changeset creates them"
+        },
+        {
+         "name": "--needs-plan",
+         "type": "boolean",
+         "doc": "Whether the changeset is planned before it is built"
+        },
+        {
+         "name": "--worktree",
+         "type": "boolean",
+         "doc": "Build it in its own checkout beside the repo, on changeset/<title>, so other changesets can run at the same time"
+        },
+        {
+         "name": "--api-url",
+         "type": "string",
+         "doc": "Override the API URL for this call"
+        }
+       ],
+       "provider": "@pikku/addon-changes-cli"
+      },
+      {
+       "name": "changes ask",
+       "slug": "pikku-changes-ask",
+       "summary": "Ask the person who filed an item what you need to know.",
+       "docs": "Ask the person who filed an item what you need to know. The question is parked, not blocking",
+       "usage": "pikku changes ask [changeId] [flags]",
+       "args": [
+        {
+         "name": "changeId"
+        }
+       ],
+       "flags": [
+        {
+         "name": "--change-id",
+         "type": "string",
+         "doc": "The item the question is about"
+        },
+        {
+         "name": "--question",
+         "short": "-q",
+         "type": "string",
+         "doc": "One decision, in the filer’s vocabulary. Name the choices with --option, not as “(a) … (b) …” inside this text"
+        },
+        {
+         "name": "--option",
+         "type": "string[]",
+         "doc": "A choice the filer can click, repeatable — e.g. --option \"Reprice them\" --option \"Leave them\". Without these they have to type an answer"
+        },
+        {
+         "name": "--author-name",
+         "type": "string",
+         "doc": "Who is asking, e.g. claude-code"
+        },
+        {
+         "name": "--api-url",
+         "type": "string",
+         "doc": "Override the API URL for this call"
+        }
+       ],
+       "provider": "@pikku/addon-changes-cli"
+      },
+      {
+       "name": "changes reply",
+       "slug": "pikku-changes-reply",
+       "summary": "Say something on an item’s thread without asking (which parks it) or closing it (done --note) — e.g. why you are not doing it, or what it is blocked on",
+       "usage": "pikku changes reply [changeId] [flags]",
+       "args": [
+        {
+         "name": "changeId"
+        }
+       ],
+       "flags": [
+        {
+         "name": "--change-id",
+         "type": "string",
+         "doc": "The item to reply on — 2, #2 or its uuid"
+        },
+        {
+         "name": "--message",
+         "short": "-m",
+         "type": "string",
+         "doc": "What to say, in the filer’s vocabulary"
+        },
+        {
+         "name": "--image",
+         "type": "string",
+         "doc": "Path to a screenshot to attach as evidence, e.g. what you saw when you could not reproduce it"
+        },
+        {
+         "name": "--image-label",
+         "type": "string",
+         "doc": "What to call the screenshot (default “screenshot”)"
+        },
+        {
+         "name": "--content-type",
+         "type": "string",
+         "doc": "image/png, image/jpeg or image/webp (inferred from --image)"
+        },
+        {
+         "name": "--author-name",
+         "type": "string",
+         "doc": "Who is replying, e.g. claude-code"
+        },
+        {
+         "name": "--person",
+         "type": "boolean",
+         "doc": "Post it as the person answering, not as an agent: a parked (needs answer) change goes back to in progress. Local queue only"
+        },
+        {
+         "name": "--api-url",
+         "type": "string",
+         "doc": "Override the API URL for this call"
+        }
+       ],
+       "provider": "@pikku/addon-changes-cli"
+      },
+      {
+       "name": "changes shot",
+       "slug": "pikku-changes-shot",
+       "summary": "Attach a rendered option to an item’s thread.",
+       "docs": "Attach a rendered option to an item’s thread. The panel turns a set of them into a pick-one",
+       "usage": "pikku changes shot [changeId] [flags]",
+       "args": [
+        {
+         "name": "changeId"
+        }
+       ],
+       "flags": [
+        {
+         "name": "--change-id",
+         "type": "string",
+         "doc": "The item the options belong to"
+        },
+        {
+         "name": "--label",
+         "type": "string",
+         "doc": "What to call this variant in the picker, e.g. “Grouped totals”"
+        },
+        {
+         "name": "--image",
+         "type": "string",
+         "doc": "Path to the image file to attach"
+        },
+        {
+         "name": "--image-base64",
+         "type": "string",
+         "doc": "The image itself, base64, instead of --image"
+        },
+        {
+         "name": "--content-type",
+         "type": "string",
+         "doc": "image/png, image/jpeg or image/webp (inferred from --image)"
+        },
+        {
+         "name": "--kind",
+         "type": "string",
+         "default": "\"option\"",
+         "doc": "option (a variant to choose between) or evidence (something to look at)"
+        },
+        {
+         "name": "--author-name",
+         "type": "string",
+         "doc": "Who rendered it, e.g. claude-code"
+        },
+        {
+         "name": "--api-url",
+         "type": "string",
+         "doc": "Override the API URL for this call"
+        }
+       ],
+       "provider": "@pikku/addon-changes-cli"
+      },
+      {
+       "name": "changes merge",
+       "slug": "pikku-changes-merge",
+       "summary": "Merge a finished changeset into this branch as one --no-ff commit with a Changeset trailer",
+       "usage": "pikku changes merge [flags]",
+       "args": [],
+       "flags": [
+        {
+         "name": "--project-id",
+         "short": "-p",
+         "type": "string",
+         "doc": "Project the changeset belongs to"
+        },
+        {
+         "name": "--group-id",
+         "type": "string",
+         "doc": "The changeset to merge"
+        },
+        {
+         "name": "--api-url",
+         "type": "string",
+         "doc": "Override the API URL for this call"
+        }
+       ],
+       "provider": "@pikku/addon-changes-cli"
+      },
+      {
+       "name": "changes release",
+       "slug": "pikku-changes-release",
+       "summary": "Give a changeset back to the queue before its lease runs out — for a builder that stopped with work left.",
+       "docs": "Give a changeset back to the queue before its lease runs out — for a builder that stopped with work left. Its worktree and branch are kept for whoever claims the group again. Local queue only",
+       "usage": "pikku changes release <ref> [flags]",
+       "args": [
+        {
+         "name": "ref",
+         "required": true
+        }
+       ],
+       "flags": [
+        {
+         "name": "--ref",
+         "type": "string",
+         "doc": "The changeset’s group id, or a change in it — 2, #2 or its uuid"
+        }
+       ],
+       "provider": "@pikku/addon-changes-cli"
+      },
+      {
+       "name": "changes run",
+       "slug": "pikku-changes-run",
+       "summary": "Build the queue with agents, up to --parallel at once, each in its own changeset worktree: claims, prepares and starts them, gives leases back, merges finished changesets, repairs a red main checkout and works merge c…",
+       "docs": "Build the queue with agents, up to --parallel at once, each in its own changeset worktree: claims, prepares and starts them, gives leases back, merges finished changesets, repairs a red main checkout and works merge conflicts, until nothing planned is left or --max-minutes is up. Prints one line per event",
+       "usage": "pikku changes run [flags]",
+       "args": [],
+       "flags": [
+        {
+         "name": "--agent",
+         "type": "string",
+         "doc": "The shell command that runs one agent: the prompt comes on stdin, the change in PIKKU_CHANGE_ID, PIKKU_CHANGESET_GROUP and PIKKU_CHANGESET_WORKTREE"
+        },
+        {
+         "name": "--parallel",
+         "type": "number",
+         "doc": "Agents at once (1 to 3, default 3)"
+        },
+        {
+         "name": "--tries",
+         "type": "number",
+         "doc": "Agent starts per change before its worktree is given up (default 2)"
+        },
+        {
+         "name": "--stall-minutes",
+         "type": "number",
+         "doc": "Minutes without output before an agent is stopped and its change goes back in the queue (default 10; 0 is off)"
+        },
+        {
+         "name": "--max-minutes",
+         "type": "number",
+         "doc": "Stop the whole run after this many minutes, giving every lease back"
+        }
+       ],
+       "provider": "@pikku/addon-changes-cli"
+      },
+      {
+       "name": "changes done",
+       "slug": "pikku-changes-done",
+       "summary": "Tick an item off, recording the branch and commit that closed it so the panel can strike it through",
+       "usage": "pikku changes done [changeId] [flags]",
+       "args": [
+        {
+         "name": "changeId"
+        }
+       ],
+       "flags": [
+        {
+         "name": "--change-id",
+         "type": "string",
+         "doc": "The item that is done"
+        },
+        {
+         "name": "--branch",
+         "type": "string",
+         "doc": "Branch the fix landed on (defaults to this checkout)"
+        },
+        {
+         "name": "--head-commit",
+         "type": "string",
+         "doc": "Commit that closed it (defaults to this checkout)"
+        },
+        {
+         "name": "--note",
+         "type": "string",
+         "doc": "What was done, for whoever reads the thread later"
+        },
+        {
+         "name": "--author-name",
+         "type": "string",
+         "doc": "Who did it, e.g. claude-code"
+        },
+        {
+         "name": "--api-url",
+         "type": "string",
+         "doc": "Override the API URL for this call"
+        }
+       ],
+       "provider": "@pikku/addon-changes-cli"
+      },
+      {
+       "name": "changes start",
+       "slug": "pikku-changes-start",
+       "summary": "Mark ready changes in progress: the work has begun.",
+       "docs": "Mark ready changes in progress: the work has begun. A change left in progress whose lease lapsed is picked up again by next",
+       "usage": "pikku changes start <changeIds...> [flags]",
+       "args": [
+        {
+         "name": "changeIds",
+         "required": true,
+         "variadic": true
+        }
+       ],
+       "flags": [
+        {
+         "name": "--api-url",
+         "type": "string",
+         "doc": "Override the API URL for this call"
+        }
+       ],
+       "provider": "@pikku/addon-changes-cli"
+      },
+      {
+       "name": "changes backlog",
+       "slug": "pikku-changes-backlog",
+       "summary": "Move changes to the backlog: still listed and tracked, never claimed or picked up by next and wait",
+       "usage": "pikku changes backlog <changeIds...> [flags]",
+       "args": [
+        {
+         "name": "changeIds",
+         "required": true,
+         "variadic": true
+        }
+       ],
+       "flags": [
+        {
+         "name": "--api-url",
+         "type": "string",
+         "doc": "Override the API URL for this call"
+        }
+       ],
+       "provider": "@pikku/addon-changes-cli"
+      },
+      {
+       "name": "changes ready",
+       "slug": "pikku-changes-ready",
+       "summary": "Move backlog changes to ready so they can be picked up",
+       "usage": "pikku changes ready <changeIds...> [flags]",
+       "args": [
+        {
+         "name": "changeIds",
+         "required": true,
+         "variadic": true
+        }
+       ],
+       "flags": [
+        {
+         "name": "--api-url",
+         "type": "string",
+         "doc": "Override the API URL for this call"
+        }
+       ],
+       "provider": "@pikku/addon-changes-cli"
+      },
+      {
+       "name": "changes next",
+       "slug": "pikku-changes-next",
+       "summary": "Decide what should run next — the agent, its skill and its work — from the state of the project",
+       "usage": "pikku changes next [flags]",
+       "args": [],
+       "flags": [
+        {
+         "name": "--prompt",
+         "type": "string",
+         "doc": "A request for this project; it is turned into changes first"
+        },
+        {
+         "name": "--exec",
+         "type": "string",
+         "doc": "Launch the chosen agent in this harness (pi or claude) instead of printing it"
+        },
+        {
+         "name": "--harness-arg",
+         "type": "string[]",
+         "doc": "Passed through to the harness, e.g. -p — repeatable"
+        },
+        {
+         "name": "--loop",
+         "type": "boolean",
+         "doc": "With --exec, route again after each agent until there is nothing to do"
+        },
+        {
+         "name": "--parallel",
+         "type": "boolean",
+         "doc": "Route an agent even while another changeset is running; each works its own in a worktree"
+        },
+        {
+         "name": "--push",
+         "type": "boolean",
+         "doc": "Push after merging finished changesets"
+        },
+        {
+         "name": "--merge",
+         "type": "boolean",
+         "default": "true",
+         "doc": "Merge finished changesets before routing (the default); --no-merge only lists the work, so a loop can hold merges while the main branch is red"
+        },
+        {
+         "name": "--merge-one",
+         "type": "boolean",
+         "doc": "Merge at most one finished changeset, so a merge lane can check the main branch after each merge"
+        }
+       ],
+       "provider": "@pikku/addon-changes-cli"
+      }
+     ]
+    },
+    {
+     "name": "report",
+     "slug": "pikku-report",
+     "summary": "File a finding — something about pikku that cost time. It stays in .pikku/findings until you are logged in and say yes. With no finding, asks about the ones held from this build",
+     "commands": [
+      {
+       "name": "report",
+       "slug": "pikku-report",
+       "summary": "File a finding — something about pikku that cost time.",
+       "docs": "File a finding — something about pikku that cost time. It stays in .pikku/findings until you are logged in and say yes. With no finding, asks about the ones held from this build",
+       "usage": "pikku report [title] [flags]",
+       "args": [
+        {
+         "name": "title"
+        }
+       ],
+       "flags": [
+        {
+         "name": "--stdin",
+         "type": "boolean",
+         "default": "false",
+         "doc": "Read the whole finding as JSON on stdin instead of from flags (prose survives the shell intact)"
+        },
+        {
+         "name": "--kind",
+         "type": "string",
+         "doc": "product (fix pikku) or harness (fix the skill that misled you)"
+        },
+        {
+         "name": "--model",
+         "type": "string",
+         "doc": "The model that hit this"
+        },
+        {
+         "name": "--expected",
+         "type": "string",
+         "doc": "What you expected pikku to do"
+        },
+        {
+         "name": "--actual",
+         "type": "string",
+         "doc": "What it did instead"
+        },
+        {
+         "name": "--skill",
+         "type": "string",
+         "doc": "For a harness finding, the skill that misled you"
+        },
+        {
+         "name": "--passage",
+         "type": "string",
+         "doc": "The passage in that skill it contradicts"
+        },
+        {
+         "name": "--command",
+         "type": "string",
+         "doc": "The command you ran"
+        },
+        {
+         "name": "--error",
+         "type": "string",
+         "doc": "The error's message line, verbatim"
+        },
+        {
+         "name": "--repro",
+         "type": "string",
+         "doc": "The shortest way to reach it again"
+        },
+        {
+         "name": "--workaround",
+         "type": "string",
+         "doc": "What you did instead, inside the app"
+        },
+        {
+         "name": "--proposal",
+         "type": "string",
+         "doc": "What pikku should do — named file and function, mechanism, suggested change"
+        },
+        {
+         "name": "--tried",
+         "type": "string",
+         "doc": "For an unresolved finding, what you tried and how each attempt failed"
+        },
+        {
+         "name": "--unresolved",
+         "type": "boolean",
+         "default": "false",
+         "doc": "No workaround was found — a blocker, not a tax"
+        },
+        {
+         "name": "--area",
+         "type": "string",
+         "doc": "The part of pikku this is about"
+        },
+        {
+         "name": "--surface",
+         "type": "string",
+         "doc": "Where it showed up: local, deployed or both"
+        },
+        {
+         "name": "--cost",
+         "type": "string",
+         "doc": "What it cost, measured or estimated"
+        },
+        {
+         "name": "--deploy-target",
+         "type": "string",
+         "doc": "The deploy target in use"
+        },
+        {
+         "name": "--consent",
+         "type": "string",
+         "doc": "The user's answer to \"send them under this account?\": yes or no for what is held now, always or never to stop asking"
+        }
+       ],
+       "provider": "@pikku/addon-cloud-cli"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "globalFlags": [
+  {
+   "name": "--config",
+   "short": "-c",
+   "type": "string",
+   "doc": "Path to pikku.config.json file"
+  },
+  {
+   "name": "--log-level",
+   "short": "-l",
+   "type": "string",
+   "choices": [
+    "trace",
+    "debug",
+    "info",
+    "warn",
+    "error",
+    "critical"
+   ],
+   "doc": "Set log level"
+  },
+  {
+   "name": "--output",
+   "type": "string",
+   "doc": "Output format (json emits NDJSON)"
+  },
+  {
+   "name": "--json",
+   "short": "-j",
+   "type": "boolean",
+   "default": "false",
+   "doc": "Alias for --output json"
+  },
+  {
+   "name": "--security",
+   "type": "boolean",
+   "default": "false",
+   "doc": "Run the data-classification security lint (scans function return types for Private/Pii/Secret leaks). Off by default — it forces expensive return-type inference on every function. Combine with --fail-on-error to gate a build/CI."
+  },
+  {
+   "name": "--fail-on-error",
+   "type": "boolean",
+   "default": "false",
+   "doc": "Fail the build on error-severity diagnostics (e.g. data-classification leaks). Default: only critical diagnostics fail."
+  },
+  {
+   "name": "--fail-on-warn",
+   "type": "boolean",
+   "default": "false",
+   "doc": "Fail the build on warn-severity diagnostics (implies --fail-on-error)."
+  },
+  {
+   "name": "--fail-on-critical",
+   "type": "boolean",
+   "default": "true",
+   "doc": "Fail the build on critical diagnostics. Always on; accepted for symmetry with --fail-on-error/--fail-on-warn."
+  },
+  {
+   "name": "--strict-meta",
+   "type": "boolean",
+   "default": "false",
+   "doc": "Fail the build when an AI agent's tool has no description, or when a pikkuPermission never uses its data (PKU586, otherwise a warning). Without a description the model is offered the tool under its own name, so these are quality gates rather than correctness ones — hence off by default. A 'title' does not satisfy it."
+  },
+  {
+   "name": "--tsc",
+   "type": "boolean",
+   "default": "false",
+   "doc": "After codegen, run a real tsc --noEmit over the project's tsconfig and fail on type errors. Prints full diagnostics with code frames. Off by default."
+  },
+  {
+   "name": "--tsc-summary",
+   "type": "boolean",
+   "default": "false",
+   "doc": "Like --tsc but prints a compact one-line-per-error summary (no code frames, node_modules filtered, capped) — cheap for AI agents / CI. Fails on type errors."
+  },
+  {
+   "name": "--user-session-type",
+   "type": "string",
+   "doc": "Specify which UserSession type to use (when multiple exist)"
+  },
+  {
+   "name": "--singleton-services-factory-type",
+   "type": "string",
+   "doc": "Specify which singleton services factory to use"
+  },
+  {
+   "name": "--wire-services-factory-type",
+   "type": "string",
+   "doc": "Specify which wire services factory to use"
+  },
+  {
+   "name": "--inspector",
+   "type": "string",
+   "choices": [
+    "go",
+    "rs"
+   ],
+   "doc": "Which inspector analyses the project: go (pikku-inspect, the reference) or rs (pikku-inspect-rs). Overrides PIKKU_INSPECTOR and the \"inspector\" key of pikku.config.json."
+  },
+  {
+   "name": "--state-output",
+   "type": "string",
+   "doc": "Save inspector state to JSON file for reuse"
+  },
+  {
+   "name": "--state-input",
+   "type": "string",
+   "doc": "Load inspector state from JSON file (skips inspection)"
+  },
+  {
+   "name": "--out-dir",
+   "short": "-o",
+   "type": "string",
+   "doc": "Override output directory (default: .pikku)"
+  }
+ ],
+ "stats": {
+  "commands": 207,
+  "flags": 516
+ }
+}

@@ -8,6 +8,7 @@ import {
 } from '@/components/PaperLayout';
 import { WiringIcon } from '@/components/WiringIcons';
 import { GoodToKnow, type Gotcha } from '@/components/Story/GoodToKnow';
+import { SnippetTerm } from '@/components/Story/Deck';
 import snippets from '@/data/snippets.json';
 import styles from './getting-started.module.css';
 
@@ -167,21 +168,31 @@ function StepShip() {
           <div className={styles.shipCard}>
             <h3>Standalone</h3>
             <p>One self-contained server you run on infrastructure you control.</p>
-            <code>pikku deploy apply -p standalone</code>
+            <Link to="/deploy/standalone" className={styles.shipLink}>Standalone</Link>
           </div>
           <div className={styles.shipCard}>
             <h3>Your cloud</h3>
             <p>Deploy to Cloudflare or AWS. Your account, your bill, no lock-in.</p>
-            <code>pikku deploy apply -p cloudflare</code>
+            <span className={styles.shipLinks}>
+              <Link to="/deploy/cloudflare" className={styles.shipLink}>Cloudflare</Link>
+              <Link to="/deploy/serverless" className={styles.shipLink}>AWS Lambda</Link>
+            </span>
           </div>
           <div className={styles.shipCard}>
             <h3>Pikku Studio</h3>
             <p>Managed hosting with observability and an assistant that knows your system.</p>
-            <code>pikku cloud deploy apply</code>
+            <a href="https://pikkustudio.app" className={styles.shipLink}>Pikku Studio</a>
           </div>
         </div>
+        <p className={`${styles.stepBody} ${styles.shipLead}`}>
+          Plan first to see exactly what will be created, then apply. The shop template does both for the
+          standalone server:
+        </p>
+        <div className={`sh ${styles.shipTerm}`}>
+          <SnippetTerm snippets={['cmd-deploy-plan', 'cmd-binary']} />
+        </div>
         <p className={styles.shipNote}>
-          Run <code>pikku deploy plan</code> first to see exactly what will be created.
+          Every provider and flag is in the <Link to="/cli#pikku-deploy">CLI reference</Link>.
         </p>
       </Wrap>
     </Section>

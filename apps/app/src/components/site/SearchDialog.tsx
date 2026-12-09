@@ -25,7 +25,7 @@ const sectionOf = (url: string): string => {
 const LABEL = (k: string): [string, string] => SECTIONS[k] ?? ({ docs: ['Documentation', 'l:FileText'], blog: ['Blog', 'l:FileText'], addons: ['Addons', 'l:Puzzle'], site: ['Site', 'l:FileText'] } as Record<string, [string, string]>)[k]
 
 // suggested when the box is empty: real pages, resolved against the index (a missing one is skipped)
-const SUGGESTED = ['/getting-started', '/core/function', '/features', '/core/treeshaking', '/docs/pikku-cli']
+const SUGGESTED = ['/getting-started', '/core/function', '/features', '/core/treeshaking', '/cli']
 
 let cache: Promise<Item[]> | null = null
 /** Loaded once, on first open: ~0.3 MB of titles, descriptions and headings. */
