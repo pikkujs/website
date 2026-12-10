@@ -1,5 +1,5 @@
 {
-  "base": "https://github.com/pikkujs/template-online-shop/blob/ad5f63a9280d70ef9d19a79d4ba2b6599e85d749/",
+  "base": "https://github.com/pikkujs/template-online-shop/blob/562f0e8f3097ec65ecf8ba17c74f3178f9aa95ba/",
   "sources": {
     "shopUserSession": {
       "path": "packages/functions/src/application-types.d.ts#L14-L24"
@@ -288,13 +288,13 @@
       "path": "packages/functions/src/lib/examples/better-auth-recipes.example.ts#L179-L185"
     },
     "betterAuthCredentialOAuth": {
-      "path": "packages/functions/src/lib/examples/better-auth-recipes.example.ts#L196-L217"
+      "path": "packages/functions/src/lib/examples/better-auth-recipes.example.ts#L196-L218"
     },
     "betterAuthDelegated": {
-      "path": "packages/functions/src/lib/examples/better-auth-recipes.example.ts#L237-L262"
+      "path": "packages/functions/src/lib/examples/better-auth-recipes.example.ts#L238-L263"
     },
     "betterAuthCrossSiteRelay": {
-      "path": "packages/functions/src/lib/examples/better-auth-recipes.example.ts#L266-L280"
+      "path": "packages/functions/src/lib/examples/better-auth-recipes.example.ts#L267-L281"
     },
     "cli-remote-ask": {
       "path": "packages/functions/src/lib/examples/cli-remote.example.ts#L12-L20"
@@ -797,34 +797,34 @@
       "path": "packages/functions/src/lib/examples/feature-flags.example.ts#L139-L145"
     },
     "ft-mcp-checks": {
-      "path": "packages/functions/src/lib/examples/features-ai.example.ts#L23-L35"
+      "path": "packages/functions/src/lib/examples/features-ai.example.ts#L24-L36"
     },
     "ft-mcp-server": {
-      "path": "packages/functions/src/lib/examples/features-ai.example.ts#L40-L49"
+      "path": "packages/functions/src/lib/examples/features-ai.example.ts#L41-L50"
     },
     "ft-agent-settings": {
-      "path": "packages/functions/src/lib/examples/features-ai.example.ts#L69-L88"
+      "path": "packages/functions/src/lib/examples/features-ai.example.ts#L70-L89"
     },
     "ft-agent-modes": {
-      "path": "packages/functions/src/lib/examples/features-ai.example.ts#L92-L101"
+      "path": "packages/functions/src/lib/examples/features-ai.example.ts#L93-L102"
     },
     "ft-wf-approval": {
-      "path": "packages/functions/src/lib/examples/features-ai.example.ts#L107-L125"
+      "path": "packages/functions/src/lib/examples/features-ai.example.ts#L108-L126"
     },
     "ft-wf-settings": {
-      "path": "packages/functions/src/lib/examples/features-ai.example.ts#L129-L147"
+      "path": "packages/functions/src/lib/examples/features-ai.example.ts#L130-L148"
     },
     "ft-wf-compensate-off": {
-      "path": "packages/functions/src/lib/examples/features-ai.example.ts#L153-L158"
+      "path": "packages/functions/src/lib/examples/features-ai.example.ts#L154-L159"
     },
     "ft-wf-foreach": {
-      "path": "packages/functions/src/lib/examples/features-ai.example.ts#L164-L175"
+      "path": "packages/functions/src/lib/examples/features-ai.example.ts#L165-L176"
     },
     "ft-wf-recovery": {
-      "path": "packages/functions/src/lib/examples/features-ai.example.ts#L179-L186"
+      "path": "packages/functions/src/lib/examples/features-ai.example.ts#L180-L187"
     },
     "ft-wf-store": {
-      "path": "packages/functions/src/lib/examples/features-ai.example.ts#L192-L201"
+      "path": "packages/functions/src/lib/examples/features-ai.example.ts#L195-L204"
     },
     "ft-http-query": {
       "path": "packages/functions/src/lib/examples/features-calls.example.ts#L52-L59"
@@ -887,70 +887,64 @@
       "path": "packages/functions/src/lib/examples/features-calls.example.ts#L333-L336"
     },
     "ft-queue-signed": {
-      "path": "packages/functions/src/lib/examples/features-machines.example.ts#L31-L36"
+      "path": "packages/functions/src/lib/examples/features-machines.example.ts#L32-L37"
     },
     "ft-queue-job-options": {
-      "path": "packages/functions/src/lib/examples/features-machines.example.ts#L45-L56"
+      "path": "packages/functions/src/lib/examples/features-machines.example.ts#L46-L57"
     },
     "ft-queue-traceparent": {
-      "path": "packages/functions/src/lib/examples/features-machines.example.ts#L65-L68"
+      "path": "packages/functions/src/lib/examples/features-machines.example.ts#L66-L69"
     },
     "ft-queue-worker": {
-      "path": "packages/functions/src/lib/examples/features-machines.example.ts#L81-L97"
+      "path": "packages/functions/src/lib/examples/features-machines.example.ts#L82-L98"
     },
     "ft-cron-history": {
-      "path": "packages/functions/src/lib/examples/features-machines.example.ts#L104-L110"
+      "path": "packages/functions/src/lib/examples/features-machines.example.ts#L105-L111"
     },
     "ft-cron-unschedule": {
-      "path": "packages/functions/src/lib/examples/features-machines.example.ts#L114-L119"
+      "path": "packages/functions/src/lib/examples/features-machines.example.ts#L115-L120"
     },
     "ft-cron-wire": {
-      "path": "packages/functions/src/lib/examples/features-machines.example.ts#L123-L128"
+      "path": "packages/functions/src/lib/examples/features-machines.example.ts#L124-L129"
     },
     "ft-trigger-source": {
-      "path": "packages/functions/src/lib/examples/features-machines.example.ts#L141-L161"
+      "path": "packages/functions/src/lib/examples/features-machines.example.ts#L142-L162"
     },
     "ft-trigger-user": {
-      "path": "packages/functions/src/lib/examples/features-machines.example.ts#L169-L175"
+      "path": "packages/functions/src/lib/examples/features-machines.example.ts#L170-L176"
     },
     "ft-trigger-described": {
-      "path": "packages/functions/src/lib/examples/features-machines.example.ts#L180-L185"
+      "path": "packages/functions/src/lib/examples/features-machines.example.ts#L181-L186"
     },
     "ft-trigger-webhook": {
-      "path": "packages/functions/src/lib/examples/features-machines.example.ts#L198-L217"
+      "path": "packages/functions/src/lib/examples/features-machines.example.ts#L199-L218"
     },
     "ft-gateway-slack": {
-      "path": "packages/functions/src/lib/examples/features-machines.example.ts#L226-L236"
+      "path": "packages/functions/src/lib/examples/features-machines.example.ts#L227-L237"
     },
     "ft-gateway-verify": {
-      "path": "packages/functions/src/lib/examples/features-machines.example.ts#L240-L249"
+      "path": "packages/functions/src/lib/examples/features-machines.example.ts#L241-L250"
     },
     "ft-gateway-wire": {
-      "path": "packages/functions/src/lib/examples/features-machines.example.ts#L253-L260"
+      "path": "packages/functions/src/lib/examples/features-machines.example.ts#L254-L261"
     },
     "ft-gateway-reply": {
-      "path": "packages/functions/src/lib/examples/features-machines.example.ts#L264-L272"
+      "path": "packages/functions/src/lib/examples/features-machines.example.ts#L265-L273"
     },
     "ft-gateway-wiring": {
-      "path": "packages/functions/src/lib/examples/features-machines.example.ts#L281-L293"
+      "path": "packages/functions/src/lib/examples/features-machines.example.ts#L282-L294"
     },
     "fi-private-url": {
-      "path": "packages/functions/src/lib/examples/files.example.ts#L18-L33"
+      "path": "packages/functions/src/lib/examples/files.example.ts#L15-L30"
     },
     "fi-write": {
-      "path": "packages/functions/src/lib/examples/files.example.ts#L37-L49"
+      "path": "packages/functions/src/lib/examples/files.example.ts#L34-L46"
     },
     "fi-read": {
-      "path": "packages/functions/src/lib/examples/files.example.ts#L53-L65"
+      "path": "packages/functions/src/lib/examples/files.example.ts#L50-L62"
     },
     "fi-delete": {
-      "path": "packages/functions/src/lib/examples/files.example.ts#L69-L81"
-    },
-    "fi-s3": {
-      "path": "packages/functions/src/lib/examples/files.example.ts#L86-L96"
-    },
-    "fi-b2": {
-      "path": "packages/functions/src/lib/examples/files.example.ts#L103-L112"
+      "path": "packages/functions/src/lib/examples/files.example.ts#L66-L78"
     },
     "sl-adapter": {
       "path": "packages/functions/src/lib/examples/gateway-slack.example.ts#L27-L31"
@@ -983,103 +977,103 @@
       "path": "packages/functions/src/lib/examples/middleware-page.example.ts#L42-L66"
     },
     "pa-sign-in": {
-      "path": "packages/functions/src/lib/examples/pages-a.example.ts#L77-L85"
+      "path": "packages/functions/src/lib/examples/pages-a.example.ts#L78-L86"
     },
     "pa-readonly-session": {
-      "path": "packages/functions/src/lib/examples/pages-a.example.ts#L90-L96"
+      "path": "packages/functions/src/lib/examples/pages-a.example.ts#L91-L97"
     },
     "pa-sessionless-auth": {
-      "path": "packages/functions/src/lib/examples/pages-a.example.ts#L100-L108"
+      "path": "packages/functions/src/lib/examples/pages-a.example.ts#L101-L109"
     },
     "pa-cors": {
-      "path": "packages/functions/src/lib/examples/pages-a.example.ts#L113-L116"
+      "path": "packages/functions/src/lib/examples/pages-a.example.ts#L114-L117"
     },
     "pa-session-store": {
-      "path": "packages/functions/src/lib/examples/pages-a.example.ts#L121-L125"
+      "path": "packages/functions/src/lib/examples/pages-a.example.ts#L122-L126"
     },
     "pa-scope-service": {
-      "path": "packages/functions/src/lib/examples/pages-a.example.ts#L129-L144"
+      "path": "packages/functions/src/lib/examples/pages-a.example.ts#L130-L145"
     },
     "pa-has-scopes": {
-      "path": "packages/functions/src/lib/examples/pages-a.example.ts#L148-L152"
+      "path": "packages/functions/src/lib/examples/pages-a.example.ts#L149-L153"
     },
     "pa-addon-auth-scopes": {
-      "path": "packages/functions/src/lib/examples/pages-a.example.ts#L157-L162"
+      "path": "packages/functions/src/lib/examples/pages-a.example.ts#L158-L163"
     },
     "pa-key-config": {
-      "path": "packages/functions/src/lib/examples/pages-a.example.ts#L171-L174"
+      "path": "packages/functions/src/lib/examples/pages-a.example.ts#L172-L175"
     },
     "pa-key-logger": {
-      "path": "packages/functions/src/lib/examples/pages-a.example.ts#L182-L182"
+      "path": "packages/functions/src/lib/examples/pages-a.example.ts#L185-L185"
     },
     "pa-key-variables": {
-      "path": "packages/functions/src/lib/examples/pages-a.example.ts#L186-L186"
+      "path": "packages/functions/src/lib/examples/pages-a.example.ts#L189-L189"
     },
     "pa-key-secrets": {
-      "path": "packages/functions/src/lib/examples/pages-a.example.ts#L190-L194"
+      "path": "packages/functions/src/lib/examples/pages-a.example.ts#L193-L197"
     },
     "pa-key-schema": {
-      "path": "packages/functions/src/lib/examples/pages-a.example.ts#L198-L198"
+      "path": "packages/functions/src/lib/examples/pages-a.example.ts#L201-L201"
     },
     "pa-key-jwt": {
-      "path": "packages/functions/src/lib/examples/pages-a.example.ts#L202-L206"
+      "path": "packages/functions/src/lib/examples/pages-a.example.ts#L205-L209"
     },
     "pa-key-session-store": {
-      "path": "packages/functions/src/lib/examples/pages-a.example.ts#L210-L211"
+      "path": "packages/functions/src/lib/examples/pages-a.example.ts#L213-L214"
     },
     "pa-key-rate-limit": {
-      "path": "packages/functions/src/lib/examples/pages-a.example.ts#L215-L219"
+      "path": "packages/functions/src/lib/examples/pages-a.example.ts#L218-L222"
     },
     "pa-key-queue": {
-      "path": "packages/functions/src/lib/examples/pages-a.example.ts#L223-L229"
+      "path": "packages/functions/src/lib/examples/pages-a.example.ts#L226-L232"
     },
     "pa-key-scheduler": {
-      "path": "packages/functions/src/lib/examples/pages-a.example.ts#L233-L233"
+      "path": "packages/functions/src/lib/examples/pages-a.example.ts#L236-L236"
     },
     "pa-key-workflow": {
-      "path": "packages/functions/src/lib/examples/pages-a.example.ts#L237-L237"
+      "path": "packages/functions/src/lib/examples/pages-a.example.ts#L240-L240"
     },
     "pa-key-content": {
-      "path": "packages/functions/src/lib/examples/pages-a.example.ts#L241-L250"
+      "path": "packages/functions/src/lib/examples/pages-a.example.ts#L244-L253"
     },
     "pa-key-email": {
-      "path": "packages/functions/src/lib/examples/pages-a.example.ts#L254-L254"
+      "path": "packages/functions/src/lib/examples/pages-a.example.ts#L257-L257"
     },
     "pa-key-credentials": {
-      "path": "packages/functions/src/lib/examples/pages-a.example.ts#L258-L258"
+      "path": "packages/functions/src/lib/examples/pages-a.example.ts#L261-L261"
     },
     "pa-key-webhooks": {
-      "path": "packages/functions/src/lib/examples/pages-a.example.ts#L262-L262"
+      "path": "packages/functions/src/lib/examples/pages-a.example.ts#L265-L265"
     },
     "pa-key-agent-runner": {
-      "path": "packages/functions/src/lib/examples/pages-a.example.ts#L266-L273"
+      "path": "packages/functions/src/lib/examples/pages-a.example.ts#L269-L276"
     },
     "pa-key-agent-storage": {
-      "path": "packages/functions/src/lib/examples/pages-a.example.ts#L277-L278"
+      "path": "packages/functions/src/lib/examples/pages-a.example.ts#L280-L281"
     },
     "pa-key-audit": {
-      "path": "packages/functions/src/lib/examples/pages-a.example.ts#L282-L283"
+      "path": "packages/functions/src/lib/examples/pages-a.example.ts#L285-L286"
     },
     "pa-key-deployment": {
-      "path": "packages/functions/src/lib/examples/pages-a.example.ts#L287-L288"
+      "path": "packages/functions/src/lib/examples/pages-a.example.ts#L290-L291"
     },
     "pa-key-tracer": {
-      "path": "packages/functions/src/lib/examples/pages-a.example.ts#L292-L297"
+      "path": "packages/functions/src/lib/examples/pages-a.example.ts#L295-L300"
     },
     "pa-email-provider": {
-      "path": "packages/functions/src/lib/examples/pages-a.example.ts#L330-L350"
+      "path": "packages/functions/src/lib/examples/pages-a.example.ts#L327-L347"
     },
     "pa-own-audit": {
-      "path": "packages/functions/src/lib/examples/pages-a.example.ts#L354-L365"
+      "path": "packages/functions/src/lib/examples/pages-a.example.ts#L351-L362"
     },
     "pa-leave-out": {
-      "path": "packages/functions/src/lib/examples/pages-a.example.ts#L369-L376"
+      "path": "packages/functions/src/lib/examples/pages-a.example.ts#L366-L373"
     },
     "pa-secret-typed": {
-      "path": "packages/functions/src/lib/examples/pages-a.example.ts#L384-L388"
+      "path": "packages/functions/src/lib/examples/pages-a.example.ts#L381-L385"
     },
     "pa-secret-store": {
-      "path": "packages/functions/src/lib/examples/pages-a.example.ts#L392-L411"
+      "path": "packages/functions/src/lib/examples/pages-a.example.ts#L389-L411"
     },
     "pa-secret-wrapped": {
       "path": "packages/functions/src/lib/examples/pages-a.example.ts#L415-L425"
@@ -1151,28 +1145,34 @@
       "path": "packages/functions/src/lib/examples/pages-b.example.ts#L139-L144"
     },
     "ts-lazy-services": {
-      "path": "packages/functions/src/lib/examples/pages-b.example.ts#L148-L158"
+      "path": "packages/functions/src/lib/examples/pages-b.example.ts#L148-L157"
     },
     "em-send-template": {
-      "path": "packages/functions/src/lib/examples/pages-b.example.ts#L164-L178"
+      "path": "packages/functions/src/lib/examples/pages-b.example.ts#L163-L177"
     },
     "em-envelope": {
-      "path": "packages/functions/src/lib/examples/pages-b.example.ts#L182-L193"
+      "path": "packages/functions/src/lib/examples/pages-b.example.ts#L181-L192"
     },
     "em-labels": {
-      "path": "packages/functions/src/lib/examples/pages-b.example.ts#L197-L208"
+      "path": "packages/functions/src/lib/examples/pages-b.example.ts#L196-L207"
     },
     "em-attachment": {
-      "path": "packages/functions/src/lib/examples/pages-b.example.ts#L212-L232"
+      "path": "packages/functions/src/lib/examples/pages-b.example.ts#L211-L231"
     },
     "em-provider": {
-      "path": "packages/functions/src/lib/examples/pages-b.example.ts#L236-L256"
+      "path": "packages/functions/src/lib/examples/pages-b.example.ts#L235-L255"
     },
     "em-provider-swap": {
-      "path": "packages/functions/src/lib/examples/pages-b.example.ts#L260-L272"
+      "path": "packages/functions/src/lib/examples/pages-b.example.ts#L259-L271"
     },
     "em-queue": {
-      "path": "packages/functions/src/lib/examples/pages-b.example.ts#L276-L293"
+      "path": "packages/functions/src/lib/examples/pages-b.example.ts#L275-L292"
+    },
+    "fi-b2": {
+      "path": "packages/functions/src/lib/examples/platform-content.example.ts#L12-L19"
+    },
+    "fi-s3": {
+      "path": "packages/functions/src/lib/examples/platform-content.example.ts#L25-L33"
     },
     "platformServices": {
       "path": "packages/functions/src/lib/examples/platform-recipes.example.ts#L18-L23"
@@ -1811,14 +1811,14 @@
       "path": "packages/functions/src/scopes.ts#L17-L52"
     },
     "em-wire": {
-      "path": "packages/functions/src/services.ts#L40-L45"
+      "path": "packages/functions/src/services.ts#L29-L34"
     },
     "shopServices": {
-      "path": "packages/functions/src/services.ts#L30-L181",
+      "path": "packages/functions/src/services.ts#L14-L120",
       "trimmed": true
     },
     "shopWireServices": {
-      "path": "packages/functions/src/services.ts#L185-L203"
+      "path": "packages/functions/src/services.ts#L124-L142"
     },
     "defineVirtualUsers": {
       "path": "packages/functions/src/shop.virtual-user.ts#L17-L69",

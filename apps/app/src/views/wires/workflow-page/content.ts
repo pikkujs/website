@@ -57,7 +57,7 @@ export const PROPERTIES: DeckItem[] = [
   { group: RUNS, name: 'getRun · getRunHistory', title: 'Read a run from your own code', text: 'getRun returns the run and its status, and getRunHistory every attempt of every step, in order. To wait for the end, poll getRun until the status is completed, failed, cancelled, compensated or compensation_failed.', snippet: 'wa-wf-poll' },
   { group: RUNS, name: 'leaseService', title: 'One driver per run', text: 'Makes sure only one process drives a run at a time.', snippet: 'api-lease' },
   { group: RUNS, name: 'queueService', title: 'Turn on queued runs', text: 'With a queue such as BullMQ, pg-boss or NATS in your services, runs are driven by orchestrator jobs. Without one, they run inline in the caller.', snippet: 'api-queue', focus: ['add<'] },
-  { group: RUNS, name: 'queueStrategy', title: 'One queue per workflow, or shared', text: 'One queue per workflow by default, so a slow workflow cannot block the others. Shared groups put them on shared queues with a concurrency cap.', snippet: 'ft-wf-store', focus: ['queueStrategy', 'queueConcurrency'] },
+  { group: RUNS, name: 'queueStrategy', title: 'One queue per workflow, or shared', text: 'One queue per workflow by default, so a slow workflow cannot block the others. Shared groups put them on shared queues with a concurrency cap. The workflow service is set up in the host’s platform services module.', snippet: 'ft-wf-store', focus: ['queueStrategy', 'queueConcurrency'] },
   { group: RUNS, name: 'recovery', title: 'Sweep up after a crash', text: 'On by default under pikku dev and pikku serve. It re-drives runs idle for 30 seconds and steps whose job went missing.', snippet: 'ft-wf-recovery', focus: ['recovery:'] },
 ]
 

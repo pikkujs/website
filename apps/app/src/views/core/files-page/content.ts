@@ -37,9 +37,9 @@ const SET: DeckItem[] = [
   { group: METHODS, name: 'readFileAsBuffer', title: 'The bytes, in a function', text: 'The whole file in memory. readFile gives you a stream instead.', snippet: 'fi-read', focus: ['readFileAsBuffer'] },
   { group: METHODS, name: 'listFilesByPrefix · deleteByPrefix', title: 'A folder at a time', text: 'List the keys under a prefix, or delete them and get the count back.', snippet: 'fi-delete', focus: ['listFilesByPrefix', 'deleteByPrefix'] },
   { group: STORES, name: 'on disk', title: 'pikku dev and pikku serve', text: 'Files are kept on disk under contentPath, and served and checked by the same process.', snippet: 'cfg-fi-path' },
-  { group: STORES, name: 'S3Content', title: 'Amazon S3, signed by CloudFront', text: 'From @pikku/aws-services. Your buckets become prefixes in one S3 bucket, and URLs are signed with a CloudFront key pair. Keep the service the runtime passed in when there is one.', snippet: 'fi-s3', focus: ['new S3Content', 'keyPairId'], more: { to: '/core/secrets', label: 'Read about the AWS services' } },
+  { group: STORES, name: 'S3Content', title: 'Amazon S3, signed by CloudFront', text: 'From @pikku/aws-services. Your buckets become prefixes in one S3 bucket, and URLs are signed with a CloudFront key pair. It is built in the host’s platform services module, never in your own factory.', snippet: 'fi-s3', focus: ['new S3Content', 'keyPairId'], more: { to: '/core/secrets', label: 'Read about the AWS services' } },
   { group: STORES, name: 'bun add', title: 'The S3 package', text: '@pikku/aws-services.', snippet: 'cmd-fi-s3' },
-  { group: STORES, name: 'B2Content', title: 'Backblaze B2', text: 'From @pikku/backblaze. Buckets become prefixes in one B2 bucket; publicBucketId names a public one for public files.', snippet: 'fi-b2', focus: ['new B2Content'] },
+  { group: STORES, name: 'B2Content', title: 'Backblaze B2', text: 'From @pikku/backblaze. Buckets become prefixes in one B2 bucket; publicBucketId names a public one for public files. Like S3, it is built in the host’s platform services module.', snippet: 'fi-b2', focus: ['new B2Content'] },
   { group: STORES, name: 'bun add', title: 'The B2 package', text: '@pikku/backblaze.', snippet: 'cmd-fi-b2' },
 ]
 
