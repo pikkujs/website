@@ -46,7 +46,6 @@
   "cmd-db-audit": { "as": "terminal", "file": "package.json", "keys": ["scripts.db:audit"] },
   "cmd-db-export": { "as": "terminal", "file": "package.json", "keys": ["scripts.db:export"] },
   "cmd-db-reset-empty": { "as": "terminal", "file": "package.json", "keys": ["scripts.db:reset:empty"] },
-  "db-migration": { "as": "file", "file": "db/sqlite/0009-app-tables.sql", "lang": "sql" },
   "db-schema-type": { "as": "interface", "file": ".pikku/db/schema.gen.ts", "name": "RestockAlert" },
   "cmd-db-generate": { "as": "terminal", "file": "package.json", "keys": ["scripts.db:generate"] },
   "cmd-db-generate-drops": { "as": "terminal", "file": "package.json", "keys": ["scripts.db:generate:drops"] },
