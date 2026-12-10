@@ -128,7 +128,7 @@ export default function MetricChart({
     tooltip: {
       enabled: true,
       y: {
-        formatter: (val) => formatValue(val, metricId),
+        formatter: (val) => (val === null ? '' : formatValue(val, metricId)),
         title: {
           formatter: (seriesName) => seriesName,
         },

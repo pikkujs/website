@@ -1,0 +1,3 @@
+/* /core/database only: the personal row on the table card in the hero. */
+.sh svg .db-mark { fill: color-mix(in srgb, var(--color-clay) 26%, var(--color-card)); filter: url(#rough); }
+.sh svg .db-tag { fill: var(--color-claydeep); font-weight: 600; }

@@ -1,0 +1,64 @@
+/* Homepage-only pieces. Scoped under .sh; colours are tokens only. */
+.sh .hm-also { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 18px; margin-top: 18px; font-size: 15px; color: var(--color-soft); }
+.sh .hm-also > span { font-family: var(--font-hand); font-size: 1.25rem; color: var(--color-claydeep); }
+.sh .hm-also a { display: inline-flex; align-items: center; min-height: 44px; color: var(--color-ink); font-weight: 500; text-decoration: underline; text-decoration-color: var(--paper-border-strong); text-underline-offset: 4px; }
+.sh .hm-also a:hover { color: var(--color-claydeep); text-decoration-color: currentColor; }
+.sh .hm-also-plain { display: block; margin-top: 24px; }
+.sh .hm-more { margin-top: 28px; text-align: center; }
+.sh .hm-more a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 600; color: var(--color-claydeep); text-decoration: underline; text-underline-offset: 4px; }
+
+/* hero: the headline says what Pikku is, so it is longer than a name and set a step smaller */
+.sh.hm .sh-h1 { font-size: clamp(2.6rem, 4.6vw, 3.9rem); line-height: 1.02; letter-spacing: -0.02em; text-wrap: balance; }
+.sh.hm .hm-em { font-style: normal; color: var(--color-clay); }
+.sh.hm .sh-tagline { max-width: 30rem; }
+.sh .hm-project .hm-half { font-size: 26px; }
+
+/* the two halves: what you get beside what you write */
+.sh .hm-split { margin-top: 48px; display: grid; gap: 40px; align-items: start; }
+@media (min-width: 1000px) {
+  .sh .hm-split { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 56px; }
+  .sh .hm-split.is-flipped { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
+}
+@media (max-width: 999px) { .sh .hm-split.is-flipped > .hm-gets { order: -1; } }
+.sh .hm-gets-note, .sh .hm-write > figcaption { margin-bottom: 12px; transform: rotate(-2deg); transform-origin: left; }
+.sh .hm-get-list { display: grid; gap: 20px; }
+@media (min-width: 640px) and (max-width: 999px) { .sh .hm-get-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 32px; } }
+.sh .hm-get-list > li { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 12px; align-items: start; }
+.sh .hm-tick { width: 28px; height: 28px; margin-top: 2px; overflow: visible; }
+.sh .hm-tick path { stroke-width: 3; }
+.sh .hm-get-title { font-family: var(--font-display); font-variation-settings: 'SOFT' 100, 'opsz' 120; font-size: 1.3rem; font-weight: 600; line-height: 1.25; color: var(--color-ink); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--pig) 60%, transparent); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.sh .hm-get-title:hover { color: var(--color-claydeep); text-decoration-color: currentColor; }
+.sh .hm-get-list p { margin-top: 4px; font-size: 1rem; line-height: 1.6; color: var(--color-soft); text-wrap: pretty; }
+.sh .hm-write { display: grid; gap: 12px; min-width: 0; margin: 0; }
+.sh .hm-write > figcaption { margin-bottom: 0; }
+.sh .hm-code { min-width: 0; padding: 18px 20px 10px; background: var(--color-card); border: 2px solid var(--color-ink); border-radius: var(--radius-hand-a); }
+.sh .hm-code .dk-sheet { --dk-fs: clamp(12px, 100cqw / (var(--cols) * .602), 15px); }
+.sh .hm-code .dk-sheet-scroll { overflow-x: auto; }
+.sh .hm-write-text { font-size: .9375rem; line-height: 1.55; color: var(--color-soft); text-wrap: pretty; }
+.sh .hm-write .dk-term { margin-top: 12px; }
+
+/* ship both: five places, in one row on a wide screen */
+.sh .hm-ship { margin-top: 72px; padding-top: 40px; border-top: 2px dashed var(--paper-border-strong); }
+.sh .hm-ship-h { font-size: 1.75rem; line-height: 1.15; }
+@media (min-width: 960px) { .sh .hm-ship-h { font-size: 2.1rem; } }
+.sh .hm-ship-list { margin-top: 24px; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); }
+.sh .hm-place { display: grid; gap: 4px; height: 100%; min-height: 64px; padding: 14px 16px; color: var(--color-ink); text-decoration: none; background: var(--color-card); border: 2px solid var(--color-ink); border-radius: var(--radius-hand-a); transition: transform .15s, box-shadow .15s; }
+.sh .hm-ship-list li:nth-child(even) .hm-place { border-radius: var(--radius-hand-b); }
+.sh .hm-place strong { font-size: 1.25rem; line-height: 1.2; }
+.sh .hm-place span { font-size: .875rem; line-height: 1.4; color: var(--color-soft); }
+.sh .hm-place:hover { transform: translate(-1px, -2px); box-shadow: 3px 4px 0 var(--color-clay); }
+@media (prefers-reduced-motion: reduce) { .sh .hm-place { transition: none; } }
+
+/* built on */
+.sh .hm-built { margin-top: 40px; display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); }
+.sh .hm-built a { display: flex; align-items: center; gap: 14px; height: 100%; min-height: 64px; padding: 10px 14px; color: var(--color-ink); text-decoration: none; background: var(--color-card); border: 2px solid var(--color-ink); border-radius: var(--radius-hand-b); transition: transform .15s, box-shadow .15s; }
+.sh .hm-built li:nth-child(even) a { border-radius: var(--radius-hand-a); }
+.sh .hm-built a:hover { transform: translate(-1px, -2px); box-shadow: 3px 4px 0 var(--color-clay); }
+.sh .hm-mark { display: grid; place-items: center; flex: none; width: 44px; height: 44px; color: var(--color-ink); background: var(--color-cloudwash); border-radius: var(--radius-organic); }
+.sh .hm-logo { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.1px; stroke-linejoin: round; stroke-linecap: round; }
+.sh .hm-logo path { vector-effect: non-scaling-stroke; stroke-width: 1.4px; }
+.sh .hm-built-words { display: grid; gap: 1px; min-width: 0; }
+.sh .hm-built-words strong { font-size: 15.5px; font-weight: 600; }
+.sh .hm-built-words span { font-size: 13.5px; line-height: 1.35; color: var(--color-soft); }
+
+@media (prefers-reduced-motion: reduce) { .sh .hm-built a { transition: none; } }

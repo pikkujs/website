@@ -3,6 +3,6 @@ import Page from '@/views/deploy/cloudflare'
 import { pageHead } from '@/lib/seo'
 
 export const Route = createFileRoute('/deploy/cloudflare')({
-  head: () => pageHead({ title: "Deploy to Cloudflare \u2014 One Command", description: "Pikku analyzes your functions and deploys each one as a Cloudflare Worker \u2014 with queues, cron, D1, KV, and secrets all configured automatically.", path: '/deploy/cloudflare' }),
+  head: () => pageHead({ title: "Deploy to Cloudflare Workers", description: "Pikku cuts your API into units by the services they use and deploys each as its own Cloudflare Worker, creating its queues, cron triggers, D1 and R2.", path: '/deploy/cloudflare' }),
   component: Page,
 })

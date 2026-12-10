@@ -1,0 +1,189 @@
+/* The search page's filters: a button in the page, a searchable list in a popup. */
+
+.control {
+  display: flex;
+  flex: 0 1 170px;
+  min-width: 0;
+  max-width: 100%;
+  border: 1px solid var(--paper-border-strong);
+  border-radius: 10px;
+  background: var(--paper-bg-alt);
+  color: var(--paper-text);
+}
+.control[data-icons] { flex-basis: 250px; }
+.control[data-set] { border-color: var(--paper-text); }
+.control:hover { border-color: var(--paper-text); }
+
+.trigger,
+.clear {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: inherit;
+  font-family: var(--font-body);
+  font-size: 14px;
+  cursor: pointer;
+}
+.trigger {
+  flex: 1;
+  gap: 8px;
+  min-width: 0;
+  padding: 0 12px;
+  text-align: left;
+}
+.control[data-icons] .trigger { padding-left: 8px; }
+.control[data-set] .trigger { padding-right: 4px; font-weight: 600; }
+.clear { flex: none; justify-content: center; width: 44px; padding: 0; }
+.clear:hover { background: var(--paper-bg-dark); }
+.chevron { flex: none; color: var(--paper-text-muted); }
+
+.trigger:focus-visible,
+.clear:focus-visible {
+  outline: 3px dashed var(--paper-accent);
+  outline-offset: 3px;
+}
+
+/* the icon, logo or initials left of a name */
+.icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+}
+.icon > span {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+}
+.icon > span img { width: 18px; height: 18px; }
+.icon > span > span { font-size: 11px; }
+.icon > svg { color: var(--paper-text-muted); }
+
+.value {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ── popup ────────────────────────────────────────────── */
+.popup {
+  z-index: 300;
+  display: flex;
+  flex-direction: column;
+  width: max(var(--radix-popover-trigger-width), 300px);
+  max-width: calc(100vw - 24px);
+  max-height: min(380px, var(--radix-popover-content-available-height));
+  overflow: hidden;
+  border: 2px solid var(--paper-text);
+  border-radius: var(--radius-hand-b);
+  background: var(--paper-bg-alt);
+  color: var(--paper-text);
+  box-shadow: 3px 4px 0 var(--paper-shadow-md);
+  font-family: var(--font-body);
+  font-size: 14px;
+}
+.popup:focus { outline: none; }
+
+.searchRow {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  margin: 6px 6px 0;
+  padding: 0 10px;
+  border: 1px solid var(--paper-border-strong);
+  border-radius: 10px;
+  background: var(--paper-bg);
+  color: var(--paper-text-muted);
+}
+/* the highlighted row below already has the dashed ring, so the box only darkens its edge */
+.searchRow:focus-within { border-color: var(--paper-accent); }
+.input {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  color: var(--paper-text);
+  caret-color: var(--paper-accent);
+  font-family: var(--font-body);
+  font-size: 16px; /* smaller makes iOS zoom the page on focus */
+}
+.input:focus,
+.input:focus-visible { outline: none; }
+.input::placeholder { color: var(--paper-text-muted); opacity: 1; }
+
+.scroller {
+  flex: 0 1 auto;
+  min-height: 0;
+  margin: 6px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--paper-border-strong) transparent;
+}
+.list { position: relative; }
+
+.option {
+  position: absolute;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 44px;
+  padding: 0 8px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.option[data-active] {
+  background: var(--paper-bg-dark);
+  outline: 2px dashed var(--paper-accent);
+  outline-offset: -3px;
+}
+.option[aria-selected='true'] { font-weight: 600; }
+.count {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--paper-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+.check {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 16px;
+  color: var(--paper-accent-dark);
+}
+
+.note {
+  flex: none;
+  margin: 0;
+  padding: 4px 16px 12px;
+  color: var(--paper-text-muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+  .control { flex: 1 1 140px; }
+  .control[data-icons] { flex-basis: 100%; }
+}

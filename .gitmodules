@@ -1,7 +1,7 @@
 [submodule ".template-online-shop"]
 	path = .template-online-shop
 	url = https://github.com/pikkujs/template-online-shop.git
-	branch = main
+	branch = pikku-0.13
 [submodule ".pikku-core"]
 	path = .pikku-core
 	url = https://github.com/pikkujs/pikku.git

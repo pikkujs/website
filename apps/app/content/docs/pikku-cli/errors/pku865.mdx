@@ -18,7 +18,7 @@ description: "PKU865: Manifest integrity error for getTodo: latest field (2) inc
   Highest version key: 3
 
   The manifest is corrupted. Run:
-  npx pikku versions-update
+  bunx pikku versions-update
 ```
 
 ## What Went Wrong
@@ -30,8 +30,8 @@ Inside `versions.pikku.json`, a function's `latest` field doesn't match the high
 Let the CLI rebuild the entry from your code:
 
 ```bash
-npx pikku versions update
-npx pikku versions check
+bunx pikku versions update
+bunx pikku versions check
 ```
 
 If `update` produces something unexpected, inspect the entry first and restore a sane baseline from git history:

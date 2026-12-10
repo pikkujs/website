@@ -3,6 +3,6 @@ import Page from '@/views/wires/cron'
 import { pageHead } from '@/lib/seo'
 
 export const Route = createFileRoute('/wires/cron')({
-  head: () => pageHead({ title: "Scheduled Tasks Wire \u2014 Pikku", description: "Wire your Pikku functions to cron schedules with standard five-field expressions, middleware, skip control, and multi-runtime support.", path: '/wires/cron' }),
+  head: () => pageHead({ title: "Scheduled Tasks Wire \u2014 Pikku", description: "Give a Pikku function a time of day: a five-field cron line, a name and a function, run in process or by BullMQ, pg-boss, NATS, Lambda, Azure or Cloudflare, with middleware, skip and run history.", path: '/wires/cron' }),
   component: Page,
 })

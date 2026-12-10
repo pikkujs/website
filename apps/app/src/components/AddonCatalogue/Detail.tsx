@@ -4,7 +4,7 @@ import Link from '@/components/site/Link';
 import CodeBlock from '@/components/site/CodeBlock';
 import { PaperPage, Section, Wrap, H1, Lead, CodeCard } from '@/components/PaperLayout';
 import { Mark, wall } from '@/components/Catalogue/Wall';
-import type { AddonEntry } from './Browse';
+import type { AddonDetail } from '@/lib/catalogue';
 import styles from './catalogue.module.css';
 
 type AddonFunction = {
@@ -25,7 +25,9 @@ type AddonSecret = {
   optional?: boolean;
 };
 
-type Addon = AddonEntry & {
+type Addon = Pick<AddonDetail, 'slug' | 'name' | 'title' | 'category' | 'categoryLabel'> & {
+  description?: string;
+  logo?: string;
   version?: string;
   functions?: AddonFunction[];
   secrets?: AddonSecret[];
@@ -115,7 +117,7 @@ export default function Detail({ addon }: { addon: Addon }): React.ReactNode {
         <Section>
           <Wrap wide>
             <Link className={styles.back} to="/addons">
-              ← Addon catalogue
+              ← All addons
             </Link>
 
             <div className={styles.hero}>
@@ -146,7 +148,7 @@ export default function Detail({ addon }: { addon: Addon }): React.ReactNode {
               <li className={styles.step}>
                 <span className={styles.stepN}>Step 1</span>
                 <h2 className={styles.stepTitle}>Install</h2>
-                <code className={styles.stepCode}>npm install {addon.name}</code>
+                <code className={styles.stepCode}>bun add {addon.name}</code>
                 <p className={styles.stepBody}>
                   A published package — it stays a dependency you upgrade, not code
                   you own.
@@ -161,7 +163,7 @@ export default function Detail({ addon }: { addon: Addon }): React.ReactNode {
                 </code>
                 <p className={styles.stepBody}>
                   The name you pick becomes the namespace for all {functions.length}{' '}
-                  functions. See <Link to="/docs/addon/consuming">Consuming addons</Link>.
+                  functions. See <Link to="/extend/connectors">Consuming addons</Link>.
                 </p>
               </li>
 

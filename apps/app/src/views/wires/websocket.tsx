@@ -1,196 +1,92 @@
-import { FeaturePage } from '@/components/FeaturePage';
-import type { PageData } from '@/components/FeaturePage/types';
-import snippets from '@/data/snippets.json';
+import React from 'react'
+import Link from '@/components/site/Link'
+import Layout from '@/components/site/Layout'
+import { Close, Hero } from '@/components/Story/Hero'
+import { HowItWorks } from '@/components/Story/Figure'
+import { Timeline } from '@/components/Story/Timeline'
+import { GoodToKnow } from '@/components/Story/GoodToKnow'
+import { CodeFlipProvider } from '@/components/Story/ScrollStory'
+import { GOTCHAS, PROPERTY_GROUPS, STORY } from './websocket-page/content'
+import { RealtimeFigure } from './websocket-page/Figure'
 
-const basicsFunction = snippets.orderStatusChannel;
+/** A function pins a note to a topic, and two open pages hear it: one over a stream, one over a socket. */
+function NoticeArt() {
+  return (
+    <svg className="sh-art" viewBox="0 0 480 400" role="img" aria-labelledby="noticeT">
+      <title id="noticeT">A box marked fn pins a note labelled order:o_1 to a board. Two open browser windows hear it, one over SSE and one over a WebSocket, and both now read shipped.</title>
+      <ellipse className="wash" cx="240" cy="200" rx="215" ry="150" />
+      {/* the publisher */}
+      <path className="ink ink-fill" d="M34 64 L142 60 L145 146 L36 150 Z" />
+      <text className="fn" x="90" y="114" textAnchor="middle">fn</text>
+      <text className="hand" x="88" y="44" textAnchor="middle">it shipped!</text>
+      <path className="ink ink-clay" d="M150 112 C 170 126, 178 140, 186 158 M174 152 L187 160 L190 145" />
+      {/* the topic, pinned */}
+      <g transform="rotate(-4 250 200)">
+        <path className="ink ink-fill" d="M176 160 L318 156 L322 244 L178 248 Z" />
+        <path className="ink ink-clay ink-fill" d="M242 150 C 248 144, 256 146, 257 153 C 258 160, 248 163, 244 159 C 240 156, 240 153, 242 150 Z" />
+        <text className="mono" x="249" y="196" textAnchor="middle" style={{ fontSize: 16 }}>order:o_1</text>
+        <text className="hand" x="249" y="228" textAnchor="middle">shipped</text>
+      </g>
+      {/* two listeners */}
+      <path className="ink ink-fill" d="M346 40 L462 38 L464 132 L348 134 Z" />
+      <path className="ink ink-thin" d="M348 58 C 390 56, 430 57, 463 55" />
+      <path className="ink ink-thin ink-fill" d="M372 80 L438 79 L439 108 L373 109 Z" />
+      <text className="hand hand-pig" x="406" y="101" textAnchor="middle">shipped</text>
+      <path className="ink ink-fill" d="M350 266 L466 264 L468 356 L352 358 Z" />
+      <path className="ink ink-thin" d="M352 284 C 394 282, 434 283, 467 281" />
+      <path className="ink ink-thin ink-fill" d="M376 306 L442 305 L443 334 L377 335 Z" />
+      <text className="hand hand-pig" x="410" y="327" textAnchor="middle">shipped</text>
+      {/* ripples out to them */}
+      <path className="ink ink-clay ink-dash" d="M318 176 C 330 150, 336 130, 344 104" />
+      <path className="ink ink-clay ink-dash" d="M320 228 C 332 250, 338 270, 348 292" />
+      <text className="mono" x="300" y="128" style={{ fontSize: 12 }}>SSE</text>
+      <text className="mono" x="298" y="292" style={{ fontSize: 12 }}>ws</text>
+      <path className="ink ink-thin" d="M40 378 C 160 372, 300 382, 460 374" />
+    </svg>
+  )
+}
 
-const basicsWiring = snippets.channelWiring;
-
-const routingCode = snippets.channelWiring;
-
-const authCode = snippets.channelWiring;
-
-const pubsubCode = snippets.channelPubSub;
-
-const clientCode = snippets.channelPubSub;
-
-const channelMiddlewareCode = snippets.channelPubSub;
-
-const page: PageData = {
-  meta: {
-    title: 'WebSocket Wire — Pikku',
-    description: 'Wire your Pikku functions to WebSocket channels with action routing, pub/sub via EventHub, per-message auth, and a type-safe client.',
-  },
-  sections: [
-    {
-      component: 'hero',
-      badge: 'Wire Type: WebSocket',
-      h1: 'Real-time channels,\n_same functions._',
-      lead: 'wireChannel gives bidirectional messaging with action routing, pub/sub, and per-message auth — all using your existing Pikku functions.',
-      cta: [
-        { label: 'Get Started', to: '/docs/wiring/channels', primary: true },
-        { label: 'See the Code', to: '#basics', primary: false },
-      ],
-      right: { type: 'wire-icon', name: 'websocket' },
-    },
-
-    {
-      component: 'two-col',
-      id: 'basics',
-      eyebrow: 'The Basics',
-      h2: 'Connect, route, _respond_',
-      lead: 'Define your functions once, wire them to a channel. Pikku routes incoming messages by action name.',
-      variant: 'default',
-      left: {
-        type: 'code',
-        code: { filename: 'createTodo.func.ts', badge: 'func.ts', code: basicsFunction, snippetKey: 'orderStatusChannel' },
-      },
-      right: {
-        type: 'code',
-        code: { filename: 'todos.channel.ts', badge: 'channel.ts', icon: 'websocket', code: basicsWiring, snippetKey: 'channelWiring' },
-      },
-      below: {
-        type: 'check-list',
-        items: [
-          { title: 'Action-based routing', body: 'Messages include an action key — Pikku routes to the right function automatically.' },
-          { title: 'Lifecycle hooks', body: 'onConnect and onDisconnect let you set up and tear down per-connection state.' },
-          { title: 'Same auth system', body: 'Permissions, sessions, and middleware work identically to HTTP wiring.' },
-        ],
-      },
-    },
-
-    {
-      component: 'wide-code',
-      eyebrow: 'Action Routing',
-      h2: 'One channel, _many actions_',
-      lead: 'Every message carries an action key. Pikku strips it from the data, routes to the right function, and re-adds it to the response.',
-      variant: 'alt',
-      code: { filename: 'todos.channel.ts', icon: 'websocket', code: routingCode, snippetKey: 'channelWiring' },
-      below: {
-        type: 'note',
-        icon: 'arrow-right',
-        title: 'Routing key stripped from data.',
-        body: 'Your function receives { text: "Buy milk" } — not the raw message. The action key is re-added to the response automatically.',
-      },
-    },
-
-    {
-      component: 'two-col',
-      eyebrow: 'Auth',
-      h2: 'Authenticate once, _session everywhere_',
-      lead: 'Send an auth message over the WebSocket, set the session, and every subsequent action has access to it.',
-      variant: 'default',
-      left: {
-        type: 'cards',
-        cards: [
-          { icon: 'zap', title: 'Session via setSession', body: 'Call setSession() inside any action to establish an authenticated session for the connection.' },
-          { icon: 'shield-check', title: 'Per-action auth override', body: 'Set auth: false on individual actions like authenticate. Everything else requires a valid session by default.' },
-          { icon: 'lock', title: 'Auto propagation', body: 'Once the session is set, every subsequent message on that connection automatically carries the session — no re-auth needed.' },
-        ],
-      },
-      right: {
-        type: 'code',
-        code: { filename: 'todos.channel.ts', icon: 'websocket', code: authCode, snippetKey: 'channelWiring' },
-      },
-    },
-
-    {
-      component: 'wide-code',
-      eyebrow: 'Pub/Sub',
-      h2: 'Broadcast with _EventHub_',
-      lead: 'Subscribe connections to topics on connect. When one client publishes, all subscribers receive the update in real time.',
-      variant: 'alt',
-      code: { filename: 'todos.channel.ts', icon: 'websocket', code: pubsubCode, snippetKey: 'channelPubSub' },
-      below: {
-        type: 'note',
-        icon: 'zap',
-        title: 'Stateful or serverless.',
-        body: 'EventHub works in-process for stateful servers (uWebSockets.js) and backs onto PostgreSQL for serverless deployments (AWS Lambda + API Gateway).',
-      },
-    },
-
-    {
-      component: 'two-col',
-      eyebrow: 'Type-Safe Client',
-      h2: 'Full IntelliSense _on the wire_',
-      lead: 'Pikku generates a typed WebSocket client from your channel wirings. Every action, every payload, every subscription — autocompleted.',
-      variant: 'default',
-      columns: '3fr 2fr',
-      left: {
-        type: 'code',
-        code: { filename: 'client.ts', badge: 'auto-generated types', code: clientCode, snippetKey: 'channelPubSub' },
-      },
-      right: {
-        type: 'cards',
-        cards: [
-          { icon: 'wifi', title: 'Generated from wirings', body: 'PikkuWebSocket is auto-generated with typed overloads for every channel action you\'ve wired.' },
-          { icon: 'send', title: 'Typed send & subscribe', body: 'route.send() infers input/output per action. route.subscribe() types the callback payload from your EventHub events.' },
-          { icon: 'globe', title: 'Works everywhere', body: 'Built on the standard WebSocket API — works in the browser, Node, React Native, or anywhere with a WebSocket implementation.' },
-        ],
-      },
-    },
-
-    {
-      component: 'two-col',
-      eyebrow: 'Middleware',
-      h2: 'Hooks at _every level_',
-      lead: 'Two types of middleware: wire middleware wraps function calls, channel middleware wraps outbound messages via channel.send().',
-      variant: 'alt',
-      left: {
-        type: 'cards',
-        cards: [
-          { icon: 'layers', title: 'Wire middleware', body: 'Wraps each function call. Apply per-channel or per-action — rate limiting, audit logging, validation. Same model as HTTP middleware.', mono: false },
-          { icon: 'radio', title: 'Channel middleware', body: 'Wraps channel.send() — intercepts every outbound event. Transform payloads, filter events (pass null to drop), or fan out (pass an array).', mono: false },
-        ],
-      },
-      right: {
-        type: 'code',
-        code: { filename: 'channel-middleware.ts', badge: 'channel middleware', icon: 'websocket', code: channelMiddlewareCode, snippetKey: 'channelPubSub' },
-      },
-      below: {
-        type: 'note',
-        icon: 'arrow-right',
-        title: 'Channel middleware controls what the client sees.',
-        body: 'Pass a modified event to next() to transform, null to drop, or an array to fan out into multiple events. Both types run in onion order.',
-      },
-    },
-
-    {
-      component: 'wide-code',
-      eyebrow: 'Real-World Example',
-      h2: 'Order status _channel_',
-      lead: 'From the online shop template — a defineChannel that streams live order status updates after checkout. Auth required, typed onMessage discriminated union.',
-      variant: 'default',
-      code: { filename: 'order-status.channel.ts', icon: 'websocket', code: snippets.orderStatusChannel, snippetKey: 'orderStatusChannel' },
-    },
-
-    {
-      component: 'feature-grid',
-      eyebrow: 'Deploy',
-      h2: 'Stateful or _serverless_',
-      lead: 'The same wireChannel code runs on both. Your functions don\'t change — only the runtime does.',
-      variant: 'default',
-      columns: 2,
-      cards: [
-        { title: 'Stateful', body: 'uWebSockets.js, ws — in-process EventHub, persistent connections. Best for low-latency real-time apps.' },
-        { title: 'Serverless', body: 'AWS Lambda, Cloudflare — PostgreSQL-backed EventHub, managed WebSocket API. Best for scale-to-zero workloads.' },
-      ],
-    },
-
-    {
-      component: 'cta',
-      h2: 'Start wiring WebSockets in 5 minutes',
-      lead: 'One command to scaffold a project with WebSocket wiring already configured.',
-      cmd: 'npm create pikku@latest',
-      buttons: [
-        { label: 'Read the WebSocket Docs', to: '/docs/wiring/channels', primary: true },
-        { label: 'View on GitHub', to: 'https://github.com/pikkujs/pikku', primary: false },
-      ],
-      footnote: 'MIT Licensed · Works with uWebSockets.js, ws, AWS Lambda & Cloudflare',
-    },
-  ],
-};
-
-export default function WebSocketWirePage() {
-  return <FeaturePage data={page} />;
+export default function WebSocketPage() {
+  return (
+    <Layout>
+      <CodeFlipProvider>
+        <div className="sh">
+          <Hero
+            title="Realtime"
+            tagline="When something changes, every open page hears it."
+            art={<NoticeArt />}
+            note="WebSockets, channels and server-sent events"
+          >
+            <a href="#how-it-works" className="btn-ink">How it works</a>
+          </Hero>
+          <HowItWorks
+            title="Listening and telling meet at a topic."
+            lede="A page that wants to follow order o_1 asks a subscribe function, which checks who is asking and answers with a topic. When the order ships, the function that ships it publishes to that topic, and the event hub passes it to everyone following it."
+          >
+            <RealtimeFigure />
+          </HowItWorks>
+          <Timeline
+            id="what-it-does"
+            title="Follow one socket from open to close."
+            lede="The shop’s order-status channel, in the order Pikku handles it: the socket opens, the page asks to follow an order, the order ships, and the news arrives."
+            note="follow the socket down"
+            items={STORY}
+          />
+          <Timeline
+            id="properties"
+            alt
+            grouped
+            title="A channel needs a name and a route. The rest is up to you."
+            lede="On the channel, around its messages, inside the functions it runs, on the event hub and on the client that connects."
+            note="only name and route are needed"
+            items={PROPERTY_GROUPS}
+          />
+          <GoodToKnow items={GOTCHAS} />
+          <Close mascot={false} title="Nobody has to poll for the news.">
+            <Link to="/clients/sdks" className="btn-line">The typed WebSocket client</Link>
+          </Close>
+        </div>
+      </CodeFlipProvider>
+    </Layout>
+  )
 }

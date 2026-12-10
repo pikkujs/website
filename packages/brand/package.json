@@ -11,7 +11,15 @@
     "./fonts.css": "./src/fonts.css",
     "./tailwind-theme.css": "./src/tailwind-theme.css"
   },
-  "files": ["src", "scripts", "README.md"],
-  "scripts": { "gen": "node scripts/gen-tailwind-theme.mjs" },
-  "peerDependencies": { "react": "^19.0.0" }
+  "files": [
+    "src",
+    "scripts",
+    "README.md"
+  ],
+  "scripts": {
+    "gen": "node scripts/gen-tailwind-theme.mjs"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0"
+  }
 }

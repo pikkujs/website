@@ -61,4 +61,4 @@ export function Tokens({ code, language = 'bash' }: { code: string; language?: s
     </Highlight>
   )
 }
-export { CodeBlock }
+export { CodeBlock, theme as codeTheme }

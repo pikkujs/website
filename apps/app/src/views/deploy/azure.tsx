@@ -1,150 +1,87 @@
-import { FeaturePage } from '@/components/FeaturePage';
-import type { PageData } from '@/components/FeaturePage/types';
+import React from 'react'
+import Link from '@/components/site/Link'
+import Layout from '@/components/site/Layout'
+import { Close, Hero } from '@/components/Story/Hero'
+import { HowItWorks } from '@/components/Story/Figure'
+import { Timeline } from '@/components/Story/Timeline'
+import { CodeFlipProvider } from '@/components/Story/ScrollStory'
+import { PROPERTY_GROUPS, STORY } from './azure-page/content'
+import { AzureFigure } from './azure-page/Figure'
 
-const deployCode = `# Generate Azure Functions code
-pikku deploy apply --provider azure
+/** A slightly wonky box, as if drawn freehand. */
+const box = (x: number, y: number, w: number, h: number) =>
+  `M${x} ${y + 1} L${x + w} ${y} L${x + w - 1} ${y + h} L${x + 1} ${y + h - 1} Z`
 
-# Deploy to your Function App
-cd .deploy/azure
-func azure functionapp publish my-function-app`;
-
-const localDevCode = `# Generate Azure Functions code
-pikku deploy apply --provider azure
-
-# Start local dev server
-cd .deploy/azure
-func start`;
-
-const page: PageData = {
-  meta: {
-    title: 'Deploy to Azure Functions',
-    description: 'Pikku generates Azure Functions v4 code from your functions — HTTP triggers, Storage Queue triggers, and Timer triggers. Deploy with the Azure CLI.',
-  },
-  sections: [
-    {
-      component: 'hero',
-      badge: 'Deployment',
-      h1: 'Deploy to Azure.\n_Functions + Queues + Timers._',
-      lead: 'Pikku generates Azure Functions v4 code from your functions — HTTP triggers, Storage Queue triggers, and Timer triggers. You deploy with the Azure CLI.',
-      cta: [
-        { label: 'Read the Docs', to: '/getting-started' },
-        { label: 'How It Works', to: '#how-it-works', primary: false },
-      ],
-      right: {
-        type: 'code',
-        code: `# Step 1: Generate Azure Functions code
-$ pikku deploy apply --provider azure
-
-  writing .deploy/azure/src/functions/index.ts
-  writing .deploy/azure/host.json
-  done.
-
-# Step 2: Deploy to Azure
-$ cd .deploy/azure
-$ func azure functionapp publish my-app`,
-      },
-    },
-    {
-      component: 'step-cards',
-      id: 'how-it-works',
-      eyebrow: 'How It Works',
-      h2: 'Two steps. _That\'s it._',
-      lead: 'Pikku generates the Azure Functions code. You deploy it with the Azure CLI. No runtime lock-in, no magic — just generated code you can inspect and customize.',
-      steps: [
-        {
-          title: 'Generate function code',
-          desc: 'Pikku scans your functions and generates Azure Functions v4 code, host.json, and local settings into .deploy/azure/.',
-          command: 'pikku deploy apply --provider azure',
-        },
-        {
-          title: 'Deploy with Azure CLI',
-          desc: "cd into .deploy/azure and run the publish command. Azure's tooling handles packaging, uploading, and provisioning.",
-          command: 'func azure functionapp publish <app-name>',
-        },
-        {
-          title: 'Local dev with func start',
-          desc: 'Run func start from the .deploy/azure directory to test locally with the Azure Functions Core Tools emulator.',
-          command: 'func start',
-        },
-      ],
-      below: {
-        type: 'codes',
-        codes: [
-          { filename: 'Deploy', badge: 'deploy', icon: 'terminal', code: deployCode, language: 'bash' },
-          { filename: 'Local dev', badge: 'local dev', icon: 'terminal', code: localDevCode, language: 'bash' },
-        ],
-      },
-    },
-    {
-      component: 'two-col',
-      eyebrow: 'What Gets Generated',
-      h2: 'Real Azure code. _Not a wrapper._',
-      lead: 'Pikku generates standard Azure Functions v4 Node.js code. You can read it, modify it, and deploy it with the tools you already know.',
-      columns: '1fr 1.4fr',
-      left: {
-        type: 'cards',
-        columns: 1,
-        cards: [
-          { icon: 'file-json', title: 'host.json', body: 'Global Azure Function App configuration — runtime version, extension bundles, and logging settings.' },
-          { icon: 'settings', title: 'local.settings.json', body: 'Local development settings — storage connection strings, runtime config, and environment variables.' },
-          { icon: 'folder-tree', title: 'Per-function entry points', body: 'Each function gets an Azure Functions v4 handler using app.http(), app.storageQueue(), or app.timer().' },
-          { icon: 'globe', title: 'Environment variables', body: 'Function URLs, queue connection strings, and any config your functions need — all wired up automatically.' },
-        ],
-      },
-      right: {
-        type: 'note',
-        icon: 'zap',
-        title: 'Read the generated code',
-        body: 'The generated Azure Functions v4 entry points are plain code in your repository, so you can read and modify them. See the Azure runtime docs for a walkthrough.',
-      },
-    },
-    {
-      component: 'feature-grid',
-      eyebrow: 'Trigger Types',
-      h2: 'Every Azure trigger. _Auto-wired._',
-      columns: 3,
-      cards: [
-        { icon: 'globe', title: 'HTTP Triggers', body: 'REST endpoints via app.http() — GET, POST, PUT, DELETE with route params and auth levels.' },
-        { icon: 'send', title: 'Storage Queue Triggers', body: 'Background jobs via app.storageQueue() — process messages from Azure Storage Queues.' },
-        { icon: 'clock', title: 'Timer Triggers', body: 'Scheduled tasks via app.timer() — CRON expressions for recurring jobs.' },
-      ],
-    },
-    {
-      component: 'step-cards',
-      eyebrow: 'Prerequisites',
-      h2: 'What you need _before deploying._',
-      lead: 'A couple of installs and an Azure account. Nothing exotic.',
-      steps: [
-        {
-          title: 'Install the deploy package',
-          desc: 'Adds the Azure Functions provider to your Pikku project.',
-          command: 'npm install @pikku/deploy-azure',
-        },
-        {
-          title: 'Azure Function App',
-          desc: 'You need an Azure account with a Function App already created.',
-          command: 'az functionapp create ...',
-        },
-        {
-          title: 'Azure Functions Core Tools',
-          desc: 'The func CLI handles local dev and deployment. Install it globally.',
-          command: 'npm install -g azure-functions-core-tools@4',
-        },
-      ],
-    },
-    {
-      component: 'cta',
-      h2: 'Ship to Azure in minutes',
-      lead: 'Generate. Deploy. Done. Your Pikku functions running on Azure Functions with zero boilerplate.',
-      cmd: 'npm install @pikku/deploy-azure',
-      buttons: [
-        { label: 'Azure Functions Guide', to: '/getting-started' },
-        { label: 'All Features', to: '/features', primary: false },
-      ],
-    },
-  ],
-};
+/** Three triggers, a route, a queue and a clock, each written as one line of code inside a Function App box. */
+function AzureHeroArt() {
+  return (
+    <svg className="sh-art" viewBox="0 0 480 400" role="img" aria-labelledby="azureT">
+      <title id="azureT">A Function App drawn as a large box with three lines of code inside it, app.http, app.storageQueue and app.timer. An arrow, a queue and a clock outside the box each point to their line.</title>
+      <ellipse className="wash" cx="250" cy="236" rx="214" ry="134" />
+      {/* the function app */}
+      <path className="ink ink-fill ink-clay" d={box(150, 96, 296, 252)} />
+      <text className="hand" x="298" y="380" textAnchor="middle">your Function App</text>
+      {/* the three registrations */}
+      <path className="ink ink-fill" d={box(172, 130, 252, 48)} />
+      <text className="mono" x="190" y="159">app.http(…)</text>
+      <path className="ink ink-fill" d={box(172, 198, 252, 48)} />
+      <text className="mono" x="190" y="227">app.storageQueue(…)</text>
+      <path className="ink ink-fill" d={box(172, 266, 252, 48)} />
+      <text className="mono" x="190" y="295">app.timer(…)</text>
+      {/* what triggers them */}
+      <path className="ink" d="M40 154 L132 155 M120 145 L133 155 L120 165" />
+      <text className="hand" x="40" y="138">a request</text>
+      <path className="ink ink-thin" d="M40 212 L120 211 M40 232 L120 233 M60 212 L61 232 M80 212 L81 232 M100 212 L101 232" />
+      <path className="ink ink-clay ink-dash" d="M124 222 L148 223" />
+      <text className="hand" x="40" y="200">a message</text>
+      <circle className="ink ink-fill" cx="80" cy="292" r="22" />
+      <path className="ink" d="M80 278 L81 292 L92 298" />
+      <path className="ink ink-clay ink-dash" d="M104 291 L148 290" />
+      <text className="hand" x="80" y="338" textAnchor="middle">a schedule</text>
+    </svg>
+  )
+}
 
 export default function AzureDeployPage() {
-  return <FeaturePage data={page} />;
+  return (
+    <Layout>
+      <CodeFlipProvider>
+        <div className="sh">
+          <Hero
+            title="Azure Functions"
+            tagline="Pikku writes Azure Functions v4 code, every trigger registered in code, ready to publish with Azure’s own tools. In beta."
+            art={<AzureHeroArt />}
+            note="plain code you can open"
+          >
+            <a href="#how-it-works" className="btn-ink">How it works</a>
+          </Hero>
+          <HowItWorks
+            title="Your wirings become Azure triggers."
+            lede="Take the shop’s morning report. For Azure, the build registers it as a timer in generated code, with the settings files beside it, ready for you to publish."
+          >
+            <AzureFigure />
+          </HowItWorks>
+          <Timeline
+            id="what-it-does"
+            title="Follow one build to Azure."
+            lede="What the build does, in order, and what each kind of wiring becomes."
+            note="follow the build down"
+            items={STORY}
+          />
+          <Timeline
+            id="settings"
+            alt
+            grouped
+            title="With the usual commands, and your own Function App."
+            lede="What you run, what you set in pikku.config.json, and what the generated code expects to find."
+            note="nothing is created for you"
+            items={PROPERTY_GROUPS}
+          />
+          <Close mascot={false} title="Azure runs it. Your code stays the same.">
+            <Link to="/core/treeshaking" className="btn-line">Deploy in the docs</Link>
+          </Close>
+        </div>
+      </CodeFlipProvider>
+    </Layout>
+  )
 }

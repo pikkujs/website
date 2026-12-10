@@ -1,0 +1,48 @@
+/*
+ * Which feature page explains the subject of each top-level command. Checked by
+ * hand against what each page says (pikku db is the Database page's subject,
+ * pikku i18n is the Translations page's). A command with no page that explains
+ * it is left out rather than pointed somewhere near. Every target is rendered
+ * into the prerendered page, so the link gate checks it exists.
+ */
+export const GUIDES: Record<string, { to: string; label: string }> = {
+  all: { to: '/getting-started', label: 'Getting started' },
+  fetch: { to: '/clients/sdks', label: 'Typed SDKs' },
+  websocket: { to: '/clients/sdks', label: 'Typed SDKs' },
+  rpc: { to: '/clients/sdks', label: 'Typed SDKs' },
+  'react-query': { to: '/clients/sdks', label: 'Typed SDKs' },
+  'tanstack-start': { to: '/clients/sdks', label: 'Typed SDKs' },
+  realtime: { to: '/clients/sdks', label: 'Typed SDKs' },
+  'queue-service': { to: '/clients/sdks', label: 'Typed SDKs' },
+  product: { to: '/core/analytics', label: 'Analytics and telemetry' },
+  openapi: { to: '/wires/http', label: 'HTTP' },
+  nextjs: { to: '/deploy/existing-app', label: 'Add to an existing app' },
+  emails: { to: '/core/email', label: 'Email' },
+  dev: { to: '/getting-started', label: 'Getting started' },
+  serve: { to: '/deploy/standalone', label: 'Standalone' },
+  check: { to: '/core/coding-agents', label: 'Coding agents' },
+  validate: { to: '/core/safety-net', label: 'Safety net' },
+  binary: { to: '/deploy/standalone', label: 'Standalone' },
+  app: { to: '/clients/apps', label: 'Apps' },
+  addons: { to: '/extend/connectors', label: 'Connectors' },
+  import: { to: '/wires/workflow', label: 'Workflows' },
+  examples: { to: '/core/coding-agents', label: 'Coding agents' },
+  skills: { to: '/core/coding-agents', label: 'Coding agents' },
+  db: { to: '/core/database', label: 'Database' },
+  scopes: { to: '/core/scopes', label: 'Scopes and roles' },
+  roles: { to: '/core/scopes', label: 'Scopes and roles' },
+  versions: { to: '/core/versioning', label: 'Versioning' },
+  i18n: { to: '/clients/translations', label: 'Translations' },
+  webhooks: { to: '/core/webhooks', label: 'Webhooks' },
+  scenario: { to: '/core/testing', label: 'Testing' },
+  'virtual-user': { to: '/core/virtual-users', label: 'Virtual users' },
+  doc: { to: '/api', label: 'API reference' },
+  meta: { to: '/core/coding-agents', label: 'Coding agents' },
+  graph: { to: '/core/coding-agents', label: 'Coding agents' },
+  knowledge: { to: '/core/coding-agents', label: 'Coding agents' },
+  changes: { to: '/core/coding-agents', label: 'Coding agents' },
+  deploy: { to: '/core/treeshaking', label: 'Tree-shaking' },
+  login: { to: '/clients/cli', label: 'CLI' },
+  logout: { to: '/clients/cli', label: 'CLI' },
+  whoami: { to: '/clients/cli', label: 'CLI' },
+}

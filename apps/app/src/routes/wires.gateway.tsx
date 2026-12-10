@@ -3,6 +3,6 @@ import Page from '@/views/wires/gateway'
 import { pageHead } from '@/lib/seo'
 
 export const Route = createFileRoute('/wires/gateway')({
-  head: () => pageHead({ title: "Gateway Wire \u2014 Pikku", description: "Connect your Pikku functions to WhatsApp, Slack, Telegram, and any messaging platform \u2014 with normalized messages, auto-verification, and the same middleware you already use.", path: '/wires/gateway' }),
+  head: () => pageHead({ title: "Gateway Wire — Pikku", description: "Answer people in Slack, a web chat or any messaging platform with one Pikku function: an adapter turns each message into one shape, and the reply goes back the way it came.", path: '/wires/gateway' }),
   component: Page,
 })

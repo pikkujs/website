@@ -1,154 +1,86 @@
-import { FeaturePage } from '@/components/FeaturePage';
-import type { PageData } from '@/components/FeaturePage/types';
-import snippets from '@/data/snippets.json';
+import React from 'react'
+import Link from '@/components/site/Link'
+import Layout from '@/components/site/Layout'
+import { Close, Hero } from '@/components/Story/Hero'
+import { HowItWorks } from '@/components/Story/Figure'
+import { Timeline } from '@/components/Story/Timeline'
+import { GoodToKnow } from '@/components/Story/GoodToKnow'
+import { CodeFlipProvider } from '@/components/Story/ScrollStory'
+import { GOTCHAS, PROPERTY_GROUPS, STORY } from './queue-page/content'
+import { QueueFigure } from './queue-page/Figure'
 
-const basicsFunc = snippets.sendOrderConfirmation;
+/** Job tickets waiting in a lane, the next one sliding into the worker, and a loop back for another try. */
+function LaneArt() {
+  const tickets = [
+    { x: 44, tilt: -4, id: '#43' },
+    { x: 128, tilt: 3, id: '#42' },
+    { x: 212, tilt: -2, id: '#41' },
+  ]
+  return (
+    <svg className="sh-art" viewBox="0 0 480 400" role="img" aria-labelledby="laneT">
+      <title id="laneT">Three job tickets wait in a lane marked send-order-confirmation. The front one slides into a box marked fn, a tick says done, and an arrow loops from the box back to the lane, marked try again.</title>
+      <ellipse className="wash" cx="240" cy="220" rx="215" ry="135" />
+      <path className="ink ink-thin" d="M26 230 C 120 226, 220 233, 318 228 M26 292 C 120 288, 220 295, 318 290" />
+      <text className="mono" x="30" y="318" style={{ fontSize: 13 }}>send-order-confirmation</text>
+      {tickets.map((t) => (
+        <g key={t.id} transform={`rotate(${t.tilt} ${t.x + 32} 260)`}>
+          <path className="ink ink-fill" d={`M${t.x} 240 L${t.x + 64} 238 L${t.x + 66} 282 L${t.x + 2} 284 Z`} />
+          <path className="ink ink-thin ink-dash" d={`M${t.x + 18} 241 L${t.x + 19} 282`} />
+          <text className="mono" x={t.x + 42} y="266" textAnchor="middle" style={{ fontSize: 12 }}>{t.id}</text>
+        </g>
+      ))}
+      <path className="ink ink-clay" d="M290 260 C 310 258, 326 261, 346 260 M334 250 L348 260 L334 270" />
+      <path className="ink ink-fill" d="M356 200 L456 197 L459 318 L358 321 Z" />
+      <text className="fn" x="407" y="268" textAnchor="middle">fn</text>
+      <path className="ink ink-clay" d="M406 190 C 404 128, 300 96, 222 150 M234 136 L220 152 L240 156" />
+      <text className="hand hand-pig" x="320" y="112" textAnchor="middle">try again</text>
+      <path className="ink ink-clay" d="M384 352 L398 366 L428 334" />
+      <text className="hand" x="440" y="362">done</text>
+    </svg>
+  )
+}
 
-const basicsWiring = snippets.queueWirings;
-
-const jobControlCode = snippets.queueJobControl;
-
-const retryCode = snippets.queueConfig;
-
-const publishCode = snippets.queuePublish;
-
-const page: PageData = {
-  meta: {
-    title: 'Queue Wire — Pikku',
-    description: 'Wire your Pikku functions to queue workers with retries, progress tracking, dead-letter routing, and multi-backend support.',
-  },
-  sections: [
-    {
-      component: 'hero',
-      badge: 'Wire Type: Queue',
-      h1: 'Background jobs,\n_same functions._',
-      lead: 'wireQueueWorker turns your Pikku functions into queue workers with retries, progress tracking, and dead-letter routing.',
-      cta: [
-        { label: 'Get Started', to: '/docs/wiring/queue', primary: true },
-        { label: 'See the Code', to: '#basics', primary: false },
-      ],
-      right: { type: 'wire-icon', name: 'queue' },
-    },
-
-    {
-      component: 'two-col',
-      id: 'basics',
-      eyebrow: 'The Basics',
-      h2: 'Define a worker in _two lines_',
-      lead: 'Write your function, wire it to a queue name. Pikku handles deserialization, retries, and error routing.',
-      variant: 'default',
-      left: {
-        type: 'code',
-        code: { filename: 'queue.functions.ts', badge: 'func.ts', code: basicsFunc, snippetKey: 'sendOrderConfirmation', collapse: true },
-      },
-      right: {
-        type: 'code',
-        code: { filename: 'queue.wiring.ts', badge: 'queue.ts', icon: 'queue', code: basicsWiring, snippetKey: 'queueWirings' },
-      },
-      below: {
-        type: 'check-list',
-        items: [
-          { title: 'Type-safe payloads', body: 'Job data is validated and typed — your function receives exactly what you expect.' },
-          { title: 'Multi-backend', body: 'Same wireQueueWorker works with BullMQ, PG Boss, or AWS SQS — swap the service, not the code.' },
-          { title: 'Middleware support', body: 'Apply logging, metrics, or auth middleware per-worker or globally.' },
-        ],
-      },
-    },
-
-    {
-      component: 'two-col',
-      eyebrow: 'Job Control',
-      h2: 'Progress, fail, _discard_',
-      lead: 'Every queue function gets a wire.queue object to control the current job.',
-      variant: 'alt',
-      columns: '1fr 1fr',
-      left: {
-        type: 'cards',
-        cards: [
-          { icon: 'bar-chart-3', title: 'updateProgress()', body: 'Report progress (0–100 or custom). Consumers can poll job status and show progress bars.', mono: true },
-          { icon: 'refresh-cw',  title: 'fail(reason)',     body: 'Fail the current job. If retries are configured, the job goes back in the queue with backoff.', mono: true },
-          { icon: 'zap',         title: 'discard(reason)',  body: 'Permanently remove the job — no retry, no dead-letter queue. For invalid or irrelevant work.', mono: true },
-        ],
-      },
-      right: {
-        type: 'code',
-        code: { filename: 'processReminder.func.ts', icon: 'queue', code: jobControlCode, snippetKey: 'queueJobControl' },
-      },
-    },
-
-    {
-      component: 'wide-code',
-      eyebrow: 'Retries & Config',
-      h2: 'Retry strategies _built in_',
-      lead: 'Configure worker-level concurrency and job-level retry, backoff, priority, and delay — based on the underlying queue system.',
-      variant: 'default',
-      code: { filename: 'reminders.queue.ts', icon: 'queue', badge: 'config + publish', code: retryCode, snippetKey: 'queueConfig' },
-      below: {
-        type: 'cards',
-        columns: 4,
-        cards: [
-          { title: 'Priority',    body: 'Higher-priority jobs get processed first.' },
-          { title: 'Delay',       body: 'Schedule jobs to run after a delay.' },
-          { title: 'Backoff',     body: 'Linear, exponential, or fixed retry delay.' },
-          { title: 'Dead letter', body: 'Route failed jobs to a dead-letter queue.' },
-        ],
-      },
-    },
-
-    {
-      component: 'two-col',
-      eyebrow: 'Type-Safe Publishing',
-      h2: 'Typed _queue.add()_',
-      lead: 'Pikku generates a typed queue client. Queue names, payloads, and results — all autocompleted.',
-      variant: 'alt',
-      columns: '3fr 2fr',
-      left: {
-        type: 'code',
-        code: { filename: 'publish.ts', badge: 'auto-generated types', code: publishCode, snippetKey: 'queuePublish' },
-      },
-      right: {
-        type: 'cards',
-        cards: [
-          { icon: 'shield-check', title: 'Generated from wirings', body: 'PikkuQueue is auto-generated with typed overloads for every queue worker you\'ve wired.' },
-          { icon: 'clock',        title: 'Job lifecycle',           body: 'Poll status, wait for completion with timeout, and retrieve typed results — all from the same job handle.' },
-        ],
-      },
-    },
-
-    {
-      component: 'feature-grid',
-      eyebrow: 'Backends',
-      h2: 'One wiring, _many backends_',
-      lead: 'Same wireQueueWorker code works across all backends. Swap the queue service, not your functions.',
-      variant: 'default',
-      columns: 3,
-      cards: [
-        { title: 'BullMQ / Redis',      body: 'High-performance, push-based. Job results, progress, priority, delays.' },
-        { title: 'PG Boss / PostgreSQL', body: 'Database-backed, persistent. No extra infra if you already use Postgres.' },
-        { title: 'AWS SQS',             body: 'Serverless, fire-and-forget. Scales to zero, no servers to manage.' },
-      ],
-      below: {
-        type: 'note',
-        icon: 'database',
-        title: 'Config validation built in.',
-        body: 'Pikku warns you at startup if you use a config option your backend doesn\'t support — no silent failures.',
-      },
-    },
-
-    {
-      component: 'cta',
-      h2: 'Start wiring queues in 5 minutes',
-      lead: 'One command to scaffold a project with queue wiring already configured.',
-      cmd: 'npm create pikku@latest',
-      buttons: [
-        { label: 'Read the Queue Docs', to: '/docs/wiring/queue', primary: true },
-        { label: 'View on GitHub',      to: 'https://github.com/pikkujs/pikku', primary: false },
-      ],
-      footnote: 'MIT Licensed · Works with BullMQ, PG Boss & AWS SQS',
-    },
-  ],
-};
-
-export default function QueueWirePage() {
-  return <FeaturePage data={page} />;
+export default function QueuePage() {
+  return (
+    <Layout>
+      <CodeFlipProvider>
+        <div className="sh">
+          <Hero
+            title="Queues"
+            tagline="Hand the slow part to a worker, and answer now."
+            art={<LaneArt />}
+            note="it gets done, just not while they wait"
+          >
+            <a href="#how-it-works" className="btn-ink">How it works</a>
+          </Hero>
+          <HowItWorks
+            title="Hand off the slow part, and carry on."
+            lede="When checkout marks an order paid, the shop does not make the buyer wait for an email. It adds a job, and a worker runs sendOrderConfirmation when it gets to it."
+          >
+            <QueueFigure />
+          </HowItWorks>
+          <Timeline
+            id="what-it-does"
+            title="Follow that job from add to done."
+            lede="What happens to one job, in order, from the function that adds it to the result you can read back."
+            note="follow the job down"
+            items={STORY}
+          />
+          <Timeline
+            id="properties"
+            alt
+            grouped
+            title="A name and a function make a worker. The rest is tuning."
+            lede="On the wiring, on how the worker takes jobs, and on each job you add."
+            note="each backend applies what it can"
+            items={PROPERTY_GROUPS}
+          />
+          <GoodToKnow items={GOTCHAS} />
+          <Close mascot={false} title="The slow work is out of the way.">
+            <Link to="/wires/cron" className="btn-line">Scheduled tasks</Link>
+          </Close>
+        </div>
+      </CodeFlipProvider>
+    </Layout>
+  )
 }

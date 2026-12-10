@@ -6,22 +6,36 @@
  *
  * Run via:  npm run sync-api-surface
  *
+ * Which @pikku/cli is read, in order:
+ *   --latest            install the newest published @pikku/cli into a scratch
+ *                       directory and read that. This is the release routine:
+ *                       the site's own pinned @pikku/cli is a dependency of the
+ *                       site's functions, not of this page.
+ *   PIKKU_CLI_DIR=...   the directory of an installed @pikku/cli
+ *   otherwise           the one installed beside this repo
+ *
+ * The explorer also carries a Config section, and the same run writes the
+ * /cli page's data (src/data/cli-reference.json). The CLI is read from the
+ * same package (see scripts/lib/api-reference.mjs).
+ * The config section needs the pikku monorepo checked out at the SAME version
+ * (PIKKU_SOURCE_DIR, default ../../../pikku-main) because the config type is
+ * not part of the published package.
+ *
  * The surface is computed when the CLI is built, so it is always the truth
  * about the installed version rather than prose someone remembered to update.
  * We vendor a copy into src/data/surface.json so the site builds without the
  * monorepo checked out next to it.
  *
- * This script used to render the surface into ~28 markdown pages under
- * docs/api-reference/ as well. It no longer does: the explorer is the one
- * place the surface is published, and a generated page that restates it is a
- * second copy to keep honest. Nothing here is written by hand — to change what
- * the explorer says, change the JSDoc in the pikku source.
+ * Nothing here is written by hand: to change what the explorer says, change
+ * the JSDoc in the pikku source.
  */
 
 import { execFileSync } from 'node:child_process'
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs'
+import { tmpdir } from 'node:os'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { buildCliEntry, buildConfigEntry, resolvePikkuSource } from './lib/api-reference.mjs'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 
@@ -32,9 +46,24 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
  * submodule sits below a sibling monorepo rather than above it: the submodule is
  * there to check prose against, and only has a surface if someone has built it.
  */
+const latest = process.argv.includes('--latest')
+let cliDirOverride = process.env.PIKKU_CLI_DIR ? resolve(process.env.PIKKU_CLI_DIR) : null
+if (latest) {
+  const scratch = resolve(tmpdir(), 'pikku-dev-latest-cli')
+  mkdirSync(scratch, { recursive: true })
+  writeFileSync(resolve(scratch, 'package.json'), '{"name":"scratch","private":true}\n')
+  console.log(`[api-surface] installing @pikku/cli@latest into ${scratch}`)
+  execFileSync(
+    'npm',
+    ['install', '@pikku/cli@latest', '--no-audit', '--no-fund', '--ignore-scripts', '--no-save'],
+    { cwd: scratch, stdio: 'inherit' }
+  )
+  cliDirOverride = resolve(scratch, 'node_modules/@pikku/cli')
+}
 const SOURCES = [
+  ...(cliDirOverride ? [resolve(cliDirOverride, 'surface.json')] : []),
   resolve(root, '../../node_modules/@pikku/cli/surface.json'),
-  resolve(root, '../../../pikku/packages/cli/surface.json'),
+  resolve(root, '../../../../pikku/main/packages/cli/surface.json'),
   resolve(root, '../../.pikku-core/packages/cli/surface.json'),
 ]
 const VENDORED = resolve(root, 'src/data/surface.json')
@@ -67,6 +96,10 @@ const loadSurface = () => {
     if (!existsSync(source)) continue
     const doc = JSON.parse(readFileSync(source, 'utf8'))
     return { doc, source }
+  }
+  if (cliDirOverride) {
+    console.error(`[api-surface] ${cliDirOverride} has no surface.json.`)
+    process.exit(1)
   }
   if (existsSync(VENDORED)) {
     return { doc: JSON.parse(readFileSync(VENDORED, 'utf8')), source: VENDORED }
@@ -113,14 +146,13 @@ if (unknown.length > 0) {
 }
 
 /* ── the explorer's copy ────────────────────────────────────
-   Same data, cut down to what src/components/Surface renders. The cut is
-   the console's own `isEntrypoint` (surface-steps.ts): types and interfaces
-   are reached through the values that take them, so listing them as exports
+   Same data, cut down to what src/components/Surface renders: types and
+   interfaces are reached through the values that take them, so listing them as exports
    in their own right is noise. Everything else the panel can show — docs,
    examples, members, signature — is kept.
 
    The prose for each step is NOT copied. It is fixed UI copy that lives in
-   the component, exactly as it is a message rather than data in the console.
+   the component.
 */
 const explorerDoc = {
   version: doc.version,
@@ -135,12 +167,43 @@ const explorerDoc = {
         name: leaf.name,
         step: leaf.step,
         summary: leaf.summary,
+        skill: leaf.skill ?? undefined,
         symbols: leaf.symbols.filter(
           (symbol) => symbol.kind !== 'type' && symbol.kind !== 'interface'
         ),
       }))
       .filter((leaf) => leaf.symbols.length > 0),
   })),
+}
+
+/* The CLI reference and the config section. The package directory is wherever
+   surface.json was read from, which is the root of the @pikku/cli being
+   described. The CLI has its own page, /cli, which imports this file at build
+   time so every command is in the prerendered HTML; the /api explorer only
+   points at it. */
+const cliDir = dirname(source)
+const cli = buildCliEntry({ cliDir, version: doc.version })
+if (cli.unplaced.length > 0) {
+  console.warn(
+    `[api-surface] commands with no group in scripts/lib/api-reference.mjs (shown under "More"): ${cli.unplaced.join(', ')}`
+  )
+}
+const CLI_REFERENCE = resolve(root, 'src/data/cli-reference.json')
+writeFileSync(CLI_REFERENCE, `${JSON.stringify(cli.reference, null, 1)}\n`)
+
+const pikkuSource = resolvePikkuSource(root)
+let configStats = null
+if (!pikkuSource) {
+  console.error(
+    '[api-surface] No pikku monorepo checkout found for the Config section. Check it out at the ' +
+      `version of the CLI (${doc.version}) and set PIKKU_SOURCE_DIR, or leave it at ../../../pikku-main.`
+  )
+  process.exit(1)
+}
+{
+  const config = await buildConfigEntry({ sourceDir: pikkuSource, version: doc.version })
+  explorerDoc.entryPoints.push(config.entry)
+  configStats = config.stats
 }
 
 mkdirSync(dirname(EXPLORER_DATA), { recursive: true })
@@ -152,19 +215,31 @@ console.log(
   `[api-surface] pikku ${doc.version} — app: ${entryPoint.leaves.length} doors / ${total} exports, ` +
     `addon: ${addonEntryPoint.leaves.length} doors / ${addonTotal} exports`
 )
+console.log(
+  `[api-surface] cli: ${cli.stats.commands} commands / ${cli.stats.flags} flags ` +
+    `(${cli.stats.undescribedCommands} commands and ${cli.stats.undescribedFlags} flags without a description)`
+)
+console.log(
+  `[api-surface] config: ${configStats.keys} keys (${configStats.undescribed} without a description); ` +
+    `left out because the loader refuses them: ${configStats.excluded.join(', ') || 'none'}`
+)
 console.log(`[api-surface] read  ${source}`)
 console.log(`[api-surface] wrote ${VENDORED}`)
 console.log(`[api-surface] wrote ${EXPLORER_DATA}`)
+console.log(`[api-surface] wrote ${CLI_REFERENCE}`)
 
 /*
    public/api-surface.md — the same surface as plain text for an AI agent, one
    section per door, rendered by `pikku doc --ai` so it is never hand-written.
    The setup prompt (public/prompt.md) points agents here.
 */
-const cliBin = resolve(root, '../../node_modules/.bin/pikku')
+const sibling = resolve(cliDir, '../../.bin/pikku')
+const cliBin = existsSync(sibling) ? sibling : resolve(root, '../../node_modules/.bin/pikku')
 const doors = entryPoint.leaves.map((leaf) => leaf.name)
 const sections = doors.map((door) =>
-  execFileSync(cliBin, ['doc', '--ai', door], { encoding: 'utf8' })
+  // Run from a directory with no pikku.config.json: `doc` loads the nearest
+  // one, and a project config the CLI refuses would fail the sync.
+  execFileSync(cliBin, ['doc', '--ai', door], { encoding: 'utf8', cwd: tmpdir() })
     .replace(/^\s*◇◆ pikku ::\s*/, '')
     .trimEnd()
 )
