@@ -1,0 +1,47 @@
+---
+title: "PKU726: Core Service Not From Platform"
+description: "PKU726: pikkuServices builds a service behind a CoreSingletonServices key, why it happens and how to fix it"
+---
+# PKU726: Core Service Not From Platform
+
+## Error Message
+
+```
+[PKU726] 'createSingletonServices' at src/services.ts:24 returns 'queueService' as `existingServices?.queueService ?? new InMemoryQueueService()`, which the app builds. 'queueService' is a CoreSingletonServices interface, so it comes from the platform layer (a pikkuPlatformServices module the host passes), never from pikkuServices, and that holds for a fallback (`existingServices.queueService ?? new ...`) too. Return the host's own (`queueService: existingServices.queueService`), or wrap it (`new Wrapper(existingServices.queueService)`), and move the construction into a platform services module.
+```
+
+It is an error: `pikku validate` and `pikku all --fail-on-error` fail on it.
+
+## What Went Wrong
+
+A key of `CoreSingletonServices` (`content`, `queueService`, `cache`, `kysely`, `workflowService`, `leaseService`, `sessionStore`, `emailService`, `audit` and the rest) is an interface Pikku itself calls. Which backend sits behind it is the host's choice: a module built with `pikkuPlatformServices`, which the host passes with `--platform-services`, or which a deploy provider names. Your app's `pikkuServices` receives that service as `existingServices.<key>`.
+
+Your `pikkuServices` built one itself. The check traces each value the factory returns for a core key, and accepts only:
+
+- the host's value: `existingServices.content`, `existingServices?.content`, a name destructured from `existingServices`, or `undefined`;
+- a wrapper around the host's own service for **the same key**: `new TypedCacheService(existingServices.cache)`, `new TemplateEmailService({ emails, delegate: existingServices?.emailService })`.
+
+Anything else counts as built by the app: a `new`, an imported or module-level instance, or a wrapper around a different service (`new IncomingWebhookService(existingServices.queueService)` for `incomingWebhookService`).
+
+### A fallback is flagged too
+
+`existingServices?.queueService ?? new InMemoryQueueService()` reads as "take the host's when there is one". It is still the app choosing a backend, for exactly the hosts that did not choose one, and a deployed build then runs on it without anyone deciding so. `||`, a `let` reassigned in an `if`, and a ternary are read the same way.
+
+### What is exempt
+
+- `config`, `logger`, `variables`, `secrets`, `schema` and `jwt`. No runtime passes them under `pikku dev` and `pikku serve`, so the app still builds them, usually with a fallback to the host's.
+- Services with no `CoreSingletonServices` key (your own stores and clients).
+- Addon factories (`pikkuAddonServices`, `pikkuAddonWireServices`).
+
+## How to Fix
+
+Hand on the host's service, or leave the key out: whatever the host passed is in the services unless the app replaces it. Return `queueService: existingServices?.queueService`, wrap the host's own (`cache: new TypedCacheService(existingServices.cache)`), and keep building services of your own there as before.
+
+Move the backend into a platform services module: a file exporting `createPlatformServices`, built with `pikkuPlatformServices` from `@pikku/core/lifecycle`, that returns the service under its key (for example `queueService`, built from `env`). The host passes it:
+
+```bash
+pikku dev --platform-services ./platform-services.ts
+pikku deploy plan -p standalone --platformServices ./platform-services.ts
+```
+
+There is no `pikku.config.json` key for choosing a backend: the host picks the module. `pikku dev` already passes a local queue, cache, content store, email transport and workflow service, so the app runs without one.
