@@ -22,6 +22,8 @@ A `pikkuWorkflowGraph` is compiled into the graph the run executes. The compiler
 
 ## What a graph may contain
 
+**The graph**: only the keys `name`, `description`, `tags`, `notes`, `expose`, `auth`, `disabled`, `nodes` and `config`, with `name` as a string literal.
+
 **`nodes`**: each entry is `nodeId: 'functionName'`, with a plain or quoted node id and the function name as a string literal.
 
 **`config`**: one object literal per node that exists in `nodes`, with these options only:
