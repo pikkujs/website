@@ -1,0 +1,60 @@
+---
+title: "PKU646: Invalid Graph Workflow"
+sidebar_position: 646
+description: "PKU646: Workflow graph 'myGraph' does not conform to graph rules, why it happens and how to fix it"
+---
+
+# PKU646: Invalid Graph Workflow
+
+## Error Message
+
+```
+[PKU646] Workflow graph 'onboarding' does not conform to graph rules:
+- node 'notify', key 'onError': onError was removed; use recover instead, e.g. `recover: 'handlerNode'`
+- node 'send', key 'next': 'sendWelcome' is not a node in this graph
+```
+
+Each line names the node and the key, and says how to fix it.
+
+## What Went Wrong
+
+A `pikkuWorkflowGraph` is compiled into the graph the run executes. The compiler reads every part of it statically, so anything it cannot read exactly fails the build rather than being left out. A graph that compiled with a node, an option or a reference missing would run differently from what you wrote, without telling you.
+
+## What a graph may contain
+
+**`nodes`**: each entry is `nodeId: 'functionName'`, with a plain or quoted node id and the function name as a string literal.
+
+**`config`**: one object literal per node that exists in `nodes`, with these options only:
+
+- `next`: a node id, a list of node ids, or a branch map from branch key to node id(s). Every target must be a node in the graph.
+- `recover`: a node id, a list of node ids, or `'ignore'`. The target runs when this node fails after its retries; `'ignore'` carries on to `next`.
+- `compensate`: only the literal `false`, to leave this node out of the unwind.
+- `input`: an arrow returning an object literal whose values are literals, `ref(...)`, `template(...)` or `item(...)`.
+- `forEach`: a node id, or an arrow returning `ref(...)`.
+- `mode`: `'parallel'` or `'sequential'`, as a string literal.
+- `retries`: a number literal. `retryDelay`: a number or string literal.
+- `notes`: a string literal.
+
+`ref(...)` and `template(...)` take string literals, and a `template` placeholder must point at one of the refs you pass it.
+
+## Common causes
+
+### `onError`
+
+`onError` was removed. Use `recover` with the same value.
+
+### A `next` or `recover` target that is not a node
+
+Check the spelling: a target must be a key of `nodes`.
+
+### An option computed at build time
+
+`retries: maxRetries`, `mode: modeFor(x)` or a computed key cannot be read. Write the literal value.
+
+### Config for a node that does not exist
+
+Every key of `config` must also be a key of `nodes`. Add the node or remove the entry.
+
+## Related Errors
+
+- [PKU641](/docs/pikku-cli/errors/pku641) - Invalid DSL Workflow
