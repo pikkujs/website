@@ -1,15 +1,15 @@
 import React from 'react';
 import { ArrowRight } from 'lucide-react';
-import { Pk } from '@pikku/theme-brand';
 import Link from '@/components/site/Link';
 import Layout from '@/components/site/Layout';
 import { featureGroup, type GroupId } from '@/components/site/nav-data';
-import { Close, Hero, SectionHead } from '@/components/Story/Hero';
+import { Close, SectionHead } from '@/components/Story/Hero';
 import { Sheet, type DeckItem } from '@/components/Story/Deck';
 import { CodeFlipProvider } from '@/components/Story/ScrollStory';
 import '@/components/Story/deck.css';
 import * as Art from './home/art';
 import { LOGOS } from './home/logos';
+import { LiveHero, LiveLayers, LiveFramework, LiveAddons } from '@/components/LiveHome';
 import './home/home.css';
 
 const GITHUB = 'https://github.com/pikkujs/pikku';
@@ -194,75 +194,6 @@ function FeatureGroup({ g }: { g: Group }) {
 
 /* ── the hero ───────────────────────────────────────────────────────────── */
 
-/** One project, drawn as a sheet: the app on top, the server underneath, and the chameleon on the seam between them. */
-function ProjectArt() {
-  return (
-    <svg className="sh-art hm-project" viewBox="0 0 560 540" role="img" aria-labelledby="projectT">
-      <title id="projectT">
-        A sheet labelled your-project. Its top half is the frontend: a browser window, a laptop and a phone. Its bottom half is the backend: a database, a clock, a letter and a robot. The Pikku chameleon sits on the line between the halves, with arrows both ways marked typed calls.
-      </title>
-      <ellipse className="wash" cx="282" cy="276" rx="262" ry="232" />
-      {/* the sheet */}
-      <path className="ink ink-fill" d="M44 52 L516 46 L520 500 L40 506 Z" />
-      <text className="hand" x="60" y="40">your-project/</text>
-
-      {/* frontend half */}
-      <text className="hand hand-pig hm-half" x="66" y="92">frontend</text>
-      <g>
-        <path className="ink ink-fill" d="M70 112 L268 109 L270 232 L72 234 Z" />
-        <path className="ink ink-thin" d="M71 132 L269 130" />
-        <circle className="ink ink-thin" cx="84" cy="121" r="3.5" /><circle className="ink ink-thin" cx="97" cy="121" r="3.5" />
-        <path className="ink ink-thin" d="M90 156 L200 155 M90 176 L240 175 M90 196 L176 195" />
-        <path className="ink ink-clay" d="M196 206 L250 205 L251 222 L197 223 Z" />
-      </g>
-      <g>
-        <path className="ink ink-fill" d="M300 126 L432 124 L434 204 L302 206 Z" />
-        <path className="ink" d="M286 214 L450 212 L440 226 L296 228 Z" />
-        <path className="ink ink-thin" d="M320 150 L400 149 M320 170 L380 169" />
-      </g>
-      <g>
-        <path className="ink ink-fill" d="M458 110 L500 109 L502 214 L460 216 Z" />
-        <path className="ink ink-thin" d="M474 202 L486 202 M466 124 L494 123" />
-      </g>
-
-      {/* the seam, and Pikku on it */}
-      <path className="ink ink-dash" d="M44 276 L230 274 M334 274 L518 272" />
-      <path className="ink ink-clay" d="M200 252 L200 298 M192 262 L200 250 L208 262 M192 288 L200 300 L208 288" />
-      <path className="ink ink-clay" d="M364 252 L364 298 M356 262 L364 250 L372 262 M356 288 L364 300 L372 288" />
-      <Pk x={240} y={232} width={86} height={86} color="var(--color-clay)" />
-      <text className="hand hand-pig" x="430" y="266" textAnchor="middle">typed calls</text>
-
-      {/* backend half */}
-      <text className="hand hand-pig hm-half" x="66" y="330">backend</text>
-      <g>
-        <ellipse className="ink ink-fill" cx="112" cy="366" rx="38" ry="12" />
-        <path className="ink ink-fill" d="M74 366 L74 438 C 84 452, 140 452, 150 438 L150 366" />
-        <path className="ink ink-thin" d="M74 390 C 90 402, 134 402, 150 390 M74 414 C 90 426, 134 426, 150 414" />
-        <text className="hand" x="112" y="478" textAnchor="middle">database</text>
-      </g>
-      <g>
-        <circle className="ink ink-fill" cx="228" cy="402" r="40" />
-        <path className="ink" d="M228 376 L228 404 L246 414" />
-        <text className="hand" x="228" y="478" textAnchor="middle">jobs</text>
-      </g>
-      <g>
-        <path className="ink ink-fill" d="M298 370 L392 368 L394 432 L300 434 Z" />
-        <path className="ink ink-clay" d="M299 371 L346 404 L393 369" />
-        <text className="hand" x="346" y="478" textAnchor="middle">email</text>
-      </g>
-      <g>
-        <path className="ink ink-fill" d="M424 380 L488 378 L490 436 L426 438 Z" />
-        <path className="ink" d="M456 378 L456 358 M450 356 L462 356" />
-        <circle className="ink ink-thin" cx="444" cy="402" r="6" /><circle className="ink ink-thin" cx="470" cy="402" r="6" />
-        <path className="ink ink-thin" d="M442 422 L472 421" />
-        <text className="hand" x="458" y="478" textAnchor="middle">agents</text>
-      </g>
-    </svg>
-  )
-}
-
-/* ── the two halves ─────────────────────────────────────────────────────── */
-
 type Gets = { title: string; text: string; to: string }
 
 /** What the backend half gives you. Checked against @pikku/core 0.12.166, @pikku/cli 0.12.221 and the shop template. */
@@ -385,32 +316,27 @@ function Frontend() {
   )
 }
 
-const BUILT_ON: { name: string; logo: keyof typeof LOGOS; url: string; does: string }[] = [
-  { name: 'TypeScript', logo: 'typescript', url: 'https://www.typescriptlang.org', does: 'one language, front to back' },
-  { name: 'React', logo: 'react', url: 'https://react.dev', does: 'the web app and its hooks' },
-  { name: 'TanStack', logo: 'tanstack', url: 'https://tanstack.com', does: 'routing and data loading in the app' },
-  { name: 'Vite', logo: 'vite', url: 'https://vite.dev', does: 'the frontend build and dev server' },
-  { name: 'Tauri', logo: 'tauri', url: 'https://tauri.app', does: 'desktop and mobile shells' },
-  { name: 'Kysely', logo: 'kysely', url: 'https://kysely.dev', does: 'typed SQL' },
-  { name: 'Better Auth', logo: 'betterauth', url: 'https://better-auth.com', does: 'sign-in and sessions' },
-  { name: 'Zod', logo: 'zod', url: 'https://zod.dev', does: 'schemas, or any Standard Schema library' },
-  { name: 'Bun', logo: 'bun', url: 'https://bun.com', does: 'the runtime and the single binary' },
-  { name: 'SQLite', logo: 'sqlite', url: 'https://sqlite.org', does: 'a database in a file' },
-  { name: 'Postgres', logo: 'postgres', url: 'https://www.postgresql.org', does: 'a database on a server' },
-  { name: 'Vercel AI SDK', logo: 'vercel', url: 'https://ai-sdk.dev', does: 'the model calls behind agents' },
+const BUILT_ON: { name: string; logo: keyof typeof LOGOS; url: string }[] = [
+  { name: 'TanStack', logo: 'tanstack', url: 'https://tanstack.com' },
+  { name: 'React', logo: 'react', url: 'https://react.dev' },
+  { name: 'Better Auth', logo: 'betterauth', url: 'https://better-auth.com' },
+  { name: 'Vercel AI SDK', logo: 'vercel', url: 'https://ai-sdk.dev' },
+  { name: 'Tauri', logo: 'tauri', url: 'https://tauri.app' },
+  { name: 'Kysely', logo: 'kysely', url: 'https://kysely.dev' },
+  { name: 'Bun', logo: 'bun', url: 'https://bun.com' },
+  { name: 'SQLite and Postgres', logo: 'sqlite', url: 'https://sqlite.org' },
 ];
 
+/* One row of names directly under the hero: the tools Pikku adapts to, said once and left alone. */
 function BuiltOn() {
   return (
-    <section id="built-on" className="sh-band" aria-labelledby="h-built">
+    <section id="built-on" className="hm-strip" aria-labelledby="h-built">
       <div className="sh-wrap">
-        <SectionHead
-          id="h-built"
-          title="Built on the technology we love."
-          lede="Pikku doesn’t reinvent these. It builds on them, and you can use each of them directly too."
-          note="thank you, all of you"
-        />
-        <ul className="hm-built">
+        <div className="hm-strip-head">
+          <h2 id="h-built" className="display">Built on open source you already know.</h2>
+          <p>Pikku is the adapter layer between your functions and the tools you already trust. Swap any of them later.</p>
+        </div>
+        <ul className="hm-strip-list">
           {BUILT_ON.map((b) => {
             const [box, d, extra] = LOGOS[b.logo];
             return (
@@ -422,10 +348,7 @@ function BuiltOn() {
                       <path d={d} />
                     </svg>
                   </span>
-                  <span className="hm-built-words">
-                    <strong>{b.name}</strong>
-                    <span>{b.does}</span>
-                  </span>
+                  <strong>{b.name}</strong>
                 </a>
               </li>
             );
@@ -439,24 +362,26 @@ function BuiltOn() {
 export default function Home() {
   return (
     <Layout
-      title="Pikku: full-stack TypeScript, backend and frontend in one project"
+      title="Pikku: build every app, own every piece"
       description="Pikku is a full-stack TypeScript environment: server functions and a React app in one project, joined by a generated typed client, with a database, sign-in, jobs, email and AI agents included, shipped to the web, desktop, phones, one binary or the cloud."
     >
       <CodeFlipProvider>
-        <div className="sh hm">
-          <Hero
-            title={<>Backend and frontend, <em className="hm-em">in one TypeScript project.</em></>}
-            tagline="Pikku is a full-stack TypeScript environment. Write your server functions and your React app side by side, call one from the other with full types, and ship them together."
-            art={<ProjectArt />}
-            note="hi, I’m Pikku"
-          >
-            <Link to="/getting-started" className="btn-ink">Get started</Link>
-            <a href="#backend" className="btn-line">See what you get</a>
-          </Hero>
+        <LiveHero />
 
+        <div className="sh hm">
+          <BuiltOn />
+        </div>
+
+        <LiveLayers />
+
+        <div className="sh hm">
           <Backend />
           <Frontend />
+        </div>
 
+        <LiveFramework />
+
+        <div className="sh hm">
           <section id="explore" className="sh-band sh-alt" aria-labelledby="h-lot">
             <div className="sh-wrap">
               <SectionHead
@@ -477,10 +402,19 @@ export default function Home() {
               </div>
             </div>
           </section>
+        </div>
 
-          <BuiltOn />
+        <LiveAddons />
 
-          <Close mascot title="Write one function. Call it from everything.">
+        <div className="sh hm">
+          <Close
+            mascot
+            title="Go on, try it"
+            lead={{ headline: 'One command to start.', text: 'Run it in a new folder and you have a working app on your own machine. Open source, no account, nothing to sign up for.' }}
+            command="npx pikku dev"
+            agentPrompt="Use https://pikku.dev/prompt.md to …"
+            agentPromptCopy="Use https://pikku.dev/prompt.md to "
+          >
             <Link to="/getting-started" className="btn-ink">Get started</Link>
             <a href={GITHUB} className="btn-line">View on GitHub</a>
           </Close>
