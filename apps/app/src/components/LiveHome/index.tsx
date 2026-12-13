@@ -87,8 +87,8 @@ const LAYERS: { title: string; body: string }[] = [
     body: 'A web app, the same web app wrapped for iOS and Android with Tauri, a desktop app with the backend bundled in, a CLI and an MCP server. They all call the same functions.',
   },
   {
-    title: 'Your functions',
-    body: 'Logic lives in one place. Auth, validation and permissions follow every function onto every wire, so you never write them twice.',
+    title: 'One function, every way in',
+    body: 'HTTP, WebSockets, queues, cron, triggers, MCP, agents and the CLI all reach the same function, and workflows run it in steps. Auth, permissions, validation and middleware go with it onto every one, so you write them once.',
   },
   {
     title: 'Whatever is underneath',
