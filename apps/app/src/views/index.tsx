@@ -480,7 +480,13 @@ export default function Home() {
 
           <BuiltOn />
 
-          <Close mascot title="Write one function. Call it from everything.">
+          <Close
+            mascot
+            title="Go on, try it"
+            lead={{ headline: 'One command to start.', text: 'Run it in a new folder and you have a working app on your own machine. Open source, no account, nothing to sign up for.' }}
+            command="npx pikku dev"
+            agentPrompt="Use https://pikku.dev/prompt.md to set up Pikku"
+          >
             <Link to="/getting-started" className="btn-ink">Get started</Link>
             <a href={GITHUB} className="btn-line">View on GitHub</a>
           </Close>

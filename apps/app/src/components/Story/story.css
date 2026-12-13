@@ -290,6 +290,19 @@ body:has(.sh) .site-footer { margin-top: 0; }
 .sh .sh-close-h { margin-top: 16px; max-width: 34rem; font-size: 2.25rem; line-height: 1.12; }
 @media (min-width: 960px) { .sh .sh-close-h { font-size: 3rem; } }
 .sh .sh-close .sh-actions { justify-content: center; }
+.sh .sh-close-lead { margin-top: 20px; max-width: 34rem; }
+.sh .sh-close-lead-h { font: 600 1.25rem var(--font-display); color: var(--color-ink); }
+.sh .sh-close-lead p + p { margin-top: 6px; color: var(--color-soft); }
+.sh .sh-close-agent { margin-top: 36px; display: grid; justify-items: center; gap: 10px; width: 100%; }
+.sh .sh-close-agent > p { font: 600 .95rem var(--font-hand); color: var(--color-claydeep); }
+.sh .sh-copyline { display: flex; align-items: center; gap: 4px; width: min(100%, 30rem); margin-top: 24px; padding: 6px 6px 6px 18px; text-align: start; background: var(--color-cloudwash); border: 1.5px solid var(--paper-border-strong); border-radius: 14px; }
+.sh .sh-close-agent .sh-copyline { margin-top: 0; }
+.sh .sh-copyline code { flex: 1; min-width: 0; display: flex; gap: 10px; font: 600 1rem var(--font-mono); color: var(--color-ink); }
+.sh .sh-copyline-prompt { color: var(--color-claydeep); user-select: none; }
+.sh .sh-copyline-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sh .sh-copyline-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; font: 600 .875rem var(--font-mono); color: var(--color-claydeep); background: transparent; border: 0; border-radius: 10px; cursor: pointer; }
+.sh .sh-copyline-btn:hover { background: color-mix(in srgb, var(--color-clay) 12%, transparent); }
+.sh .sh-copyline-btn:focus-visible { outline: 2px solid var(--color-claydeep); outline-offset: 2px; }
 
 @media (prefers-reduced-motion: reduce) {
   .sh .sh-hero-words > *, .sh .sh-hero-art, .sh .orbit-word, .sh .sh-wires path, .sh .sh-face.is-turning { animation: none; }
