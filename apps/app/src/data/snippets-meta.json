@@ -1,5 +1,5 @@
 {
-  "base": "https://github.com/pikkujs/template-online-shop/blob/562f0e8f3097ec65ecf8ba17c74f3178f9aa95ba/",
+  "base": "https://github.com/pikkujs/template-online-shop/blob/7fc1cdaf116338b013d2be2266f96a7ca5e2d48c/",
   "sources": {
     "shopUserSession": {
       "path": "packages/functions/src/application-types.d.ts#L14-L24"
@@ -2003,38 +2003,41 @@
       "path": "packages/functions/src/wirings/shop.rpc.ts#L5-L20"
     },
     "addonScenarioStep": {
-      "path": "packages/functions/src/wirings/shop.scenario-steps.ts#L14-L37"
+      "path": "packages/functions/src/wirings/shop.scenario-steps.ts#L15-L38"
     },
     "platformScenarioStep": {
-      "path": "packages/functions/src/wirings/shop.scenario-steps.ts#L41-L51"
+      "path": "packages/functions/src/wirings/shop.scenario-steps.ts#L42-L52"
     },
     "scenarioHook": {
-      "path": "packages/functions/src/wirings/shop.scenario-steps.ts#L55-L66"
+      "path": "packages/functions/src/wirings/shop.scenario-steps.ts#L56-L67"
     },
     "scenarioPostJson": {
-      "path": "packages/functions/src/wirings/shop.scenario-steps.ts#L79-L84"
+      "path": "packages/functions/src/wirings/shop.scenario-steps.ts#L80-L85"
     },
     "scenarioPollUntil": {
-      "path": "packages/functions/src/wirings/shop.scenario-steps.ts#L88-L98"
+      "path": "packages/functions/src/wirings/shop.scenario-steps.ts#L89-L99"
     },
     "scenarioCookieJar": {
-      "path": "packages/functions/src/wirings/shop.scenario-steps.ts#L113-L122"
+      "path": "packages/functions/src/wirings/shop.scenario-steps.ts#L114-L123"
+    },
+    "scenarioConverseStep": {
+      "path": "packages/functions/src/wirings/shop.scenario-steps.ts#L130-L148"
     },
     "scenarioRunner": {
-      "path": "packages/functions/src/wirings/shop.scenario-steps.ts#L129-L129"
+      "path": "packages/functions/src/wirings/shop.scenario-steps.ts#L162-L162"
     },
     "scenarioSteps": {
       "path": "packages/functions/src/wirings/shop.scenario.ts#L22-L39"
     },
     "scenarioBasics": {
-      "path": "packages/functions/src/wirings/shop.scenario.ts#L4-L76",
+      "path": "packages/functions/src/wirings/shop.scenario.ts#L4-L75",
       "trimmed": true
     },
     "converseSteps": {
-      "path": "packages/functions/src/wirings/shop.scenario.ts#L96-L111"
+      "path": "packages/functions/src/wirings/shop.scenario.ts#L95-L108"
     },
     "scenarioConverse": {
-      "path": "packages/functions/src/wirings/shop.scenario.ts#L80-L116",
+      "path": "packages/functions/src/wirings/shop.scenario.ts#L79-L113",
       "trimmed": true
     },
     "agentScorer": {

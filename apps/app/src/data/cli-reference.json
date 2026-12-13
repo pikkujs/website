@@ -1,5 +1,5 @@
 {
- "version": "0.12.221",
+ "version": "0.12.224",
  "defaultCommand": "all",
  "groups": [
   {
@@ -255,66 +255,6 @@
        "flags": []
       }
      ]
-    },
-    {
-     "name": "emails",
-     "slug": "pikku-emails",
-     "summary": "Email template generation commands",
-     "commands": [
-      {
-       "name": "emails init",
-       "slug": "pikku-emails-init",
-       "summary": "Scaffold emailTemplatesDir with starter locales, theme, partials, and a hello-world email",
-       "usage": "pikku emails init [flags]",
-       "args": [],
-       "flags": [
-        {
-         "name": "--force",
-         "type": "string",
-         "doc": "Overwrite an existing email scaffold"
-        }
-       ]
-      },
-      {
-       "name": "emails catalog",
-       "slug": "pikku-emails-catalog",
-       "summary": "List the ready-made emails (invitation, magic link, password reset, receipt, welcome), or show one with its locale block and wiring",
-       "usage": "pikku emails catalog [name]",
-       "args": [
-        {
-         "name": "name"
-        }
-       ],
-       "flags": []
-      },
-      {
-       "name": "emails add",
-       "slug": "pikku-emails-add",
-       "summary": "Copy a ready-made email into emailTemplatesDir and merge its copy into locales/en.json",
-       "usage": "pikku emails add <name> [flags]",
-       "args": [
-        {
-         "name": "name",
-         "required": true
-        }
-       ],
-       "flags": [
-        {
-         "name": "--force",
-         "type": "boolean",
-         "doc": "Overwrite template files and locale keys that already exist"
-        }
-       ]
-      },
-      {
-       "name": "emails generate",
-       "slug": "pikku-emails-generate",
-       "summary": "Generate typed email renderers and metadata from emailTemplatesDir in pikku.config.json",
-       "usage": "pikku emails generate",
-       "args": [],
-       "flags": []
-      }
-     ]
     }
    ]
   },
@@ -338,6 +278,11 @@
          "short": "-p",
          "type": "string",
          "doc": "Port for the dev server. Defaults to the port in the local environment's apiUrl, else 3000"
+        },
+        {
+         "name": "--host",
+         "type": "string",
+         "doc": "Address to listen on. Defaults to 127.0.0.1; use 0.0.0.0 to be reachable from other machines or containers"
         },
         {
          "name": "--watch",
@@ -427,6 +372,11 @@
          "doc": "Port for the server"
         },
         {
+         "name": "--host",
+         "type": "string",
+         "doc": "Address to listen on. Defaults to 127.0.0.1; use 0.0.0.0 to be reachable from other machines or containers"
+        },
+        {
          "name": "--backend",
          "type": "string",
          "doc": "Which backend (a key of \"backends\" in pikku.config.json) this server is. Sets the content settings it uses; optional when one backend is declared"
@@ -512,7 +462,7 @@
          "name": "--strict",
          "type": "boolean",
          "default": "false",
-         "doc": "Release mode: asI18nStub calls, English written outside JSX and project-layout findings are errors, not warnings, and with --codegen, codegen runs with --strict-meta"
+         "doc": "Release mode: asI18nStub calls, English written outside JSX, project-layout findings and unfetched Git LFS pointers are errors, not warnings, and with --codegen, codegen runs with --strict-meta"
         },
         {
          "name": "--skip-typecheck",
@@ -616,6 +566,11 @@
          "name": "--platform-services",
          "type": "string[]",
          "doc": "Set by a host: a platform services module (package or path) whose createPlatformServices runs over the services the build provides, and whose serverLifecycle runs around the app's. Repeat it to stack modules: they run in the order given. Refused by a provider that names its own modules"
+        },
+        {
+         "name": "--provider-modules",
+         "type": "string[]",
+         "doc": "Set by a host: <provider>=<package or path>, a deploy provider laid over deploy.providers for this run, so a provider the project does not install can be used without editing its files. A path is read from the project root. Repeat it for several providers"
         }
        ]
       }
@@ -822,27 +777,27 @@
         },
         {
          "name": "--openapi-header",
-         "type": "string",
+         "type": "string[]",
          "doc": "Header sent when fetching --openapi from a URL, as \"Name: value\" (repeatable), for specs published only to authenticated requests"
         },
         {
          "name": "--tags",
-         "type": "string",
+         "type": "string[]",
          "doc": "With --openapi: keep only operations with these tags"
         },
         {
          "name": "--include",
-         "type": "string",
+         "type": "string[]",
          "doc": "With --openapi: keep only operations matching these globs (operationId, /path or \"METHOD /path\")"
         },
         {
          "name": "--exclude",
-         "type": "string",
+         "type": "string[]",
          "doc": "With --openapi: drop operations matching these globs (operationId, /path or \"METHOD /path\")"
         },
         {
          "name": "--install",
-         "type": "string",
+         "type": "boolean",
          "doc": "With --openapi inside an app: add the addon to the app — dependencies, wireAddon, auth wiring, base URL (default: on inside an app)"
         },
         {
@@ -1435,7 +1390,7 @@
       {
        "name": "ui theme apply",
        "slug": "pikku-ui-theme-apply",
-       "summary": "Write a theme from a preset with any colours, fonts, structure, page and ink over it, make it active, and re-brand emails/theme.json",
+       "summary": "Write a theme from a preset with any colours, fonts, structure, page and ink over it, and make it active",
        "usage": "pikku ui theme apply [flags]",
        "args": [],
        "flags": [
@@ -1761,6 +1716,26 @@
          "type": "boolean",
          "default": "false",
          "doc": "Stop after migrating, leaving the database empty. For working on an empty-state or onboarding flow the test data would hide"
+        }
+       ]
+      },
+      {
+       "name": "db seed",
+       "slug": "pikku-db-seed",
+       "summary": "Apply db/<engine>-dev-seed.sql to the current database.",
+       "docs": "Apply db/<engine>-dev-seed.sql to the current database. Only an empty database is seeded; use pikku db reset to start again. With --from <folder> it writes the records in <table>.json files instead, skipping slugs that already exist. Dev only — it refuses to run in production",
+       "usage": "pikku db seed [flags]",
+       "args": [],
+       "flags": [
+        {
+         "name": "--from",
+         "type": "string",
+         "doc": "A folder of <table>.json files, each an array of records with a unique slug; a field set to { \"ref\": \"<table>\", \"slug\": \"<slug>\" } takes that record's id"
+        },
+        {
+         "name": "--tables",
+         "type": "string",
+         "doc": "With --from: the tables the folder may write, comma separated. A file for any other table is refused"
         }
        ]
       },
@@ -2856,7 +2831,7 @@
       {
        "name": "meta context",
        "slug": "pikku-meta-context",
-       "summary": "A short map of the project: tables, workflows, permissions, screens, emails, one line per function. --json or --full gives the whole planner document",
+       "summary": "A short map of the project: tables, workflows, permissions, screens, one line per function. --json or --full gives the whole planner document",
        "usage": "pikku meta context [flags]",
        "args": [],
        "flags": [
@@ -2872,8 +2847,8 @@
       {
        "name": "meta grep",
        "slug": "pikku-meta-grep",
-       "summary": "Search the whole project: functions, workflows, wires, permissions, middleware, clients, tables and columns, screens, services, emails, translations, models.",
-       "docs": "Search the whole project: functions, workflows, wires, permissions, middleware, clients, tables and columns, screens, services, emails, translations, models. Terms are word-aware and any can match: `invit` finds `invitation`, `a|b` means either",
+       "summary": "Search the whole project: functions, workflows, wires, permissions, middleware, clients, tables and columns, screens, services, translations, models.",
+       "docs": "Search the whole project: functions, workflows, wires, permissions, middleware, clients, tables and columns, screens, services, translations, models. Terms are word-aware and any can match: `invit` finds `invitation`, `a|b` means either",
        "usage": "pikku meta grep <terms...>",
        "args": [
         {
@@ -2910,14 +2885,6 @@
        "slug": "pikku-meta-services",
        "summary": "The project's session fields, declared services and auth setup",
        "usage": "pikku meta services",
-       "args": [],
-       "flags": []
-      },
-      {
-       "name": "meta emails",
-       "slug": "pikku-meta-emails",
-       "summary": "Email templates with the data each takes, and their locales",
-       "usage": "pikku meta emails",
        "args": [],
        "flags": []
       },
@@ -3383,10 +3350,16 @@
        "args": [],
        "flags": [
         {
+         "name": "--codemods",
+         "type": "boolean",
+         "default": "true",
+         "doc": "Rewrite your source for breaking changes the update brings (an import that moved). --no-codemods skips them; without --update they only report"
+        },
+        {
          "name": "--update",
          "type": "boolean",
          "default": "false",
-         "doc": "Write the new ranges into every package.json covered by the run. Without it, update only reports"
+         "doc": "Write the new ranges into every package.json covered by the run, and the codemods into your source. Without it, update only reports"
         },
         {
          "name": "--update-peers",
@@ -3447,6 +3420,11 @@
          "name": "--platform-services",
          "type": "string[]",
          "doc": "Set by a host: a platform services module (package or path) whose createPlatformServices runs over the services the build provides, and whose serverLifecycle runs around the app's. Repeat it to stack modules: they run in the order given. Refused by a provider that names its own modules"
+        },
+        {
+         "name": "--provider-modules",
+         "type": "string[]",
+         "doc": "Set by a host: <provider>=<package or path>, a deploy provider laid over deploy.providers for this run, so a provider the project does not install can be used without editing its files. A path is read from the project root. Repeat it for several providers"
         }
        ]
       },
@@ -3488,6 +3466,11 @@
          "name": "--platform-services",
          "type": "string[]",
          "doc": "Set by a host: a platform services module (package or path) whose createPlatformServices runs over the services the build provides, and whose serverLifecycle runs around the app's. Only a build reads it, so it has no effect with --fromPlan. Repeat it to stack modules: they run in the order given. Refused by a provider that names its own modules"
+        },
+        {
+         "name": "--provider-modules",
+         "type": "string[]",
+         "doc": "Set by a host: <provider>=<package or path>, a deploy provider laid over deploy.providers for this run, so a provider the project does not install can be used without editing its files. A path is read from the project root. Repeat it for several providers"
         }
        ]
       },
@@ -4764,6 +4747,11 @@
          "doc": "Changes that must be done before this one runs, repeatable — 2, #2 or the uuid"
         },
         {
+         "name": "--waits-on",
+         "type": "string[]",
+         "doc": "Question ids (pikku changes question add) this change waits on, repeatable. It is held back only while a question is open with no recommended answer"
+        },
+        {
          "name": "--backlog",
          "type": "boolean",
          "doc": "Track it without anyone picking it up — claim, next and wait skip it until `pikku changes ready`"
@@ -4772,6 +4760,16 @@
          "name": "--pages",
          "type": "string",
          "doc": "The pages (route paths) it builds, comma separated, e.g. /,/about: written as its Pages: line, which done compares with the original (at most 5 in a site rebuilt from an original)"
+        },
+        {
+         "name": "--checked",
+         "type": "boolean",
+         "doc": "Accepted for older callers; it does nothing"
+        },
+        {
+         "name": "--plan-id",
+         "type": "string",
+         "doc": "With --plan: the id of the run the plan comes from. Each body ends with a Plan-Id line, and filing the same id again files only the changes not filed yet"
         },
         {
          "name": "--api-url",
@@ -4890,6 +4888,98 @@
          "name": "--api-url",
          "type": "string",
          "doc": "Override the API URL for this call"
+        }
+       ],
+       "provider": "@pikku/addon-changes-cli"
+      },
+      {
+       "name": "changes question add",
+       "slug": "pikku-changes-question-add",
+       "summary": "File a project-level question.",
+       "docs": "File a project-level question. A change waiting on it is held back only while it is open and has no --recommended answer",
+       "usage": "pikku changes question add [flags]",
+       "args": [],
+       "flags": [
+        {
+         "name": "--text",
+         "short": "-q",
+         "type": "string",
+         "doc": "The decision, in the site owner’s vocabulary. Name the choices with --option"
+        },
+        {
+         "name": "--id",
+         "type": "string",
+         "doc": "A short kebab slug, e.g. payment-provider (derived from the text when left out)"
+        },
+        {
+         "name": "--recommended",
+         "type": "string",
+         "doc": "The answer you will build on if nobody answers. Always give one; without it the changes waiting on the question cannot be built"
+        },
+        {
+         "name": "--option",
+         "type": "string[]",
+         "doc": "A choice the person can click, repeatable"
+        },
+        {
+         "name": "--waits-on",
+         "type": "string[]",
+         "doc": "Changes that wait on this question, repeatable — 2, #2 or the uuid"
+        },
+        {
+         "name": "--api-url",
+         "type": "string",
+         "doc": "Override the API URL for this call"
+        }
+       ],
+       "provider": "@pikku/addon-changes-cli"
+      },
+      {
+       "name": "changes question list",
+       "slug": "pikku-changes-question-list",
+       "summary": "List questions (open by default).",
+       "docs": "List questions (open by default). Empty on a project that keeps none",
+       "usage": "pikku changes question list [flags]",
+       "args": [],
+       "flags": [
+        {
+         "name": "--status",
+         "type": "string",
+         "choices": [
+          "open",
+          "answered",
+          "all"
+         ],
+         "doc": "open (default), answered or all"
+        },
+        {
+         "name": "--change-id",
+         "type": "string",
+         "doc": "Only the questions this change waits on"
+        },
+        {
+         "name": "--api-url",
+         "type": "string",
+         "doc": "Override the API URL for this call"
+        }
+       ],
+       "provider": "@pikku/addon-changes-cli"
+      },
+      {
+       "name": "changes question answer",
+       "slug": "pikku-changes-question-answer",
+       "summary": "Not available here: answers come from a person in Studio",
+       "usage": "pikku changes question answer [id] [flags]",
+       "args": [
+        {
+         "name": "id"
+        }
+       ],
+       "flags": [
+        {
+         "name": "--id",
+         "type": "string",
+         "doc": "The question"
         }
        ],
        "provider": "@pikku/addon-changes-cli"
@@ -5488,7 +5578,7 @@
   }
  ],
  "stats": {
-  "commands": 207,
-  "flags": 516
+  "commands": 206,
+  "flags": 535
  }
 }
