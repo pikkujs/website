@@ -18,7 +18,7 @@ A `wireAddon` declaration carries a tag, and no `addTagMiddleware` registers mid
 
 Tags do two different jobs in Pikku: they group and document, and they attach middleware. Because they look identical in the wiring, a tag that was *meant* to attach a gate but was never registered is indistinguishable from a tag that's purely descriptive — it silently resolves to an empty middleware list and the addon runs ungated. That's the failure this warning exists to catch: security wiring that reads as present and behaves as absent.
 
-The usual cause is a typo between the two call sites, or middleware registered in a file outside the scanned `srcDirectories`.
+The usual cause is a typo between the two call sites, or middleware registered in a file the CLI does not scan.
 
 ## How to Fix
 

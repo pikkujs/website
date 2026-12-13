@@ -1,0 +1,18 @@
+/* "Good to know": a folded sheet at the foot of a feature page, opened by its own heading. */
+.sh .gtk-band { padding-block: 40px 64px; }
+.sh .gtk { max-width: 56rem; margin-inline: auto; background: var(--color-card); border: 2px dashed var(--paper-border-strong); border-radius: var(--radius-hand-b); }
+.sh .gtk[open] { border-style: solid; border-color: var(--color-ink); }
+.sh .gtk summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; min-height: 44px; padding: 20px 64px 20px 24px; position: relative; cursor: pointer; list-style: none; border-radius: inherit; }
+.sh .gtk summary::-webkit-details-marker { display: none; }
+.sh .gtk summary:focus-visible { outline: 3px dashed var(--color-clay); outline-offset: 3px; }
+.sh .gtk-title { font-size: 1.6rem; line-height: 1.2; }
+.sh .gtk-count { font-size: 1rem; color: var(--color-soft); }
+.sh .gtk-chev { position: absolute; inset-inline-end: 22px; top: 50%; translate: 0 -50%; color: var(--color-claydeep); transition: rotate .2s cubic-bezier(.16, 1, .3, 1); }
+.sh .gtk[open] .gtk-chev { rotate: 180deg; }
+.sh .gtk summary:hover .gtk-title { text-decoration: underline; text-decoration-color: var(--color-clay); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.sh .gtk ul { display: grid; gap: 12px; margin: 0; padding: 4px 28px 26px 24px; border-top: 1px dashed var(--paper-border-strong); padding-top: 20px; margin-inline: 0; }
+.sh .gtk li { position: relative; padding-inline-start: 22px; font-size: 1rem; line-height: 1.6; color: var(--color-soft); }
+.sh .gtk li::before { content: ''; position: absolute; inset-inline-start: 2px; top: .6em; width: 8px; height: 8px; border: 2px solid var(--color-clay); border-radius: var(--radius-organic); }
+.sh .gtk li code { font-size: .92em; color: var(--color-ink); }
+.sh .gtk li a { color: var(--color-claydeep); text-decoration: underline; text-underline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .sh .gtk-chev { transition: none; } }

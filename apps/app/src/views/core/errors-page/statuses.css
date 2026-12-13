@@ -1,0 +1,45 @@
+/* The status ledger: two ruled sheets, the caller's 4xx and our 5xx, each a real table. */
+.sh .er-ledgers { display: grid; gap: 28px; margin-top: 40px; align-items: start; }
+@media (min-width: 1100px) { .sh .er-ledgers { grid-template-columns: 1fr 1fr; gap: 32px; } }
+
+.sh .er-ledger {
+  background: var(--color-card);
+  border: 2px solid var(--color-ink);
+  border-radius: var(--radius-hand-a);
+  padding: 24px 18px 12px;
+  box-shadow: 3px 4px 0 color-mix(in srgb, var(--pig) 55%, transparent);
+}
+@media (min-width: 640px) { .sh .er-ledger { padding: 28px 28px 16px; } }
+.sh .er-ledger-h { font-size: 1.6rem; line-height: 1.2; margin: 0; }
+.sh .er-ledger-note { margin: 4px 0 14px; font-size: 1.2rem; }
+
+.sh .er-ledger table { width: 100%; border-collapse: collapse; }
+.sh .er-ledger thead th {
+  text-align: start; font: 500 .75rem/1.2 var(--font-body); letter-spacing: .2em; text-transform: uppercase;
+  color: var(--color-soft); padding: 0 10px 10px 0; border-bottom: 2px solid var(--color-ink);
+}
+.sh .er-ledger tbody td { padding: 11px 10px 11px 0; border-bottom: 1px dashed var(--paper-border-strong); vertical-align: top; }
+.sh .er-ledger tbody tr:last-child td { border-bottom: 0; }
+.sh .er-status {
+  width: 3.4rem; font-family: var(--font-display); font-weight: 600; font-size: 1.3rem; line-height: 1.2;
+  font-variant-numeric: tabular-nums; color: color-mix(in srgb, var(--pig) 70%, var(--color-ink));
+}
+.sh .er-names { width: 47%; }
+.sh .er-names code {
+  display: block; width: fit-content; max-width: 100%; overflow-wrap: anywhere;
+  font-size: .82rem; line-height: 1.45; color: var(--color-ink); background: none; padding: 0;
+}
+.sh .er-names code + code { margin-top: 2px; }
+.sh .er-when { font-size: .94rem; line-height: 1.5; color: var(--color-soft); }
+
+/* narrow: the class and the explanation stack under the status */
+@media (max-width: 639px) {
+  .sh .er-ledger thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .sh .er-ledger tbody tr { display: grid; grid-template-columns: 3.2rem 1fr; column-gap: 8px; padding: 10px 0; border-bottom: 1px dashed var(--paper-border-strong); }
+  .sh .er-ledger tbody tr:last-child { border-bottom: 0; }
+  .sh .er-ledger tbody td { padding: 0; border: 0; width: auto; }
+  .sh .er-status { grid-row: span 2; }
+  .sh .er-when { grid-column: 2; margin-top: 4px; }
+}
+
+.sh svg .er-stamp { font-family: var(--font-display); font-weight: 700; font-size: 58px; fill: var(--color-clay); font-variation-settings: 'SOFT' 100, 'opsz' 120; }

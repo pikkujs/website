@@ -19,7 +19,7 @@ description: "PKU863: Version 2 for getTodo is <= latest (3) but not recorded, w
 
   This usually means a merge conflict in versions.pikku.json.
   Resolve the conflict, then run:
-  npx pikku versions-update
+  bunx pikku versions-update
 ```
 
 ## What Went Wrong
@@ -33,8 +33,8 @@ Your code defines a function version that is **at or below** the manifest's reco
 3. **Re-record and verify:**
 
 ```bash
-npx pikku versions update
-npx pikku versions check
+bunx pikku versions update
+bunx pikku versions check
 ```
 
 If the versions from both branches collide (both added a v3 with different contracts), you also need to renumber one side — see [PKU850](/docs/pikku-cli/errors/pku850).

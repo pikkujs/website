@@ -25,8 +25,8 @@ Note the check asks the **module resolver**, not `package.json`. An addon is dis
 Install it, then regenerate:
 
 ```bash
-npm install @pikku/addon-admin
-npx pikku prebuild
+bun add @pikku/addon-admin
+bunx pikku all
 ```
 
 The `package` you wire must be the package's real name, exactly as published:
@@ -36,12 +36,12 @@ The `package` you wire must be the package's real name, exactly as published:
 
 ### If the addon came from the community registry
 
-`pikku fabric addon add` copies the source into `<addonDir>/<name>/` and registers `<addonDir>/*` as a workspace glob — but the symlink into `node_modules` only appears after an install:
+`pikku cloud addon add` copies the source into `<addonDir>/<name>/` and registers `<addonDir>/*` as a workspace glob — but the symlink into `node_modules` only appears after an install:
 
 ```bash
-npx pikku fabric addon add admin
+bunx pikku cloud addon add admin
 yarn install
-npx pikku prebuild
+bunx pikku all
 ```
 
 If the directory is there but resolution still fails, the workspace glob didn't take. Check that your **root** `package.json` lists the addon directory in `workspaces`, and that the copied package's own `name` field matches the `package` you wired — the glob links packages by their declared name, not by folder name.
@@ -70,9 +70,9 @@ Remember to remove the `ref(...)` calls that pointed into that namespace too, or
 ## Addon Best Practices
 
 - Treat `wireAddon` as an import: if the package isn't installed, the wiring is a lie. Wire it in the same change that installs it.
-- After `pikku fabric addon add`, always run the install step — the copied source is inert until the workspace link exists.
+- After `pikku cloud addon add`, always run the install step — the copied source is inert until the workspace link exists.
 - Keep the addon's package `name` and the wired `package` identical; a renamed folder is fine, a renamed package is not.
-- Run `npx pikku prebuild` on a clean checkout in CI. Hoisting from a sibling project can make a missing addon resolve on your machine and nowhere else.
+- Run `bunx pikku all` on a clean checkout in CI. Hoisting from a sibling project can make a missing addon resolve on your machine and nowhere else.
 - If you fork a copied addon, keep `pikku-addons.json` as-is — it records where the source came from, which is how you find out what you diverged from.
 
 ## Common Mistakes
@@ -81,15 +81,15 @@ Guessing the package name from the namespace, such as `'@pikku/postgres'` instea
 
 ```bash title="wrong.sh"
 # ❌ Wrong — source copied, never linked; wireAddon still can't resolve it
-npx pikku fabric addon add invoicing
-npx pikku prebuild
+bunx pikku cloud addon add invoicing
+bunx pikku all
 ```
 
 ```bash title="correct.sh"
 # ✅ Correct — install links the workspace before generation runs
-npx pikku fabric addon add invoicing
+bunx pikku cloud addon add invoicing
 yarn install
-npx pikku prebuild
+bunx pikku all
 ```
 
 ## Related Errors

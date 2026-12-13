@@ -3,6 +3,6 @@ import Page from '@/views/core/services'
 import { pageHead } from '@/lib/seo'
 
 export const Route = createFileRoute('/core/services')({
-  head: () => pageHead({ title: "Services \u2014 Your Toolbox, Injected", description: "Pikku services use two factory functions \u2014 pikkuServices and pikkuWireServices \u2014 with automatic tree-shaking via RequiredSingletonServices.", path: '/core/services' }),
+  head: () => pageHead({ title: "Services in Pikku: you build them, functions name them", description: "Two factories you write build Pikku services: shared ones once at start, per-call ones only when a function needs them. Functions destructure what they use, never see the secret store, and per-call services are closed after each call.", path: '/core/services' }),
   component: Page,
 })

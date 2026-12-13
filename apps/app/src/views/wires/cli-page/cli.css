@@ -1,0 +1,3 @@
+/* the hero terminal: its prompt and column heads */
+.sh.cl-page svg .tm-prompt { fill: var(--color-claydeep); font-weight: 700; }
+.sh.cl-page svg .tm-head { fill: var(--color-soft); }

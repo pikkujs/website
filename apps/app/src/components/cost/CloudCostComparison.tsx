@@ -254,7 +254,7 @@ export default function CloudCostComparison() {
       shared: true,
       intersect: false,
       y: {
-        formatter: (val) => formatCost(val),
+        formatter: (val) => (val === null ? '' : formatCost(val)),
       },
     },
     legend: {

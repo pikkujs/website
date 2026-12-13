@@ -1,44 +1,98 @@
-/* Addon catalogue — an index, not a card grid.
-   218 entries want the density of a printed directory: a rule per category,
-   one line per addon, counts in the margin. */
+/* The addon search page, and the detail pages of both kinds. */
 
-/* ── masthead ─────────────────────────────────────────── */
-.masthead { padding-bottom: 4px; }
-
-.mastheadTop {
-  display: flex;
-  align-items: flex-end;
-  gap: 30px;
-  flex-wrap: wrap;
-}
-
+/* ── search page ──────────────────────────────────────── */
 .tally {
-  margin-left: auto;
-  padding-bottom: 10px;
+  margin: 14px 0 0;
   font-family: var(--font-mono);
   font-size: 12px;
   color: var(--paper-text-muted);
   font-variant-numeric: tabular-nums;
 }
 
-.wireLine {
-  margin-top: 28px;
-  padding: 14px 18px;
-  border: 1px solid var(--paper-code-light-border);
-  background: var(--paper-code-light-bg);
-  border-radius: 6px;
-  font-family: var(--font-mono);
-  font-size: 13.5px;
-  line-height: 1.6;
-  color: var(--paper-code-light-text);
-  overflow-x: auto;
-  white-space: pre;
+.searchArea {
+  display: block;
+  margin-top: 26px;
 }
-.wireLine .tKw { color: var(--paper-code-light-kw); }
-.wireLine .tFn { color: var(--paper-code-light-fn); }
-.wireLine .tProp { color: var(--paper-code-light-prop); }
-.wireLine .tStr { color: var(--paper-code-light-str); }
-.wireLine .tPunct { color: var(--paper-code-light-punct); }
+.filterRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.kindHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 16px;
+  margin-bottom: 20px;
+  scroll-margin-top: 84px;
+}
+.kindName {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: 600;
+  letter-spacing: -0.5px;
+  color: var(--paper-text);
+}
+.kindCount {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--paper-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+.kindText {
+  margin: 0;
+  font-size: 15px;
+  color: var(--paper-text-body);
+}
+.kindCommand {
+  display: inline-block;
+  max-width: 100%;
+  padding: 6px 12px;
+  border: 1px solid var(--paper-code-light-border);
+  border-radius: 6px;
+  background: var(--paper-bg-dark);
+  color: var(--paper-text);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.kindNext { margin-top: 56px; }
+.jump {
+  margin: -8px 0 22px;
+  font-size: 14px;
+}
+.jump a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--paper-accent-dark);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.notice {
+  margin: 0;
+  padding: 20px 0;
+  font-size: 15px;
+  color: var(--paper-text-body);
+}
 
 /* ── detail page ──────────────────────────────────────── */
 .back {

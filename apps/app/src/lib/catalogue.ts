@@ -27,12 +27,16 @@ async function read<T>(rel: string): Promise<T> {
 }
 
 const LABELS: Record<string, string> = { ai: 'AI', crm: 'CRM', devops: 'DevOps', ecommerce: 'E-commerce' }
-export const labelOf = (c: string) => LABELS[c] ?? c.charAt(0).toUpperCase() + c.slice(1)
+export const labelOf = (c: string) => LABELS[c] ?? c.charAt(0).toUpperCase() + c.slice(1).replace(/_/g, ' ')
 
-export const listAddons = async () =>
-  (await read<any[]>('addons.json')).map((a) => ({ ...a, categoryLabel: labelOf(a.category) }) as {
-    slug: string; name: string; title: string; category: string; categoryLabel: string; description: string | null; functionCount: number
-  })
+export type AddonRow = {
+  slug: string; name: string; title: string; category: string; description: string | null; functionCount: number
+  logo?: string; provider?: string
+  /** OpenAPI specs of the same API (src/data/addon-specs.json). */
+  specs?: { name: string; slug: string; title: string }[]
+}
+
+export const listAddons = () => read<AddonRow[]>('addons.json')
 
 /** The Worker build (vite.config.worker.ts) reads detail pages live from the Studio registry instead of the snapshot. */
 const LIVE = import.meta.env.VITE_CATALOGUE_SOURCE === 'registry'

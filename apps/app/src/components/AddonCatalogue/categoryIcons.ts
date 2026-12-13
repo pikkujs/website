@@ -1,0 +1,53 @@
+import {
+  Activity, Atom, Bitcoin, Blocks, Building2, Bus, ChartColumn, Clapperboard, ClipboardList, Clock, Cloud, CodeXml,
+  Contact, CreditCard, Cpu, Database, DatabaseZap, FileText, GraduationCap, HardDrive, Image, LifeBuoy, LockOpen,
+  Mail, MapPin, Megaphone, MessagesSquare, Network, Phone, Search, Server, Shapes, Share2, ShieldCheck,
+  ShoppingCart, Sparkles, SquareKanban, Type, Users, Workflow, Wrench, type LucideIcon,
+} from 'lucide-react';
+
+/** One icon per category key of the merged catalogue (see `categoryKey` in lib/catalogue-search). */
+const ICONS: Record<string, LucideIcon> = {
+  ai: Sparkles,
+  analytics: ChartColumn,
+  automation: Workflow,
+  backend: Server,
+  cache: DatabaseZap,
+  cloud: Cloud,
+  collaboration: Users,
+  communication: MessagesSquare,
+  crm: Contact,
+  crypto: Bitcoin,
+  data: Network,
+  database: Database,
+  devops: CodeXml,
+  documents: FileText,
+  ecommerce: ShoppingCart,
+  education: GraduationCap,
+  email: Mail,
+  enterprise: Building2,
+  entertainment: Clapperboard,
+  esoteric: Atom,
+  forms: ClipboardList,
+  infrastructure: Blocks,
+  iot: Cpu,
+  location: MapPin,
+  marketing: Megaphone,
+  media: Image,
+  monitoring: Activity,
+  open_data: LockOpen,
+  payments: CreditCard,
+  project_management: SquareKanban,
+  search: Search,
+  security: ShieldCheck,
+  social: Share2,
+  storage: HardDrive,
+  support: LifeBuoy,
+  telecom: Phone,
+  text: Type,
+  time_management: Clock,
+  tools: Wrench,
+  transport: Bus,
+};
+
+/** A category the map has not met yet gets the generic shapes. */
+export const categoryIcon = (key: string): LucideIcon => ICONS[key] ?? Shapes;

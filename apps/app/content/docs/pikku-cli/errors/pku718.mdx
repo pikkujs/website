@@ -38,7 +38,7 @@ yarn install
 Then regenerate:
 
 ```bash
-npx pikku prebuild
+bunx pikku all
 ```
 
 If a pin is holding one of them back, update it too:
@@ -63,7 +63,7 @@ Verify what actually landed rather than what you asked for:
 
 ```bash
 yarn why @pikku/core
-npx pikku --version
+bunx pikku --version
 ```
 
 If you've verified the installed pair is compatible — for instance while testing a pre-release — `PIKKU_ALLOW_CORE_SKEW=1` downgrades the failure to a warning.
@@ -73,7 +73,7 @@ If you've verified the installed pair is compatible — for instance while testi
 - Treat `@pikku/cli` and `@pikku/core` as one unit: bump them in the same commit, always.
 - Pin both, not one — a pin on core alone is the most common way to acquire skew.
 - In a monorepo, keep the `@pikku/*` versions in one shared place so workspaces can't drift apart.
-- Check `npx pikku --version` against your installed core before debugging a strange codegen error.
+- Check `bunx pikku --version` against your installed core before debugging a strange codegen error.
 
 ## Common Mistakes
 

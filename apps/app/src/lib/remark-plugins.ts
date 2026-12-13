@@ -39,6 +39,7 @@ export function remarkMermaid() {
 export function remarkPkgTabs() {
   const conv = (cmd: string, pm: 'yarn' | 'pnpm' | 'bun') =>
     cmd.split('\n').map((l) => {
+      if (pm === 'bun') l = l.replace(/^npm (install|i|add) -D (.+)$/, 'bun add -d $2')
       l = l.replace(/^npm (install|i|add) (.+)$/, (_, __, p) =>
         pm === 'yarn' ? `yarn add ${p}` : pm === 'pnpm' ? `pnpm add ${p}` : `bun add ${p}`)
       l = l.replace(/^npm install$/, `${pm} install`)
@@ -54,7 +55,7 @@ export function remarkPkgTabs() {
       // real `bash` code nodes inside the tabs, so Shiki highlights them at build time like every other block
       const code = (pm: string, value: string) => jsx('TabItem', { value: pm, label: pm }, [{ type: 'code', lang: 'bash', meta: null, value }])
       parent.children[index!] = jsx('Tabs', { groupId: 'package-manager' }, [
-        code('npm', npm), code('yarn', conv(npm, 'yarn')), code('pnpm', conv(npm, 'pnpm')), code('bun', conv(npm, 'bun')),
+        code('bun', conv(npm, 'bun')), code('npm', npm), code('yarn', conv(npm, 'yarn')), code('pnpm', conv(npm, 'pnpm')),
       ])
     })
   }

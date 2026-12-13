@@ -1,167 +1,91 @@
-import { FeaturePage } from '@/components/FeaturePage';
-import type { PageData } from '@/components/FeaturePage/types';
-import snippets from '@/data/snippets.json';
+import React from 'react'
+import Link from '@/components/site/Link'
+import Layout from '@/components/site/Layout'
+import { Close, Hero } from '@/components/Story/Hero'
+import { HowItWorks } from '@/components/Story/Figure'
+import { Timeline } from '@/components/Story/Timeline'
+import { GoodToKnow } from '@/components/Story/GoodToKnow'
+import { CodeFlipProvider } from '@/components/Story/ScrollStory'
+import { GOTCHAS, PROPERTY_GROUPS, RUN } from './agent-page/content'
+import { AgentFigure } from './agent-page/Figure'
 
-const basicsCode = snippets.aiAgent;
+/** A message arrives, the agent thinks, and reaches for a shelf of tools. */
+function AgentArt() {
+  const tools = [
+    { y: 92, label: 'listItems' },
+    { y: 160, label: 'getOrder' },
+    { y: 228, label: 'agent' },
+  ]
+  return (
+    <svg className="sh-art" viewBox="0 0 480 400" role="img" aria-labelledby="agentT">
+      <title id="agentT">A speech bubble asking a question, an agent drawn as a box in the middle, and a shelf of tools labelled listItems, getOrder and agent, with arrows going back and forth between the agent and the shelf.</title>
+      <ellipse className="wash" cx="230" cy="200" rx="200" ry="150" />
+      <path className="ink ink-fill" d="M20 40 L176 36 L178 104 L76 108 L52 132 L56 108 L22 108 Z" />
+      <text className="hand" x="98" y="80" textAnchor="middle">where is my order?</text>
+      <path className="ink ink-fill" d="M316 66 L460 64 L462 300 L318 302 Z" />
+      {tools.map((t) => (
+        <g key={t.label}>
+          <path className="ink ink-fill" d={`M332 ${t.y} L446 ${t.y - 1} L447 ${t.y + 46} L333 ${t.y + 47} Z`} />
+          <text className="mono" x="390" y={t.y + 29} textAnchor="middle">{t.label}</text>
+        </g>
+      ))}
+      {/* the agent */}
+      <path className="ink ink-fill ink-clay" d="M120 168 L256 164 L258 288 L122 292 Z" />
+      <path className="ink ink-clay" d="M188 166 L189 142 M180 140 C 180 130, 198 130, 198 140 C 198 150, 180 150, 180 140" />
+      <path className="ink" d="M156 206 C 156 196, 170 196, 170 206 C 170 216, 156 216, 156 206 M208 205 C 208 195, 222 195, 222 205 C 222 215, 208 215, 208 205" />
+      <text className="hand" x="189" y="260" textAnchor="middle">agent</text>
+      <path className="ink ink-thin" d="M98 118 C 118 130, 132 144, 140 162 M130 154 L141 163 L142 149" />
+      <path className="ink ink-clay" d="M262 196 C 284 184, 296 176, 312 170 M302 162 L314 170 L302 178" />
+      <path className="ink ink-clay" d="M312 236 C 296 244, 282 248, 262 252 M272 244 L260 252 L272 260" />
+      <text className="hand" x="288" y="226" textAnchor="middle">step</text>
+      <path className="ink ink-thin" d="M30 340 C 150 334, 330 346, 460 338" />
+      <text className="hand" x="240" y="376" textAnchor="middle">same checks on every tool call</text>
+    </svg>
+  )
+}
 
-const invokeCode = snippets.aiAgentInvoke;
-
-const streamCode = snippets.aiAgentStream;
-
-const scorerCode = snippets.agentScorer;
-
-const judgeCode = snippets.agentJudge;
-
-const page: PageData = {
-  meta: {
-    title: 'AI Agent Wire — Pikku',
-    description: 'TypeScript AI agent framework — build AI agents with your existing functions as tools. No schema duplication, built-in auth, streaming, and multi-agent delegation.',
-  },
-  sections: [
-    {
-      component: 'hero',
-      badge: 'Wire Type: AI Agent',
-      h1: 'AI agents,\n_same functions._',
-      lead: 'pikkuAgent turns your Pikku functions into AI agent tools — with memory, streaming, tool approval, and multi-agent delegation.',
-      cta: [
-        { label: 'Get Started', to: '/docs/wiring/ai-agents', primary: true },
-        { label: 'See the Code', to: '#basics', primary: false },
-      ],
-      right: { type: 'wire-icon', name: 'agent' },
-    },
-
-    {
-      component: 'feature-grid',
-      eyebrow: 'The Problem',
-      h2: 'Building AI agents today is _broken_',
-      lead: 'Existing frameworks force you to re-describe your functions, handle auth yourself, and learn an entirely new paradigm.',
-      variant: 'default',
-      columns: 3,
-      cards: [
-        { icon: 'refresh-cw', title: 'Schema duplication', body: 'With Vercel AI SDK or LangChain, you redefine your function\'s schema as a tool — a separate z.object() definition disconnected from your actual function. Two sources of truth that inevitably drift.' },
-        { icon: 'lock', title: 'Auth is an afterthought', body: 'Agent frameworks don\'t handle auth. Your agent can call tools, but who is the user? What can they access? You end up bolting on authorization checks per-tool, with no shared context.' },
-        { icon: 'alert-triangle', title: 'New framework, new paradigm', body: 'Want agents? Learn a whole new SDK — LangChain\'s chains/agents/tools, Vercel AI SDK\'s tool() API. Your existing backend functions can\'t be reused. You\'re starting over.' },
-      ],
-    },
-
-    {
-      component: 'feature-grid',
-      eyebrow: 'How It Compares',
-      h2: 'Pikku vs the _alternatives_',
-      lead: 'Vercel AI SDK, Mastra, and LangChain are excellent tools. Pikku\'s edge is simple: your functions are already tools — no translation layer needed.',
-      variant: 'alt',
-      columns: 3,
-      cards: [
-        { icon: 'wrench', title: 'Tool definition', body: 'Pikku: your existing functions. Vercel AI SDK: redefine with z.object(). Mastra: createTool() with z.object(). LangChain: wrap in DynamicTool.' },
-        { icon: 'shield-check', title: 'Auth & permissions', body: 'Pikku: inherited from the function. Vercel AI SDK: manual per-tool. Mastra: manual per-tool. LangChain: manual per-tool.' },
-        { icon: 'layers', title: 'Workflows', body: 'Pikku: built-in durable workflows. Vercel AI SDK: separate concern. Mastra: built-in step graphs. LangChain: LangGraph (separate library).' },
-      ],
-    },
-
-    {
-      component: 'feature-grid',
-      eyebrow: 'Use Cases',
-      h2: 'What you can _build_',
-      lead: 'Every function you\'ve already written is an agent tool waiting to happen.',
-      variant: 'default',
-      columns: 2,
-      cards: [
-        { icon: 'headphones', title: 'Customer support agent', body: 'Resolve tickets, look up orders, and escalate — all using functions you already have. Tools: getCustomer, getOrders, createTicket.' },
-        { icon: 'bar-chart-3', title: 'Data analyst agent', body: 'Query data, generate charts, and export reports on demand. Tools: queryDatabase, generateChart, exportCSV.' },
-        { icon: 'settings', title: 'Admin / ops agent', body: 'Monitor services, scale infrastructure, and deploy — with tool approval for safety. Tools: getMetrics, scaleService, deployVersion.' },
-        { icon: 'pen-tool', title: 'Content agent', body: 'Draft, review, and publish content through your existing content pipeline. Tools: generateDraft, checkGrammar, publishPost.' },
-      ],
-    },
-
-    {
-      component: 'wide-code',
-      id: 'basics',
-      eyebrow: 'The Basics',
-      h2: 'Define an _agent_',
-      lead: 'Give it a name, instructions, a model, and your Pikku functions as tools. The agent calls them automatically.',
-      variant: 'default',
-      code: { filename: 'agent.functions.ts', icon: 'bot', code: basicsCode, snippetKey: 'aiAgent' },
-      below: {
-        type: 'check-list',
-        items: [
-          { title: 'Functions as tools', body: 'Your existing Pikku functions become agent tools — no adapter code needed.' },
-          { title: 'Any LLM provider', body: 'model: "openai/gpt-4o", "anthropic/claude-3-5-sonnet" — use provider/model format.' },
-          { title: 'Conversation memory', body: 'Built-in thread-based message storage with configurable context window.' },
-        ],
-      },
-    },
-
-    {
-      component: 'feature-grid',
-      eyebrow: 'Features',
-      h2: 'Streaming, memory, _approval_',
-      lead: 'Everything you need to build production AI agents — built into the framework.',
-      variant: 'alt',
-      columns: 3,
-      cards: [
-        { icon: 'message-square', title: 'Streaming', body: 'Real-time text deltas, tool calls, and results via channel events. Show progress as the agent works.' },
-        { icon: 'database', title: 'Memory', body: 'Thread-based conversation history, configurable context window, and optional working memory for persistent state.' },
-        { icon: 'shield-check', title: 'Tool approval', body: 'Require human approval before executing sensitive tools. The agent suspends and waits for your decision.' },
-        { icon: 'brain', title: 'Multi-agent', body: 'Agents can delegate to sub-agents. Each sub-agent gets its own session and tools.' },
-        { icon: 'wrench', title: 'Structured output', body: 'Define an output schema and the agent returns validated JSON — not just free-text responses.' },
-        { icon: 'layers', title: 'AI middleware', body: 'Hook into modifyInput, modifyOutput, and modifyOutputStream to transform agent behavior.' },
-      ],
-    },
-
-    {
-      component: 'two-col',
-      eyebrow: 'Invocation',
-      h2: 'Run or _stream_',
-      lead: 'Two execution modes: get the full result at once, or stream events in real time as the agent thinks and acts.',
-      variant: 'default',
-      left: {
-        type: 'code',
-        code: { filename: 'run.ts', badge: 'non-streaming', icon: 'bot', code: invokeCode, snippetKey: 'aiAgentInvoke' },
-      },
-      right: {
-        type: 'code',
-        code: { filename: 'stream.ts', badge: 'streaming', icon: 'bot', code: streamCode, snippetKey: 'aiAgentStream' },
-      },
-    },
-
-    {
-      component: 'two-col',
-      id: 'scoring',
-      eyebrow: 'Evaluation',
-      h2: 'Scorers and _judges_',
-      lead: 'An agent\'s answer is graded, not matched. Declare the rubric once — in code, or with another model — and the same rubric runs in your scenarios and on live traffic.',
-      variant: 'alt',
-      left: {
-        type: 'code',
-        code: { filename: 'order-quality.scorer.ts', badge: 'in code', icon: 'gauge', code: scorerCode },
-      },
-      right: {
-        type: 'code',
-        code: { filename: 'order-quality.scorer.ts', badge: 'with a model', icon: 'scale', code: judgeCode },
-      },
-      below: {
-        type: 'check-list',
-        items: [
-          { title: 'Sampled in production', body: 'Name a scorer on the agent and sampleRate decides how much live traffic it grades. Scores land on the run, beside its trace and its cost.' },
-          { title: 'Asserted in scenarios', body: 'scenario.expectScore fails a run the rubric graded too low — the same rubric, against a known input.' },
-        ],
-      },
-    },
-
-    {
-      component: 'cta',
-      h2: 'Start building AI agents in 5 minutes',
-      lead: 'One command to scaffold a project with AI agent wiring already configured.',
-      cmd: 'npm create pikku@latest',
-      buttons: [
-        { label: 'Read the AI Agent Docs', to: '/docs/wiring/ai-agents', primary: true },
-        { label: 'View on GitHub', to: 'https://github.com/pikkujs/pikku', primary: false },
-      ],
-      footnote: 'MIT Licensed · Works with OpenAI, Anthropic & more',
-    },
-  ],
-};
-
-export default function AIAgentWirePage() {
-  return <FeaturePage data={page} />;
+export default function AgentPage() {
+  return (
+    <Layout>
+      <CodeFlipProvider>
+        <div className="sh">
+          <Hero
+            title="AI agents"
+            tagline="An agent is a function that picks other functions."
+            art={<AgentArt />}
+            note="same functions, same rules"
+          >
+            <a href="#how-it-works" className="btn-ink">How it works</a>
+            <a href="#properties" className="btn-line">Every setting</a>
+          </Hero>
+          <HowItWorks
+            title="An agent is a model that may call your functions."
+            lede="The shop assistant helps people find things and manage their basket. Asked for a USB hub, it calls the same listItems the web app calls, as the person asking."
+          >
+            <AgentFigure />
+          </HowItWorks>
+          <Timeline
+            id="what-it-does"
+            title="Follow one run."
+            lede="From the message to the saved answer, in the order Pikku does it."
+            note="follow the run down"
+            items={RUN}
+          />
+          <Timeline
+            id="properties"
+            alt
+            grouped
+            title="A goal and a model are required. The rest shapes it."
+            lede="What it is, how it thinks, what it can use and remember, who may run it, and what grades it."
+            note="most of it is optional"
+            items={PROPERTY_GROUPS}
+          />
+          <GoodToKnow items={GOTCHAS} />
+          <Close mascot={false} title="Your functions are the tools. Their rules come with them.">
+            <Link to="/core/scorers" className="btn-line">Grade the answers</Link>
+          </Close>
+        </div>
+      </CodeFlipProvider>
+    </Layout>
+  )
 }

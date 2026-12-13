@@ -27,7 +27,7 @@ The usual reason is a **stale or partial generated tree**. A source file imports
 
 ### Rebuild the generated tree from scratch
 
-This clears the common case. Delete your output directory (the `outDir` from `pikku.config.json`, `.pikku` by default) and regenerate:
+This clears the common case. Delete the generated `.pikku` directory and regenerate:
 
 ```bash
 rm -rf .pikku
@@ -50,13 +50,13 @@ Import it from a door the current output does write, such as `#pikku/function`.
 ### Check the declaration is reachable
 
 
-Make sure the interface is exported, extends `CoreSingletonServices<Config>` (with `Config` extending `CoreConfig`), lives in a path under `srcDirectories`, and lists your own services (for example a `kysely` property).
+Make sure the interface is exported, extends `CoreSingletonServices<Config>` (with `Config` extending `CoreConfig`), lives in a scanned file, and lists your own services (for example a `kysely` property).
 
 The error message prints the file it read under `Declared in` — if that path is not the file you expected, the inspector picked up a different declaration.
 
 ## Service Type Best Practices
 
-- Delete `outDir` whenever you rename or remove a wiring; a half-written tree is the single biggest source of this error.
+- Delete `.pikku` whenever you rename or remove a wiring; a half-written tree is the single biggest source of this error.
 - Never hand-edit files under `.pikku` — the next run overwrites them, and a stale edit resolves to an error type in the meantime.
 - Keep `SingletonServices` in a dedicated types file that imports only what it needs, so one unrelated broken import cannot take it down.
 - Run `pikku all --tsc` in CI, so a poisoned type chain fails the build instead of reaching a deploy.

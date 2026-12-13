@@ -5,23 +5,19 @@ import SurfaceExplorer from '@/components/Surface';
 
 /* The explorer owns the viewport and carries its state in the location hash,
    so there is nothing for the server to render that the client would not
-   immediately replace. `npx pikku doc` prints the same surface in a terminal,
-   for whichever version a project actually has installed.
-
-   `noFooter` because the page never scrolls: a footer below a 100vh grid is
-   a footer nobody can reach. */
+   immediately replace. It has three entry points: the SDK for an app, the SDK
+   for an addon, and the config file's keys. Its CLI tab points at /cli.
+   `pikku doc` prints the SDK in a terminal, for whichever version a project
+   actually has installed. */
 export default function ApiSurfacePage() {
   return (
     <Layout
-      noFooter
-      title="SDK"
-      description="Everything Pikku gives you to import, in the order you meet it while building a service."
+      title="API reference"
+      description="Everything Pikku gives you to import, and every pikku.config.json key. The CLI has its own reference at /cli."
     >
-      {/* The site's chrome is paper, and the explorer is the ink slab inside
-          it — the same relationship the homepage's ink band has to the page
-          around it. `display: contents` so the grid below is unaffected. */}
+      {/* `display: contents` so the explorer's grid is unaffected. */}
       <div data-paper-page="" style={{ display: 'contents' }}>
-        <h1 className="sr-only">Pikku SDK</h1>
+        <h1 className="sr-only">Pikku API reference</h1>
         <BrowserOnly>{() => <SurfaceExplorer />}</BrowserOnly>
       </div>
     </Layout>

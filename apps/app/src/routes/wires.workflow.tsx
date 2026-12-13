@@ -3,6 +3,6 @@ import Page from '@/views/wires/workflow'
 import { pageHead } from '@/lib/seo'
 
 export const Route = createFileRoute('/wires/workflow')({
-  head: () => pageHead({ title: "Workflow Wire \u2014 Pikku", description: "TypeScript durable workflows with no separate infrastructure. Pikku provides durable execution, retries, sleep, fan-out, and DAG-based graph workflows \u2014 using your existing functions and database.", path: '/wires/workflow' }),
+  head: () => pageHead({ title: "Workflows — Pikku", description: "Durable workflows in TypeScript. Each step is one of your functions and its result is stored, so a run that crashes replays without redoing finished steps, with retries, sleep, approvals and undo.", path: '/wires/workflow' }),
   component: Page,
 })

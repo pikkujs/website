@@ -1,197 +1,77 @@
-import { FeaturePage } from '@/components/FeaturePage';
-import type { PageData } from '@/components/FeaturePage/types';
-import snippets from '@/data/snippets.json';
+import React from 'react'
+import Link from '@/components/site/Link'
+import Layout from '@/components/site/Layout'
+import { Close, Hero } from '@/components/Story/Hero'
+import { HowItWorks } from '@/components/Story/Figure'
+import { Timeline } from '@/components/Story/Timeline'
+import { GoodToKnow } from '@/components/Story/GoodToKnow'
+import { CodeFlipProvider } from '@/components/Story/ScrollStory'
+import { GOTCHAS, PROPERTY_GROUPS, STORY } from './http-page/content'
+import { HttpFigure } from './http-page/Figure'
 
-const basicsFunction = snippets.getItem;
+/** A letter addressed to a route, posted into a function. */
+function LetterArt() {
+  return (
+    <svg className="sh-art" viewBox="0 0 480 400" role="img" aria-labelledby="letterT">
+      <title id="letterT">An envelope addressed POST /orders/:id/cancel travels into a box marked fn, and a reply marked 200 comes back out.</title>
+      <ellipse className="wash" cx="240" cy="190" rx="210" ry="140" />
+      <g transform="rotate(-6 150 150)">
+        <path className="ink ink-fill" d="M40 92 L262 88 L266 214 L44 218 Z" />
+        <path className="ink" d="M42 94 L152 160 L264 90" />
+        <path className="ink ink-clay ink-fill" d="M212 102 L250 101 L251 140 L213 141 Z" />
+        <text className="mono" x="54" y="196" style={{ fontSize: 13.5 }}>POST /orders/:id/cancel</text>
+      </g>
+      <path className="ink ink-clay" d="M276 170 C 300 168, 312 172, 330 176 M318 166 L332 176 L318 186" />
+      <path className="ink ink-fill" d="M340 128 L452 126 L454 232 L342 234 Z" />
+      <text className="fn" x="397" y="190" textAnchor="middle">fn</text>
+      <path className="ink ink-clay" d="M396 242 C 394 270, 360 290, 300 296 M312 286 L298 296 L312 306" />
+      <path className="ink ink-fill" d="M160 270 L292 268 L294 326 L162 328 Z" />
+      <text className="mono" x="227" y="304" textAnchor="middle" style={{ fontSize: 18 }}>200 OK</text>
+    </svg>
+  )
+}
 
-const basicsWiring = snippets.httpSingleRoute;
-
-const dataFlowCode = snippets.httpSingleRoute;
-
-const authCode = snippets.httpAuthRoute;
-
-const middlewareCode = snippets.httpMiddleware;
-
-const routeGroupsCode = snippets.shopRoutes;
-
-const fetchClientCode = snippets.fetchClient;
-
-const sseWiringCode = snippets.httpSingleRoute;
-
-const sseFunctionCode = snippets.getItem;
-
-const page: PageData = {
-  meta: {
-    title: 'HTTP Wire — Pikku',
-    description: 'Turn your Pikku functions into type-safe REST endpoints with automatic input merging, OpenAPI generation, and optional SSE streaming.',
-  },
-  sections: [
-    {
-      component: 'hero',
-      badge: 'Wire Type: HTTP',
-      h1: 'Your functions, now\n_REST endpoints._',
-      lead: 'wireHTTP maps your Pikku functions to type-safe HTTP routes — with automatic input merging, OpenAPI generation, and optional SSE streaming.',
-      cta: [
-        { label: 'Get Started', to: '/docs/wiring/http', primary: true },
-        { label: 'See the Code', to: '#basics', primary: false },
-      ],
-      right: { type: 'wire-icon', name: 'http' },
-    },
-
-    {
-      component: 'two-col',
-      id: 'basics',
-      eyebrow: 'The Basics',
-      h2: 'Function to endpoint in _two lines_',
-      lead: 'Define your function once, wire it to a route. Pikku handles the rest.',
-      variant: 'default',
-      left: {
-        type: 'code',
-        code: { filename: 'getBook.func.ts', badge: 'func.ts', code: basicsFunction, snippetKey: 'getItem' },
-      },
-      right: {
-        type: 'code',
-        code: { filename: 'books.wiring.ts', badge: 'wiring.ts', icon: 'http', code: basicsWiring, snippetKey: 'httpSingleRoute' },
-      },
-      below: {
-        type: 'check-list',
-        items: [
-          { title: 'Path params extracted', body: ':bookId becomes a typed input field automatically.' },
-          { title: 'Errors mapped to status codes', body: 'Throw NotFoundError → 404, UnauthorizedError → 401.' },
-          { title: 'OpenAPI generated', body: 'Every wired route appears in your OpenAPI spec for free.' },
-        ],
-      },
-    },
-
-    {
-      component: 'wide-code',
-      eyebrow: 'Data Flow',
-      h2: 'Everything merges into _one typed input_',
-      lead: 'Path params, query strings, and request bodies combine into a single object your function receives.',
-      variant: 'alt',
-      code: { filename: 'books.wiring.ts', icon: 'http', code: dataFlowCode, snippetKey: 'httpSingleRoute' },
-      below: {
-        type: 'note',
-        icon: 'alert-triangle',
-        title: 'Same key in multiple sources with different values?',
-        body: 'Pikku throws a validation error — no silent overwrites.',
-      },
-    },
-
-    {
-      component: 'two-col',
-      eyebrow: 'Auth & Permissions',
-      h2: 'Auth and permissions, _everywhere_',
-      lead: 'Every HTTP route inherits Pikku\'s auth system. Override per-route or apply globally.',
-      variant: 'default',
-      left: {
-        type: 'cards',
-        cards: [
-          { icon: 'globe', title: 'Per-route auth control', body: 'Set auth: false on public routes. Everything else requires a valid session by default.' },
-          { icon: 'shield-check', title: 'Permission guards', body: 'Attach permission checks to individual routes. Pikku rejects unauthorized requests before your function runs.' },
-          { icon: 'lock', title: 'Global policies', body: 'Use addHTTPPermission to apply rules to entire path prefixes — every route under /admin requires admin access.' },
-        ],
-      },
-      right: {
-        type: 'code',
-        code: { filename: 'books.wiring.ts', icon: 'http', code: authCode, snippetKey: 'httpAuthRoute' },
-      },
-    },
-
-    {
-      component: 'two-col',
-      eyebrow: 'Middleware',
-      h2: 'Hooks at _every level_',
-      lead: 'Apply middleware globally, by path prefix, or on individual routes. They run in onion order — outer middleware wraps inner.',
-      variant: 'alt',
-      left: {
-        type: 'cards',
-        cards: [
-          { icon: 'globe', title: 'Global', body: "addHTTPMiddleware('*', [...]) — runs on every HTTP request. CORS, logging, auth.", mono: true },
-          { icon: 'folder-tree', title: 'Prefix-based', body: "addHTTPMiddleware('/api/*', [...]) — scoped to a path prefix. Rate limiting, admin guards.", mono: true },
-          { icon: 'layers', title: 'Per-route', body: 'middleware: [...] on a single wireHTTP call. Audit trails, special validation.', mono: true },
-        ],
-      },
-      right: {
-        type: 'code',
-        code: { filename: 'middleware.ts', icon: 'http', code: middlewareCode, snippetKey: 'httpMiddleware' },
-      },
-    },
-
-    {
-      component: 'wide-code',
-      eyebrow: 'Route Groups',
-      h2: 'Organize routes with _defineHTTPRoutes_',
-      lead: 'Group related routes into contracts. Compose them with shared base paths, middleware, and auth settings — then wire them all at once.',
-      variant: 'default',
-      code: { filename: 'shop.http.ts', badge: 'wiring.ts', icon: 'http', code: routeGroupsCode, snippetKey: 'shopRoutes' },
-      below: {
-        type: 'check-list',
-        items: [
-          { title: 'Config cascades down', body: 'basePath, tags, and middleware from the group apply to every route inside it.' },
-          { title: 'Routes can override', body: 'Set auth: false on a single route even if the group requires auth.' },
-          { title: 'Compose contracts', body: 'Define route groups in separate files, import and compose them in one wireHTTPRoutes call.' },
-        ],
-      },
-    },
-
-    {
-      component: 'two-col',
-      eyebrow: 'Type-Safe Client',
-      h2: 'Call your API with _full IntelliSense_',
-      lead: 'Pikku generates a typed fetch client from your HTTP wirings. Every route, every input, every return type — autocompleted.',
-      variant: 'alt',
-      columns: '3fr 2fr',
-      left: {
-        type: 'code',
-        code: { filename: 'client.ts', badge: 'auto-generated types', code: fetchClientCode, snippetKey: 'fetchClient' },
-      },
-      right: {
-        type: 'cards',
-        cards: [
-          { icon: 'link-2', title: 'Generated from your wirings', body: 'Run npx @pikku/cli fetch and get a PikkuFetch class with typed overloads for every HTTP route you\'ve wired.' },
-          { icon: 'shield-check', title: 'Auth built in', body: 'setAuthorizationJWT(), setAPIKey() — set once, included on every request.' },
-          { icon: 'globe', title: 'Works everywhere', body: 'Built on the Fetch API — works in the browser, Node, Deno, Next.js server components, or anywhere that has fetch.' },
-        ],
-      },
-    },
-
-    {
-      component: 'two-col',
-      eyebrow: 'Server-Sent Events',
-      h2: 'When you need streaming, just add _sse: true_',
-      lead: 'The same route serves both regular HTTP clients and SSE clients. Non-SSE clients get a JSON response, SSE clients get a stream.',
-      variant: 'default',
-      left: {
-        type: 'code',
-        code: { filename: 'todos.wiring.ts', badge: 'sse: true', icon: 'sse', code: sseWiringCode, snippetKey: 'httpSingleRoute' },
-      },
-      right: {
-        type: 'code',
-        code: { filename: 'getTodos.func.ts', badge: 'func.ts', code: sseFunctionCode, snippetKey: 'getItem' },
-      },
-      below: {
-        type: 'note',
-        icon: 'zap',
-        title: 'Dual response mode.',
-        body: 'Your function checks if channel is available. SSE clients get a progressive stream; regular clients get the full JSON response.',
-      },
-    },
-
-    {
-      component: 'cta',
-      h2: 'Start wiring HTTP in 5 minutes',
-      lead: 'One command to scaffold a project with HTTP wiring already configured.',
-      cmd: 'npm create pikku@latest',
-      buttons: [
-        { label: 'Read the HTTP Docs', to: '/docs/wiring/http', primary: true },
-        { label: 'View on GitHub', to: 'https://github.com/pikkujs/pikku', primary: false },
-      ],
-      footnote: 'MIT Licensed · Works with Express, Fastify, Lambda & Cloudflare',
-    },
-  ],
-};
-
-export default function HTTPWirePage() {
-  return <FeaturePage data={page} />;
+export default function HttpPage() {
+  return (
+    <Layout>
+      <CodeFlipProvider>
+        <div className="sh">
+          <Hero
+            title="HTTP"
+            tagline="Give a function an address."
+            art={<LetterArt />}
+            note="a method and a route, and that is the wiring"
+          >
+            <a href="#how-it-works" className="btn-ink">How it works</a>
+          </Hero>
+          <HowItWorks
+            title="Give cancelOrder a route, and a request finds it."
+            lede="The shop wires cancelOrder to POST /orders/:orderId/cancel. The path, the query string and the body are three places a caller can put data. Pikku folds them into the one input the function declares, checks it, and turns whatever comes back into a response."
+          >
+            <HttpFigure />
+          </HowItWorks>
+          <Timeline
+            id="what-it-does"
+            title="Here is that request, all the way through."
+            lede="One cancel request, in the order Pikku handles it, from your server handing it over to the status code that goes back."
+            note="follow the request down"
+            items={STORY}
+          />
+          <Timeline
+            id="properties"
+            alt
+            grouped
+            title="The route took one line. There is more you can say."
+            lede="On a route, on a group of routes, across the app, and on the server that hosts it."
+            note="only method, route and func are needed"
+            items={PROPERTY_GROUPS}
+          />
+          <GoodToKnow items={GOTCHAS} />
+          <Close mascot={false} title="A route answers once. A channel stays open.">
+            <Link to="/wires/websocket" className="btn-line">WebSockets</Link>
+          </Close>
+        </div>
+      </CodeFlipProvider>
+    </Layout>
+  )
 }

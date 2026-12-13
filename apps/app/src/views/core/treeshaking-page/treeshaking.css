@@ -1,0 +1,46 @@
+/* /core/treeshaking only: the shop's functions cut into deployment units, with the grouping strategy as a switch. */
+.sh .ts-fig { margin-top: 48px; }
+.sh .ts-fig > figcaption { margin-top: 24px; text-align: center; }
+.sh .ts-pick { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; }
+.sh .ts-pick-label { width: 100%; text-align: center; font: 600 14px var(--font-mono); color: var(--color-soft); }
+.sh .ts-pick button { display: inline-grid; justify-items: center; gap: 0; min-height: 52px; min-width: 104px; padding: 6px 16px; color: var(--color-ink); background: var(--color-card); border: 2px solid var(--color-ink); border-radius: var(--radius-hand-a); cursor: pointer; transition: background .15s, box-shadow .2s cubic-bezier(.16, 1, .3, 1), transform .2s cubic-bezier(.16, 1, .3, 1); }
+.sh .ts-pick button:nth-of-type(even) { border-radius: var(--radius-hand-b); }
+.sh .ts-pick button code { font: 600 15px var(--font-mono); }
+.sh .ts-pick button span { font-size: 13px; color: var(--color-soft); }
+.sh .ts-pick button:hover { background: var(--color-paper); }
+.sh .ts-pick button[aria-pressed='true'] { background: var(--color-cloudwash); border-color: var(--color-clay); box-shadow: 3px 4px 0 var(--color-clay); transform: translate(-1px, -1px); }
+
+.sh .ts-row { margin-top: 36px; display: grid; gap: 12px; }
+.sh .ts-funcs { display: grid; gap: 10px; align-content: start; }
+.sh .ts-funcs ul { display: grid; gap: 10px; }
+.sh .ts-funcs li { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px; padding: 10px 16px; background: var(--color-card); border: 2px solid var(--color-ink); border-radius: var(--radius-hand-b); }
+.sh .ts-funcs li:nth-child(even) { border-radius: var(--radius-hand-a); }
+.sh .ts-funcs code { font: 600 15px var(--font-mono); }
+.sh .ts-funcs li span { font: 13.5px var(--font-mono); color: var(--color-soft); }
+
+.sh .ts-arrow { position: relative; display: flex; align-items: center; justify-content: center; min-height: 56px; }
+.sh .ts-arrow::before { content: ''; position: absolute; inset-block: 4px; inset-inline-start: 50%; border-inline-start: 2px dashed var(--color-clay); }
+.sh .ts-arrow::after { content: ''; position: absolute; bottom: 2px; inset-inline-start: calc(50% - 4px); width: 8px; height: 8px; border-right: 2px solid var(--color-clay); border-bottom: 2px solid var(--color-clay); transform: rotate(45deg); }
+.sh .ts-arrow .note { position: relative; z-index: 1; padding: 2px 8px; font-size: 1.15rem; background: var(--color-paper2); }
+
+.sh .ts-units { display: grid; gap: 12px; align-content: center; }
+.sh .ts-unit { display: grid; gap: 4px; padding: 12px 18px; background: var(--color-card); border: 3px solid var(--color-clay); border-radius: var(--radius-hand-a); box-shadow: 4px 5px 0 var(--color-clay); animation: ts-in .45s cubic-bezier(.16, 1, .3, 1) both; }
+.sh .ts-unit:nth-child(even) { border-radius: var(--radius-hand-b); }
+.sh .ts-unit:nth-child(2) { animation-delay: .05s; }
+.sh .ts-unit:nth-child(3) { animation-delay: .1s; }
+.sh .ts-unit:nth-child(4) { animation-delay: .15s; }
+.sh .ts-unit-name { font: 600 16px var(--font-mono); color: var(--color-claydeep); overflow-wrap: anywhere; }
+.sh .ts-unit-fns { font-size: 15px; font-weight: 600; line-height: 1.35; }
+.sh .ts-unit-builds { font-size: 14px; line-height: 1.4; color: var(--color-soft); }
+@keyframes ts-in { from { opacity: 0; transform: translateY(8px); } }
+
+@media (min-width: 900px) {
+  .sh .ts-row { grid-template-columns: minmax(0, 1fr) 120px minmax(0, 1fr); gap: 0; align-items: center; }
+  .sh .ts-arrow { min-height: 0; height: 100%; }
+  .sh .ts-arrow::before { inset-block: auto; top: 50%; inset-inline: 10px; border-inline-start: 0; border-top: 2px dashed var(--color-clay); }
+  .sh .ts-arrow::after { bottom: auto; top: calc(50% - 4px); inset-inline-start: auto; inset-inline-end: 10px; transform: rotate(-45deg); }
+  .sh .ts-arrow .note { position: absolute; top: calc(50% - 40px); background: transparent; }
+}
+@media (prefers-reduced-motion: reduce) { .sh .ts-unit { animation: none; } .sh .ts-pick button { transition: none; } }
+.sh svg .ts-fruit { fill: var(--color-clay); }
+.sh svg .ts-crate { font-size: 12.5px; font-weight: 600; }

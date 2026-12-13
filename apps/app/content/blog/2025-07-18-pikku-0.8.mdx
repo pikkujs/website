@@ -125,7 +125,7 @@ const queueService = new PikkuQueue(new BullQueueService())
 await queueService.add('hello-world-queue', { message: 'Hello', fail: false })
 ```
 
-📚 **[Learn more → Queues](https://pikku.dev/docs/wiring/queue)**
+📚 **[Learn more → Queues](https://pikku.dev/wires/queue)**
 
 ---
 
@@ -158,7 +158,7 @@ wireMCPTool({
 })
 ```
 
-📚 **[Learn more → MCP Tools](https://pikku.dev/docs/wiring/mcp/tools)**
+📚 **[Learn more → MCP Tools](https://pikku.dev/wires/mcp)**
 
 ---
 
@@ -176,7 +176,7 @@ const getUserInfo = pikkuMCPResourceFunc<{ userId: string }>(
 )
 ```
 
-📚 **[Learn more → MCP Resources](https://pikku.dev/docs/wiring/mcp/resources)**
+📚 **[Learn more → MCP Resources](https://pikku.dev/wires/mcp)**
 
 ---
 
@@ -202,7 +202,7 @@ const dynamicPromptGenerator = pikkuMCPPromptFunc<{
 })
 ```
 
-📚 **[Learn more → MCP Prompts](https://pikku.dev/docs/wiring/mcp/prompts)**
+📚 **[Learn more → MCP Prompts](https://pikku.dev/wires/mcp)**
 
 ---
 
@@ -221,7 +221,7 @@ await server.connect(new StdioServerTransport())
 server.wrapLogger()
 ```
 
-📚 **[Learn more → MCP Server](https://pikku.dev/docs/runtimes/mcp-server)**
+📚 **[Learn more → MCP Server](https://pikku.dev/wires/mcp)**
 
 ---
 

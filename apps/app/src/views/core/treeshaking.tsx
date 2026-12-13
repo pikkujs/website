@@ -1,225 +1,174 @@
-import React from 'react';
-import Link from '@/components/site/Link';
-import Layout from '@/components/site/Layout';
-import CodeBlock from '@/components/site/CodeBlock';
-import { Scissors, Filter, FileCode, Zap, Server, Layers, FunctionSquare, Copy, Check, ArrowRight, Package } from 'lucide-react';
-import { PaperPage, CodeCard } from '@/components/PaperLayout';
-import styles from './treeshaking.module.css';
+import React from 'react'
+import Link from '@/components/site/Link'
+import Layout from '@/components/site/Layout'
+import { Close, Hero } from '@/components/Story/Hero'
+import { HowItWorks } from '@/components/Story/Figure'
+import { GoodToKnow } from '@/components/Story/GoodToKnow'
+import { CodeFlipProvider } from '@/components/Story/ScrollStory'
+import { Timeline } from '@/components/Story/Timeline'
+import { GOTCHAS, SETTING_GROUPS, STORY } from './treeshaking-page/content'
+import './treeshaking-page/treeshaking.css'
 
-function Hero() {
+/** A tree being shaken, its fruit labelled with the shop's functions, each falling into the crate for the services it needs. */
+function ShakeArt() {
+  const fruit = [
+    { x: 104, y: 150, label: 'listItems', crate: 85 },
+    { x: 262, y: 92, label: 'chargeCard', crate: 211 },
+    { x: 330, y: 150, label: 'cancelOrder', crate: 369 },
+  ]
   return (
-    <div className={styles.hero}>
-      <div className={styles.heroInner}>
-        <div>
-          <span className={styles.badge}>Deployment</span>
-          <h1 className={styles.h1}>Same codebase.<br /><em>Any deployment.</em></h1>
-          <p className={styles.lead}>
-            Pikku's CLI scans your function signatures and filters by routes, tags, or types — generating entry points with only the functions and services each deployment needs.
-          </p>
-          <div className={styles.heroActions}>
-            <Link to="/docs/pikku-cli/tree-shaking" className={styles.btnPrimary}>Read the Docs</Link>
-            <a href="#how-it-works" className={styles.btnGhost}>How It Works</a>
-          </div>
-        </div>
-
-        <div className={styles.heroCode}>
-          <span className={styles.hcComment}>{'# Deploy only admin routes'}</span><br />
-          <span className={styles.hcPrompt}>$</span>{' pikku '}
-          <span className={styles.hcFlag}>--http-routes=/admin</span><br /><br />
-          <span className={styles.hcComment}>{'# Deploy by tag'}</span><br />
-          <span className={styles.hcPrompt}>$</span>{' pikku '}
-          <span className={styles.hcFlag}>--tags=payments</span><br /><br />
-          <span className={styles.hcComment}>{'# Deploy only HTTP wire'}</span><br />
-          <span className={styles.hcPrompt}>$</span>{' pikku '}
-          <span className={styles.hcFlag}>--types=http</span>
-        </div>
-      </div>
-    </div>
-  );
+    <svg className="sh-art" viewBox="0 0 480 400" role="img" aria-labelledby="shakeT">
+      <title id="shakeT">A tree being shaken. Its fruit is labelled listItems, chargeCard and cancelOrder, and each piece falls into its own crate below: svc-kysely, svc-base and svc-kysely-queue-service.</title>
+      {/* the canopy */}
+      <path className="wash" d="M60 170 C 30 130, 60 80, 110 84 C 120 40, 190 22, 230 44 C 270 18, 350 30, 360 80 C 420 84, 440 150, 396 182 C 380 220, 300 226, 260 206 C 220 226, 150 226, 120 204 C 90 210, 60 198, 60 170 Z" />
+      <path className="ink ink-thin" d="M60 170 C 30 130, 60 80, 110 84 C 120 40, 190 22, 230 44 C 270 18, 350 30, 360 80 C 420 84, 440 150, 396 182 C 380 220, 300 226, 260 206 C 220 226, 150 226, 120 204 C 90 210, 60 198, 60 170 Z" />
+      {/* trunk and branches */}
+      <path className="ink" d="M204 330 C 202 290, 210 250, 206 200 M206 236 C 180 214, 150 190, 112 162 M207 222 C 236 200, 280 180, 322 160 M206 200 C 206 160, 230 124, 252 104" />
+      {/* shake marks */}
+      <path className="ink ink-thin ink-clay" d="M182 268 C 174 262, 174 252, 180 246 M230 268 C 238 262, 238 252, 232 246 M170 280 C 160 272, 160 256, 168 248 M242 280 C 252 272, 252 256, 244 248" />
+      {fruit.map((f) => (
+        <g key={f.label}>
+          <circle className="ink ink-clay ts-fruit" cx={f.x} cy={f.y} r="14" />
+          <text className="hand" x={f.x} y={f.y - 22} textAnchor="middle">{f.label}</text>
+          <path className="ink ink-thin ink-dash" d={`M${f.x} ${f.y + 18} C ${f.x} ${f.y + 70}, ${f.crate} ${Math.round(f.y + 90)}, ${f.crate + 1} 286`} />
+          <circle className="ink ink-clay ts-fruit" cx={f.crate} cy="300" r="10" />
+        </g>
+      ))}
+      {/* crates */}
+      <path className="ink ink-fill" d="M22 306 L150 304 L146 360 L26 362 Z" />
+      <path className="ink ink-fill" d="M160 306 L262 304 L258 360 L164 362 Z" />
+      <path className="ink ink-fill" d="M272 306 L468 304 L464 360 L276 362 Z" />
+      <text className="mono ts-crate" x="86" y="340" textAnchor="middle">svc-kysely</text>
+      <text className="mono ts-crate" x="211" y="340" textAnchor="middle">svc-base</text>
+      <text className="mono ts-crate" x="370" y="340" textAnchor="middle">svc-kysely-queue-service</text>
+      <path className="ink" d="M10 366 C 160 362, 320 370, 470 364" />
+    </svg>
+  )
 }
 
-function HowItWorksSection() {
-  const steps = [
-    { icon: <Scissors size={20} style={{ color: '#c2410c' }} />, title: 'CLI scans destructuring', desc: 'Pikku analyzes which services each function, middleware, and permission actually destructures from the services parameter.' },
-    { icon: <Filter size={20} style={{ color: '#c2410c' }} />, title: 'Filter with CLI flags', desc: 'Use --http-routes, --tags, or --types to include only the functions your deployment needs. Everything else is excluded.' },
-    { icon: <FileCode size={20} style={{ color: '#c2410c' }} />, title: 'Generates entry points', desc: 'The CLI produces typed entry files with only the needed functions, routes, and services — ready to deploy.' },
-  ];
+type Strategy = 'services' | 'function' | 'single'
 
-  const flags = [
-    { flag: '--http-routes=/admin', desc: 'Only include functions mapped to admin routes', example: 'pikku --http-routes=/admin --http-routes=/auth' },
-    { flag: '--tags=payments', desc: 'Only include functions tagged "payments"', example: 'pikku --tags=payments --tags=billing' },
-    { flag: '--types=http', desc: 'Only include HTTP wire functions', example: 'pikku --types=http --types=cron' },
-  ];
+/** Four of the shop's functions and the services their bodies destructure (logger is in every unit). */
+const FUNCS = [
+  { name: 'listItems', services: ['kysely'] },
+  { name: 'getProfile', services: ['kysely'] },
+  { name: 'cancelOrder', services: ['kysely', 'queueService'] },
+  { name: 'chargeCard', services: ['logger'] },
+]
+const BASE = new Set(['config', 'logger', 'variables', 'schema', 'secrets'])
+const kebab = (s: string) => s.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase()
 
-  return (
-    <section id="how-it-works" className={styles.section}>
-      <div className={styles.wrap}>
-        <div className={styles.sectionHead}>
-          <div className={styles.eyebrow}>How It Works</div>
-          <h2 className={styles.h2}>Three flags. <em>Infinite architectures.</em></h2>
-          <p className={styles.lead}>The same source code becomes a monolith, microservices, or individual functions — just by changing CLI flags.</p>
-        </div>
-
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 16, marginBottom: 40 }}>
-          {steps.map((step, i) => (
-            <div key={i} className={styles.card} style={{ borderTopWidth: 3, borderTopColor: '#1d6070', position: 'relative' }}>
-              <div style={{ display: 'flex', gap: 12, alignItems: 'center', marginBottom: 12 }}>
-                <span style={{ flexShrink: 0, width: 30, height: 30, borderRadius: '50%', background: '#f4e6dd', border: '1px solid #e8cfc3', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#c2410c', fontSize: 11, fontWeight: 700, fontFamily: 'var(--font-mono)' }}>{i + 1}</span>
-                <div className={styles.cardTitle} style={{ margin: 0 }}>{step.title}</div>
-              </div>
-              <p className={styles.cardBody}>{step.desc}</p>
-              {i < steps.length - 1 && (
-                <div style={{ position: 'absolute', right: -10, top: '50%', transform: 'translateY(-50%)', color: '#d4ccba', display: 'none' }}>
-                  <ArrowRight size={16} />
-                </div>
-              )}
-            </div>
-          ))}
-        </div>
-
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 16 }}>
-          {flags.map((item, i) => (
-            <div key={i} className={styles.card}>
-              <code style={{ fontFamily: 'var(--font-mono)', fontSize: 13, fontWeight: 700, color: '#c2410c' }}>{item.flag}</code>
-              <p className={styles.cardBody} style={{ margin: '8px 0 12px' }}>{item.desc}</p>
-              <div style={{ fontFamily: 'var(--font-mono)', fontSize: 11, background: '#efece4', border: '1px solid #e3ddd0', borderRadius: 6, padding: '6px 10px', color: '#6b6559' }}>
-                $ {item.example}
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
+/** The same naming the deploy analyzer uses (packages/cli/src/deploy/analyzer/grouping.ts). */
+function unitsFor(strategy: Strategy) {
+  const units = new Map<string, { fns: string[]; builds: string[] }>()
+  for (const f of FUNCS) {
+    const key = f.services.filter((s) => !BASE.has(s)).sort()
+    const name = strategy === 'single' ? 'app' : strategy === 'function' ? kebab(f.name) : key.length ? `svc-${key.map(kebab).join('-')}` : 'svc-base'
+    const u = units.get(name) ?? { fns: [], builds: [] }
+    u.fns.push(f.name)
+    for (const s of key) if (!u.builds.includes(s)) u.builds.push(s)
+    units.set(name, u)
+  }
+  return [...units.entries()]
 }
 
-function ArchitecturesSection() {
-  const architectures = [
-    { icon: <Server size={24} style={{ color: '#c2410c' }} />, name: 'Monolith', description: 'Run everything in one process', command: 'pikku', bundleSize: '~2.8 MB', includes: 'All functions, all protocols' },
-    { icon: <Layers size={24} style={{ color: '#c2410c' }} />, name: 'Microservices', description: 'Split by domain or feature', command: 'pikku --http-routes=/admin', altCommand: 'pikku --tags=admin', bundleSize: '~180 KB', includes: 'Only admin routes + dependencies' },
-    { icon: <FunctionSquare size={24} style={{ color: '#c2410c' }} />, name: 'Functions', description: 'One function per deployment', command: 'pikku --http-routes=/users/:id --types=http', bundleSize: '~50 KB', includes: 'Single endpoint + minimal runtime' },
-  ];
+const STRATEGIES: { id: Strategy; label: string; hint: string }[] = [
+  { id: 'services', label: 'services', hint: 'the default' },
+  { id: 'function', label: 'function', hint: 'one each' },
+  { id: 'single', label: 'single', hint: 'all in one' },
+]
 
+function Units() {
+  const [strategy, setStrategy] = React.useState<Strategy>('services')
+  const units = unitsFor(strategy)
   return (
-    <section className={styles.sectionAlt}>
-      <div className={styles.wrap}>
-        <div className={styles.sectionHead}>
-          <div className={styles.eyebrow}>Architectures</div>
-          <h2 className={styles.h2}>One codebase, <em>three shapes.</em></h2>
-          <p className={styles.lead}>No code changes. Just different CLI flags for different deployments.</p>
-        </div>
-
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 20 }}>
-          {architectures.map((arch, i) => (
-            <div key={i} className={styles.card}>
-              <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 16 }}>
-                <div style={{ width: 52, height: 52, borderRadius: 12, background: '#f4e6dd', border: '1px solid #e8cfc3', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                  {arch.icon}
-                </div>
-              </div>
-              <div className={styles.cardTitle} style={{ fontSize: 18, textAlign: 'center', marginBottom: 6 }}>{arch.name}</div>
-              <p className={styles.cardBody} style={{ textAlign: 'center', marginBottom: 16 }}>{arch.description}</p>
-              <div style={{ fontFamily: 'var(--font-mono)', fontSize: 11, background: '#efece4', border: '1px solid #e3ddd0', borderRadius: 6, padding: '5px 9px', color: '#6b6559', marginBottom: 4 }}>
-                $ {arch.command}
-              </div>
-              {arch.altCommand && (
-                <div style={{ fontFamily: 'var(--font-mono)', fontSize: 11, background: '#efece4', border: '1px solid #e3ddd0', borderRadius: 6, padding: '5px 9px', color: '#6b6559', marginBottom: 4 }}>
-                  $ {arch.altCommand}
-                </div>
-              )}
-              <div style={{ marginTop: 14, paddingTop: 14, borderTop: '1px solid #e3ddd0' }}>
-                <div style={{ fontSize: 15, fontWeight: 700, color: '#c2410c', marginBottom: 3 }}>{arch.bundleSize}</div>
-                <div style={{ fontSize: 12, color: '#9a9387' }}>{arch.includes}</div>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function ServiceLoadingSection() {
-  const highlights = [
-    { label: 'Faster cold starts', desc: "Health-check endpoints don't load your database driver. Payment endpoints don't load your email SDK." },
-    { label: 'Same codebase', desc: 'Deploy as monolith, microservices, or individual functions — filter with CLI flags, no code changes.' },
-    { label: 'Type-safe', desc: 'RequiredSingletonServices narrows your factory return type so TypeScript catches missing services at compile time.' },
-  ];
-
-  return (
-    <section className={styles.section}>
-      <div className={styles.wrap}>
-        <div className={styles.sectionHead}>
-          <div className={styles.eyebrow}>Service Loading</div>
-          <h2 className={styles.h2}>Only load what you <em>actually use.</em></h2>
-          <p className={styles.lead}>
-            The CLI generates a <code style={{ fontFamily: 'var(--font-mono)', color: '#c2410c', fontSize: '0.9em' }}>requiredSingletonServices</code> map. Guard heavy imports with dynamic <code style={{ fontFamily: 'var(--font-mono)', color: '#c2410c', fontSize: '0.9em' }}>import()</code> — unused services never load.
-          </p>
-        </div>
-
-        <div className={styles.card} style={{ marginBottom: 32 }}>
-          <div className={styles.cardTitle}>Dynamic imports in service setup</div>
-          <p className={styles.cardBody}>The generated map tells you which services a deployment needs; guarding heavy imports with import() keeps the rest out of the bundle.</p>
-          <p className={styles.cardBody}><Link to="/docs/core-features/services">Services in the docs</Link></p>
-        </div>
-
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 20 }}>
-          {highlights.map((h, i) => (
-            <div key={i} style={{ display: 'flex', gap: 10, alignItems: 'flex-start' }}>
-              <span style={{ flexShrink: 0, width: 20, height: 20, borderRadius: '50%', background: '#f4e6dd', border: '1px solid #e8cfc3', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#c2410c', fontSize: 10, fontWeight: 700 }}>✓</span>
-              <div>
-                <div style={{ fontSize: 13, fontWeight: 700, color: '#1a1814', marginBottom: 2 }}>{h.label}</div>
-                <div style={{ fontSize: 12, color: '#9a9387' }}>{h.desc}</div>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function CTASection() {
-  const [copied, setCopied] = React.useState(false);
-  const copy = () => { navigator.clipboard.writeText('npm create pikku@latest'); setCopied(true); setTimeout(() => setCopied(false), 2000); };
-
-  return (
-    <section className={styles.sectionDark}>
-      <div className={styles.wrap}>
-        <h2 className={styles.h2}>Deploy your way.</h2>
-        <p className={styles.lead} style={{ marginBottom: 28 }}>
-          One codebase, any architecture. Start building with tree-shaking from day one.
-        </p>
-        <div className={styles.cmdBlock} onClick={copy}>
-          <span className={styles.cmdPrompt}>$ </span>npm create pikku@latest
-          <button className={styles.copyBtn} onClick={(e) => { e.stopPropagation(); copy(); }} title="Copy">
-            {copied ? <Check size={13} /> : <Copy size={13} />}
+    <figure className="ts-fig" aria-label="Four of the shop's functions cut into deployment units">
+      <div className="ts-pick" role="group" aria-label="grouping.strategy">
+        <span className="ts-pick-label">grouping.strategy</span>
+        {STRATEGIES.map((s) => (
+          <button key={s.id} type="button" aria-pressed={strategy === s.id} onClick={() => setStrategy(s.id)}>
+            <code>{s.label}</code>
+            <span>{s.hint}</span>
           </button>
-        </div>
-        <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap' }}>
-          <Link to="/docs/pikku-cli/tree-shaking" className={styles.btnPrimary}>Tree-Shaking Guide</Link>
-          <Link to="/features" className={styles.btnGhost}>All Features</Link>
-        </div>
+        ))}
       </div>
-    </section>
-  );
+      <div className="ts-row">
+        <div className="ts-funcs">
+          <p className="note">the shop’s functions</p>
+          <ul>
+            {FUNCS.map((f) => (
+              <li key={f.name}>
+                <code>{f.name}</code>
+                <span>{f.services.join(', ')}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <span className="ts-arrow" aria-hidden="true"><span className="note">deploy</span></span>
+        <ul className="ts-units" aria-live="polite">
+          {units.map(([name, u]) => (
+            <li key={`${strategy}-${name}`} className="ts-unit">
+              <code className="ts-unit-name">{name}</code>
+              <span className="ts-unit-fns">{u.fns.join(' · ')}</span>
+              <span className="ts-unit-builds">builds {u.builds.length ? u.builds.join(', ') : 'nothing extra'}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <figcaption className="note">config, logger, variables, schema and secrets go in every unit</figcaption>
+    </figure>
+  )
 }
 
 export default function TreeShakingPage() {
   return (
-    <Layout
-      title="Tree-Shaking — Same Codebase, Any Deployment"
-      description="Pikku's CLI scans your function signatures, filters by routes, tags, or types, and generates entry points with only what each deployment needs."
-    >
-      <PaperPage>
-        <Hero />
-        <main>
-          <HowItWorksSection />
-          <ArchitecturesSection />
-          <ServiceLoadingSection />
-          <CTASection />
-        </main>
-      </PaperPage>
+    <Layout>
+      <CodeFlipProvider>
+        <div className="sh">
+          <Hero
+            title="Tree-shaking"
+            tagline="One codebase. Each deploy carries only the functions it serves, and builds only the services they use."
+            art={<ShakeArt />}
+            note="shake it, and sort what falls"
+          >
+            <a href="#how-it-works" className="btn-ink">How it works</a>
+          </Hero>
+
+          <HowItWorks
+            title="Pikku knows what every function needs."
+            lede="It reads the services each function names, so a deploy can be cut along those lines. Functions that build the same services share a worker or a Lambda; ask, and each gets its own, or they all share one."
+            note="try the three shapes"
+          >
+            <Units />
+          </HowItWorks>
+
+          <Timeline
+            id="what-it-does"
+            title="Here is the shop going out as targeted deploys."
+            lede="From reading the code to the units you ship, in order."
+            note="follow the build"
+            items={STORY}
+          />
+
+          <Timeline
+            id="settings"
+            alt
+            grouped
+            title="Mostly it is pikku.config.json."
+            lede="Which functions a backend carries, where each one runs, how finely they are cut, and the commands that build and ship them."
+            note="one line each"
+            items={SETTING_GROUPS}
+          />
+
+          <GoodToKnow items={GOTCHAS} />
+          <Close
+            mascot={false}
+            title="Each unit builds only its services. Next, whole packages of functions."
+          >
+            <Link to="/extend" className="btn-line">Addons</Link>
+          </Close>
+        </div>
+      </CodeFlipProvider>
     </Layout>
-  );
+  )
 }

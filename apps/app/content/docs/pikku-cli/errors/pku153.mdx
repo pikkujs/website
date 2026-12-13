@@ -24,7 +24,7 @@ An agent's `tools` array names a function that doesn't exist. Pikku resolves eve
 
 Two shapes of this error:
 
-- **No namespace** — the name was looked up in your project's own functions and RPC map, and nothing matched. Usually a typo, an un-exported function, or a function in a directory outside `srcDirectories`.
+- **No namespace** — the name was looked up in your project's own functions and RPC map, and nothing matched. Usually a typo, an un-exported function, or a function in a file the CLI does not scan.
 - **With a namespace** — the addon *is* wired, but it doesn't export a function by that name. Usually a stale addon build, or the addon's function has a different name than its file.
 
 ## How to Fix
@@ -39,7 +39,7 @@ Make sure the function is exported and lives under a scanned directory:
 ```typescript @snippet ea-agent-first-party-tool
 ```
 
-`ref(...)` is typed against the generated function map, so an unknown name is a TypeScript error too — if `ref` compiles but PKU153 still fires, regenerate with `npx pikku prebuild`.
+`ref(...)` is typed against the generated function map, so an unknown name is a TypeScript error too — if `ref` compiles but PKU153 still fires, regenerate with `bunx pikku all`.
 
 ### If the tool is an addon function
 
@@ -47,7 +47,7 @@ Rebuild the addon so its metadata is current, then check the exported name:
 
 ```bash
 yarn workspace @pikku/addon-stripe build
-npx pikku prebuild
+bunx pikku all
 ```
 
 The namespaced name is `<wireAddon name>:<exported function name>` — not the file name and not the RPC route.
@@ -55,7 +55,7 @@ The namespaced name is `<wireAddon name>:<exported function name>` — not the f
 ## AI Agent Best Practices
 
 - Prefer `ref('name')` over a raw string; it gives you a compile-time error at the call site.
-- Re-run `npx pikku prebuild` after adding or renaming any function an agent references.
+- Re-run `bunx pikku all` after adding or renaming any function an agent references.
 - Keep agent tool lists short and explicit — a long list of `ref`s is easier to audit than a wildcard.
 - Build addons before the consuming project; an unbuilt addon contributes no function metadata.
 

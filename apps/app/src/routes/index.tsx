@@ -3,7 +3,7 @@ import Page from '@/views/index'
 import { pageHead, SITE } from '@/lib/seo'
 
 export const Route = createFileRoute('/')({
-  head: () => pageHead({ title: 'Pikku: build every app, own every piece', description: 'Open-source TypeScript framework. Write your functions once and ship them as a web, mobile, desktop, CLI and MCP app, on the stack you choose.', path: '/',
+  head: () => pageHead({ title: 'Pikku: the full-stack TypeScript platform', description: 'Pikku is the full-stack TypeScript platform for the agentic era: one typed function, checked the same way, called from your web, desktop and mobile apps, HTTP, queues, agents and workflows, shipped as one binary or to the cloud.', path: '/',
     jsonLd: { '@graph': [
       { '@type': 'Organization', '@id': SITE + '/#org', name: 'Pikku', url: SITE, logo: SITE + '/img/pikku.png', sameAs: ['https://github.com/pikkujs/pikku'] },
       { '@type': 'WebSite', '@id': SITE + '/#site', url: SITE, name: 'Pikku', publisher: { '@id': SITE + '/#org' } },

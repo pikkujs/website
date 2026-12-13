@@ -1,0 +1,23 @@
+.sh .sc { margin: 56px 0 0; }
+.sh .sc svg { display: block; width: 100%; height: auto; overflow: visible; }
+.sh .sc .sc-wide { display: none; }
+.sh .sc .sc-narrow { max-width: 380px; margin: 0 auto; }
+@media (min-width: 1024px) {
+  .sh .sc .sc-wide { display: block; }
+  .sh .sc .sc-narrow { display: none; }
+}
+
+.sh .sc text { fill: var(--color-ink); }
+.sh .sc .sc-title { font-family: var(--font-display); font-variation-settings: 'SOFT' 100, 'opsz' 72; font-weight: 600; font-size: 25px; }
+.sh .sc .sc-label { font-family: var(--font-body); font-weight: 600; font-size: 17px; }
+.sh .sc .sc-body { font-family: var(--font-body); font-size: 15px; fill: var(--color-soft); }
+.sh .sc .sc-mono { font-family: var(--font-mono); font-size: 16px; }
+.sh .sc .sc-small { font-size: 13px; fill: var(--color-claydeep); }
+.sh .sc .sc-name { font-family: var(--font-mono); font-size: 17px; font-weight: 700; }
+.sh .sc .sc-note { font-family: var(--font-hand); font-weight: 600; font-size: 24px; fill: var(--color-claydeep); }
+.sh .sc .sc-aside { font-size: 20px; }
+
+.sh .sc .sc-mark { fill: color-mix(in srgb, var(--color-clay) 26%, var(--color-card)); filter: url(#rough); }
+.sh .sc .sc-thread { fill: none; stroke: var(--color-clay); stroke-width: 2.6; stroke-dasharray: 9 6; stroke-linecap: round; stroke-linejoin: round; }
+.sh .sc .sc-button { fill: var(--color-ink); stroke: var(--color-ink); stroke-width: 2.2; stroke-linejoin: round; filter: url(#rough) drop-shadow(3px 4px 0 var(--color-clay)); }
+.sh .sc .sc-button-text { font-family: var(--font-body); font-weight: 600; font-size: 18px; fill: var(--color-card); }

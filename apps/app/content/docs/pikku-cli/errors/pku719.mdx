@@ -45,12 +45,12 @@ This is the case the check actually detects. Bump the shared package in whicheve
 ```bash
 # option A — bring the linked checkout up to what this project uses
 cd /Users/me/code/auth-kit
-npm install better-auth@1.6.23
-npm ls better-auth
+bun add better-auth@1.6.23
+bun why better-auth
 
 # option B — bring this project up to what the link uses
 cd /Users/me/code/my-app
-npm install better-auth@1.6.27
+bun add better-auth@1.6.27
 ```
 
 Reinstalling only in your app is the most common wasted attempt: the linked package keeps resolving from its own checkout, so nothing changes.
@@ -59,7 +59,7 @@ If the link was a temporary debugging convenience, drop it entirely and let the 
 
 ```bash
 npm uninstall @acme/auth-kit
-npm install @acme/auth-kit
+bun add @acme/auth-kit
 ```
 
 ### If an installed Pikku package carries its own copy
@@ -84,7 +84,8 @@ Use the version your app resolves — the one the message names after `this proj
 Two workspaces asking for different ranges of the same package leave the package manager no choice but to install both. Find who is asking for what, then converge them:
 
 ```bash
-npm ls @pikku/core          # every path that resolves a copy
+bun why @pikku/core         # every path that resolves a copy
+npm ls @pikku/core
 yarn why @pikku/core
 pnpm why -r @pikku/core
 ```
@@ -141,7 +142,7 @@ A library that puts a type-carrying package in `dependencies` gets its own priva
 The check is a heuristic, so it can be silenced while you deal with the real fix:
 
 ```bash
-PIKKU_SKIP_TYPE_IDENTITY_CHECK=1 npx pikku all
+PIKKU_SKIP_TYPE_IDENTITY_CHECK=1 bunx pikku all
 ```
 
 Do this knowingly — if your codegen is OOMing, silencing the warning removes the only explanation you were going to get.
@@ -150,7 +151,7 @@ Do this knowingly — if your codegen is OOMing, silencing the warning removes t
 
 - Keep every shared, type-carrying package (`@pikku/core`, `zod`, `kysely`, `better-auth`) on **one** version across the whole workspace — a catalog, syncpack, or a single `overrides` block is enough.
 - Prefer `peerDependencies` over `dependencies` for those packages in anything you publish or link; `dependencies` is what creates the second copy.
-- After linking a sibling checkout, run `npm ls <pkg>` in **both** trees, not just yours.
+- After linking a sibling checkout, run `bun why <pkg>` in **both** trees, not just yours.
 - Reach for `npm dedupe` (or a clean `rm -rf node_modules && install`) after any version bump that touched a shared package — an incremental install often leaves the nested copy in place.
 - Treat a sudden jump in typecheck time or memory as a dependency-graph question first. Structural comparison of duplicated types is the usual cause, and it never surfaces as a type error.
 

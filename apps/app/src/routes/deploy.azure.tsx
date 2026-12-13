@@ -3,6 +3,6 @@ import Page from '@/views/deploy/azure'
 import { pageHead } from '@/lib/seo'
 
 export const Route = createFileRoute('/deploy/azure')({
-  head: () => pageHead({ title: "Deploy to Azure Functions", description: "Pikku generates Azure Functions v4 code from your functions \u2014 HTTP triggers, Storage Queue triggers, and Timer triggers. Deploy with the Azure CLI.", path: '/deploy/azure' }),
+  head: () => pageHead({ title: "Deploy to Azure Functions", description: "Pikku writes Azure Functions v4 code with HTTP, Storage Queue and timer triggers registered in code, plus host.json and local.settings.json. In beta.", path: '/deploy/azure' }),
   component: Page,
 })

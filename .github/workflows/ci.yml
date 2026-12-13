@@ -12,6 +12,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # check-cli reads the shop template's package pins
+      - run: git submodule update --init .template-online-shop
+
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version-file: package.json

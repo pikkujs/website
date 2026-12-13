@@ -27,16 +27,9 @@ A plain async function is invisible to the inspector. Wrap it in `pikkuFunc` and
 
 The `export` keyword matters on its own: a `pikkuFunc` assigned to a const that isn't exported is skipped just like an unwrapped function.
 
-### Verify Function is in Scanned Directory
+### Verify the File is Scanned
 
-Check your `pikku.config.json`:
-
-```json
-{
-  "srcDirectories": ["src"], // Make sure your function file is in here
-  "outDir": ".pikku"
-}
-```
+Pikku reads the `.ts` files in your project directory (and the `main` package of a workspace). Check that your function file is in there, is not matched by `ignoreFiles` in `pikku.config.json`, and is not inside a folder with its own `pikku.config.json`.
 
 ## Common Scenarios
 
@@ -59,7 +52,7 @@ Check your `pikku.config.json`:
 
 1. **Verify the function is wrapped** with `pikkuFunc()`
 2. **Check exports** - Make sure the function is exported
-3. **Run `npx pikku prebuild`** to regenerate types
+3. **Run `bunx pikku all`** to regenerate types
 4. **Check file location** - Ensure it's in a scanned directory
 
 ## Common Mistakes

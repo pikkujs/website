@@ -120,16 +120,31 @@
   flex: 1;
 }
 
-.shipCard code {
-  font-family: var(--font-mono);
-  font-size: 12.5px;
-  background: var(--paper-bg-alt);
-  border: 1px solid var(--paper-border);
-  border-radius: 7px;
-  padding: 9px 12px;
-  color: var(--paper-text-body);
-  white-space: nowrap;
-  overflow-x: auto;
+.shipLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+}
+
+.shipLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--color-claydeep);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.shipLead {
+  margin: 32px 0 0;
+}
+
+.shipTerm {
+  max-width: 44rem;
+  margin-top: 14px;
+  background: none !important;
 }
 
 .shipNote {
@@ -202,3 +217,7 @@
 }
 
 .nextActions { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 42px; }
+
+.cmd + .stepBody {
+  margin-top: 1.5rem;
+}

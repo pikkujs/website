@@ -1,262 +1,159 @@
-import React from 'react';
-import Link from '@/components/site/Link';
-import Layout from '@/components/site/Layout';
-import CodeBlock from '@/components/site/CodeBlock';
-import { ArrowRight, Hash, FileJson, ShieldCheck, Lock, Search, Copy, Check } from 'lucide-react';
-import { PaperPage, CodeCard } from '@/components/PaperLayout';
-import styles from './versioning.module.css';
-import snippets from '@/data/snippets.json';
+import React from 'react'
+import Link from '@/components/site/Link'
+import Layout from '@/components/site/Layout'
+import { Close, Hero } from '@/components/Story/Hero'
+import { HowItWorks } from '@/components/Story/Figure'
+import { GoodToKnow } from '@/components/Story/GoodToKnow'
+import { CodeFlipProvider } from '@/components/Story/ScrollStory'
+import { Timeline } from '@/components/Story/Timeline'
+import { GOTCHAS, SETTING_GROUPS, STORY } from './versioning-page/content'
+import './versioning-page/versioning.css'
 
-const versionedFuncCode = snippets.shopVersionedItem;
-
-function Hero() {
+/** Two index cards for getItem, v1 stamped and kept, v2 on top with its new fields. */
+function CardsArt() {
   return (
-    <div className={styles.hero}>
-      <div className={styles.heroInner}>
-        <div>
-          <span className={styles.badge}>Core Concept</span>
-          <h1 className={styles.h1}>Evolve functions.<br /><em>Keep workflows running.</em></h1>
-          <p className={styles.lead}>
-            Pikku hashes every function's contract — name, input schema, output schema — so your workflows and AI agents keep running even as functions evolve.
-          </p>
-          <div className={styles.heroActions}>
-            <Link to="/docs/core-features/versioning" className={styles.btnPrimary}>Read the Docs</Link>
-            <a href="#how-it-works" className={styles.btnGhost}>See How It Works</a>
-          </div>
-        </div>
-
-        <div className={styles.heroCode}>
-          <span className={styles.hcComment}>{'// Every function has a contract'}</span><br />
-          <span className={styles.hcHash}>hash</span>{'('}<br />
-          <span style={{ marginLeft: 24 }}><span className={styles.hcVar1}>functionName</span></span>
-          <span style={{ marginLeft: 8, color: '#8a8475' }}>{'"getBook"'}</span><br />
-          <span style={{ marginLeft: 24 }}>+ <span className={styles.hcVar2}>inputSchema</span></span>
-          <span style={{ marginLeft: 8, color: '#8a8475' }}>{'z.object({...})'}</span><br />
-          <span style={{ marginLeft: 24 }}>+ <span className={styles.hcVar3}>outputSchema</span></span>
-          <span style={{ marginLeft: 8, color: '#8a8475' }}>{'z.object({...})'}</span><br />
-          {')'}<span style={{ color: '#8a8475' }}> →</span>
-          <span className={styles.hcHash}> a1b2c3d4e5f6g7h8</span>
-        </div>
-      </div>
-    </div>
-  );
+    <svg className="sh-art" viewBox="0 0 480 400" role="img" aria-labelledby="verT">
+      <title id="verT">Two index cards. The one behind is getItem version 1, listing itemId, name and priceCents, with a wax seal stamped on it. The one in front is version 2, with the same fields plus stock, imageUrl and more.</title>
+      <ellipse className="wash" cx="230" cy="200" rx="210" ry="140" />
+      {/* v1, behind, sealed */}
+      <g transform="rotate(-7 150 190)">
+        <path className="ink ink-fill" d="M40 92 L250 88 L254 292 L44 296 Z" />
+        <text className="hand" x="64" y="128">getItem@v1</text>
+        <path className="ink ink-thin" d="M62 142 L232 139" />
+        <text className="mono" x="66" y="172">itemId</text>
+        <text className="mono" x="66" y="198">name</text>
+        <text className="mono" x="66" y="224">priceCents</text>
+        <circle className="ink ink-fill ink-clay" cx="160" cy="258" r="24" />
+        <path className="ink ink-clay" d="M151 250 L149 268 M165 248 L163 266 M143 256 L171 255 M142 262 L170 261" />
+      </g>
+      {/* v2, in front */}
+      <g transform="rotate(4 320 220)">
+        <path className="ink ink-fill" d="M214 120 L436 124 L432 352 L210 348 Z" />
+        <text className="hand" x="238" y="158">getItem@v2</text>
+        <path className="ink ink-thin" d="M236 172 L414 175" />
+        <text className="mono" x="240" y="202">itemId</text>
+        <text className="mono" x="240" y="228">name</text>
+        <text className="mono" x="240" y="254">priceCents</text>
+        <text className="mono vr-new" x="240" y="284">+ stock</text>
+        <text className="mono vr-new" x="240" y="310">+ imageUrl</text>
+        <text className="mono vr-new" x="240" y="336">+ …</text>
+      </g>
+      <text className="hand" x="114" y="340" textAnchor="middle">still answering</text>
+      <path className="ink ink-thin" d="M114 318 C 112 306, 118 300, 124 292 M118 300 L125 291 L127 302" />
+      <text className="hand hand-pig" x="372" y="96" textAnchor="middle">latest</text>
+    </svg>
+  )
 }
 
-function HowItWorksSection() {
-  const steps = [
-    { icon: <Hash size={20} style={{ color: '#c2410c' }} />, title: 'Hash', desc: 'Function name + input schema + output schema are hashed into a deterministic 16-character hex contract hash.' },
-    { icon: <FileJson size={20} style={{ color: '#c2410c' }} />, title: 'Track', desc: 'Hashes are stored in a versions.pikku.json manifest, committed to Git alongside your code. Every version has its own hash.' },
-    { icon: <ShieldCheck size={20} style={{ color: '#c2410c' }} />, title: 'Guard', desc: "The CLI compares current contracts against the manifest on every build. Changed contract without a version bump? Build fails." },
-  ];
+const CALLERS = [
+  { who: 'Your web app, rebuilt today', call: 'getItem', to: 'v2' },
+  { who: 'A phone app built last month', call: 'getItem@v1', to: 'v1' },
+  { who: 'A graph workflow started on Tuesday', call: 'getItem@v1', to: 'v1', note: 'pinned when it started' },
+]
 
+/** Threads from each caller to the version it gets; heights match the fixed card heights in versioning.css. */
+function Threads() {
+  const callerY = [44, 150, 256]
+  const versionY = { v2: 60, v1: 210 }
   return (
-    <section id="how-it-works" className={styles.section}>
-      <div className={styles.wrap}>
-        <div className={styles.sectionHead}>
-          <div className={styles.eyebrow}>How It Works</div>
-          <h2 className={styles.h2}>Three steps. <em>Bulletproof contracts.</em></h2>
-          <p className={styles.lead}>Every function's API surface is tracked, versioned, and enforced automatically.</p>
-        </div>
-
-        <div style={{ display: 'flex', gap: 16, alignItems: 'stretch', marginBottom: 40 }}>
-          {steps.map((step, i) => (
-            <React.Fragment key={i}>
-              <div className={styles.card} style={{ flex: 1, borderTopWidth: 3, borderTopColor: '#c2410c' }}>
-                <div style={{ display: 'flex', gap: 12, alignItems: 'center', marginBottom: 12 }}>
-                  {step.icon}
-                  <div className={styles.cardTitle} style={{ margin: 0, fontSize: 17 }}>{step.title}</div>
-                </div>
-                <p className={styles.cardBody}>{step.desc}</p>
-              </div>
-              {i < steps.length - 1 && (
-                <div style={{ display: 'flex', alignItems: 'center', color: '#d4ccba' }}>
-                  <ArrowRight size={18} />
-                </div>
-              )}
-            </React.Fragment>
-          ))}
-        </div>
-
-        <div className={styles.card} style={{ maxWidth: 600 }}>
-          <div className={styles.cardTitle} style={{ fontSize: 17 }}>The manifest</div>
-          <p className={styles.cardBody}>Hashes live in a versions.pikku.json file committed next to your code, one entry per function and version.</p>
-          <p className={styles.cardBody}><Link to="/docs/core-features/versioning">See the manifest format <ArrowRight size={14} style={{ verticalAlign: '-2px' }} /></Link></p>
-        </div>
-      </div>
-    </section>
-  );
+    <svg className="vr-wires" viewBox="0 0 120 300" aria-hidden="true">
+      {CALLERS.map((c, i) => {
+        const a = callerY[i]
+        const b = versionY[c.to as 'v1' | 'v2']
+        return <path key={c.who} d={`M0 ${a} C 60 ${a}, 60 ${b}, 120 ${b}`} />
+      })}
+    </svg>
+  )
 }
 
-function CIGateSection() {
+function WhoGetsWhat() {
   return (
-    <section className={styles.sectionAlt}>
-      <div className={styles.wrap}>
-        <div className={styles.sectionHead}>
-          <div className={styles.eyebrow}>CI Integration</div>
-          <h2 className={styles.h2}>One line in CI. <em>Zero accidental breaking changes.</em></h2>
-          <p className={styles.lead}>
-            Add <code style={{ fontFamily: 'var(--font-mono)', color: '#c2410c', fontSize: '0.9em' }}>pikku versions check</code> to your pipeline. Breaking changes fail the build with an actionable fix — before they reach production.
-          </p>
-        </div>
-
-        <div className={styles.card} style={{ maxWidth: 600 }}>
-          <div className={styles.cardTitle} style={{ fontSize: 17 }}>See it fail, then fix it</div>
-          <p className={styles.cardBody}>A breaking change fails the check with the exact schema hashes that moved and the command that fixes it. The docs include the CI pipeline step and the full output.</p>
-          <p className={styles.cardBody}><Link to="/docs/core-features/versioning">CI setup and sample output <ArrowRight size={14} style={{ verticalAlign: '-2px' }} /></Link></p>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function VersionedFunctionsSection() {
-  const highlights = [
-    { title: 'Latest by default', desc: 'New workflows and agents use the newest version automatically.' },
-    { title: 'Old versions stay available', desc: 'Running workflows and AI agents keep calling v1 as long as you keep it.' },
-    { title: 'Works across all wires', desc: 'HTTP, WebSocket, queue, CLI, MCP — both versions are available everywhere.' },
-    { title: 'Schema hashes in Git', desc: 'Contract hashes are deterministic and diffable — every change is visible in your commit history.' },
-  ];
-
-  return (
-    <section className={styles.section}>
-      <div className={styles.wrap}>
-        <div className={styles.sectionHead}>
-          <div className={styles.eyebrow}>Side-by-Side Versions</div>
-          <h2 className={styles.h2}>v1 and v2 <em>coexist.</em></h2>
-          <p className={styles.lead}>Running workflows and AI agents keep working. New code gets the latest version. Both run across every wire — no migration needed.</p>
-        </div>
-
-        <div style={{ display: 'grid', gridTemplateColumns: '3fr 2fr', gap: 32, alignItems: 'start' }}>
-          <CodeCard snippet="shopVersionedItem" filename="getBook.func.ts" badge="version: 1 → 2">
-            <CodeBlock language="typescript">{versionedFuncCode}</CodeBlock>
-          </CodeCard>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-            {highlights.map((h, i) => (
-              <div key={i} style={{ display: 'flex', gap: 10, alignItems: 'flex-start' }}>
-                <span style={{ flexShrink: 0, width: 20, height: 20, borderRadius: '50%', background: '#f4e6dd', border: '1px solid #e8cfc3', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#c2410c', fontSize: 10, fontWeight: 700 }}>✓</span>
-                <div>
-                  <div style={{ fontSize: 13, fontWeight: 700, color: '#1a1814', marginBottom: 2 }}>{h.title}</div>
-                  <div style={{ fontSize: 12, color: '#9a9387' }}>{h.desc}</div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function GuaranteesSection() {
-  const guarantees = [
-    { icon: <Lock size={16} style={{ color: '#c2410c', flexShrink: 0 }} />, title: 'Shipped means locked', desc: "Once a version is published, its contract can never silently change. Running workflows get exactly what they expect." },
-    { icon: <Search size={16} style={{ color: '#c2410c', flexShrink: 0 }} />, title: 'Changes are caught automatically', desc: 'Modify a schema and the CLI knows immediately. No manual diffing, no guessing — it tells you exactly what changed.' },
-    { icon: <ShieldCheck size={16} style={{ color: '#c2410c', flexShrink: 0 }} />, title: 'Every bump is intentional', desc: "You decide when to create a new version. The system won't let you accidentally ship a breaking change — you have to mean it." },
-  ];
-
-  return (
-    <section className={styles.sectionAlt}>
-      <div className={styles.wrap}>
-        <div className={styles.sectionHead}>
-          <div className={styles.eyebrow}>Guarantees</div>
-          <h2 className={styles.h2}>What the system <em>promises you.</em></h2>
-          <p className={styles.lead}>Versioning you can trust — so you can evolve fast without worrying about what breaks.</p>
-        </div>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 16 }}>
-          {guarantees.map((g, i) => (
-            <div key={i} className={styles.card}>
-              <div style={{ display: 'flex', gap: 10, alignItems: 'flex-start', marginBottom: 10 }}>
-                {g.icon}
-                <div className={styles.cardTitle} style={{ margin: 0 }}>{g.title}</div>
-              </div>
-              <p className={styles.cardBody}>{g.desc}</p>
+    <>
+      <figure className="vr-fig" aria-label="Three callers of getItem and the version each one gets">
+        <div className="vr-col">
+          <p className="note vr-col-note">who is calling</p>
+          {CALLERS.map((c) => (
+            <div key={c.who} className="vr-caller">
+              <strong>{c.who}</strong>
+              <span>asks for <code>{c.call}</code>{c.note ? `, ${c.note}` : ''}</span>
             </div>
           ))}
         </div>
-      </div>
-    </section>
-  );
-}
-
-function WorkflowSection() {
-  const steps = [
-    { title: 'Develop', desc: 'Change function inputs or outputs', command: null },
-    { title: 'Check', desc: 'Detect the contract change', command: 'npx pikku versions check' },
-    { title: 'Bump', desc: 'Increment version in your function', command: 'version: 2' },
-    { title: 'Update', desc: 'Record the new contract hash', command: 'npx pikku versions update' },
-    { title: 'Commit', desc: 'Check in the updated manifest', command: 'git commit -am "bump getBook v2"' },
-  ];
-
-  return (
-    <section className={styles.section}>
-      <div className={styles.wrap}>
-        <div className={styles.sectionHead}>
-          <div className={styles.eyebrow}>Developer Workflow</div>
-          <h2 className={styles.h2}>Five steps. <em>Every time.</em></h2>
-          <p className={styles.lead}>A repeatable workflow that makes breaking changes intentional — never accidental.</p>
+        <Threads />
+        <div className="vr-col vr-col-versions">
+          <p className="note vr-col-note">what answers</p>
+          <div className="vr-version is-latest">
+            <div className="vr-version-head"><code>getItem@v2</code><span className="note">the plain name</span></div>
+            <ul className="vr-fields">
+              <li>itemId</li><li>name</li><li>priceCents</li><li className="is-new">stock</li><li className="is-new">imageUrl</li><li className="is-new">…</li>
+            </ul>
+            <span className="vr-hash">input and output hashed, recorded as version 2</span>
+          </div>
+          <div className="vr-version">
+            <div className="vr-version-head"><code>getItem@v1</code><span className="note">kept</span></div>
+            <ul className="vr-fields">
+              <li>itemId</li><li>name</li><li>priceCents</li>
+            </ul>
+            <span className="vr-hash">recorded as version 1, and never changes</span>
+          </div>
         </div>
-
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: 12 }}>
-          {steps.map((step, i) => (
-            <div key={i} className={styles.card} style={{ position: 'relative' }}>
-              <span className={styles.stepBadge} style={{ marginBottom: 10 }}>{i + 1}</span>
-              <div className={styles.cardTitle}>{step.title}</div>
-              <p className={styles.cardBody} style={{ marginBottom: step.command ? 10 : 0 }}>{step.desc}</p>
-              {step.command && (
-                <code style={{ fontSize: 10, fontFamily: 'var(--font-mono)', color: '#6b6559', background: '#efece4', border: '1px solid #e3ddd0', padding: '3px 7px', borderRadius: 5, display: 'block' }}>{step.command}</code>
-              )}
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function CTASection() {
-  const [copied, setCopied] = React.useState(false);
-  const copy = () => { navigator.clipboard.writeText('npx pikku versions init'); setCopied(true); setTimeout(() => setCopied(false), 2000); };
-
-  return (
-    <section className={styles.sectionDark}>
-      <div className={styles.wrap}>
-        <h2 className={styles.h2}>Start versioning in 30 seconds.</h2>
-        <p className={styles.lead} style={{ marginBottom: 28 }}>
-          One command to initialize the manifest. Every function contract is tracked from that moment on.
-        </p>
-        <div className={styles.cmdBlock} onClick={copy}>
-          <span className={styles.cmdPrompt}>$ </span>npx pikku versions init
-          <button className={styles.copyBtn} onClick={(e) => { e.stopPropagation(); copy(); }} title="Copy">
-            {copied ? <Check size={13} /> : <Copy size={13} />}
-          </button>
-        </div>
-        <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap' }}>
-          <Link to="/docs/core-features/versioning" className={styles.btnPrimary}>Read the Versioning Docs</Link>
-          <Link to="https://github.com/pikkujs/pikku" className={styles.btnGhost}>View on GitHub</Link>
-        </div>
-        <p style={{ marginTop: 24, fontSize: 13, color: '#9a9387' }}>MIT Licensed · Works with Express, Fastify, Lambda &amp; Cloudflare</p>
-      </div>
-    </section>
-  );
+      </figure>
+      <p className="vr-ledger">
+        <span>Both contracts live in</span><code>versions.pikku.json</code><span>committed beside your code.</span>
+      </p>
+    </>
+  )
 }
 
 export default function VersioningPage() {
   return (
-    <Layout
-      title="Versioning & Contracts — Evolve Functions, Keep Workflows Running"
-      description="Pikku hashes every function's contract and catches breaking changes before deploy. Workflows and AI agents keep running even as functions evolve."
-    >
-      <PaperPage>
-        <Hero />
-        <main>
-          <HowItWorksSection />
-          <CIGateSection />
-          <VersionedFunctionsSection />
-          <GuaranteesSection />
-          <WorkflowSection />
-          <CTASection />
-        </main>
-      </PaperPage>
+    <Layout>
+      <CodeFlipProvider>
+        <div className="sh">
+          <Hero
+            title="Versioning"
+            tagline="Change what a function takes or returns, and the callers who relied on the old shape keep getting it."
+            art={<CardsArt />}
+            note="the old one keeps answering"
+          >
+            <a href="#how-it-works" className="btn-ink">How it works</a>
+          </Hero>
+
+          <HowItWorks
+            title="One name, more than one contract."
+            lede="Every version of a function is recorded by the shape of its input and output. The plain name follows the newest, and anyone who asked for an older one by name, or started on it, keeps getting it."
+            note="nobody gets a surprise"
+          >
+            <WhoGetsWhat />
+          </HowItWorks>
+
+          <Timeline
+            id="what-it-does"
+            title="Here is getItem growing a second version."
+            lede="The shop’s getItem gains new fields. This is what Pikku records, what it refuses, and who gets which version afterwards."
+            note="one change, start to finish"
+            items={STORY}
+          />
+
+          <Timeline
+            id="settings"
+            alt
+            grouped
+            title="Three commands, and what you write on the function."
+            lede="The commands that record and check contracts, and the settings that say which version is which."
+            note="put the check in CI"
+            items={SETTING_GROUPS}
+          />
+
+          <GoodToKnow items={GOTCHAS} />
+          <Close
+            mascot={false}
+            title="Contracts hold. Next, the webhooks your shop takes in and sends out."
+          >
+            <Link to="/core/webhooks" className="btn-line">Webhooks</Link>
+          </Close>
+        </div>
+      </CodeFlipProvider>
     </Layout>
-  );
+  )
 }

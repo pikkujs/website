@@ -1,0 +1,11 @@
+/* The one thing the addon pages add to the story kit: the "coming soon" band for widgets. */
+.sh .ad-soon { display: grid; gap: 24px; align-items: center; }
+@media (min-width: 900px) { .sh .ad-soon { grid-template-columns: minmax(0, 1fr) 280px; gap: 48px; } }
+.sh .ad-soon .sh-head { margin-bottom: 0; }
+.sh .ad-soon-art { display: block; width: 100%; max-width: 280px; height: auto; margin: 0 auto; overflow: visible; }
+.sh .ad-chip {
+  display: inline-block; vertical-align: middle; margin-left: 10px; padding: 0.2rem 0.6rem 0.25rem;
+  font: 500 1.15rem/1 var(--font-hand); letter-spacing: 0; color: var(--color-claydeep);
+  background: var(--color-cloudwash); border: 2px solid var(--color-claydeep);
+  border-radius: 12px 9px 13px 8px / 9px 13px 8px 12px;
+}

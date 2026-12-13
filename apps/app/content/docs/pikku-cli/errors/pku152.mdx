@@ -16,7 +16,7 @@ An agent's `tools` array contains a namespaced reference — `ref('<namespace>:<
 
 A namespaced tool is resolved at build time, not at runtime: Pikku looks the namespace up in the addons wired with `wireAddon` so it can type the tool, generate its schema, and hand the model a real description. If the namespace isn't wired there is nothing to resolve against, and shipping the agent anyway would mean the model is offered a tool that can never be called.
 
-The usual cause is a typo in the namespace, or wiring the addon in a file the CLI doesn't scan (check `srcDirectories` in `pikku.config.json`).
+The usual cause is a typo in the namespace, or wiring the addon in a file the CLI doesn't scan (check `ignoreFiles` in `pikku.config.json`).
 
 ## How to Fix
 

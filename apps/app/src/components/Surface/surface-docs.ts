@@ -1,7 +1,5 @@
 import type { SurfaceOrigin } from './surface.types';
 
-/* Copied from packages/console/src/components/surface/surface-docs.ts. */
-
 export type SurfaceDocBlock =
   | { kind: 'prose'; text: string }
   | { kind: 'code'; text: string };
@@ -23,8 +21,13 @@ export const docBlocks = (docs: string): SurfaceDocBlock[] => {
       return;
     }
     for (const paragraph of segment.split(/\n\s*\n/)) {
-      const text = paragraph.replace(/\s*\n\s*/g, ' ').trim();
-      if (text) blocks.push({ kind: 'prose', text });
+      // A list item starts a line with a dash and carries on over the lines
+      // that follow it, so each one is its own block rather than part of a run.
+      const items = paragraph.split(/\n(?=\s*(?:[-*]|\d+\.)\s)/);
+      for (const item of items) {
+        const text = item.replace(/\s*\n\s*/g, ' ').trim();
+        if (text) blocks.push({ kind: 'prose', text });
+      }
     }
   });
 
@@ -32,14 +35,11 @@ export const docBlocks = (docs: string): SurfaceDocBlock[] => {
 };
 
 /**
- * Where a symbol was declared, as a sentence rather than a path. The console's
- * surface-copy.ts does this through Paraglide messages; the website has no
- * catalogue, so the English is inlined — the same three sentences as
- * `surface_origin_*` in packages/console/messages/en.json, except that a core
- * subpath arrives as `./errors` and is resolved to the specifier you would
- * actually type, the way scripts/generate-api-surface.mjs already writes it.
+ * Where a symbol was declared, as a sentence rather than a path. A core subpath
+ * arrives as `./errors` and is resolved to the specifier you would type.
  */
-export const originText = (origin?: SurfaceOrigin): string => {
+export const originText = (origin?: SurfaceOrigin, provider?: string): string => {
+  if (provider) return `Provided by ${provider}, bundled with @pikku/cli.`;
   if (!origin) return '';
   if (origin.via === 'core') {
     return `Re-exported from @pikku/core${origin.subpath.replace(/^\./, '')}`;
@@ -49,7 +49,8 @@ export const originText = (origin?: SurfaceOrigin): string => {
 };
 
 /** The same fact as a chip rather than a sentence — a list row has no room. */
-export const originChip = (origin?: SurfaceOrigin): string => {
+export const originChip = (origin?: SurfaceOrigin, provider?: string): string => {
+  if (provider) return provider;
   if (!origin) return '';
   if (origin.via === 'core') return `@pikku/core${origin.subpath.replace(/^\./, '')}`;
   if (origin.via === 'package') return origin.packageName;
@@ -67,8 +68,7 @@ export const unfence = (example: string): string =>
  * Upstream JSDoc writes specifiers and export names in backticks, so a summary
  * rendered as plain text shows the backticks themselves. Splitting on them is
  * the whole of the markdown this page needs — the doc comments contain no other
- * inline syntax, and the generated reference does the same thing in reverse
- * (scripts/generate-api-surface.mjs adds backticks where JSDoc forgot them).
+ * inline syntax.
  */
 export const inlineSpans = (text: string): { code: boolean; text: string }[] =>
   text

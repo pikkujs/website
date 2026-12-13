@@ -2,41 +2,8 @@ import React from 'react';
 import Layout from '@/components/site/Layout';
 import Heading from '@/components/site/Heading';
 import Link from '@/components/site/Link';
-import BrowserOnly from '@/components/site/BrowserOnly';
+import { ApexChart } from '@/components/ApexChart';
 import { Copy, Check } from 'lucide-react';
-
-/** Client-only chart wrapper — ApexCharts accesses `window` on import */
-function ApexChart({
-  options,
-  series,
-  type,
-  height,
-}: {
-  options: Record<string, any>;
-  series: any[];
-  type: string;
-  height: number;
-}) {
-  return (
-    <BrowserOnly
-      fallback={
-        <div
-          className="bg-night2/30 rounded-xl animate-pulse"
-          style={{ height }}
-        />
-      }
-    >
-      {() => {
-        // Vite's require() returns the ES module namespace, so the component is on .default
-        const mod = require('react-apexcharts');
-        const Chart = mod.default ?? mod;
-        return (
-          <Chart options={options} series={series} type={type} height={height} />
-        );
-      }}
-    </BrowserOnly>
-  );
-}
 
 /* ═══════════════════════════════════════════
    Benchmark Data
@@ -637,7 +604,7 @@ function CTASection() {
   const [copied, setCopied] = React.useState(false);
 
   const copyToClipboard = () => {
-    navigator.clipboard.writeText('npm create pikku@latest');
+    navigator.clipboard.writeText('bun create pikku@latest');
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
@@ -667,7 +634,7 @@ function CTASection() {
         <div
           className="bg-white/5 border border-white/10 text-cream p-4 rounded-xl font-mono text-base max-w-sm relative group cursor-pointer hover:bg-white/8 hover:border-white/20 transition-all mb-10"
         >
-          <span className="text-cream/55 select-none">$ </span>npm create
+          <span className="text-cream/55 select-none">$ </span>bun create
           pikku@latest
           <button
             type="button"

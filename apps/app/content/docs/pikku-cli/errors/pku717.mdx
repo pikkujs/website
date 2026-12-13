@@ -33,7 +33,7 @@ This happens when `@pikku/*` packages are on mismatched releases (e.g. you bumpe
 1. **Align all `@pikku/*` dependencies to the same release** — bump them together in `package.json`, then reinstall:
 
 ```bash
-npm install @pikku/core@latest @pikku/queue-bullmq@latest # ...every @pikku/* you use
+bun add @pikku/core@latest @pikku/queue-bullmq@latest # ...every @pikku/* you use
 ```
 
 2. **Or pin the version** with your package manager's override mechanism:
@@ -53,7 +53,7 @@ npm install @pikku/core@latest @pikku/queue-bullmq@latest # ...every @pikku/* yo
 Then reinstall and verify only one copy remains:
 
 ```bash
-npm ls @pikku/core
+bun why @pikku/core
 ```
 
 If you knowingly need to run split (rarely a good idea), `PIKKU_ALLOW_DUPLICATE_CORE=1` downgrades the failure to a warning.
@@ -61,7 +61,7 @@ If you knowingly need to run split (rarely a good idea), `PIKKU_ALLOW_DUPLICATE_
 ## Dependency Best Practices
 
 - Bump the whole `@pikku/*` family in one commit — the packages are released in lockstep.
-- After changing Pikku versions, run `npm ls @pikku/core` (or the pnpm/yarn/bun equivalent) before debugging anything else.
+- After changing Pikku versions, run `bun why @pikku/core` (or the npm, pnpm or yarn equivalent) before debugging anything else.
 - In monorepos, keep `@pikku/*` versions in a single shared place (catalog/syncpack) so workspaces can't drift.
 
 ## Related Errors

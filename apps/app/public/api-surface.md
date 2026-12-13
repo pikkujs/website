@@ -1,4 +1,4 @@
-# Pikku API surface (pikku 0.12.191)
+# Pikku API surface (pikku 0.12.221)
 
 Every door you import from in an app, and what each exports. Generated from the installed CLI (`pikku doc`). Run `pikku doc <name>` for one export in full.
 
@@ -10,9 +10,32 @@ Every door you import from in an app, and what each exports. Generated from the 
   `clearSession`, `http`, `channel`, `rpc`. None of those are exports, so they
   are not listed here; destructure them from the third argument.
 
+  EventHubTopic  (type)
+      Every topic a `pikkuSubscribeFunc` can return. Generated: a topic that no
+      subscribe function declares cannot be published.
+      never
+
+  Filter  (type)
+      Recursive filter tree: an array is an AND of its children; an object is an
+      OR of its children, keyed by arbitrary unique labels that are ignored at
+      evaluation time; a single-key object is a leaf predicate.
+      Filter<F>
+
   InferSchemaOutput  (type)
       Helper type to infer the output type from a Standard Schema
       InferSchemaOutput<T>
+
+  ListInput  (interface)
+      A list function is an ordinary `pikkuFunc` whose input and output adopt
+      these shapes. They are purely structural — no runtime behaviour attaches
+      to them — and exist so MCP tools, agents, RPC clients and widget libraries
+      all reason about cursor, filter, sort and search the same way.
+      5 keys — pikku doc ListInput
+
+  ListOutput  (interface)
+      The output a list function returns: one page of rows and the cursor for
+      the next.
+      3 keys — pikku doc ListOutput
 
   NodeConfig  (type)
       Inline node configuration for function definitions.
@@ -31,7 +54,7 @@ Every door you import from in an app, and what each exports. Generated from the 
   pikkuFunc  (function)
       Creates a Pikku function that can be either session-aware or sessionless.
       This is the main function wrapper for creating API endpoints.
-      27 keys — pikku doc pikkuFunc
+      30 keys — pikku doc pikkuFunc
 
   PikkuFunction  (type)
       A session-aware API function that requires user authentication. Use this
@@ -42,7 +65,7 @@ Every door you import from in an app, and what each exports. Generated from the 
       Configuration object for Pikku functions with optional middleware,
       permissions, tags, and documentation. This type wraps
       CorePikkuFunctionConfig with the user's custom types.
-      32 keys — pikku doc PikkuFunctionConfig
+      31 keys — pikku doc PikkuFunctionConfig
 
   PikkuFunctionSessionless  (type)
       A sessionless API function that doesn't require user authentication. Use
@@ -54,18 +77,25 @@ Every door you import from in an app, and what each exports. Generated from the 
       A `pikkuFunc` whose input and output are already the shared list shape —
       filters, sort, paging in; rows and a total out — so a listing endpoint
       pages the same way everywhere.
-      32 keys — pikku doc pikkuListFunc
+      31 keys — pikku doc pikkuListFunc
 
   pikkuRemoteChannelFunc  (function)
       Declares a capability the connected client answers, reachable from any
       `wireChannel` function as `channel.remote(name, input)`.
-      26 keys — pikku doc pikkuRemoteChannelFunc
+      28 keys — pikku doc pikkuRemoteChannelFunc
 
   pikkuSessionlessFunc  (function)
       Creates a sessionless Pikku function that doesn't require user
       authentication. Use this for public endpoints, webhooks, or background
       tasks.
-      26 keys — pikku doc pikkuSessionlessFunc
+      29 keys — pikku doc pikkuSessionlessFunc
+
+  pikkuSubscribeFunc  (function)
+      Declares the one way a stream subscribes to the event hub: the body
+      decides which topic the caller may follow and returns it. It runs like any
+      other function (session, scopes, `pikkuPermission` guards), and only when
+      it returns is the stream subscribed; a throw means no subscription.
+      31 keys — pikku doc pikkuSubscribeFunc
 
   pikkuVoidFunc  (function)
       Creates a function that takes no input and returns no output. Useful for
@@ -80,33 +110,33 @@ Every door you import from in an app, and what each exports. Generated from the 
   refChannel  (function)
       Names a channel an installed addon wires, for connecting to it without
       hardcoding its name.
-      <Name extends keyof typeof __addonChannel>(name: Name) => (typeof __addonChannel)[Name]
+      example — pikku doc refChannel
 
   refCLI  (function)
       Names a CLI command an installed addon wires, for invoking it without
       hardcoding its name.
-      <Name extends keyof typeof __addonCli>(name: Name) => (typeof __addonCli)[Name]
+      example — pikku doc refCLI
 
   refHTTP  (function)
       Names an HTTP route an installed addon wires, so you can link or redirect
       to it without hardcoding a path the addon may move.
-      pikku doc refHTTP
+      example — pikku doc refHTTP
 
   Services  (interface)
       Everything a function is handed as its first argument: the singleton
       services plus whatever is built per request. This is the type to widen
       when you add a service.
-      29 keys — pikku doc Services
+      35 keys — pikku doc Services
 
   Session  (type)
       The signed-in user as this project defines it. Reached on the wire as
       `session`, and replaced with `setSession`.
-      4 keys — pikku doc Session
+      6 keys — pikku doc Session
 
   SingletonServices  (interface)
       The services that live for the process — the ones built once in
       `createConfig`/ `createSingletonServices` and shared by every request.
-      29 keys — pikku doc SingletonServices
+      35 keys — pikku doc SingletonServices
 
   WiredServices  (type)
       The services a wired function actually receives. The inspector records
@@ -116,7 +146,7 @@ Every door you import from in an app, and what each exports. Generated from the 
       service is optional only when nothing destructures it — in which case it
       is never created either. This is why an `if (!service)` guard inside a
       function body is always dead code.
-      28 keys — pikku doc WiredServices
+      34 keys — pikku doc WiredServices
 
   Load the pikku-concepts skill before writing this if you need how rather than what.
 
@@ -160,6 +190,22 @@ Every door you import from in an app, and what each exports. Generated from the 
 
   Load the pikku-services skill before writing this if you need how rather than what.
 
+@pikku/core/types — create a function
+
+  The third argument of a function body: `rpc` and `getCredential` are always
+  there; the rest depend on what wired the call, so `http`, `channel`, `queue`
+  and the like are undefined elsewhere.
+
+  PikkuWire  (type)
+      The second argument of every Pikku function: what this invocation knows
+      about how it was called. `rpc` and the credential readers are always
+      present; each transport fills in its own key (`http`, `channel`, `queue`,
+      `workflow`, …) and leaves the rest undefined, and `session` is typed as
+      present only for functions that require one.
+      34 keys — pikku doc PikkuWire
+
+  No skill teaches this door — what is above is the whole of it.
+
 #pikku/addon — enhance it
 
   Installs an addon into this application, on its own or over rpc against a
@@ -168,12 +214,12 @@ Every door you import from in an app, and what each exports. Generated from the 
   wireAddon  (function)
       Installs an addon into this project: its functions, wirings and scopes
       become part of the app, under the namespace and options given here.
-      18 keys — pikku doc wireAddon
+      21 keys — pikku doc wireAddon
 
   wireRemoteAddon  (function)
       Installs an addon that runs as its own deployed service: the contract is
       local, the calls go over the wire to the addon's own host.
-      6 keys — pikku doc wireRemoteAddon
+      10 keys — pikku doc wireRemoteAddon
 
   Load the pikku-addon skill before writing this if you need how rather than what.
 
@@ -196,6 +242,10 @@ Every door you import from in an app, and what each exports. Generated from the 
   AnalyticsEventDefinitions  (type)
       Events keyed by name; each value is the schema for that event's props.
 
+  AnalyticsEventMap  (type)
+      What an analytics sink is given at registration: event names as keys,
+      whatever the sink needs per event as values.
+
   AnalyticsEventPropsSchema  (type)
       The schema for one event's props. The generated ingest rebuilds each
       member of the union as `z.object(schema.shape)` so it can attach the event
@@ -204,6 +254,13 @@ Every door you import from in an app, and what each exports. Generated from the 
       declared with, and saying so here fails at the declaration rather than in
       generated code.
       2 keys — pikku doc AnalyticsEventPropsSchema
+
+  AnalyticsEventSink  (interface)
+      A destination for accepted events. It receives only the events named in
+      the map it was registered with: an event absent from the map never reaches
+      it, so a new event is invisible to a destination until someone adds it
+      there.
+      2 keys — pikku doc AnalyticsEventSink
 
   AnalyticsIdentity  (interface)
       Stamped server-side from the session and never read from the request body,
@@ -229,9 +286,12 @@ Every door you import from in an app, and what each exports. Generated from the 
       does not store them.
       1 keys — pikku doc AnalyticsService
 
-  AnalyticsSink  (interface)
-      One destination in a fan-out, with the events it is allowed to receive.
-      2 keys — pikku doc AnalyticsSink
+  AnalyticsSinkRegistry  (class)
+      The analytics sinks of this process. Core creates one before the app's
+      `createSingletonServices` runs and hands it in as `analyticsSinks`; the
+      app registers sinks in plain code. Fails closed: a sink receives only the
+      events its map names.
+      3 keys — pikku doc AnalyticsSinkRegistry
 
   anonymousAnalyticsIdentity  (function)
       Mints a device-scoped id for visitors who have no session yet.
@@ -245,14 +305,15 @@ Every door you import from in an app, and what each exports. Generated from the 
       Reads the browser-originated half of the identity off first-party cookies.
       2 keys — pikku doc cookieAnalyticsIdentity
 
+  createAnalyticsSinks  (function)
+      A new, empty registry, for a runtime that does not go through `pikku dev`,
+      `serve` or a standalone build.
+      example — pikku doc createAnalyticsSinks
+
   defineAnalyticsEvents  (function)
       Declare what a module can measure. Call it as often as suits the project;
       the CLI unions every declaration into the ingest schema.
       example — pikku doc defineAnalyticsEvents
-
-  fanOutAnalytics  (function)
-      One `AnalyticsService` over several destinations.
-      example — pikku doc fanOutAnalytics
 
   LoggerAnalyticsService  (class)
       What an app gets before it has chosen a store. There is deliberately no
@@ -262,11 +323,102 @@ Every door you import from in an app, and what each exports. Generated from the 
 
   mintCookie  (function)
       Reads a first-party cookie, creating and setting it when absent.
-      34 keys — pikku doc mintCookie
+      36 keys — pikku doc mintCookie
 
   randomDigits  (function)
       Cryptographically random digits, the shape both vendor formats use.
       example — pikku doc randomDigits
+
+  No skill teaches this door — what is above is the whole of it.
+
+#pikku/attention — enhance it
+
+  Says whether one widget of an addon's arranged screens needs a look.
+  `pikkuAttentionFunc({ widget, every, func })` in a `*.attention.ts` file
+  returns nothing when all is fine, or `{ score, verdict?, reason?, impact?,
+  since? }`. Pikku runs it as a workflow on its `every` schedule and on demand,
+  and stores each run per project and widget with `updatedAt`.
+
+  AttentionFuncInput  (type)
+      The input every attention func receives.
+      1 keys — pikku doc AttentionFuncInput
+
+  AttentionScore  (type)
+      What an attention func returns when something needs a look. Returning
+      nothing means all is fine.
+      5 keys — pikku doc AttentionScore
+
+  pikkuAttentionFunc  (function)
+      Declares what a widget needs attention for. Return nothing when all is
+      fine, or `{ score: 0..1, verdict?, reason?, impact?, since? }` when it is
+      not. Declare it in a `*.attention.ts` file; `widget` is a
+      `<screen>.<slot>` of this plugin's own arranged screens.
+      3 keys — pikku doc pikkuAttentionFunc
+
+  Load the pikku-addon-screens skill before writing this if you need how rather than what.
+
+@pikku/core/services — enhance it
+
+  File storage, on services as `content`, not `contentService`: `async ({
+  content }) => ...`. It is optional on the core services type, so declare
+  `content: ContentService` on your SingletonServices, and forward
+  `existingServices` from `createSingletonServices` so the runtime's reaches
+  your functions. A browser sends a file to the URL `content.getUploadURL`
+  returns, never through a function; `pikku doc ContentService` shows the whole
+  loop.
+
+  BucketKeyArgs  (interface)
+      Identifies one stored object.
+      3 keys — pikku doc BucketKeyArgs
+
+  ContentService  (interface)
+      File storage, reached as the `content` service: `async ({ content }) =>
+      ...`. A bucket is a name you pick, created by the first write.
+      11 keys — pikku doc ContentService
+
+  ContentVisibility  (type)
+      Whether stored content is served only through signed URLs (`private`) or
+      at a plain URL anyone can fetch (`public`).
+
+  CopyFileArgs  (interface)
+      An object to write from a file already on the server.
+      4 keys — pikku doc CopyFileArgs
+
+  GetDownloadURLArgs  (interface)
+      Identifies an object to download and how long a signed URL for it should
+      stay valid.
+      4 keys — pikku doc GetDownloadURLArgs
+
+  GetUploadURLArgs  (interface)
+      Arguments for a pre-signed upload. `bucket` is any name you choose, and
+      `fileKey` is the key the file is stored under, which the server builds and
+      saves; never take it from the caller. `contentType` and `size` describe
+      the file and are not checked here, so the function handing out the URL
+      allows or refuses a type itself. The most an upload may hold is
+      `content.sizeLimit` in pikku.config.json, `1mb` by default.
+      5 keys — pikku doc GetUploadURLArgs
+
+  SignContentKeyArgs  (interface)
+      Arguments for signing a URL to one stored object, valid inside the given
+      time window.
+      5 keys — pikku doc SignContentKeyArgs
+
+  SignURLArgs  (interface)
+      Arguments for signing an arbitrary URL, valid inside the given time
+      window.
+      3 keys — pikku doc SignURLArgs
+
+  UploadURLResult  (interface)
+      Where and how the client sends the file: the raw bytes as the request
+      body, without the caller's session token, because the URL itself is the
+      grant. A browser can only send it from the server's own origin, so a page
+      served elsewhere proxies the upload route. An `<img>` reads a download URL
+      from any origin; `fetch` does not.
+      4 keys — pikku doc UploadURLResult
+
+  WriteFileArgs  (interface)
+      An object to write from a stream.
+      4 keys — pikku doc WriteFileArgs
 
   No skill teaches this door — what is above is the whole of it.
 
@@ -282,9 +434,7 @@ Every door you import from in an app, and what each exports. Generated from the 
       3 keys — pikku doc addError
 
   ErrorDetails  (interface)
-      Types the exports above mention but do not themselves export. Without them
-      a consumer's declaration emit has no name for the type it infers, and
-      fails with TS2883 rather than reaching for the original entry point.
+      What {@link addError} registers against an error class.
       3 keys — pikku doc ErrorDetails
 
   isExpectedError  (function)
@@ -294,29 +444,71 @@ Every door you import from in an app, and what each exports. Generated from the 
       for everything else.
       example — pikku doc isExpectedError
 
+  NetworkHostRefusal  (interface)
+      Who was refused and why, as carried by {@link NetworkHostNotAllowedError}.
+      4 keys — pikku doc NetworkHostRefusal
+
+  NetworkRefusalReason  (type)
+      Why an outbound request was refused by {@link NetworkHostNotAllowedError}.
+
   PikkuError  (class)
+      Base class for errors a function throws on purpose. Subclass it and
+      register the subclass with {@link addError} to choose the status and
+      message the caller gets; an unregistered error answers 500. `name` is set
+      to the subclass's name, and {@link isExpectedError} treats every
+      `PikkuError` as expected, so it is logged by message rather than with a
+      stack trace.
       new PikkuError(message?: string)
 
   SerializedError  (interface)
+      An error flattened to plain data so it can cross a process, queue or
+      workflow-step boundary.
       4 keys — pikku doc SerializedError
 
-  46 error classes, each thrown to produce its HTTP status:
-    AIProviderAuthError 401               AIProviderNotConfiguredError 503      BadGatewayError 502
-    BadRequestError 400                   ConflictError 409                     CredentialRejectedError 403
-    ExpectationFailedError 417            FeatureUnavailableError 503           ForbiddenError 403
-    GatewayTimeoutError 504               GoneError 410                         HTTPVersionNotSupportedError 505
-    InternalServerError 500               InvalidMiddlewareWireError 500        InvalidOriginError 403
-    InvalidSessionError 401               LengthRequiredError 411               LocalEnvironmentOnlyError 403
-    LockedError 423                       MaxComputeTimeReachedError 524        MethodNotAllowedError 405
-    MissingCredentialError 403            MissingSchemaError 500                MissingScopeError 403
-    MissingServiceError 500               MissingSessionError 401               NotAcceptableError 406
-    NotFoundError 404                     NotImplementedError 501               PayloadTooLargeError 413
-    PaymentRequiredError 402              PikkuMissingMetaError 500             PreconditionFailedError 412
-    ProxyAuthenticationRequiredError 407  RangeNotSatisfiableError 416          ReadonlySessionError 403
-    RequestTimeoutError 408               ServiceUnavailableError 503           SystemRoleImmutableError 409
-    SystemRoleShadowedError 409           TooManyRequestsError 429              UnauthorizedError 401
-    UnprocessableContentError 422         UnsupportedMediaTypeError 415         URITooLongError 414
-    WeakKeyMaterialError 500
+  48 error classes, each thrown to produce its HTTP status:
+    AgentOutputValidationError 502        AIProviderAuthError 401               AIProviderNotConfiguredError 503
+    BadGatewayError 502                   BadRequestError 400                   ConflictError 409
+    CredentialRejectedError 403           ExpectationFailedError 417            FeatureUnavailableError 503
+    ForbiddenError 403                    GatewayTimeoutError 504               GoneError 410
+    HTTPVersionNotSupportedError 505      InternalServerError 500               InvalidMiddlewareWireError 500
+    InvalidOriginError 403                InvalidSessionError 401               LengthRequiredError 411
+    LocalEnvironmentOnlyError 403         LockedError 423                       MaxComputeTimeReachedError 524
+    MethodNotAllowedError 405             MissingCredentialError 403            MissingSchemaError 500
+    MissingScopeError 403                 MissingServiceError 500               MissingSessionError 401
+    NetworkHostNotAllowedError 500        NotAcceptableError 406                NotFoundError 404
+    NotImplementedError 501               PayloadTooLargeError 413              PaymentRequiredError 402
+    PikkuMissingMetaError 500             PreconditionFailedError 412           ProxyAuthenticationRequiredError 407
+    RangeNotSatisfiableError 416          ReadonlySessionError 403              RequestTimeoutError 408
+    ServiceUnavailableError 503           SystemRoleImmutableError 409          SystemRoleShadowedError 409
+    TooManyRequestsError 429              UnauthorizedError 401                 UnprocessableContentError 422
+    UnsupportedMediaTypeError 415         URITooLongError 414                   WeakKeyMaterialError 500
+
+  No skill teaches this door — what is above is the whole of it.
+
+#pikku/keypairs — enhance it
+
+  Asymmetric key pairs a project signs or seals with, declared by name with
+  their algorithm, purpose, rotation and verify grace so the build can check
+  them. The declaration never holds key material.
+
+  defineKeyPair  (function)
+      Declares an asymmetric key pair by name: algorithm, purpose, rotation,
+      verify grace and scope. The CLI collects every declaration into a
+      `KeyPairsMap`, so `keys.sign` only accepts signing names and `keys.open`
+      only sealing names. The declaration never holds key material.
+      13 keys — pikku doc defineKeyPair
+
+  KeyPairsMap  (type)
+      Every key pair the project declares with `defineKeyPair`, by name, with
+      its use.
+
+  SealingKeyName  (type)
+      Names of the sealing key pairs: what `keys.open` accepts.
+      never
+
+  SigningKeyName  (type)
+      Names of the signing key pairs: what `keys.sign` accepts.
+      never
 
   No skill teaches this door — what is above is the whole of it.
 
@@ -354,8 +546,9 @@ Every door you import from in an app, and what each exports. Generated from the 
   authBearer  (function)
       Validates a bearer token: JWT-decoded by default, or compared in constant
       time against a static `value` or a `secretId` resolved through the secrets
-      service per request.
-      1 keys — pikku doc authBearer
+      service per request. Pass `verify` instead to look the token up yourself
+      (opaque, hashed or revocable tokens); it fails closed.
+      2 keys — pikku doc authBearer
 
   authCookie  (function)
       Reads a JWT session from a cookie, and re-issues the cookie after the
@@ -430,15 +623,27 @@ Every door you import from in an app, and what each exports. Generated from the 
       Declares a secret this project needs, with the shape of its value. The CLI
       collects every declaration into `CredentialsMap`, which is what makes
       `secrets.getSecret('NAME')` return the right type instead of `unknown`.
-      9 keys — pikku doc defineSecret
+      10 keys — pikku doc defineSecret
 
   TypedSecretService  (class)
       The `secrets` service as this project sees it: `getSecret('NAME')`
       resolves the value's type from `CredentialsMap` instead of returning
       `unknown`.
-      11 keys — pikku doc TypedSecretService
+      12 keys — pikku doc TypedSecretService
 
   Load the pikku-services skill before writing this if you need how rather than what.
+
+@pikku/core/trace — enhance it
+
+  Spans: the function runner records one per call when a runtime injects a
+  `tracer`; `NOOP_TRACER` is the default that records nothing.
+
+  NOOP_TRACER  (const)
+      The tracer used when none is injected: `startSpan` returns one shared
+      inert span.
+      6 keys — pikku doc NOOP_TRACER
+
+  No skill teaches this door — what is above is the whole of it.
 
 #pikku/utils — enhance it
 
@@ -521,7 +726,7 @@ Every door you import from in an app, and what each exports. Generated from the 
       Creates a CLI command definition with automatic option inference from the
       function's input type. This allows TypeScript to automatically derive CLI
       options from the function signature.
-      11 keys — pikku doc pikkuCLICommand
+      12 keys — pikku doc pikkuCLICommand
 
   pikkuCLIRender  (function)
       Creates a type-safe CLI renderer with access to your application's
@@ -535,6 +740,39 @@ Every door you import from in an app, and what each exports. Generated from the 
       10 keys — pikku doc wireCLI
 
   Load the pikku-wiring skill before writing this if you need how rather than what.
+
+@pikku/core/services — wire it up
+
+  Sends mail through the `emailService` service. Templates live in `emails/`;
+  `pikku emails generate` builds them.
+
+  EmailAttachment  (interface)
+      A file attached to an email, or embedded inline and referenced from the
+      HTML by `contentId`.
+      5 keys — pikku doc EmailAttachment
+
+  EmailService  (interface)
+      Sends email through a provider (Resend, SES, SMTP, or {@link *
+      LocalEmailService} in development), provided as the `emailService`
+      singleton service.
+      1 keys — pikku doc EmailService
+
+  SendEmailResult  (interface)
+      The provider's id for the sent message, when it returns one.
+      1 keys — pikku doc SendEmailResult
+
+  No skill teaches this door — what is above is the whole of it.
+
+@pikku/core/channel — wire it up
+
+  Publish to the subscribers of a topic through the `eventHub` service; a
+  `pikkuSubscribeFunc` decides who subscribes.
+
+  EventHubPublisher  (interface)
+      What `services.eventHub` is: publish and nothing else.
+      1 keys — pikku doc EventHubPublisher
+
+  No skill teaches this door — what is above is the whole of it.
 
 #pikku/gateway — wire it up
 
@@ -593,7 +831,7 @@ Every door you import from in an app, and what each exports. Generated from the 
 
   wireHTTP  (function)
       Registers an HTTP wiring with the Pikku framework.
-      11 keys — pikku doc wireHTTP
+      12 keys — pikku doc wireHTTP
 
   wireHTTPRoutes  (function)
       Wires multiple HTTP routes from a nested map or array configuration.
@@ -632,6 +870,20 @@ Every door you import from in an app, and what each exports. Generated from the 
 
   Load the pikku-wiring skill before writing this if you need how rather than what.
 
+@pikku/core/addon — wire it up
+
+  An addon package ships its screens with `definePlugin`; a host mounts them
+  with `wireAddon({ ui: true })`.
+
+  definePlugin  (function)
+      Declares the screens and nav an addon brings to Pikku Studio. Read
+      statically by `pikku all`, so every field must be a literal. Titles are
+      message keys in the addon's own catalog, `messages/{locale}.json`: a key
+      missing from `messages/en.json` fails the build.
+      5 keys — pikku doc definePlugin
+
+  Load the pikku-addon skill before writing this if you need how rather than what.
+
 #pikku/queue — wire it up
 
   Wires a function as a queue worker, so a job on the queue runs the same
@@ -643,6 +895,294 @@ Every door you import from in an app, and what each exports. Generated from the 
       6 keys — pikku doc wireQueueWorker
 
   Load the pikku-wiring skill before writing this if you need how rather than what.
+
+@pikku/react — wire it up
+
+  Calls the backend from React screens: `createPikku` and `PikkuProvider` set it
+  up, and these hooks reach the client. Typed data hooks are generated into the
+  `reactQueryFile` set in pikku.config.json, not exported here: `usePikkuQuery`,
+  `usePikkuMutation`, `usePikkuInfiniteQuery`, and `usePikkuQueryStub` and
+  `usePikkuMutationStub` for a backend not written yet.
+
+  AnalyticsClient  (interface)
+      5 keys — pikku doc AnalyticsClient
+
+  AppI18n  (interface)
+      12 keys — pikku doc AppI18n
+
+  asI18n  (function)
+      Escape hatch for strings that arrive from outside i18n: server errors,
+      user-typed names, file names, anything the app did not write itself. It
+      takes a variable that already holds such a value (`name`, `project.name`,
+      `a?.b`), never copy: a literal branded here skips the message catalogue,
+      so it would ship untranslated while looking translated. Own copy belongs
+      in a message key, `m.<key>()`.
+      <S extends string>(s: string extends S ? S : never) => I18nString
+
+  asI18nStub  (function)
+      Fixture-marker twin of `asI18n`, for made-up sample content whose English
+      we wrote ourselves: the names, notes and labels of a prototype's mock
+      data, before there is a backend or a message key for them. It takes a
+      literal on purpose (`asI18n` rejects literals) and brands it as
+      `I18nString` so the fixture can feed gated props, and so the literal lives
+      once, in the fixture, instead of being wrapped at every use site.
+      (s: string) => I18nString
+
+  BrandedMessages  (type)
+      A Paraglide message namespace with every message function returning
+      `I18nString`.
+      BrandedMessages<T>
+
+  brandMessages  (function)
+      Wrap a compiled Paraglide namespace (`import { m } from
+      '../paraglide/messages.js'`) so every message returns the branded
+      `I18nString` the `@pikku/react` gate accepts, passing each rendered string
+      through `mask`. `mask` is how i18n-debug mode blocks out translated text.
+      pikku doc brandMessages
+
+  completeMessages  (function)
+      Identity at runtime. Its job is the annotation:
+      `completeMessages<CompleteMessages<M>>({...})` checks the literal against
+      the full type, so a host that forgets a key (or adds one that does not
+      exist) fails to compile instead of silently showing English. A plain
+      `const x: Partial<M>` would accept the gap.
+      <M>(map: M) => M
+
+  CompleteMessages  (type)
+      What a host passes when it must cover every key (a missing one fails to
+      compile).
+      M
+
+  createAnalytics  (function)
+      A buffered, beacon-based product-analytics client typed against the app's
+      event union.
+      4 keys — pikku doc createAnalytics
+
+  CreateAnalyticsOptions  (interface)
+      4 keys — pikku doc CreateAnalyticsOptions
+
+  createAppI18n  (function)
+      Everything an app's `i18n/` folder used to hold, from the three things
+      only the app has: its compiled Paraglide output and its `active.json`.
+      4 keys — pikku doc createAppI18n
+
+  CreateAppI18nOptions  (interface)
+      4 keys — pikku doc CreateAppI18nOptions
+
+  createFeatureFlags  (function)
+      The caller's feature flags, fetched once and read from memory after.
+      3 keys — pikku doc createFeatureFlags
+
+  CreateFeatureFlagsOptions  (interface)
+      3 keys — pikku doc CreateFeatureFlagsOptions
+
+  createLocaleStore  (function)
+      The reactive locale store every Pikku frontend was writing by hand.
+      7 keys — pikku doc createLocaleStore
+
+  CreateLocaleStoreOptions  (interface)
+      7 keys — pikku doc CreateLocaleStoreOptions
+
+  createMessages  (function)
+      Make a typed message set for one library. Everything is derived from
+      `defaults`, and the context is created here, per call, so two libraries
+      using this never share one.
+      pikku doc createMessages
+
+  createPikku  (function)
+      4 keys — pikku doc createPikku
+
+  CreatePikkuOptions  (type)
+      4 keys — pikku doc CreatePikkuOptions
+
+  FeatureFlagClient  (interface)
+      5 keys — pikku doc FeatureFlagClient
+
+  fitWithin  (function)
+      The scale arithmetic, split out because it is the only part worth testing
+      and the only part that runs without a DOM.
+      (width: number, height: number, maxEdge: number) => { width: number; height: number; }
+
+  I18nNode  (type)
+      Drop-in for `ReactNode` in props that should carry translated text:
+      anything `ReactNode` allows, EXCEPT a bare, unbranded `string`.
+
+  I18nString  (type)
+      A string that has been through i18n. Structurally identical to Paraglide
+      JS's `LocalizedString` (`string & { readonly __brand: 'LocalizedString'
+      }`), so a Paraglide `m()` message satisfies this brand — and the
+      template's `I18nNode` gate — natively, with no wrapper. Also produced by
+      `t()` / `asI18n()`. Compile-time brand only: at runtime this is just a
+      string.
+
+  LocaleStore  (interface)
+      8 keys — pikku doc LocaleStore
+
+  mergeMessages  (function)
+      Merge a host's subset over the defaults; same object back when there is
+      nothing to merge.
+      <M extends object>(defaults: M, messages?: Partial<M>) => M
+
+  MessageDefaults  (type)
+      The shape a library author writes its words in: one plain-English function
+      per key, taking a single params object when the sentence has a hole in it.
+      Plain `string` returns are fine here — this is the one place bare English
+      is allowed to live.
+
+  MessagesInput  (type)
+      What a caller may pass: any subset, the rest falls back to English.
+      Partial<M>
+
+  MessagesOf  (type)
+      What a host must supply, derived only from the author's `defaults`: same
+      keys, same parameter types, but every function returns `I18nString`. A
+      Paraglide `m.x()` already returns that brand, so it fits as is; a
+      hand-written plain string does not, which keeps untranslated text out of a
+      host's map.
+      MessagesOf<D>
+
+  OnlyPunct  (type)
+      `S` itself when it is a non-empty literal made only of `SepChar`s,
+      otherwise `never`. Plain `string` and templates with a substitution
+      resolve to `never`.
+      OnlyPunct<S>
+
+  OpenPhotoPickerOptions  (type)
+      1 keys — pikku doc OpenPhotoPickerOptions
+
+  ParaglideRuntime  (interface)
+      The slice of Paraglide's compiled `runtime.js` the app i18n reads.
+      3 keys — pikku doc ParaglideRuntime
+
+  PikkuAgent  (type)
+      What `usePikkuAgent` hands back for one agent.
+      3 keys — pikku doc PikkuAgent
+
+  PikkuAgentName  (type)
+      An agent's export name, as the app's generated types know them.
+      string
+
+  PikkuAgentRegistry  (interface)
+      The app's agents, by export name, with each one's output. Empty here: the
+      generated React Query file (`clientFiles.reactQueryFile`) fills it in,
+      which is what makes `usePikkuAgent` refuse a name that is not an agent and
+      type each agent's `result`.
+
+  PikkuInstance  (type)
+      5 keys — pikku doc PikkuInstance
+
+  PikkuProvider  (function)
+      2 keys — pikku doc PikkuProvider
+
+  PreparedImage  (type)
+      An image that has been decoded, downscaled and re-encoded in the browser,
+      ready to be sent somewhere that charges by the byte.
+      7 keys — pikku doc PreparedImage
+
+  PreparedImageType  (type)
+
+  prepareImage  (function)
+      Downscale and re-encode an image file entirely in the browser.
+      (file: File, options?: PrepareImageOptions) => Promise<PreparedImage>
+
+  PrepareImageOptions  (type)
+      3 keys — pikku doc PrepareImageOptions
+
+  sep  (function)
+      A neutral separator between pieces that are already translated:
+      `{m.a()}{sep(' · ')}{m.b()}`, `{sep(' / ')}`, `{sep('—')}`, `{sep(' ')}`
+      between two inline elements. It brands the literal as `I18nString` so the
+      DOM-types gate (`@pikku/react/i18n-jsx`) accepts it, without a catalogue
+      key for something that is not copy.
+      <S extends string>(s: S & OnlyPunct<S>) => I18nString
+
+  SepChar  (type)
+      The characters `sep` accepts: whitespace, punctuation and symbols that
+      read the same in every language. No letters, no digits. Space, no-break
+      space (U+00A0), narrow no-break space (U+202F), thin space (U+2009), then
+      `. , : ; ! ? · • – — - / \ | ( ) [ ] { } < > « » “ ” ‘ ’ " ' & + = * # @ %
+      ~ ^ _`, the arrows `→ ← ↑ ↓`, `…`, `✓ ✕ ×` and the currency signs `€ $ £`.
+      `pikku validate` is looser on purpose: it only rejects letters and digits.
+
+  useFeatureFlag  (function)
+      Whether to render one feature, re-rendering when the map arrives or
+      changes.
+      example — pikku doc useFeatureFlag
+
+  usePhotoCapture  (function)
+      Take or choose a photo, downscaled and base64-encoded, with no markup to
+      write.
+      6 keys — pikku doc usePhotoCapture
+
+  UsePhotoCaptureOptions  (type)
+      6 keys — pikku doc UsePhotoCaptureOptions
+
+  UsePhotoCaptureResult  (type)
+      5 keys — pikku doc UsePhotoCaptureResult
+
+  usePikkuAgent  (function)
+      Runs an agent from a screen. `agentName` is the agent's export, not its
+      `name` field; with the generated React Query file in the app, any other
+      name is a type error. `stream(input, { signal? })` is an async iterable of
+      the run's AG-UI events: read it with `for await`. `TEXT_MESSAGE_CONTENT`
+      carries the reply as `delta`s, a `CUSTOM` event named
+      `pikku:approval-request` asks for an approval (`value` has `runId`,
+      `toolCallId`, `toolName`, `args`, `reason`) and is followed by the end of
+      that stream, and `RUN_FINISHED` is the last event, with `usage`. A
+      `RUN_ERROR` from the server throws a `PikkuAgentStreamError`, and aborting
+      `signal` ends the request. `run(input)` waits for the whole reply and
+      resolves to `{ runId, result, usage }`; when a tool with
+      `approvalRequired` is reached it resolves with `status: 'suspended'` and
+      `pendingApprovals` instead. `approve({ runId, approvals: [{ toolCallId,
+      approved }] })` answers either kind of request, carries the run on, and
+      resolves like `run`. Memory: send the same `threadId` every turn and the
+      agent reads that thread's last 20 stored messages (`memory.lastMessages`),
+      so make one id per conversation and keep it (state, URL or localStorage)
+      to continue it on a later visit. This needs the `agentStorage` service and
+      a signed-in user: signed out, each call gets a new owner and the second
+      turn is refused. `resourceId` is any stable label; the server files it
+      under the session's user. To show earlier messages,
+      `usePikkuQuery('getAgentThreadMessages', { threadId })` returns the stored
+      `AgentMessage[]` in order: render `role` `'user'` and `'assistant'` and
+      their `content`, a string or `{ type: 'text', text }` parts. It refuses a
+      thread with no turns yet, so enable it after the first reply.
+      `getAgentThreads` lists the user's threads and `deleteAgentThread` removes
+      one; all three come with `scaffold.agent` in pikku.config.json.
+      example — pikku doc usePikkuAgent
+
+  usePikkuAnalytics  (function)
+      The product-analytics client from the provider. `.event(name, props)`
+      buffers one declared event for `POST /analytics`; nothing identifying goes
+      in the props, since the ingest stamps who it was from the session. For an
+      outcome the server already knows, record it in the function with
+      `analytics.record` rather than from a screen: a beacon can be blocked, a
+      function cannot.
+      example — pikku doc usePikkuAnalytics
+
+  usePikkuFeatureFlags  (function)
+      The whole flag client from the provider, for `all()`, `ready` and
+      `refresh()`. To read one flag use `useFeatureFlag`. The map is fetched
+      once, so call `refresh()` when the session changes: a flag turned off
+      reaches a page that is already open only then, or on its next load. The
+      server gate is immediate.
+      <Name extends string = string>() => FeatureFlagClient<Name>
+
+  usePikkuFetch  (function)
+      <Fetch extends CorePikkuFetch = CorePikkuFetch>() => Fetch
+
+  usePikkuRealtime  (function)
+      Returns the realtime client wired by `createPikku(...)`. Throws if the
+      provider wasn't given a realtime instance — pass the `PikkuRealtime` class
+      as the third argument to `createPikku` when constructing the instance.
+      <Realtime = any>() => Realtime
+
+  usePikkuRPC  (function)
+      <RPC = any>() => RPC
+
+  usePikkuWorkflow  (function)
+      pikku doc usePikkuWorkflow
+
+  Load the pikku-build skill before writing this if you need how rather than what.
 
 #pikku/scheduler — wire it up
 
@@ -670,7 +1210,7 @@ Every door you import from in an app, and what each exports. Generated from the 
       handshake through `http.response`. It is public (`auth: false`) and only
       its source's route runs it, so it is never callable as an RPC. Signatures
       are the source's `verify`.
-      example — pikku doc pikkuWebhookReceive
+      4 keys — pikku doc pikkuWebhookReceive
 
   wireTrigger  (function)
       Registers a trigger with the Pikku framework. Declares a trigger name and
@@ -693,6 +1233,22 @@ Every door you import from in an app, and what each exports. Generated from the 
       6 keys — pikku doc wireTriggerWebhookSource
 
   Load the pikku-wiring skill before writing this if you need how rather than what.
+
+@pikku/core/webhook — wire it up
+
+  Declares an outgoing webhook and delivers it through `TypedWebhookService`.
+
+  defineOutgoingWebhook  (function)
+      Declares an outgoing webhook event and its payload schema. Returns the
+      definition unchanged.
+      4 keys — pikku doc defineOutgoingWebhook
+
+  TypedWebhookService  (interface)
+      A `WebhookService` whose `send` checks `data` against the payload of the
+      named event. An app's generated types supply the event-to-payload map.
+      5 keys — pikku doc TypedWebhookService
+
+  No skill teaches this door — what is above is the whole of it.
 
 #pikku/auth — guard it
 
@@ -721,6 +1277,8 @@ Every door you import from in an app, and what each exports. Generated from the 
       Builds this project's Better Auth instance. The factory is handed the
       singleton services, with typed `secrets` and `variables`, and is called
       lazily so config and secrets are resolved before auth is constructed.
+      Functions reach it as `services.auth`, which is also how one invites a
+      user (second example).
       example — pikku doc pikkuBetterAuth
 
   pikkuPermission  (function)
@@ -736,7 +1294,8 @@ Every door you import from in an app, and what each exports. Generated from the 
 
   pikkuPermissionFactory  (function)
       Factory function for creating permission factories Use this when your
-      permission needs configuration/input parameters
+      permission needs configuration/input parameters. `skipWithoutSession` goes
+      on the pikkuPermission or pikkuAuth it returns.
       example — pikku doc pikkuPermissionFactory
 
   Load the pikku-auth skill before writing this if you need how rather than what.
@@ -745,6 +1304,20 @@ Every door you import from in an app, and what each exports. Generated from the 
 
   The scopes a caller can hold and the roles that grant them, gating a call
   outside the permission pool.
+
+  DeclaredFlag  (type)
+      A declared flag, ready to sync into a flag store.
+      3 keys — pikku doc DeclaredFlag
+
+  declareScopes  (function)
+      Declares scopes by id without describing them, so an app can grant a scope
+      (`defineSystemRole`, a function's `scopes`) whose full tree belongs to an
+      addon it has not wired. `wireAddon({ scopes })` does not declare anything:
+      it only requires the scope of the addon's functions, and the tree itself
+      arrives with the addon's metadata. Declaring by id lets an app grant
+      `admin:users:list` without wiring `@pikku/addon-admin`, which would
+      otherwise be the only way to make that grant valid.
+      example — pikku doc declareScopes
 
   defineFeatureFlags  (function)
       No-op function for declaring feature flags. This exists purely for
@@ -766,16 +1339,39 @@ Every door you import from in an app, and what each exports. Generated from the 
       virtual user naming an undeclared role fails the build.
       example — pikku doc defineSystemRole
 
+  defineVirtualUsers  (function)
+      Declare the people who use this application.
+      example — pikku doc defineVirtualUsers
+
   FeatureFlagName  (type)
       Every feature flag declared in this application.
       never
+
+  hasScopes  (function)
+      The non-throwing counterpart to {@link verifyScopes}, for deciding rather
+      than enforcing. Fails closed; an empty `required` is satisfied by
+      anything.
+      example — pikku doc hasScopes
+
+  VIRTUAL_USER_LIST  (const)
+      The same virtual users as a list, for iterating over them.
+      VirtualUserMeta[]
+
+  VIRTUAL_USERS  (const)
+      Declared virtual users, keyed by id. Read by the console and `pikku
+      virtual-user`.
+      VirtualUsersMeta
 
   Load the pikku-auth skill before writing this if you need how rather than what.
 
 #pikku/agent — orchestrate it
 
   Defines an AI agent, the tools it may call and the scorers that judge what it
-  did.
+  did. `model` is `provider/model` or an alias from the `models` table in
+  pikku.config.json. Threads and messages live in the `agentStorage` service,
+  in-flight run state in `agentRunState`, and `agentRunService` reads them back.
+  `pikku doc agents` is the whole recipe: tools, agent, how it is reached,
+  approval, permissions, guardrails.
 
   agent  (function)
       A ready-made function that runs the named agent once and returns its
@@ -785,8 +1381,14 @@ Every door you import from in an app, and what each exports. Generated from the 
 
   agentApprove  (function)
       A ready-made function that answers every pending approval for a run at
-      once.
+      once. Only runs of the agent named here are accepted: a run that belongs
+      to any other agent is refused with a 403, even when the caller owns it.
       example — pikku doc agentApprove
+
+  AgentInput  (interface)
+      What a caller sends to run an agent. `resourceId` is partitioned under the
+      session principal before use, so it cannot address another user's threads.
+      7 keys — pikku doc AgentInput
 
   agentResume  (function)
       A ready-made function that answers one pending tool approval, letting a
@@ -798,10 +1400,16 @@ Every door you import from in an app, and what each exports. Generated from the 
       and tool calls as they happen instead of waiting for the run to finish.
       example — pikku doc agentStream
 
+  AgentStreamEvent  (type)
+      An event a streamed agent run sends: step starts, text and reasoning
+      deltas, tool calls and results, approval and credential requests, usage,
+      errors and `done`.
+      1 keys — pikku doc AgentStreamEvent
+
   pikkuAgent  (function)
       Declares an agent: the model, the prompt, the tools it may call and the
       shape of what it returns. Wire it like any other function.
-      23 keys — pikku doc pikkuAgent
+      25 keys — pikku doc pikkuAgent
 
   pikkuAgentJudge  (function)
       Declares a scorer that grades an agent run with another model, for the
@@ -818,7 +1426,21 @@ Every door you import from in an app, and what each exports. Generated from the 
 #pikku/workflow — orchestrate it
 
   Composes functions into a durable workflow whose steps survive a restart and
-  retry on their own.
+  retry on their own. A trigger starts one from a function with
+  `rpc.startWorkflow(name, input)`, which returns `{ runId }` without waiting.
+  `workflow.approval(reason, { schema })` holds a run for a human:
+  `workflowService.approveStep(runId, reason, decision, session)` answers it,
+  and a no is an answer in `decision`, not a cancellation. `pikku doc
+  WorkflowApprovalOptions` shows that, and `pikku doc WorkflowRunService` how to
+  find the runs waiting.
+
+  ApprovalOutcome  (type)
+      The result of an approval gate. A union rather than a throw so that
+      callers must handle the deadline case, and so "skip it and carry on" stays
+      trivial. `decided` means a human answered — whether that answer was yes or
+      no is carried in `data` and is the application's business, not the
+      framework's.
+      1 keys — pikku doc ApprovalOutcome
 
   PikkuFunctionWorkflow  (type)
       The shape of a workflow's body — services, input, and the workflow wire.
@@ -829,29 +1451,51 @@ Every door you import from in an app, and what each exports. Generated from the 
       whose bound is only known at runtime, or branching that rejoins. An escape
       hatch: reach for `pikkuWorkflowFunc` unless the shape genuinely needs
       this.
-      example — pikku doc pikkuWorkflowComplexFunc
+      5 keys — pikku doc pikkuWorkflowComplexFunc
 
   pikkuWorkflowFunc  (function)
       Declares a workflow: the DSL form, where each step is awaited in order and
       the runner persists progress between them so a restart resumes rather than
-      replays. The default choice for a workflow.
-      example — pikku doc pikkuWorkflowFunc
+      replays. The default choice for a workflow. Every `const` and `let` must
+      sit at the top level of the body (PKU641): declare it there and assign
+      inside the block. `forEach`, `reduce`, a bare `map` and ternaries are
+      PKU641 too: use if/else, for..of or `Promise.all(items.map(...))`. No
+      try/catch around steps: declare `compensate` on the function.
+      5 keys — pikku doc pikkuWorkflowFunc
 
   pikkuWorkflowGraph  (function)
       Declares a workflow as an explicit node graph, for a genuine cyclic
       dependency or a Node-only import the DSL cannot carry. The last resort of
       the three.
-      7 keys — pikku doc pikkuWorkflowGraph
+      9 keys — pikku doc pikkuWorkflowGraph
 
   TypedWorkflow  (interface)
-      The wire a workflow step is handed: `step` to run one durably, plus
+      The wire a workflow body is handed: `do` to run one step durably, plus
       sleeping, waiting for a signal and asking for approval.
-      9 keys — pikku doc TypedWorkflow
+      10 keys — pikku doc TypedWorkflow
+
+  WorkflowApprovalOptions  (interface)
+      Options for workflow.approval(). The run waits until
+      `workflowService.approveStep(runId, reason, decision, session)` answers
+      the gate; a no is a `decision` too, so there is no separate decline.
+      4 keys — pikku doc WorkflowApprovalOptions
 
   WorkflowCancelledException  (class)
       Thrown inside a workflow step when the run has been cancelled, so the step
       stops rather than finishing work nobody wants.
       2 keys — pikku doc WorkflowCancelledException
+
+  WorkflowRunService  (interface)
+      Read and delete access to stored workflow runs, for consoles and status
+      routes. It applies no ownership check of its own: callers that expose it
+      to users check with `assertWorkflowRunOwner` first. Each step from
+      `getRunSteps` has a `status`: `pending`, `running`, `scheduled`,
+      `succeeded`, `failed`, `suspended`.
+      7 keys — pikku doc WorkflowRunService
+
+  WorkflowStepOptions  (interface)
+      Workflow step options
+      5 keys — pikku doc WorkflowStepOptions
 
   Load the pikku-workflow skill before writing this if you need how rather than what.
 
@@ -861,14 +1505,14 @@ Every door you import from in an app, and what each exports. Generated from the 
   a user would use.
 
   createCookieJar  (function)
-      A cookie store for a scenario run, so a step that signs in leaves the
-      session cookie behind for the steps after it.
+      A cookie store for a virtual user's session, so a request that signs in
+      leaves the session cookie behind for the requests after it.
       example — pikku doc createCookieJar
 
   pikkuAddonScenarioStep  (function)
       A step in which a third-party system acts — "Given Stripe's webhook
       arrives", "When Mailgun bounces it".
-      example — pikku doc pikkuAddonScenarioStep
+      5 keys — pikku doc pikkuAddonScenarioStep
 
   PikkuBrowserWire  (interface)
       One virtual user's browser session, handed to a step as `wire.browser`.
@@ -878,7 +1522,7 @@ Every door you import from in an app, and what each exports. Generated from the 
       A feature: an ordered group of scenarios, mirroring gherkin's Feature ↔
       Scenario structure. Scenarios are referenced by imported identifier, so a
       renamed or deleted scenario is a compile error rather than a silent skip.
-      example — pikku doc pikkuFeature
+      3 keys — pikku doc pikkuFeature
 
   PikkuFeatureEntry  (type)
       One entry in a feature's `scenarios` list, validated against itself: a
@@ -899,7 +1543,7 @@ Every door you import from in an app, and what each exports. Generated from the 
   pikkuPlatformScenarioStep  (function)
       A step in which the app acts on itself — "Given the platform has expired
       the trial".
-      example — pikku doc pikkuPlatformScenarioStep
+      5 keys — pikku doc pikkuPlatformScenarioStep
 
   pikkuScenario  (function)
       A scenario: a complex workflow that drives the app the way users do. Steps
@@ -907,7 +1551,7 @@ Every door you import from in an app, and what each exports. Generated from the 
       data, { virtualUser: virtualUsers.yasser })` — so flows double as e2e
       tests and staged/production health checks (no state reset; scope what you
       create).
-      example — pikku doc pikkuScenario
+      6 keys — pikku doc pikkuScenario
 
   pikkuScenarioHook  (function)
       Declares a scenario hook. Returns the function verbatim — a hook is never
@@ -925,12 +1569,12 @@ Every door you import from in an app, and what each exports. Generated from the 
       A scenario as a feature references it. Any `pikkuScenario` export is
       assignable; `In` is recovered from it so the paired form's `data` is
       checked against that scenario's own input.
-      32 keys — pikku doc PikkuScenarioRef
+      31 keys — pikku doc PikkuScenarioRef
 
   pikkuScenarioStep  (function)
       A named, reusable scenario step, declaring one implementation per surface
       an virtual user can drive it through.
-      example — pikku doc pikkuScenarioStep
+      9 keys — pikku doc pikkuScenarioStep
 
   pollUntil  (function)
       Retries an assertion until it passes or the timeout runs out — for the
@@ -942,20 +1586,20 @@ Every door you import from in an app, and what each exports. Generated from the 
       4xx/5xx.
       example — pikku doc postScenarioJson
 
-  readScenarioHttpResponse  (function)
+  readVirtualUserHttpResponse  (function)
       Drain a response into the shape a step can carry: the parsed body (an
       empty one counting as no body at all) alongside the text it was parsed
       from.
-      example — pikku doc readScenarioHttpResponse
+      example — pikku doc readVirtualUserHttpResponse
 
   requireScenarioEnv  (function)
       The environment the current scenario run targets, or a throw explaining
       that the run carries none. Use it in a step that needs the target's URLs.
       example — pikku doc requireScenarioEnv
 
-  ScenarioHttpResponse  (interface)
-      What the transport answered, for a step that treats the status as data.
-      4 keys — pikku doc ScenarioHttpResponse
+  ScenarioJsonRequest  (interface)
+      How to send one JSON request, for `postScenarioJson`.
+      4 keys — pikku doc ScenarioJsonRequest
 
   ScenarioSurface  (type)
       How a virtual user drives the system for one step.
@@ -966,7 +1610,7 @@ Every door you import from in an app, and what each exports. Generated from the 
 
   TypedScenario  (type)
       `Out` types `scenario.context`.
-      15 keys — pikku doc TypedScenario
+      16 keys — pikku doc TypedScenario
 
   TypedScenarioSteps  (interface)
       The typed half of a scenario wire: `given`/`when`/`then`, narrowed to the
@@ -977,5 +1621,9 @@ Every door you import from in an app, and what each exports. Generated from the 
   TypedVirtualUsers  (type)
       The virtual users this project declares, keyed by name — the `virtual
       users` a scenario step runs as.
+
+  VirtualUserHttpResponse  (interface)
+      What the transport answered, for a step that treats the status as data.
+      4 keys — pikku doc VirtualUserHttpResponse
 
   Load the pikku-scenario skill before writing this if you need how rather than what.

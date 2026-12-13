@@ -66,3 +66,11 @@ Implement the `EmailService` interface from `@pikku/core/services`: a class with
 ## Registration
 
 Pass the service under the `emailService` key when you build the singleton services.
+
+## Known limits
+
+- There are no provider packages: no Resend, SES, SMTP, SendGrid, Mailgun or Postmark. You write the class that calls yours.
+- There is no preview command. In development, emails are logged rather than shown.
+- `LocalEmailService` logs a template by name, with its data, and does not render it. To see the finished email, render first.
+- Email has no queue or retry of its own. For slow or retried sends, call it from a [queue worker](/wires/queue).
+- Templates are Pikku's own HTML-with-gaps format, not React Email or MJML.

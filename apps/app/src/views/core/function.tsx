@@ -1,405 +1,166 @@
-import React from 'react';
-import Link from '@/components/site/Link';
-import Layout from '@/components/site/Layout';
-import CodeBlock from '@/components/site/CodeBlock';
-import {
-  HttpIcon, WebSocketIcon, QueueIcon, CLIIcon, MCPIcon,
-} from '@/components/WiringIcons';
-import {
-  ArrowDown, Wrench, Database, Zap, Shield,
-  Copy, Check, RefreshCw, Lock,
-  GitBranch, AlertTriangle, CheckCircle2,
-} from 'lucide-react';
-import { PaperPage, CodeCard, CheckItem, StepBadge } from '@/components/PaperLayout';
-import styles from './function.module.css';
-import snippets from '@/data/snippets.json';
+import React from 'react'
+import Link from '@/components/site/Link'
+import Layout from '@/components/site/Layout'
+import { Close, Hero, SectionHead } from '@/components/Story/Hero'
+import { CodeFlipProvider } from '@/components/Story/ScrollStory'
+import { Timeline } from '@/components/Story/Timeline'
+import { PIPELINE, PROPERTY_SLIDES } from './function-page/content'
+import './function-page/function.css'
 
-/* ════════════════════════════════════════════════════════
-   1. Hero
-   ════════════════════════════════════════════════════════ */
-function Hero() {
+/** A hammer coming down on a nail marked HTTP, more nails waiting in the plank. */
+function HammerArt() {
+  const nails = [
+    { x: 84, top: 270, label: 'HTTP' },
+    { x: 178, top: 248, label: 'queue' },
+    { x: 262, top: 256, label: 'cron' },
+    { x: 344, top: 244, label: 'MCP' },
+  ]
   return (
-    <div className={styles.hero}>
-      <div className={styles.heroInner}>
-        <div>
-          <span className={styles.badge}>Core Concept</span>
-          <h1 className={styles.h1}>
-            Your logic.<br /><em>Nothing else.</em>
-          </h1>
-          <p className={styles.lead}>
-            A Pikku function receives <code style={{ fontFamily: 'var(--font-mono)', color: '#c2410c', fontSize: '0.9em' }}>(services, data, wire)</code> and
-            works across every protocol — HTTP, WebSocket, queue, CLI, MCP, and more.
-          </p>
-          <div className={styles.heroActions}>
-            <Link to="/docs/core-features/functions" className={styles.btnPrimary}>Read the docs</Link>
-            <a href="#three-params" className={styles.btnGhost}>See how it works</a>
-          </div>
-        </div>
+    <svg className="sh-art" viewBox="0 0 480 400" role="img" aria-labelledby="hammerT">
+      <title id="hammerT">A hammer with fn on its handle coming down on a nail labelled HTTP. More nails labelled queue, cron and MCP wait in the plank.</title>
+      <ellipse className="wash" cx="200" cy="170" rx="180" ry="118" />
+      <g transform="rotate(-14 84 210)">
+        <path className="ink ink-fill" d="M100 186 C 180 180, 300 170, 420 160 L422 186 C 300 196, 180 204, 100 210 Z" />
+        <text className="fn" x="300" y="191" textAnchor="middle" transform="rotate(-4 300 186)">fn</text>
+        <path className="ink ink-fill ink-clay" d="M56 150 L112 148 L114 250 L58 252 Z" />
+        <path className="ink ink-clay" d="M58 150 C 50 130, 64 112, 78 106 M112 148 C 118 132, 112 116, 98 108" />
+      </g>
+      <path className="ink ink-clay" d="M40 262 L58 268 M44 286 L62 280 M120 286 L138 280 M124 262 L106 268" />
+      <path className="ink ink-fill" d="M16 306 L464 300 L466 338 L18 344 Z" />
+      <path className="ink ink-thin" d="M60 322 C 120 318, 180 326, 240 320 M280 328 C 330 324, 380 330, 430 322" />
+      {nails.map((n) => (
+        <g key={n.label}>
+          <path className="ink" d={`M${n.x - 14} ${n.top} L${n.x + 14} ${n.top + 1} M${n.x} ${n.top + 1} L${n.x + 1} 305`} />
+          <text className="hand" x={n.x} y="378" textAnchor="middle">{n.label}</text>
+        </g>
+      ))}
+    </svg>
+  )
+}
 
-        <div className={styles.heroCoded}>
-          <span className={styles.hcComment}>Every Pikku function receives three things</span><span style={{ display: 'block', marginTop: 6 }}><span className={styles.hcLabel}>services</span> db, logger, jwt</span><span style={{ display: 'block', marginTop: 6 }}><span className={styles.hcLabel}>data</span> the validated input</span><span style={{ display: 'block', marginTop: 6 }}><span className={styles.hcLabel}>wire</span> session and transport details</span>
-        </div>
-      </div>
+type Way = { label: string; hint: string; to: string }
+const PEOPLE: Way[] = [
+  { label: 'HTTP', hint: 'routes and webhooks', to: '/wires/http' },
+  { label: 'RPC', hint: 'your apps, typed', to: '/wires/rpc' },
+  { label: 'WebSocket', hint: 'live channels', to: '/wires/websocket' },
+  { label: 'CLI', hint: 'commands in a terminal', to: '/clients/cli' },
+  { label: 'Gateway', hint: 'chat apps', to: '/wires/gateway' },
+]
+const MACHINES: Way[] = [
+  { label: 'Queue', hint: 'background jobs', to: '/wires/queue' },
+  { label: 'Cron', hint: 'on a schedule', to: '/wires/cron' },
+  { label: 'Trigger', hint: 'outside events', to: '/wires/trigger' },
+  { label: 'Workflow', hint: 'durable steps', to: '/wires/workflow' },
+  { label: 'MCP', hint: 'AI clients', to: '/wires/mcp' },
+  { label: 'AI agent', hint: 'as a tool', to: '/wires/agent' },
+]
+
+const ROW = 60
+const GAP = 12
+const WIRE_H = 420
+
+/** Threads from each way in to the function, drawn to match the rows beside them. */
+function Wires({ count, side }: { count: number; side: 'left' | 'right' }) {
+  const stack = count * ROW + (count - 1) * GAP
+  // the column's note sits above the boxes, so the boxes sit a little below the middle
+  const top = (WIRE_H - stack) / 2 + 18
+  const mid = WIRE_H / 2
+  return (
+    <svg className="sh-wires" viewBox={`0 0 88 ${WIRE_H}`} aria-hidden="true">
+      {Array.from({ length: count }, (_, i) => {
+        const y = top + i * (ROW + GAP) + ROW / 2
+        return (
+          <path
+            key={i}
+            d={side === 'left' ? `M0 ${y} C 50 ${y}, 40 ${mid}, 88 ${mid}` : `M88 ${y} C 38 ${y}, 48 ${mid}, 0 ${mid}`}
+          />
+        )
+      })}
+    </svg>
+  )
+}
+
+function Side({ note, ways, right }: { note: string; ways: Way[]; right?: boolean }) {
+  return (
+    <div className={`sh-side${right ? ' sh-side-right' : ''}`}>
+      <p className="note sh-side-note">{note}</p>
+      <ul className="sh-ways">
+        {ways.map((w) => (
+          <li key={w.to}>
+            <Link to={w.to} className="sh-way">
+              <strong>{w.label}</strong>
+              <span>{w.hint}</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
     </div>
-  );
+  )
 }
 
-/* ════════════════════════════════════════════════════════
-   2. Three parameters
-   ════════════════════════════════════════════════════════ */
-const threeParamsCode = snippets.funcThreeParams;
-
-function ThreeParamsSection() {
-  const params = [
-    {
-      cls: styles.paramCardServices,
-      nameCls: styles.services,
-      icon: <Wrench className="w-5 h-5" style={{ color: '#9a6e1a', marginTop: 2, flexShrink: 0 }} />,
-      name: 'Services',
-      desc: 'Your toolbox — database, logger, JWT, email, anything you register. Destructure only what you need.',
-      example: '{ db, logger, jwt }',
-    },
-    {
-      cls: styles.paramCardData,
-      nameCls: styles.data,
-      icon: <Database className="w-5 h-5" style={{ color: '#1d6070', marginTop: 2, flexShrink: 0 }} />,
-      name: 'Data',
-      desc: 'Typed, validated input — normalized from any protocol. Path params, body, query, message payload — all merged.',
-      example: '{ bookId, title }',
-    },
-    {
-      cls: styles.paramCardWire,
-      nameCls: styles.wire,
-      icon: <Zap className="w-5 h-5" style={{ color: '#2f6f4e', marginTop: 2, flexShrink: 0 }} />,
-      name: 'Wire',
-      desc: 'Session and optional protocol helpers. session works everywhere — protocol-specific fields like http or rpc only appear when relevant.',
-      example: '{ session, setSession }',
-    },
-  ];
-
+function CalledBy() {
   return (
-    <section id="three-params" className={styles.section}>
-      <div className={styles.wrap}>
-        <div className={styles.sectionHead}>
-          <div className={styles.eyebrow}>The Function Signature</div>
-          <h2 className={styles.h2}>Three parameters. <em>That's it.</em></h2>
-          <p className={styles.lead}>
-            Every Pikku function receives the same three arguments — no matter which protocol triggers it.
-          </p>
-        </div>
-
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: 20, maxWidth: 820, marginBottom: 36 }}
-          className="max-w-2xl md:grid-cols-3 grid-cols-1">
-          {params.map((p) => (
-            <div key={p.name} className={`${styles.paramCard} ${p.cls}`}>
-              <div style={{ display: 'flex', alignItems: 'flex-start', gap: 10, marginBottom: 10 }}>
-                {p.icon}
-                <span className={`${styles.paramName} ${p.nameCls}`}>{p.name}</span>
-              </div>
-              <p style={{ fontSize: 14, color: '#6b6559', lineHeight: 1.6, margin: '0 0 10px' }}>{p.desc}</p>
-              <code style={{ fontFamily: 'var(--font-mono)', fontSize: 12, color: '#9a9387' }}>{p.example}</code>
-            </div>
-          ))}
-        </div>
-
-        <div style={{ maxWidth: 820 }}>
-          <CodeCard snippet="funcThreeParams" filename="get-order.function.ts" badge="func.ts">
-            <CodeBlock language="typescript">{threeParamsCode}</CodeBlock>
-          </CodeCard>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* ════════════════════════════════════════════════════════
-   3. Services
-   ════════════════════════════════════════════════════════ */
-const singletonServicesCode = snippets.shopServices;
-const wireServicesCode = snippets.shopWireServices;
-
-function ServicesSection() {
-  const features = [
-    { icon: <Database className="w-5 h-5" style={{ color: '#c2410c', marginTop: 2, flexShrink: 0 }} />, title: 'Singleton services', desc: 'Created once at startup, shared across all requests. Database connections, loggers, third-party clients.' },
-    { icon: <RefreshCw className="w-5 h-5" style={{ color: '#c2410c', marginTop: 2, flexShrink: 0 }} />, title: 'Wire services', desc: 'Created fresh per request. Session loaders, audit contexts, per-request caches. Lazily instantiated only when destructured.' },
-    { icon: <Wrench className="w-5 h-5" style={{ color: '#c2410c', marginTop: 2, flexShrink: 0 }} />, title: 'Destructure what you need', desc: 'Only pull the services your function actually uses. Keeps code clean and makes dependencies explicit.' },
-  ];
-
-  return (
-    <section className={styles.sectionAlt}>
-      <div className={styles.wrap}>
-        <div className={styles.sectionHead}>
-          <div className={styles.eyebrow}>Services</div>
-          <h2 className={styles.h2}>Your toolbox, <em>one lookup away</em></h2>
-          <p className={styles.lead}>Every function gets the services object as its first argument. Register once, destructure what you need.</p>
-        </div>
-
-        <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 5fr) minmax(0, 7fr)', gap: 40, maxWidth: 1040, alignItems: 'start' }}
-          className="lg:grid-cols-2 grid-cols-1">
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-            {features.map((f) => (
-              <div key={f.title} className={styles.card}>
-                <div style={{ display: 'flex', alignItems: 'flex-start', gap: 14 }}>
-                  {f.icon}
-                  <div>
-                    <div className={styles.cardTitle}>{f.title}</div>
-                    <p className={styles.cardBody}>{f.desc}</p>
-                  </div>
-                </div>
-              </div>
-            ))}
+    <section id="how-it-works" className="sh-band sh-alt" aria-labelledby="h-how">
+      <div className="sh-wrap">
+        <SectionHead
+          id="h-how"
+          title="It can be called by everything."
+          lede="You write the function once. Each way in is a short wiring or a setting, and they all run the same code. A function that needs a signed-in user needs a way in that can identify one."
+          note="each one opens its own page"
+        />
+        <div className="sh-fan">
+          <Side note="from people and apps" ways={PEOPLE} />
+          <Wires count={PEOPLE.length} side="left" />
+          <div className="sh-core">
+            <strong className="display">Your function</strong>
+            <span className="note">same code, every time</span>
           </div>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
-            <CodeCard snippet="shopServices" filename="services.ts" badge="startup">
-              <CodeBlock language="typescript">{singletonServicesCode}</CodeBlock>
-            </CodeCard>
-            <CodeCard snippet="shopWireServices" filename="wire-services.ts" badge="per-request">
-              <CodeBlock language="typescript">{wireServicesCode}</CodeBlock>
-            </CodeCard>
-          </div>
+          <Wires count={MACHINES.length} side="right" />
+          <Side note="from machines and AI" ways={MACHINES} right />
         </div>
       </div>
     </section>
-  );
+  )
 }
 
-/* ════════════════════════════════════════════════════════
-   4. Versioning
-   ════════════════════════════════════════════════════════ */
-const versionedFuncCode = snippets.shopVersionedItem;
-
-function VersioningSection() {
-  const steps = [
-    { icon: <GitBranch className="w-5 h-5" style={{ color: '#c2410c', marginTop: 2, flexShrink: 0 }} />, title: 'Contracts are tracked automatically', desc: <>Every function's name + input schema + output schema = a contract hash. The CLI stores these in a <code style={{ fontFamily: 'var(--font-mono)', fontSize: 12, color: '#c2410c' }}>versions.pikku.json</code> manifest.</> },
-    { icon: <AlertTriangle className="w-5 h-5" style={{ color: '#c2410c', marginTop: 2, flexShrink: 0 }} />, title: 'Breaking changes fail the build', desc: <>If you change a published schema without bumping the version, <code style={{ fontFamily: 'var(--font-mono)', fontSize: 12, color: '#c2410c' }}>pikku versions check</code> fails. Add it to CI and breaking changes never ship by accident.</> },
-    { icon: <CheckCircle2 className="w-5 h-5" style={{ color: '#c2410c', marginTop: 2, flexShrink: 0 }} />, title: 'Version bumps are explicit', desc: <>Set <code style={{ fontFamily: 'var(--font-mono)', fontSize: 12, color: '#c2410c' }}>version: 2</code> on the function, run <code style={{ fontFamily: 'var(--font-mono)', fontSize: 12, color: '#c2410c' }}>pikku versions update</code>, commit. Old and new versions coexist.</> },
-  ];
-
-  return (
-    <section className={styles.section}>
-      <div className={styles.wrap}>
-        <div className={styles.sectionHead}>
-          <div className={styles.eyebrow}>Contracts & Versioning</div>
-          <h2 className={styles.h2}>Never accidentally <em>break a client</em></h2>
-          <p className={styles.lead}>
-            Pikku hashes every function's input and output schema. Change a contract without bumping the
-            version and the build fails — before it reaches production.
-          </p>
-        </div>
-
-        <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 5fr) minmax(0, 7fr)', gap: 40, maxWidth: 1040, alignItems: 'start' }}
-          className="lg:grid-cols-2 grid-cols-1">
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-            {steps.map((s) => (
-              <div key={s.title} className={styles.card}>
-                <div style={{ display: 'flex', alignItems: 'flex-start', gap: 14 }}>
-                  {s.icon}
-                  <div>
-                    <div className={styles.cardTitle}>{s.title}</div>
-                    <p className={styles.cardBody}>{s.desc}</p>
-                  </div>
-                </div>
-              </div>
-            ))}
-            <p className={styles.cardBody}><Link to="/docs/core-features/versioning">CI setup and sample output in the docs</Link></p>
-          </div>
-
-          <div>
-            <CodeCard snippet="shopVersionedItem" filename="getBook.func.ts" badge="version: 1 → 2">
-              <CodeBlock language="typescript">{versionedFuncCode}</CodeBlock>
-            </CodeCard>
-            <div className={styles.checkList}>
-              <CheckItem>Clients call the latest version by default — old versions stay available</CheckItem>
-              <CheckItem>Works across all wires: HTTP, RPC, WebSocket, MCP</CheckItem>
-              <CheckItem>Schema hashes are deterministic and diffable in Git</CheckItem>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* ════════════════════════════════════════════════════════
-   5. Session & Auth
-   ════════════════════════════════════════════════════════ */
-const loginCode = snippets.sessionFunction;
-const getMeCode = snippets.shopGetProfile;
-
-function SessionSection() {
-  const lifecycle = [
-    { step: 'Middleware loads', desc: 'Session populated from cookie, token, or connection state' },
-    { step: 'Function receives', desc: 'Access session via the wire parameter — read userId, role, etc.' },
-    { step: 'Function modifies', desc: 'Call setSession() or clearSession() to update' },
-    { step: 'Middleware persists', desc: 'Changes saved back to the transport — cookie, store, etc.' },
-  ];
-
-  return (
-    <section className={styles.sectionAlt}>
-      <div className={styles.wrap}>
-        <div className={styles.sectionHead}>
-          <div className={styles.eyebrow}>Session & Auth</div>
-          <h2 className={styles.h2}>One session API, <em>every transport</em></h2>
-          <p className={styles.lead}>
-            Whether the request arrives over HTTP, WebSocket, or CLI — your function reads and writes
-            the session the same way.
-          </p>
-        </div>
-
-        {/* Lifecycle */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4,1fr)', gap: 16, maxWidth: 860, marginBottom: 40 }}
-          className="sm:grid-cols-2 lg:grid-cols-4 grid-cols-1">
-          {lifecycle.map((item, i) => (
-            <div key={i} className={styles.lifecycleCard}>
-              <StepBadge n={i + 1} />
-              <div className={styles.lifecycleStep}>{item.step}</div>
-              <p className={styles.lifecycleDesc}>{item.desc}</p>
-            </div>
-          ))}
-        </div>
-
-        <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1fr)', gap: 20, maxWidth: 1040 }}
-          className="lg:grid-cols-2 grid-cols-1">
-          <CodeCard snippet="sessionFunction" filename="get-session.function.ts" badge="func.ts" icon={<Lock className="w-4 h-4" style={{ color: '#8a8475' }} />}>
-            <CodeBlock language="typescript">{loginCode}</CodeBlock>
-          </CodeCard>
-          <CodeCard snippet="shopGetProfile" filename="getMe.func.ts" badge="func.ts" icon={<Shield className="w-4 h-4" style={{ color: '#8a8475' }} />}>
-            <CodeBlock language="typescript">{getMeCode}</CodeBlock>
-          </CodeCard>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* ════════════════════════════════════════════════════════
-   6. One function, every protocol
-   ════════════════════════════════════════════════════════ */
-const everyProtocolFunc = snippets.getItem;
-const everyProtocolWirings = snippets.funcMultiWire;
-
-function EveryProtocolSection() {
-  const protocols = [
-    { icon: <HttpIcon size={24} />, name: 'HTTP' },
-    { icon: <WebSocketIcon size={24} />, name: 'WebSocket' },
-    { icon: <QueueIcon size={24} />, name: 'Queue' },
-    { icon: <CLIIcon size={24} />, name: 'CLI' },
-    { icon: <MCPIcon size={24} />, name: 'MCP' },
-  ];
-
-  return (
-    <section className={styles.section}>
-      <div className={styles.wrap}>
-        <div className={styles.sectionHead}>
-          <div className={styles.eyebrow}>Write Once, Wire Everywhere</div>
-          <h2 className={styles.h2}>One function. <em>Every protocol.</em></h2>
-          <p className={styles.lead}>
-            The same function handles HTTP requests, WebSocket messages, queue jobs, CLI commands,
-            and MCP tools — zero duplication.
-          </p>
-        </div>
-
-        <div style={{ display: 'flex', gap: 16, marginBottom: 40, flexWrap: 'wrap' }}>
-          {protocols.map((p) => (
-            <div key={p.name} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-              <div className={styles.protoIcon}>{p.icon}</div>
-              <span className={styles.protoLabel}>{p.name}</span>
-            </div>
-          ))}
-        </div>
-
-        <div style={{ display: 'flex', marginBottom: 24 }}>
-          <ArrowDown className="w-6 h-6" style={{ color: '#d4ccba' }} />
-        </div>
-
-        <div className={styles.protoCenter} style={{ marginLeft: 0, marginBottom: 40 }}>
-          <div className={styles.protoCenterLabel}>Same Function</div>
-          <code className={styles.protoCenterCode}>getBook(services, data, wire)</code>
-        </div>
-
-        <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1fr)', gap: 20, maxWidth: 1040 }}
-          className="lg:grid-cols-2 grid-cols-1">
-          <CodeCard snippet="getItem" filename="getBook.func.ts" badge="func.ts">
-            <CodeBlock language="typescript">{everyProtocolFunc}</CodeBlock>
-          </CodeCard>
-          <CodeCard snippet="funcMultiWire" filename="wirings.ts" badge="wiring.ts">
-            <CodeBlock language="typescript">{everyProtocolWirings}</CodeBlock>
-          </CodeCard>
-        </div>
-
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: 20, maxWidth: 700, marginTop: 36 }}
-          className="md:grid-cols-3 grid-cols-1">
-          {[
-            { label: 'Zero duplication', desc: 'Business logic lives in one place. Each wire adapts the protocol to your function.' },
-            { label: 'Same permissions', desc: 'Auth and permission checks apply regardless of which wire triggers the function.' },
-            { label: 'Same types', desc: 'Input and output types are shared. Change once, every wire gets the update.' },
-          ].map((item) => (
-            <CheckItem key={item.label}>
-              <span>
-                <strong style={{ color: '#1a1814', fontWeight: 600 }}>{item.label}</strong>
-                {' — '}{item.desc}
-              </span>
-            </CheckItem>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* ════════════════════════════════════════════════════════
-   7. CTA
-   ════════════════════════════════════════════════════════ */
-function CTASection() {
-  const [copied, setCopied] = React.useState(false);
-  const copy = () => { navigator.clipboard.writeText('npm create pikku@latest'); setCopied(true); setTimeout(() => setCopied(false), 2000); };
-
-  return (
-    <section className={`${styles.sectionDark} ${styles.cta}`}>
-      <div className={styles.wrap}>
-        <h2 className={styles.h2}>Start building in <em>5 minutes</em></h2>
-        <p className={styles.lead} style={{ marginBottom: 32 }}>
-          One command to scaffold a project. Your first function will work across every protocol from day one.
-        </p>
-
-        <div className={styles.cmdBlock} onClick={copy}>
-          <span className={styles.cmdPrompt}>$ </span>npm create pikku@latest
-          <button className={styles.copyBtn} onClick={(e) => { e.stopPropagation(); copy(); }} title="Copy">
-            {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
-          </button>
-        </div>
-
-        <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap' }}>
-          <Link to="/docs/core-features/functions" className={styles.btnPrimary}>Read the function docs</Link>
-          <Link to="https://github.com/pikkujs/pikku" className={styles.btnGhost}>View on GitHub</Link>
-        </div>
-
-        <p className={styles.ctaMeta}>MIT Licensed · Works with Express, Fastify, Lambda &amp; Cloudflare</p>
-      </div>
-    </section>
-  );
-}
-
-/* ════════════════════════════════════════════════════════
-   Page
-   ════════════════════════════════════════════════════════ */
 export default function FunctionPage() {
   return (
-    <Layout
-      title="Pikku Functions — Write Once, Wire Everywhere"
-      description="A Pikku function receives services, data, and wire context — and works across HTTP, WebSocket, Queue, CLI, MCP, and every other protocol."
-    >
-      <PaperPage>
-        <Hero />
-        <main>
-          <ThreeParamsSection />
-          <ServicesSection />
-          <VersioningSection />
-          <SessionSection />
-          <EveryProtocolSection />
-          <CTASection />
-        </main>
-      </PaperPage>
+    <Layout>
+      <CodeFlipProvider>
+        <div className="sh fn-page">
+          <Hero
+            title="Functions"
+            tagline="The hammer that makes everything look like a nail."
+            art={<HammerArt />}
+            note="write it once, hit it from anywhere"
+          >
+            <a href="#how-it-works" className="btn-ink">How it works</a>
+          </Hero>
+          <CalledBy />
+          <Timeline
+            id="what-it-does"
+            title="And it guarantees the checks."
+            lede="Every call takes the same path, in this order, before and after your code. Checks you have not set up are skipped."
+            note="follow the call down"
+            items={PIPELINE}
+          />
+          <Timeline
+            id="properties"
+            alt
+            grouped
+            title="With lots of flags."
+            lede="Everything you can set on a function, in five questions. Leave off what you don't need."
+            note="all optional"
+            items={PROPERTY_SLIDES}
+          />
+          <Close
+            mascot={false}
+            title="Next, the services your function is handed."
+          >
+            <Link to="/core/services" className="btn-line">Services</Link>
+          </Close>
+        </div>
+      </CodeFlipProvider>
     </Layout>
-  );
+  )
 }

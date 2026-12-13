@@ -81,7 +81,7 @@ The run parks itself — no worker held hostage, no timeout to babysit — until
 npm create pikku@latest -- --template workflows-pg-boss
 ```
 
-📚 **[Workflow docs →](https://pikku.dev/docs/wiring/workflows/)** • **[Graph workflows →](https://pikku.dev/docs/wiring/workflows/graph-workflows)**
+📚 **[Workflow docs →](https://pikku.dev/wires/workflow)** • **[Graph workflows →](https://pikku.dev/wires/workflow)**
 
 ---
 
@@ -106,7 +106,7 @@ export const todoAgent = pikkuAIAgent({
 
 Agents stream to your frontend over the assistant-ui protocol, keep conversation memory in Redis or Postgres, and can be intercepted with AI middleware (`beforeToolCall`, `afterToolCall`). And because agents are **native workflow-graph nodes**, an agent can be one durable step inside a bigger workflow — human-ish reasoning in the middle of a machine process, with retries and resumability for free.
 
-📚 **[AI agent docs →](https://pikku.dev/docs/wiring/ai-agents/)**
+📚 **[AI agent docs →](https://pikku.dev/wires/agent)**
 
 ---
 
@@ -122,7 +122,7 @@ pikku db reset     # start over
 
 Dialects for Postgres, SQLite (`node:sqlite`, Bun, libSQL/Turso), and MySQL. Columns can carry data classifications (PII tiers), enforced at codegen.
 
-📚 **[Kysely storage docs →](https://pikku.dev/docs/storage/kysely)** • **[Storage overview →](https://pikku.dev/docs/storage/)**
+📚 **[Built-in services and where they are stored →](https://pikku.dev/core/built-in-services)**
 
 ---
 
@@ -144,7 +144,7 @@ export const auth = pikkuBetterAuth(async ({ secrets, kysely }) => {
 
 You get stateful or stateless sessions, unified human + machine auth (`pikku login` for people, API keys for services), user impersonation for support flows, and delegated auth — sign users in with credentials from an upstream API. And because it's Better Auth, its entire plugin ecosystem comes along for the ride: MFA, passkeys, organizations, Stripe billing, magic links, last-used login method, and more. The auth server tree-shakes out of deploy units that don't need it.
 
-📚 **[Better Auth docs →](https://pikku.dev/docs/middleware/better-auth)** • **[JWT](https://pikku.dev/docs/middleware/auth-jwt)** / **[cookies](https://pikku.dev/docs/middleware/auth-cookie)** / **[API keys](https://pikku.dev/docs/middleware/auth-apikey)**
+📚 **[Better Auth docs →](https://pikku.dev/core/better-auth)** • **[JWT, cookies and API keys](https://pikku.dev/core/security)**
 
 ---
 
@@ -188,7 +188,7 @@ You get back a pass/fail verdict with the reasoning and the full transcript. You
 
 Run scenarios with `pikku dev --coverage` and you get in-process V8 **precise coverage attributed per scenario** — you can see exactly which functions your flows actually exercise.
 
-📚 **[Scenarios docs →](https://pikku.dev/docs/core-features/scenarios)** • **[Testing →](https://pikku.dev/docs/core-features/testing)**
+📚 **[Testing →](https://pikku.dev/core/testing)**
 
 ---
 
@@ -202,7 +202,7 @@ wireAddon({ name: 'todos', package: '@pikku/addon-todos' })
 
 Namespaced RPCs, typed contracts, secret/variable overrides, tree-shaken per deploy unit. Scaffold one with `pikku new addon` — including straight **from an OpenAPI spec** (`--openapi`), which generates typed functions for an entire third-party API in one command. There's a community registry to publish and consume them, and `pikku audit` checks what your addons are allowed to touch.
 
-📚 **[Addon docs →](https://pikku.dev/docs/addon/)** • **[Creating addons →](https://pikku.dev/docs/addon/creating)**
+📚 **[Addon docs →](https://pikku.dev/extend)** • **[Creating addons →](https://pikku.dev/extend/reuse)**
 
 ---
 
@@ -222,7 +222,7 @@ wireTriggerSource({
 
 The `TriggerService` runs on Postgres, Redis, or in-memory, and workflows auto-register as trigger targets — so "an event arrived" can mean "a durable, resumable, retryable process just started", not "a callback fired and hopefully finished". This is the glue layer between your system and everyone else's.
 
-📚 **[Trigger docs →](https://pikku.dev/docs/wiring/triggers/)**
+📚 **[Trigger docs →](https://pikku.dev/wires/trigger)**
 
 ---
 
@@ -243,7 +243,7 @@ wireGateway({
 
 The first adapter is **Slack** — slash-command parsing, request signature verification, and install-URL flows included. Adapters are a tiny `parse`/`send` interface and resolve lazily from your services, so wrapping Discord, Teams, WhatsApp, or your own webhook format is an afternoon, not a project. Pair a gateway with an AI agent and you have a bot that answers in Slack with your real API behind it — permissions and all.
 
-📚 **[Gateway docs →](https://pikku.dev/docs/wiring/gateway/)** • **[Slack →](https://pikku.dev/docs/wiring/gateway/slack)**
+📚 **[Gateway docs →](https://pikku.dev/wires/gateway)** • **[Slack →](https://pikku.dev/wires/gateway)**
 
 ---
 
@@ -278,7 +278,7 @@ Email templates get HTML and plain-text previews and an inline source editor —
 
 A new `PikkuRealtime` client mirrors the RPC client for server-pushed events: a generic `/events` channel over SSE with full type safety, channel state (`setState`/`getState`) that survives across messages, and a pluggable event hub (local or Postgres) for fan-out.
 
-📚 **[Channel docs →](https://pikku.dev/docs/wiring/channels/)** • **[SSE →](https://pikku.dev/docs/wiring/http/server-sent-events)**
+📚 **[Channel docs →](https://pikku.dev/wires/websocket)** • **[SSE →](https://pikku.dev/wires/http)**
 
 ---
 
@@ -288,7 +288,7 @@ Two big arrivals. **Bun** is now a first-class runtime — `pikku dev` auto-sele
 
 Also new or expanded: **TanStack Start**, Cloudflare Workers (including workflows on Durable Objects), Azure Functions, and a Next.js worker-RPC transport. Node 24 is now the baseline.
 
-📚 **[Bun →](https://pikku.dev/docs/runtimes/bun-server)** • **[Node HTTP server →](https://pikku.dev/docs/runtimes/node-http-server)** • **[TanStack Start →](https://pikku.dev/docs/runtimes/tanstack-start)**
+📚 **[Bun →](https://pikku.dev/deploy/existing-app)** • **[Node HTTP server →](https://pikku.dev/deploy/standalone)** • **[TanStack Start →](https://pikku.dev/deploy/existing-app)**
 
 ---
 
@@ -296,7 +296,7 @@ Also new or expanded: **TanStack Start**, Cloudflare Workers (including workflow
 
 Configuration is now declared, not scattered: `wireSecret` (with rotation periods) and `wireVariable` give you a typed, auditable inventory of everything your app reads from the environment. New in 0.13: **per-user credentials** via `wireCredential` — store each user's OAuth tokens or API keys and let functions act on their behalf.
 
-📚 **[Secrets →](https://pikku.dev/docs/core-features/secrets)** • **[Variables →](https://pikku.dev/docs/core-features/variables)** • **[Credentials →](https://pikku.dev/docs/wiring/credentials)**
+📚 **[Secrets, variables and credentials →](https://pikku.dev/core/secrets)**
 
 ---
 
@@ -304,18 +304,18 @@ Configuration is now declared, not scattered: `wireSecret` (with rotation period
 
 Because three minor versions don't fit in one post:
 
-- **Zod schemas** — `pikkuFunc({ input, output })` accepts Zod schemas as an alternative to generics, with runtime validation for free. [Types & schemas →](https://pikku.dev/docs/philosophy/types-and-schemas)
-- **MCP auto-mount** — wire an MCP tool, resource, or prompt and the Node server mounts an MCP endpoint automatically. [MCP →](https://pikku.dev/docs/wiring/mcp/)
-- **Queues matured** — BullMQ and pg-boss transports, in-memory retries, and benchmarks across all of them. [Queues →](https://pikku.dev/docs/wiring/queue/)
-- **RPC hardening** — aliases, addon-scoped names, configurable public auth, and remote internal RPC with encrypted sessions. [RPC →](https://pikku.dev/docs/wiring/rpcs/)
-- **React Query hooks** — generated, typed hooks for your RPCs. [React Query →](https://pikku.dev/docs/wiring/rpcs/react-query)
-- **Deploy targets** — per-unit deploy codegen with tree-shaking, `pikku all --deploy serverless|server`, and container images out of the box. [Deploy →](https://pikku.dev/docs/deploy/)
+- **Zod schemas** — `pikkuFunc({ input, output })` accepts Zod schemas as an alternative to generics, with runtime validation for free. [Types & schemas →](https://pikku.dev/core/function)
+- **MCP auto-mount** — wire an MCP tool, resource, or prompt and the Node server mounts an MCP endpoint automatically. [MCP →](https://pikku.dev/wires/mcp)
+- **Queues matured** — BullMQ and pg-boss transports, in-memory retries, and benchmarks across all of them. [Queues →](https://pikku.dev/wires/queue)
+- **RPC hardening** — aliases, addon-scoped names, configurable public auth, and remote internal RPC with encrypted sessions. [RPC →](https://pikku.dev/wires/rpc)
+- **React Query hooks** — generated, typed hooks for your RPCs. [React Query →](https://pikku.dev/clients/sdks)
+- **Deploy targets** — per-unit deploy codegen with tree-shaking, `pikku all --deploy serverless|server`, and container images out of the box. [Deploy →](https://pikku.dev/core/treeshaking)
 - **`pikku new`** — scaffolds for functions, wirings, middleware, permissions, and addons; plus `pikku info`, structural `--diff`, and JSON/NDJSON output for CI.
 - **Coded diagnostics** — every CLI error now has a `PKU` code with a documentation page and `--fail-on-*` severity control. [Error reference →](https://pikku.dev/docs/pikku-cli/errors/)
 - **i18n** — `@pikku/paraglide` generates typed enum-label lookups reconciled against your database enums.
-- **Function versioning** — version your functions and keep old clients working while you move on. [Versioning →](https://pikku.dev/docs/core-features/versioning)
+- **Function versioning** — version your functions and keep old clients working while you move on. [Versioning →](https://pikku.dev/core/versioning)
 - **Content service** — bucket-aware typed storage with a new Backblaze backend alongside S3.
-- **Audit logging** — a per-invocation `auditLog` service slot with a durable Kysely sink. [Audit service →](https://pikku.dev/docs/api/audit-service)
+- **Audit logging** — a per-invocation `auditLog` service slot with a durable Kysely sink. [Audit service →](https://pikku.dev/core/audit)
 - **Native binaries & AI skills** — the CLI ships as native binaries (Windows included) and bundles Claude Code skills so AI assistants write idiomatic Pikku out of the box.
 
 ---
