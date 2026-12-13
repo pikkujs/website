@@ -61,4 +61,9 @@
 .sh .hm-built-words strong { font-size: 15.5px; font-weight: 600; }
 .sh .hm-built-words span { font-size: 13.5px; line-height: 1.35; color: var(--color-soft); }
 
+/* the adapter-layer section: between the compact list and the big cards, a name, what it does and one line why */
+.sh .hm-built-roomy { grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: 14px; }
+.sh .hm-built-roomy a { align-items: flex-start; padding: 14px 16px; }
+.sh .hm-built-words em { font: 500 1.05rem/1.2 var(--font-hand); font-style: normal; color: var(--color-claydeep); }
+.sh .hm-built-roomy .hm-built-words span { font-size: 13.5px; line-height: 1.45; }
 @media (prefers-reduced-motion: reduce) { .sh .hm-built a { transition: none; } }

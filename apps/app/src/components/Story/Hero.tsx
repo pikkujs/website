@@ -53,11 +53,11 @@ export function SectionHead({ id, title, lede, note, children }: {
  * the story goes on the right, and anything else (`children`) under the sentence.
  */
 /** One line of copyable text: a command to run, or a prompt to hand an agent. */
-function CopyLine({ text, prompt = false, label }: { text: string; prompt?: boolean; label: string }) {
+function CopyLine({ text, copyText, prompt = false, label }: { text: string; copyText?: string; prompt?: boolean; label: string }) {
   const [done, setDone] = useState(false)
   const copy = async () => {
     try {
-      await navigator.clipboard.writeText(text)
+      await navigator.clipboard.writeText(copyText ?? text)
       setDone(true)
       setTimeout(() => setDone(false), 1600)
     } catch {}
@@ -73,7 +73,7 @@ function CopyLine({ text, prompt = false, label }: { text: string; prompt?: bool
   )
 }
 
-export function Close({ title, children, mascot = false, lead, command, agentPrompt }: {
+export function Close({ title, children, mascot = false, lead, command, agentPrompt, agentPromptCopy }: {
   title: React.ReactNode
   children: React.ReactNode
   mascot?: boolean
@@ -82,6 +82,8 @@ export function Close({ title, children, mascot = false, lead, command, agentPro
   command?: string
   /** A prompt to hand a coding agent, shown under the buttons. */
   agentPrompt?: string
+  /** What the prompt copies, when it differs from what it shows (an unfinished sentence for the reader to complete). */
+  agentPromptCopy?: string
 }) {
   return (
     <section className="sh-close" aria-labelledby="h-close">
@@ -99,7 +101,7 @@ export function Close({ title, children, mascot = false, lead, command, agentPro
         {agentPrompt && (
           <div className="sh-close-agent">
             <p>or hand it to your AI coding agent</p>
-            <CopyLine text={agentPrompt} prompt label="Copy prompt" />
+            <CopyLine text={agentPrompt} copyText={agentPromptCopy} prompt label="Copy prompt" />
           </div>
         )}
       </div>

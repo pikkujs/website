@@ -1,0 +1,143 @@
+/* The Studio-style homepage. Every rule is scoped under .lh so nothing leaks
+   into the docs. Visual language ported from the Studio marketing site. */
+.lh { color: var(--color-ink); font-family: var(--font-body); }
+/* in the base layer so Tailwind's margin utilities (a later layer) win; unlayered CSS would beat them */
+@layer base {
+  :where(.lh) :where(h1, h2, h3, p, ol, ul, figure) { margin: 0; }
+}
+.lh .display {
+  font-family: var(--font-display);
+  font-variation-settings: 'SOFT' 100, 'opsz' 120;
+  letter-spacing: -0.005em;
+}
+.lh .hand { font-family: var(--font-hand); }
+.lh svg text { font-family: var(--font-hand); }
+.lh .scribble {
+  background-image: var(--scribble);
+  background-repeat: no-repeat;
+  background-size: 100% 0.38em;
+  background-position: 0 100%;
+  padding-bottom: 0.08em;
+}
+.lh .btn-ink, .lh .btn-line {
+  min-height: 44px;
+  display: inline-flex; align-items: center; justify-content: center; gap: .6rem;
+  font-weight: 600; cursor: pointer; text-decoration: none;
+  font-family: var(--font-body); font-size: 1rem;
+}
+.lh .btn-ink {
+  background: var(--paper-text); color: var(--paper-bg) !important;
+  border: 0;
+  border-radius: 14px 18px 13px 17px / 17px 13px 18px 14px;
+  padding: .95rem 1.4rem;
+  box-shadow: 3px 4px 0 #c2410c;
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.lh .btn-ink:hover { transform: translate(-1px,-1px); box-shadow: 5px 6px 0 #c2410c; }
+.lh .btn-ink:active { transform: translate(2px,3px); box-shadow: 1px 1px 0 #c2410c; }
+.lh .btn-line {
+  color: var(--color-ink) !important; background: transparent;
+  border: 2px solid var(--color-ink);
+  border-radius: 16px 12px 17px 13px / 13px 17px 12px 16px;
+  padding: .95rem 1.2rem;
+  transition: background .15s ease;
+}
+.lh .btn-line:hover { background: var(--color-paper2); }
+.lh .torn {
+  background: var(--paper-bg-alt);
+  box-shadow: 0 1px 0 rgba(43,34,25,.08), 2px 3px 0 rgba(43,34,25,.06);
+  clip-path: polygon(0 2%,6% 0,14% 1.5%,25% 0,38% 1.2%,52% 0,66% 1.6%,78% .2%,90% 1.4%,100% 0,99.4% 50%,100% 100%,88% 98.6%,74% 100%,60% 98.8%,46% 100%,32% 98.5%,18% 100%,6% 98.7%,0 100%,.6% 50%);
+}
+.lh .cmd {
+  display: inline-flex; align-items: center; gap: .7rem;
+  background: var(--paper-bg-alt); border: 2px solid var(--color-ink);
+  border-radius: 16px 12px 17px 13px / 13px 17px 12px 16px;
+  padding: .8rem 1.1rem; font-family: var(--font-mono); font-size: .95rem;
+  color: var(--color-ink); cursor: pointer; min-height: 44px;
+}
+.lh .cmd:hover { background: var(--color-paper2); }
+.lh .chip {
+  display: inline-block; font-weight: 600; font-size: 1.05rem;
+  padding: .35rem .9rem; border: 2px solid var(--color-ink);
+  border-radius: 12px 9px 12px 10px; background: var(--paper-bg-alt);
+}
+.lh .tech {
+  background: var(--paper-bg-alt); border: 2px solid var(--color-ink);
+  border-radius: 16px 12px 17px 13px / 13px 17px 12px 16px;
+  padding: 1.1rem 1.2rem 1.2rem;
+}
+.lh .tech-more { display: grid; gap: .6rem; }
+@media (min-width: 640px) { .lh .tech-more { grid-column: 1 / -1; } }
+@media (min-width: 1024px) {
+  .lh .tech-more { grid-template-columns: 14rem 1fr 1fr; align-items: center; gap: 2rem; }
+}
+.lh .tech-dot {
+  display: grid; place-items: center; width: 48px; height: 48px; flex-shrink: 0;
+  background: var(--wash); border-radius: 50% 46% 52% 48% / 48% 52% 46% 50%;
+}
+.lh .tech-dot { width: auto; min-width: 48px; height: 48px; gap: .4rem; padding: 0 .6rem; grid-auto-flow: column; }
+.lh .tech-logo {
+  width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.1px;
+  stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke;
+}
+.lh .tech-logo path { vector-effect: non-scaling-stroke; stroke-width: 1.4px; }
+.lh .block-piece {
+  color: #2b2219;
+  font-weight: 600; font-size: 1.05rem; padding: .5rem 1rem;
+  border: 2px solid var(--color-ink); border-radius: 12px 9px 12px 10px;
+  box-shadow: 2px 3px 0 rgba(43,34,25,.25);
+}
+.lh .num {
+  display: grid; place-items: center; width: 68px; height: 68px; flex-shrink: 0;
+  background: var(--color-paper); border: 2px solid var(--color-ink);
+  font-family: var(--font-display); font-size: 1.5rem; font-weight: 700;
+}
+.lh .band :is(h1, h2, h3, h4) { color: inherit; }
+.lh .band { background-color: #15110d; background-image: var(--grain-dark); color: #fbf6ec; }
+.lh .band a:focus-visible, .lh .band button:focus-visible { outline-color: #e0a06a; }
+.lh .band .btn-ink { background: #fbf6ec; color: #2b2219 !important; box-shadow: 3px 4px 0 #f0a56f; }
+.lh .band .btn-line { color: #fbf6ec !important; border-color: #fbf6ec; }
+.lh .band .btn-line:hover { background: rgba(251,246,236,.12); }
+@media (prefers-reduced-motion: no-preference) {
+  .lh .bob {
+    animation: bob 5s ease-in-out infinite;
+    transform-origin: 50% 80%;
+  }
+  .lh .march {
+    stroke-dasharray: 2 11;
+    animation: march 1.6s linear infinite;
+  }
+  .lh .draw {
+    stroke-dasharray: 2 10;
+    animation: march 2.4s linear infinite;
+  }
+  .lh .drift {
+    animation: drift 6s ease-in-out infinite;
+  }
+  .lh .drift2 {
+    animation: drift 7.5s ease-in-out infinite reverse;
+  }
+  @keyframes bob {
+    0%,
+    100% {
+      transform: rotate(0deg) translateY(0);
+    }
+    50% {
+      transform: rotate(-2deg) translateY(-4px);
+    }
+  }
+  @keyframes march {
+    to {
+      stroke-dashoffset: -26;
+    }
+  }
+  @keyframes drift {
+    0%,
+    100% {
+      transform: translate(0, 0);
+    }
+    50% {
+      transform: translate(10px, 6px);
+    }
+  }
+}
