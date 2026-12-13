@@ -1,4 +1,5 @@
-import React from 'react'
+import React, { useState } from 'react'
+import { Check, Copy } from 'lucide-react'
 import { Pk } from '@pikku/theme-brand'
 import './story.css'
 
@@ -51,17 +52,56 @@ export function SectionHead({ id, title, lede, note, children }: {
  * The page's last word. Given `back` and `next`, it reads as a page in a run: where you came from on the left, where
  * the story goes on the right, and anything else (`children`) under the sentence.
  */
-export function Close({ title, children, mascot = false }: {
+/** One line of copyable text: a command to run, or a prompt to hand an agent. */
+function CopyLine({ text, prompt = false, label }: { text: string; prompt?: boolean; label: string }) {
+  const [done, setDone] = useState(false)
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(text)
+      setDone(true)
+      setTimeout(() => setDone(false), 1600)
+    } catch {}
+  }
+  return (
+    <div className="sh-copyline">
+      <code>{!prompt && <span className="sh-copyline-prompt" aria-hidden="true">$</span>}<span className="sh-copyline-text">{text}</span></code>
+      <button type="button" className="sh-copyline-btn" onClick={copy} aria-label={done ? 'Copied' : label}>
+        {done ? <Check size={15} /> : <Copy size={15} />}
+        <span>{done ? 'Copied' : 'copy'}</span>
+      </button>
+    </div>
+  )
+}
+
+export function Close({ title, children, mascot = false, lead, command, agentPrompt }: {
   title: React.ReactNode
   children: React.ReactNode
   mascot?: boolean
+  /** A short bold line and a sentence under the title, with the command to run. */
+  lead?: { headline: string; text: string }
+  command?: string
+  /** A prompt to hand a coding agent, shown under the buttons. */
+  agentPrompt?: string
 }) {
   return (
     <section className="sh-close" aria-labelledby="h-close">
       <div className="sh-wrap sh-close-inner">
         {mascot && <Pk size={72} color="var(--color-clay)" />}
         <h2 id="h-close" className="display sh-close-h">{title}</h2>
+        {lead && (
+          <div className="sh-close-lead">
+            <p className="sh-close-lead-h">{lead.headline}</p>
+            <p>{lead.text}</p>
+          </div>
+        )}
+        {command && <CopyLine text={command} label="Copy command" />}
         <div className="sh-actions">{children}</div>
+        {agentPrompt && (
+          <div className="sh-close-agent">
+            <p>or hand it to your AI coding agent</p>
+            <CopyLine text={agentPrompt} prompt label="Copy prompt" />
+          </div>
+        )}
       </div>
     </section>
   )
