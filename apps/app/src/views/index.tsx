@@ -316,28 +316,27 @@ function Frontend() {
   )
 }
 
-const BUILT_ON: { name: string; logo: keyof typeof LOGOS; url: string; does: string; why: string }[] = [
-  { name: 'TanStack', logo: 'tanstack', url: 'https://tanstack.com', does: 'routing and data loading', why: 'Your pages call your functions directly, with no second API layer.' },
-  { name: 'React', logo: 'react', url: 'https://react.dev', does: 'the web app', why: 'It imports a generated, typed client, so a rename shows every screen it touches.' },
-  { name: 'Better Auth', logo: 'betterauth', url: 'https://better-auth.com', does: 'sign-in and sessions', why: 'The session becomes the caller, so one permission check runs on every wire.' },
-  { name: 'Vercel AI SDK', logo: 'vercel', url: 'https://ai-sdk.dev', does: 'the models behind agents', why: 'Change a model with a string, not a rewrite.' },
-  { name: 'Tauri', logo: 'tauri', url: 'https://tauri.app', does: 'desktop and mobile shells', why: 'The same web app, installable, with the backend bundled when you want it offline.' },
-  { name: 'Kysely', logo: 'kysely', url: 'https://kysely.dev', does: 'typed SQL', why: 'Queries are checked against your schema, and the types flow on to the client.' },
-  { name: 'Bun', logo: 'bun', url: 'https://bun.com', does: 'the runtime and one binary', why: 'Run on Bun, or compile the app into a single executable.' },
-  { name: 'SQLite and Postgres', logo: 'sqlite', url: 'https://sqlite.org', does: 'a file, then a server', why: 'Start on a file and move to Postgres later. Functions only see the interface.' },
+const BUILT_ON: { name: string; logo: keyof typeof LOGOS; url: string }[] = [
+  { name: 'TanStack', logo: 'tanstack', url: 'https://tanstack.com' },
+  { name: 'React', logo: 'react', url: 'https://react.dev' },
+  { name: 'Better Auth', logo: 'betterauth', url: 'https://better-auth.com' },
+  { name: 'Vercel AI SDK', logo: 'vercel', url: 'https://ai-sdk.dev' },
+  { name: 'Tauri', logo: 'tauri', url: 'https://tauri.app' },
+  { name: 'Kysely', logo: 'kysely', url: 'https://kysely.dev' },
+  { name: 'Bun', logo: 'bun', url: 'https://bun.com' },
+  { name: 'SQLite and Postgres', logo: 'sqlite', url: 'https://sqlite.org' },
 ];
 
+/* One row of names directly under the hero: the tools Pikku adapts to, said once and left alone. */
 function BuiltOn() {
   return (
-    <section id="built-on" className="sh-band" aria-labelledby="h-built">
+    <section id="built-on" className="hm-strip" aria-labelledby="h-built">
       <div className="sh-wrap">
-        <SectionHead
-          id="h-built"
-          title="Built on open source you already know."
-          lede="Pikku is the adapter layer between your functions and tools you already trust. Each one sits behind a small interface, so you keep using what you like, turn off what you ignore, and swap any of them later."
-          note="the decisions are already made"
-        />
-        <ul className="hm-built hm-built-roomy">
+        <div className="hm-strip-head">
+          <h2 id="h-built" className="display">Built on open source you already know.</h2>
+          <p>Pikku is the adapter layer between your functions and the tools you already trust. Swap any of them later.</p>
+        </div>
+        <ul className="hm-strip-list">
           {BUILT_ON.map((b) => {
             const [box, d, extra] = LOGOS[b.logo];
             return (
@@ -349,11 +348,7 @@ function BuiltOn() {
                       <path d={d} />
                     </svg>
                   </span>
-                  <span className="hm-built-words">
-                    <strong>{b.name}</strong>
-                    <em>{b.does}</em>
-                    <span>{b.why}</span>
-                  </span>
+                  <strong>{b.name}</strong>
                 </a>
               </li>
             );

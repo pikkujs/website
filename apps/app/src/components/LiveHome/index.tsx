@@ -58,6 +58,14 @@ function HeroInner() {
             Read the docs
           </Link>
         </div>
+        <p className="hand text-2xl mt-7 text-claydeep">or hand it to your AI coding agent</p>
+        <div className="mt-2 max-w-xl">
+          <CopyCmd
+            prompt
+            cmd="Use https://pikku.dev/prompt.md to …"
+            copy="Use https://pikku.dev/prompt.md to "
+          />
+        </div>
         <p className="mt-5 text-sm text-soft">
           Open source. It runs on your own machine, and what you build is yours to keep.
         </p>
